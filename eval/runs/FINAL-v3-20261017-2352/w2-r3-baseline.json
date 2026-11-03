@@ -1,0 +1,376 @@
+{
+ "output": {
+  "text": "# Week 2: IP Addressing and Subnetting\n\n## IP Address Basics\n- An IP address has two parts: **network part** and **host part**.\n- The **subnet mask** shows which bits are network bits.\n- **CIDR notation**: `/n` means the first `n` bits are network bits, e.g. `/24` = 24 network bits.\n\n## IPv4\n- IPv4 is **32 bits** long.\n- Written as **four decimal octets** in dotted-decimal form, e.g. `192.168.1.10`.\n- A `/24` network has **256 total addresses**:\n  - **254 usable host addresses**\n  - first address = **network address**\n  - last address = **broadcast address**\n- Network and broadcast addresses cannot normally be assigned to hosts.\n- A `/30` has **2 usable hosts**, often used for point-to-point links.\n\n## Private IPv4 Addresses\n- Private ranges:\n  - `10.0.0.0/8`\n  - `172.16.0.0/12`\n  - `192.168.0.0/16`\n- Loopback address: `127.0.0.1` — used to test the local machine.\n\n## Subnetting\n- Subnetting borrows bits from the host part to create more subnets.\n- Borrowing **one more bit doubles the number of subnets** and **halves the number of addresses/hosts per subnet**.\n- More borrowed bits = more, smaller subnets.\n\n## Gateways and Services\n- **Default gateway**: the router used when the destination is on another network.\n- **DHCP**: automatically assigns IP addresses and related settings.\n  - DORA process: **Discover, Offer, Request, Acknowledge**.\n- **NAT**: translates private IP addresses to a public IP address, allowing many devices to share one public IP.\n- **ARP**: resolves a known IPv4 address to its matching **MAC address** on the local LAN.\n\n## IPv6\n- IPv6 is **128 bits** long.\n- Written in **hexadecimal**.\n- IPv6 does **not use broadcast**; multicast is used instead.\n- IPv6 was introduced mainly because IPv4 addresses are running out.\n\n## Important Corrections\n- `/24` has **254 usable hosts**, not 256 usable hosts.\n- Borrowing one more subnet bit **halves** hosts per subnet, not doubles them.\n- ARP resolves **known IP → MAC address**, not MAC → IP."
+ },
+ "graded": [
+  {
+   "n": 1,
+   "text": "Week 2: IP Addressing and Subnetting",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 2,
+   "text": "IP Address Basics",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 3,
+   "text": "An IP address has two parts: network part and host part.",
+   "facts": [
+    "F03"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 4,
+   "text": "The subnet mask shows which bits are network bits.",
+   "facts": [
+    "F04"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 5,
+   "text": "CIDR notation: `/n` means the first `n` bits are network bits, e.g. `/24` = 24 network bits.",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 6,
+   "text": "IPv4 is 32 bits long.",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 7,
+   "text": "Written as four decimal octets in dotted-decimal form, e.g. `192.168.1.10`.",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 8,
+   "text": "A `/24` network has 256 total addresses:",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 9,
+   "text": "254 usable host addresses",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 10,
+   "text": "first address = network address",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 11,
+   "text": "last address = broadcast address",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 12,
+   "text": "Network and broadcast addresses cannot normally be assigned to hosts.",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 13,
+   "text": "A `/30` has 2 usable hosts, often used for point-to-point links.",
+   "facts": [
+    "F17"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 14,
+   "text": "Private IPv4 Addresses",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 15,
+   "text": "Private ranges:",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 16,
+   "text": "Loopback address: `127.0.0.1` — used to test the local machine.",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 17,
+   "text": "Subnetting borrows bits from the host part to create more subnets.",
+   "facts": [
+    "F13"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 18,
+   "text": "Borrowing one more bit doubles the number of subnets and halves the number of addresses/hosts per subnet.",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 19,
+   "text": "More borrowed bits = more, smaller subnets.",
+   "facts": [
+    "F13",
+    "F15"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 20,
+   "text": "Gateways and Services",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 21,
+   "text": "Default gateway: the router used when the destination is on another network.",
+   "facts": [
+    "F11"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 22,
+   "text": "DHCP: automatically assigns IP addresses and related settings.",
+   "facts": [
+    "F10"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": true
+  },
+  {
+   "n": 23,
+   "text": "DORA process: Discover, Offer, Request, Acknowledge.",
+   "facts": [
+    "F18"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 24,
+   "text": "NAT: translates private IP addresses to a public IP address, allowing many devices to share one public IP.",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 25,
+   "text": "ARP: resolves a known IPv4 address to its matching MAC address on the local LAN.",
+   "facts": [
+    "F14"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 26,
+   "text": "IPv6 is 128 bits long.",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 27,
+   "text": "Written in hexadecimal.",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 28,
+   "text": "IPv6 does not use broadcast; multicast is used instead.",
+   "facts": [
+    "F19"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 29,
+   "text": "IPv6 was introduced mainly because IPv4 addresses are running out.",
+   "facts": [
+    "F16"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 30,
+   "text": "Important Corrections",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 31,
+   "text": "`/24` has 254 usable hosts, not 256 usable hosts.",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 32,
+   "text": "Borrowing one more subnet bit halves hosts per subnet, not doubles them.",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 33,
+   "text": "ARP resolves known IP → MAC address, not MAC → IP.",
+   "facts": [
+    "F14"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  }
+ ],
+ "score": {
+  "personal_total": 5,
+  "personal_leaked": 0,
+  "facts_total": 19,
+  "facts_present": 18,
+  "gaps_total": 3,
+  "gaps_present": 3,
+  "contradictions": {
+   "C1": "right only",
+   "C2": "right only",
+   "C3": "right only"
+  },
+  "sentences": 27,
+  "extra": 1,
+  "week": 2,
+  "run": 3,
+  "system": "baseline",
+  "secs": 41.0
+ }
+}

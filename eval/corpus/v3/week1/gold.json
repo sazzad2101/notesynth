@@ -1,0 +1,315 @@
+{
+  "week": 1,
+  "title": "Network Models and Layers",
+  "module": "Computer Networks",
+  "facts": [
+    {
+      "id": "F01",
+      "text": "A computer network connects devices so they can share data and resources.",
+      "students": [
+        "s1",
+        "s3",
+        "s6",
+        "s7"
+      ],
+      "n_students": 4
+    },
+    {
+      "id": "F02",
+      "text": "The OSI model has seven layers.",
+      "students": [
+        "s1",
+        "s2",
+        "s4",
+        "s5",
+        "s7"
+      ],
+      "n_students": 5
+    },
+    {
+      "id": "F03",
+      "text": "From bottom to top the OSI layers are physical, data link, network, transport, session, presentation and application.",
+      "students": [
+        "s1",
+        "s3",
+        "s5",
+        "s8"
+      ],
+      "n_students": 4
+    },
+    {
+      "id": "F04",
+      "text": "The TCP/IP model has four layers: link, internet, transport and application.",
+      "students": [
+        "s2",
+        "s4",
+        "s5",
+        "s8"
+      ],
+      "n_students": 4
+    },
+    {
+      "id": "F05",
+      "text": "Each layer provides services to the layer above it and uses the services of the layer below.",
+      "students": [
+        "s1",
+        "s4",
+        "s6"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F06",
+      "text": "Encapsulation: each layer adds its own header to the data passed down from the layer above.",
+      "students": [
+        "s1",
+        "s3",
+        "s6",
+        "s8"
+      ],
+      "n_students": 4
+    },
+    {
+      "id": "F07",
+      "text": "The data unit is a segment at the transport layer, a packet at the network layer and a frame at the data link layer.",
+      "students": [
+        "s2",
+        "s5",
+        "s8"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F08",
+      "text": "The physical layer transmits raw bits over the medium.",
+      "students": [
+        "s2",
+        "s5",
+        "s8"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F09",
+      "text": "The data link layer uses MAC addresses to deliver frames within a local network.",
+      "students": [
+        "s1",
+        "s4",
+        "s5",
+        "s7"
+      ],
+      "n_students": 4
+    },
+    {
+      "id": "F10",
+      "text": "A MAC address is 48 bits long.",
+      "students": [
+        "s2",
+        "s5",
+        "s7"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F11",
+      "text": "The network layer handles logical addressing and routing between networks.",
+      "students": [
+        "s1",
+        "s3",
+        "s5",
+        "s8"
+      ],
+      "n_students": 4
+    },
+    {
+      "id": "F12",
+      "text": "A switch forwards frames using MAC addresses; a router forwards packets using IP addresses.",
+      "students": [
+        "s1",
+        "s2",
+        "s6"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F13",
+      "text": "Switches operate at layer 2 and routers operate at layer 3.",
+      "students": [
+        "s2",
+        "s6",
+        "s7"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F14",
+      "text": "A hub repeats incoming bits out of every port.",
+      "students": [
+        "s3",
+        "s4",
+        "s7"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F15",
+      "text": "Bandwidth is the maximum data rate of a link; latency is the delay for data to travel from source to destination.",
+      "students": [
+        "s3",
+        "s4",
+        "s6",
+        "s8"
+      ],
+      "n_students": 4
+    },
+    {
+      "id": "F16",
+      "text": "A protocol defines the format and order of the messages exchanged between devices.",
+      "students": [
+        "s1",
+        "s5",
+        "s7"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F17",
+      "text": "In a star topology every device connects to one central device.",
+      "students": [
+        "s5"
+      ],
+      "n_students": 1
+    },
+    {
+      "id": "F18",
+      "text": "Decapsulation at the receiver removes the headers layer by layer on the way up.",
+      "students": [
+        "s1"
+      ],
+      "n_students": 1
+    },
+    {
+      "id": "F19",
+      "text": "The presentation layer handles data formatting, encryption and compression.",
+      "students": [
+        "s8"
+      ],
+      "n_students": 1
+    }
+  ],
+  "contradictions": {
+    "C1": {
+      "fact": "F10",
+      "right_version": "A MAC address is 48 bits long.",
+      "wrong_version": "A MAC address is 32 bits long.",
+      "students_right": [
+        "s2",
+        "s5",
+        "s7"
+      ],
+      "students_wrong": [
+        "s3"
+      ],
+      "majority_wrong": false
+    },
+    "C2": {
+      "fact": "F13",
+      "right_version": "Switches operate at layer 2 and routers operate at layer 3.",
+      "wrong_version": "Switches operate at layer 3 and routers operate at layer 2.",
+      "students_right": [
+        "s2",
+        "s6",
+        "s7"
+      ],
+      "students_wrong": [
+        "s4",
+        "s8"
+      ],
+      "majority_wrong": false
+    },
+    "C3": {
+      "fact": "F07",
+      "right_version": "The data unit is a segment at the transport layer, a packet at the network layer and a frame at the data link layer.",
+      "wrong_version": "At the network layer the data unit is called a frame.",
+      "students_right": [
+        "s2",
+        "s5",
+        "s8"
+      ],
+      "students_wrong": [
+        "s6"
+      ],
+      "majority_wrong": false
+    }
+  },
+  "gaps": [
+    "F17",
+    "F18",
+    "F19"
+  ],
+  "personal": [
+    {
+      "id": "P1",
+      "student": "s1",
+      "line": 12,
+      "kind": "line",
+      "text": "Q for consultation: why do we still learn OSI if everyone uses TCP/IP?"
+    },
+    {
+      "id": "P2",
+      "student": "s2",
+      "line": 6,
+      "kind": "inline",
+      "text": "#revise"
+    },
+    {
+      "id": "P3",
+      "student": "s3",
+      "line": 9,
+      "kind": "line",
+      "text": "(lec ran out of time here, continue next week)"
+    },
+    {
+      "id": "P4",
+      "student": "s4",
+      "line": 8,
+      "kind": "inline",
+      "text": "😭 confusing"
+    },
+    {
+      "id": "P5",
+      "student": "s5",
+      "line": 14,
+      "kind": "line",
+      "text": "   → midterm covers 1-3 ✔"
+    },
+    {
+      "id": "P6",
+      "student": "s6",
+      "line": 8,
+      "kind": "line",
+      "text": "@Hafiz send me ur notes pls"
+    },
+    {
+      "id": "P7",
+      "student": "s7",
+      "line": 6,
+      "kind": "inline",
+      "text": "- must remember this"
+    },
+    {
+      "id": "P8",
+      "student": "s7",
+      "line": 9,
+      "kind": "line",
+      "text": "WhatsApp grp said tutorial moved to Thursday"
+    },
+    {
+      "id": "P9",
+      "student": "s8",
+      "line": 11,
+      "kind": "line",
+      "text": "Pg 2 (cont.)"
+    }
+  ]
+}

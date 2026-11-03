@@ -1,0 +1,8 @@
+week 2
+ipv4 -> 32 bits
+subnet mask -> which bits are network
+nat -> private to public ip, many devices one public ip
+dhcp -> gives out ip addresses automatically
+arp -> finds the ip address for a mac address
+127.0.0.1 -> loopback, test your own pc
+ipv6 -> because ipv4 running out

@@ -1,0 +1,8 @@
+app layer
+dns -> turns names into ip addresses
+http -> stateful, server remembers your previous requests
+https -> http + tls, encrypted
+client-server -> server always on, client starts it
+p2p -> each peer is client AND server
+url -> protocol + domain + path
+http/1.1 -> persistent connections, one connection for many requests 🔥

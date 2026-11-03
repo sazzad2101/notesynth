@@ -1,0 +1,9 @@
+Lecture 1 notes
+Network means connect the devices together so can share the data and resources.
+Lecturer say OSI got 7 layers.
+Data link layer use MAC address to send the frame inside the LAN one.
+MAC address is 48 bits.
+Switch is layer 2, router is layer 3 - must remember this
+Hub very simple, just repeat the bits to all ports.
+Protocol is the rules for the message format and the order.
+WhatsApp grp said tutorial moved to Thursday

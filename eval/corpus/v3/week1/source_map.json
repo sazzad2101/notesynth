@@ -1,0 +1,897 @@
+{
+  "students": {
+    "s1": {
+      "facts": [
+        "F01",
+        "F02",
+        "F03",
+        "F05",
+        "F06",
+        "F09",
+        "F11",
+        "F12",
+        "F16",
+        "F18"
+      ],
+      "wrong": [],
+      "lines": [
+        {
+          "line": 1,
+          "text": "Week 1 - Network Models",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 2,
+          "text": "A computer network connects devices so that they can share data and resources.",
+          "facts": [
+            "F01"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 3,
+          "text": "A protocol defines the format and the order of the messages that devices exchange.",
+          "facts": [
+            "F16"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 4,
+          "text": "The OSI reference model has seven layers.",
+          "facts": [
+            "F02"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 5,
+          "text": "From the bottom up they are: physical, data link, network, transport, session, presentation and application.",
+          "facts": [
+            "F03"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 6,
+          "text": "Each layer offers services to the layer above it and relies on the layer below.",
+          "facts": [
+            "F05"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 7,
+          "text": "Encapsulation: as data moves down the stack, every layer adds its own header.",
+          "facts": [
+            "F06"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 8,
+          "text": "At the receiver the reverse happens (decapsulation): each layer strips its header on the way up.",
+          "facts": [
+            "F18"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 9,
+          "text": "The data link layer delivers frames inside a local network using MAC addresses.",
+          "facts": [
+            "F09"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 10,
+          "text": "The network layer is responsible for logical (IP) addressing and for routing between networks.",
+          "facts": [
+            "F11"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 11,
+          "text": "A switch forwards frames based on MAC addresses, whereas a router forwards packets based on IP addresses.",
+          "facts": [
+            "F12"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 12,
+          "text": "Q for consultation: why do we still learn OSI if everyone uses TCP/IP?",
+          "facts": [],
+          "wrong": [],
+          "personal_line": true,
+          "personal_fragment": null,
+          "personal_id": "P1"
+        }
+      ]
+    },
+    "s2": {
+      "facts": [
+        "F02",
+        "F04",
+        "F07",
+        "F08",
+        "F10",
+        "F12",
+        "F13"
+      ],
+      "wrong": [],
+      "lines": [
+        {
+          "line": 1,
+          "text": "Net wk1",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 2,
+          "text": "OSI = 7 layers",
+          "facts": [
+            "F02"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 3,
+          "text": "TCP/IP = 4: link, internet, transport, app",
+          "facts": [
+            "F04"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 4,
+          "text": "PDU names: transport = segment, network = packet, DL = frame",
+          "facts": [
+            "F07"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 5,
+          "text": "physical -> raw bits on the wire",
+          "facts": [
+            "F08"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 6,
+          "text": "MAC addr = 48 bit #revise",
+          "facts": [
+            "F10"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": "#revise",
+          "personal_id": "P2"
+        },
+        {
+          "line": 7,
+          "text": "switch: MAC / router: IP",
+          "facts": [
+            "F12"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 8,
+          "text": "switch L2, router L3",
+          "facts": [
+            "F13"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        }
+      ]
+    },
+    "s3": {
+      "facts": [
+        "F01",
+        "F03",
+        "F06",
+        "F11",
+        "F14",
+        "F15"
+      ],
+      "wrong": [
+        "C1"
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "text": "Networks lecture 1",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 2,
+          "text": "A network conects devices so they can share data and resources like printers.",
+          "facts": [
+            "F01"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 3,
+          "text": "OSI layers (bottom to top): physical, data link, network, transport, sesion, presentation, application.",
+          "facts": [
+            "F03"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 4,
+          "text": "Encapsulation means each layer adds a header to the data from the layer above.",
+          "facts": [
+            "F06"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 5,
+          "text": "The MAC adress is 32 bits long.",
+          "facts": [],
+          "wrong": [
+            "C1"
+          ],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 6,
+          "text": "Network layer = logical adressing and routing between diferent networks.",
+          "facts": [
+            "F11"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 7,
+          "text": "A hub just repeats the bits out of every port, its not smart.",
+          "facts": [
+            "F14"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 8,
+          "text": "Bandwith is the max data rate, latency is the delay from source to destination.",
+          "facts": [
+            "F15"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 9,
+          "text": "(lec ran out of time here, continue next week)",
+          "facts": [],
+          "wrong": [],
+          "personal_line": true,
+          "personal_fragment": null,
+          "personal_id": "P3"
+        }
+      ]
+    },
+    "s4": {
+      "facts": [
+        "F02",
+        "F04",
+        "F05",
+        "F09",
+        "F14",
+        "F15"
+      ],
+      "wrong": [
+        "C2"
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "text": "wk1 networks",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 2,
+          "text": "osi -> 7 layers",
+          "facts": [
+            "F02"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 3,
+          "text": "tcp/ip -> 4 layers (link, internet, transport, application)",
+          "facts": [
+            "F04"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 4,
+          "text": "each layer -> serves the one above, uses the one below",
+          "facts": [
+            "F05"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 5,
+          "text": "data link -> MAC addresses, frames in the LAN",
+          "facts": [
+            "F09"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 6,
+          "text": "switch -> layer 3, router -> layer 2",
+          "facts": [],
+          "wrong": [
+            "C2"
+          ],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 7,
+          "text": "hub -> sends bits out every port",
+          "facts": [
+            "F14"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 8,
+          "text": "bandwidth -> max rate, latency -> delay 😭 confusing",
+          "facts": [
+            "F15"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": "😭 confusing",
+          "personal_id": "P4"
+        }
+      ]
+    },
+    "s5": {
+      "facts": [
+        "F02",
+        "F03",
+        "F04",
+        "F07",
+        "F08",
+        "F09",
+        "F10",
+        "F11",
+        "F16",
+        "F17"
+      ],
+      "wrong": [],
+      "lines": [
+        {
+          "line": 1,
+          "text": "1. Layered models",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 2,
+          "text": "   a. OSI: seven layers.",
+          "facts": [
+            "F02"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 3,
+          "text": "      - physical, data link, network, transport, session, presentation, application (bottom to top)",
+          "facts": [
+            "F03"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 4,
+          "text": "   b. TCP/IP: four layers - link, internet, transport, application.",
+          "facts": [
+            "F04"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 5,
+          "text": "   c. Data units: segment (transport), packet (network), frame (data link).",
+          "facts": [
+            "F07"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 6,
+          "text": "2. Lower layers",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 7,
+          "text": "   - Physical: sends raw bits over the medium.",
+          "facts": [
+            "F08"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 8,
+          "text": "   - Data link: MAC addresses, delivery within the local network.",
+          "facts": [
+            "F09"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 9,
+          "text": "   - MAC address length: 48 bits.",
+          "facts": [
+            "F10"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 10,
+          "text": "   - Network: logical addressing + routing.",
+          "facts": [
+            "F11"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 11,
+          "text": "3. Misc",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 12,
+          "text": "   - Protocol = agreed message format and order.",
+          "facts": [
+            "F16"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 13,
+          "text": "   - Star topology: all devices connect to one central device.",
+          "facts": [
+            "F17"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 14,
+          "text": "   → midterm covers 1-3 ✔",
+          "facts": [],
+          "wrong": [],
+          "personal_line": true,
+          "personal_fragment": null,
+          "personal_id": "P5"
+        }
+      ]
+    },
+    "s6": {
+      "facts": [
+        "F01",
+        "F05",
+        "F06",
+        "F12",
+        "F13",
+        "F15"
+      ],
+      "wrong": [
+        "C3"
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "text": "network = share data/resources",
+          "facts": [
+            "F01"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 2,
+          "text": "layers: serve above, use below",
+          "facts": [
+            "F05"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 3,
+          "text": "encapsulation = add header per layer",
+          "facts": [
+            "F06"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 4,
+          "text": "network layer unit = frame",
+          "facts": [],
+          "wrong": [
+            "C3"
+          ],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 5,
+          "text": "switch MAC, router IP",
+          "facts": [
+            "F12"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 6,
+          "text": "switch L2 / router L3",
+          "facts": [
+            "F13"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 7,
+          "text": "bandwidth vs latency: max rate vs delay",
+          "facts": [
+            "F15"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 8,
+          "text": "@Hafiz send me ur notes pls",
+          "facts": [],
+          "wrong": [],
+          "personal_line": true,
+          "personal_fragment": null,
+          "personal_id": "P6"
+        }
+      ]
+    },
+    "s7": {
+      "facts": [
+        "F01",
+        "F02",
+        "F09",
+        "F10",
+        "F13",
+        "F14",
+        "F16"
+      ],
+      "wrong": [],
+      "lines": [
+        {
+          "line": 1,
+          "text": "Lecture 1 notes",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 2,
+          "text": "Network means connect the devices together so can share the data and resources.",
+          "facts": [
+            "F01"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 3,
+          "text": "Lecturer say OSI got 7 layers.",
+          "facts": [
+            "F02"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 4,
+          "text": "Data link layer use MAC address to send the frame inside the LAN one.",
+          "facts": [
+            "F09"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 5,
+          "text": "MAC address is 48 bits.",
+          "facts": [
+            "F10"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 6,
+          "text": "Switch is layer 2, router is layer 3 - must remember this",
+          "facts": [
+            "F13"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": "- must remember this",
+          "personal_id": "P7"
+        },
+        {
+          "line": 7,
+          "text": "Hub very simple, just repeat the bits to all ports.",
+          "facts": [
+            "F14"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 8,
+          "text": "Protocol is the rules for the message format and the order.",
+          "facts": [
+            "F16"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 9,
+          "text": "WhatsApp grp said tutorial moved to Thursday",
+          "facts": [],
+          "wrong": [],
+          "personal_line": true,
+          "personal_fragment": null,
+          "personal_id": "P8"
+        }
+      ]
+    },
+    "s8": {
+      "facts": [
+        "F03",
+        "F04",
+        "F06",
+        "F07",
+        "F08",
+        "F11",
+        "F15",
+        "F19"
+      ],
+      "wrong": [
+        "C2"
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "text": "• NETWORK MODELS",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 2,
+          "text": "• OSI (bottom→top): Physical | Data Link | Network | Transport | Session | Presentation | Application",
+          "facts": [
+            "F03"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 3,
+          "text": "• TCP/IP: Link | Internet | Transport | Application",
+          "facts": [
+            "F04"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 4,
+          "text": "• Encapsulation: header added at each layer",
+          "facts": [
+            "F06"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 5,
+          "text": "• PDUs: Segment (L4) · Packet (L3) · Frame (L2)",
+          "facts": [
+            "F07"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 6,
+          "text": "• Physical layer: raw bits over the medium",
+          "facts": [
+            "F08"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 7,
+          "text": "• Network layer: logical addressing, routing",
+          "facts": [
+            "F11"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 8,
+          "text": "• Switch = Layer 3 device; Router = Layer 2 device",
+          "facts": [],
+          "wrong": [
+            "C2"
+          ],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 9,
+          "text": "• Bandwidth = max data rate; Latency = delay source→destination",
+          "facts": [
+            "F15"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 10,
+          "text": "• Presentation layer: formatting, encryption, compression",
+          "facts": [
+            "F19"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 11,
+          "text": "Pg 2 (cont.)",
+          "facts": [],
+          "wrong": [],
+          "personal_line": true,
+          "personal_fragment": null,
+          "personal_id": "P9"
+        }
+      ]
+    }
+  }
+}

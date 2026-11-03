@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- NoteSynth home page (before signing in). A Streamlit component in plain HTML/CSS/JS: the buttons tell the app
+     to open Sign in / Create account / Request lecturer access. Graphite theme; animations respect
+     "reduce motion". 3 Nov clean-up: real links and buttons (keyboard), a <nav> menu that Escape closes, no
+     eyebrow labels / pulsing dot / grain stripes, icons beside card headings, text visible from the first frame,
+     grey text at 4.5:1 or more, lining numbers, no single-word last lines. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--g0:#121417;--g1:#1a1d22;--g2:#23272e;--g4:#4a515c;--g6:#b9bfc7;
+  --paper:#eef0f2;--card:#ffffff;--ink:#22252b;--muted:#575d66;--line:#dde0e4;--hl:#f6d860}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--g0);color:var(--ink);font-family:"Atkinson Hyperlegible",-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+:focus-visible{outline:2px solid #f2f3f5;outline-offset:3px;border-radius:6px}
+.paper :focus-visible,.card :focus-visible{outline-color:var(--g2)}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:#d5dae0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.linkbtn:hover{color:#fff}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+button{font:inherit;cursor:pointer}
+.btn{border-radius:10px;padding:12px 22px;font-weight:700;font-size:15px;border:1px solid transparent;transition:transform .15s,background .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.light{background:#f2f3f5;color:var(--g1);box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.btn.light:hover{background:#ffffff}
+.btn.ghost{background:transparent;color:#e9ecef;border-color:rgba(255,255,255,.28)}
+.btn.ghost:hover{border-color:rgba(255,255,255,.6)}
+
+/* ---------- top bar ---------- */
+.top{position:absolute;top:0;left:0;right:0;z-index:5}
+.top .wrap{display:flex;align-items:center;gap:26px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;color:#f1f3f5;font-size:27px;font-weight:600}
+.logo svg{opacity:.9}
+.nav{display:flex;gap:22px;margin-left:12px}
+.nav a{color:#c3c9d0;text-decoration:none;font-size:14.5px;transition:color .15s;cursor:pointer}
+.nav a:hover{color:#fff}
+.top .sp{flex:1}
+/* phone / tablet menu (28 Oct): the links don't fit the top bar, so a menu button opens them */
+.burger{display:none;background:transparent;border:1px solid rgba(255,255,255,.28);border-radius:10px;width:42px;height:38px;
+  color:#e9ecef;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0}
+.burger:hover{border-color:rgba(255,255,255,.6)}
+.mnav{display:none;position:absolute;top:66px;left:14px;right:14px;background:#1d2026;border:1px solid rgba(255,255,255,.12);
+  border-radius:14px;padding:8px;box-shadow:0 16px 44px rgba(0,0,0,.5);z-index:20}
+.mnav.open{display:block}
+.mnav a,.mnav button{display:block;width:100%;text-align:left;padding:13px 14px;color:#e9ecef;font:inherit;font-size:16px;
+  background:none;border:0;border-radius:9px;cursor:pointer;text-decoration:none}
+.mnav a:hover,.mnav button:hover{background:rgba(255,255,255,.07)}
+.mnav .sep{height:1px;background:rgba(255,255,255,.1);margin:6px 6px}
+.mnav .cta{background:#f2f3f5;color:#16181c;font-weight:700;text-align:center;margin-top:4px}
+.mnav .cta:hover{background:#fff}
+.top .btn{padding:9px 16px;font-size:14px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;color:#eef0f2;padding:140px 0 110px;
+  background:radial-gradient(1200px 600px at 75% 20%,#2c3138 0%,transparent 60%),
+             radial-gradient(900px 500px at 10% 90%,#262a31 0%,transparent 55%),
+             linear-gradient(160deg,#16181c 0%,#1d2026 45%,#14161a 100%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;position:relative}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:64px;line-height:1.02;margin:0 0 20px;letter-spacing:-.01em}
+h1 .u{position:relative;white-space:nowrap}
+h1 .u svg{position:absolute;left:-4px;right:-4px;bottom:-10px;width:calc(100% + 8px);height:18px;overflow:visible}
+h1 .u path{stroke:#d9dde2;stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.4s 1.1s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.lead{font-size:18.5px;line-height:1.6;color:#b9c0c8;max-width:520px;margin:0 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.note-small{margin-top:16px;font-size:13.5px;color:#9ea5af}
+/* visible from the very first frame; only a small settle-in movement (3 Nov: it used to start invisible) */
+.fade{animation:settle .7s ease both}
+.d2{animation-delay:.08s}.d3{animation-delay:.16s}.d4{animation-delay:.24s}.d5{animation-delay:.32s}
+@keyframes settle{from{transform:translateY(8px)}to{transform:none}}
+
+/* hero illustration: three students' pages flow into one checked page */
+.scene{position:relative;height:440px}
+.pg{position:absolute;background:#f7f6f1;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.45);padding:14px 16px;color:#2a2d33;
+  background-image:repeating-linear-gradient(to bottom,transparent 0 21px,#dfe6ef 21px 22px);background-position:0 30px}
+.pg .hd{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:16px;margin-bottom:6px;color:#3b4049}
+.pg .ln{height:7px;border-radius:4px;background:#9aa2ad;margin:14px 0;opacity:.55}
+.src{width:170px;height:140px}
+.s1{left:0;top:10px;transform:rotate(-6deg);animation:float1 7s ease-in-out infinite}
+.s2{left:28px;top:160px;transform:rotate(3deg);animation:float2 8s ease-in-out infinite}
+.s3{left:4px;top:300px;transform:rotate(-2deg);animation:float3 6.5s ease-in-out infinite}
+@keyframes float1{50%{transform:rotate(-5deg) translateY(-6px)}}
+@keyframes float2{50%{transform:rotate(2deg) translateY(5px)}}
+@keyframes float3{50%{transform:rotate(-3deg) translateY(-4px)}}
+.flows{position:absolute;inset:0;pointer-events:none}
+.flows path{fill:none;stroke:rgba(214,220,227,.55);stroke-width:1.6;stroke-dasharray:5 7;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.dot{fill:#e9edf1;filter:drop-shadow(0 0 4px rgba(255,255,255,.6))}
+.out{right:0;top:40px;width:300px;height:370px;padding:18px 20px}
+.out .hd{font-size:20px;display:flex;align-items:center;gap:8px}
+.out .tick{margin-left:auto;font-family:"Atkinson Hyperlegible",sans-serif;font-size:11px;font-weight:700;color:#2f6b45;background:#e2f1e6;
+  border-radius:999px;padding:3px 8px;opacity:0;animation:pop .5s 3.4s ease forwards}
+@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+.out .tl{font-size:13px;line-height:22px;margin:0;white-space:nowrap;overflow:hidden;width:0;animation:type 0.9s steps(40,end) forwards}
+.out .tl:nth-of-type(1){animation-delay:.9s}.out .tl:nth-of-type(2){animation-delay:1.4s}.out .tl:nth-of-type(3){animation-delay:1.9s}
+.out .tl:nth-of-type(4){animation-delay:2.4s}.out .tl:nth-of-type(5){animation-delay:2.9s}.out .tl:nth-of-type(6){animation-delay:3.4s}
+.out .tl:nth-of-type(7){animation-delay:3.9s}.out .tl:nth-of-type(8){animation-delay:4.4s}
+@keyframes type{to{width:100%}}
+.out .sec{font-weight:700;font-size:13px;margin-top:6px}
+.mark-dis{background:var(--hl);border-radius:3px;padding:0 2px;animation:glow 2.6s 4.6s ease-in-out infinite}
+@keyframes glow{50%{background:#fbe9a0}}
+.mark-one{text-decoration:underline dotted #8a919b;text-underline-offset:3px}
+.legend{position:absolute;right:0;bottom:-6px;width:300px;display:flex;gap:14px;font-size:12px;color:#b9c0c8}
+.legend b{display:inline-block;width:18px;height:10px;border-radius:2px;background:var(--hl);vertical-align:-1px;margin-right:5px}
+.legend u{text-decoration:underline dotted;text-underline-offset:3px;margin-right:4px;color:#d7dce1}
+
+/* ---------- light sections ---------- */
+.paper{background:var(--paper);padding:96px 0}
+.paper.alt{background:#e4e7ea}
+h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:46px;line-height:1.08;margin:0 0 12px;color:var(--g1)}
+.sub{color:var(--muted);font-size:17px;line-height:1.6;max-width:640px;margin:0 0 44px}
+.pencil{display:block;width:120px;height:12px;margin:2px 0 18px}
+.pencil path{stroke:var(--g4);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-dasharray:160;stroke-dashoffset:160}
+.on .pencil path{animation:draw 1.1s .2s ease forwards}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;position:relative}
+.steps:before{content:"";position:absolute;left:8%;right:8%;top:34px;height:2px;
+  background:repeating-linear-gradient(90deg,var(--g6) 0 8px,transparent 8px 14px);transform-origin:left;transform:scaleX(0);transition:transform 1.4s ease .3s}
+.on .steps:before{transform:scaleX(1)}
+.step{position:relative;text-align:left}
+.num{width:68px;height:68px;border-radius:50%;background:var(--g2);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;font-weight:600;box-shadow:0 0 0 8px var(--paper);position:relative;z-index:1;margin-bottom:18px}
+.step h3,.card h3{font-size:19px;margin:0 0 8px;color:var(--g1)}
+.card h3{display:flex;align-items:center;gap:10px}
+.step p,.card p{margin:0;color:var(--muted);line-height:1.6;font-size:15.5px}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 24px 26px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 38px rgba(25,28,33,.10);border-color:#cfd3d8}
+.ic{flex:none;display:inline-flex;color:var(--g2)}
+.ic svg{width:22px;height:22px}
+.chip{display:inline-block;font-size:12px;border-radius:4px;padding:0 4px}
+.chip.y{background:var(--hl)}
+.chip.d{text-decoration:underline dotted;text-underline-offset:3px}
+
+.reveal{transform:translateY(10px);transition:transform .7s ease}
+.reveal.on{transform:none}
+.grid .reveal:nth-child(2),.steps .reveal:nth-child(2){transition-delay:.12s}
+.grid .reveal:nth-child(3),.steps .reveal:nth-child(3){transition-delay:.24s}
+.grid .reveal:nth-child(4){transition-delay:.08s}.grid .reveal:nth-child(5){transition-delay:.2s}.grid .reveal:nth-child(6){transition-delay:.32s}
+
+.promise{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.plist{list-style:none;padding:0;margin:0}
+.plist li{display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-bottom:1px solid var(--line);font-size:16.5px;color:var(--ink)}
+.plist li:last-child{border-bottom:none}
+.plist svg{flex:0 0 22px;margin-top:2px;color:#2f6b45}
+.lock{background:var(--g2);color:#e9ecef;border-radius:18px;padding:30px 30px 26px;box-shadow:0 24px 50px rgba(20,22,26,.25);position:relative;overflow:hidden}
+.lock .row{display:flex;align-items:center;gap:10px;margin:12px 0;font-size:15px}
+.lock .pv{color:#8f97a2;background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(255,255,255,.06) 6px 8px);border-radius:4px;padding:1px 4px}
+.lock .cap{font-size:12.5px;color:#aeb5be;margin-top:16px}
+.lock .menu{position:absolute;right:26px;top:74px;background:#f4f5f7;color:var(--ink);border-radius:9px;font-size:13.5px;box-shadow:0 10px 26px rgba(0,0,0,.35);
+  padding:5px;opacity:0;transform:translateY(6px) scale(.97);transition:all .4s ease 1s}
+.on .lock .menu{opacity:1;transform:none}
+.lock .menu div{padding:7px 12px;border-radius:6px}
+.lock .menu div:first-child{background:#e3e6ea}
+
+.band{background:linear-gradient(160deg,#1b1e23,#262a31);color:#e9ecef;padding:86px 0}
+.band h2{color:#f3f5f7}
+.band .sub{color:#aeb5be}
+.band .grid .card{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.09)}
+.band .grid .card h3{color:#f1f3f5}.band .grid .card p{color:#b4bbc4}
+.band .ic{color:#e9ecef}
+
+.final{background:var(--g0);color:#eef0f2;text-align:center;padding:96px 0 80px;position:relative;overflow:hidden}
+.final h2{color:#f4f6f8;font-size:52px}
+.final .sub{color:#a9b0b9;margin:0 auto 32px}
+.final .cta{justify-content:center}
+footer{background:var(--g0);color:#959ca6;font-size:13px;border-top:1px solid rgba(255,255,255,.06)}
+footer .wrap{display:flex;justify-content:space-between;padding-top:22px;padding-bottom:26px;flex-wrap:wrap;gap:10px}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{height:420px;max-width:480px}h1{font-size:46px}
+  .grid,.steps,.promise{grid-template-columns:1fr}.steps:before{display:none}.nav{display:none}.burger{display:inline-flex}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}h1{font-size:38px}h1 .u{white-space:normal}.lead{font-size:16.5px}
+  .top .btn{padding:7px 11px;font-size:13px;white-space:nowrap}.logo{font-size:21px;gap:7px}.top .wrap{gap:10px}.top .btn.ghost{display:none}
+  h1 .u svg{display:none}
+  .scene{transform:scale(.78);transform-origin:top left;height:340px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fade,.reveal{transform:none}
+  .out .tl{width:100%}.out .tick{opacity:1}h1 .u path,.pencil path{stroke-dashoffset:0}.steps:before{transform:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="logo serif"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8ebee" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h8.5L19 10v9.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-14a1 1 0 0 1 1-1Z"/><path d="M13.5 4.5V10H19"/><path d="M8 14h7M8 17h5"/></svg>NoteSynth</div>
+  <nav class="nav" aria-label="Sections"><a href="#how" data-to="how">How it works</a><a href="#features" data-to="features">Features</a><a href="#privacy" data-to="privacy">Privacy</a><a href="#lecturers" data-to="lecturers">For lecturers</a></nav>
+  <div class="sp"></div>
+  <button class="btn ghost" type="button" data-go="signin">Sign in</button>
+  <button class="btn light" type="button" data-go="signup">Create account</button>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+<nav class="mnav" id="mnav" aria-label="Menu">
+  <a href="#how" data-to="how">How it works</a><a href="#features" data-to="features">Features</a><a href="#privacy" data-to="privacy">Privacy</a><a href="#lecturers" data-to="lecturers">For lecturers</a>
+  <div class="sep"></div>
+  <button type="button" data-go="signin">Sign in</button>
+  <button type="button" class="cta" data-go="signup">Create account</button>
+  <button type="button" data-go="lecturer">Request lecturer access</button>
+</nav></header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1 class="fade d2">One complete set of class notes, <span class="u">built from everyone's.<svg viewBox="0 0 400 18" preserveAspectRatio="none"><path d="M4 12 C 90 4, 180 16, 260 8 S 370 6, 396 10"/></svg></span></h1>
+      <p class="lead fade d3">Everyone writes their own notes. NoteSynth combines the whole class's notes into one page,
+        checks every sentence against what students actually wrote, and shows where classmates disagree, without guessing who is&nbsp;right.</p>
+      <div class="cta fade d4">
+        <button class="btn light" type="button" data-go="signup">Create your account</button>
+        <button class="btn ghost" type="button" data-go="signin">Sign in</button>
+      </div>
+      <div class="note-small fade d5">Sign up with your university email. Teaching a class? <button type="button" class="linkbtn" data-go="lecturer">Request lecturer access</button></div>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <div class="pg src s1"><div class="hd">Week 3 · my notes</div><div class="ln" style="width:85%"></div><div class="ln" style="width:65%"></div><div class="ln" style="width:75%"></div></div>
+      <div class="pg src s2"><div class="hd">Classmate</div><div class="ln" style="width:70%"></div><div class="ln" style="width:88%"></div><div class="ln" style="width:55%"></div></div>
+      <div class="pg src s3"><div class="hd">Classmate</div><div class="ln" style="width:78%"></div><div class="ln" style="width:60%"></div><div class="ln" style="width:82%"></div></div>
+      <svg class="flows" viewBox="0 0 520 440" preserveAspectRatio="none">
+        <path id="f1" d="M175 70 C 250 70, 250 140, 318 150"/>
+        <path id="f2" d="M200 225 C 255 225, 260 215, 318 215"/>
+        <path id="f3" d="M180 365 C 250 365, 255 290, 318 280"/>
+        <circle class="dot" r="3.2"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#f1"/></animateMotion></circle>
+        <circle class="dot" r="3.2"><animateMotion dur="2.6s" begin=".5s" repeatCount="indefinite"><mpath href="#f2"/></animateMotion></circle>
+        <circle class="dot" r="3.2"><animateMotion dur="2.4s" begin="1s" repeatCount="indefinite"><mpath href="#f3"/></animateMotion></circle>
+      </svg>
+      <div class="pg out">
+        <div class="hd">Class notes <span class="tick">✓ checked</span></div>
+        <p class="tl sec">Transport layer</p>
+        <p class="tl">TCP opens with a three-way handshake.</p>
+        <p class="tl">SYN, SYN-ACK, ACK - then data flows.</p>
+        <p class="tl">UDP is connectionless: no handshake.</p>
+        <p class="tl"><span class="mark-dis">Flow control protects a slow receiver.</span></p>
+        <p class="tl"><span class="mark-dis">Flow control eases network congestion.</span></p>
+        <p class="tl"><span class="mark-one">Ports 0-1023 are well-known.</span></p>
+        <p class="tl">A socket = IP address + port.</p>
+      </div>
+      <div class="legend"><span><b></b>classmates disagree</span><span><u>dotted</u>one student wrote it</span></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="paper" id="how"><div class="wrap">
+  <h2 class="reveal">Write like you always do.<br>Study from everyone's notes.</h2>
+  <svg class="pencil" viewBox="0 0 120 12"><path d="M2 8 C 30 2, 60 11, 118 5"/></svg>
+  <p class="sub">No group chat, no shared doc to fight over. Each student keeps their own notebook; the class page builds&nbsp;itself.</p>
+  <div class="steps">
+    <div class="step reveal"><div class="num">1</div><h3>Write your own notes</h3><p>A notebook page for every week. Type, or add a photo of your handwriting, a PDF or a Word file. Select anything personal and keep it&nbsp;private.</p></div>
+    <div class="step reveal"><div class="num">2</div><h3>The class notes combine and check</h3><p>Everyone's shared notes become one page. Every sentence is checked against what students wrote - nothing is added from outside, and nobody's name is&nbsp;shown.</p></div>
+    <div class="step reveal"><div class="num">3</div><h3>Study from the whole class</h3><p>Search across weeks, revise with key points, flashcards and summaries, or ask NoteGenie and get an answer that says which week it came&nbsp;from.</p></div>
+  </div>
+</div></section>
+
+<section class="paper alt" id="features"><div class="wrap">
+  <h2 class="reveal">Everything a class needs, nothing it doesn't</h2>
+  <svg class="pencil" viewBox="0 0 120 12"><path d="M2 8 C 30 2, 60 11, 118 5"/></svg>
+  <p class="sub">Built around how students actually take notes - and around keeping them honest and&nbsp;private.</p>
+  <div class="grid">
+    <div class="card reveal">
+      <h3><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h9l4 4v13H6z"/><path d="M9 12h7M9 15.5h5"/></svg></span>A real notebook</h3><p>Click and write. Bold, headings and lists as you type, ruled or squared paper, and photos of handwritten pages read for&nbsp;you.</p></div>
+    <div class="card reveal">
+      <h3><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span>Class notes you can trust</h3><p>Each sentence is checked against the notes. <span class="chip y">Yellow</span> where classmates disagree - both versions stay. <span class="chip d">Dotted</span> where only one student wrote&nbsp;it.</p></div>
+    <div class="card reveal">
+      <h3><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span>Private by design</h3><p>Select any text and keep it to yourself. Classmates never see who wrote what, and you can ask your lecturer questions&nbsp;anonymously.</p></div>
+    <div class="card reveal">
+      <h3><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg></span>Study aids and NoteGenie</h3><p>Key points, flashcards and summaries for one week or the whole semester - made from the checked notes. NoteGenie answers only from what your class&nbsp;wrote.</p></div>
+    <div class="card reveal">
+      <h3><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3"/></svg></span>Search every week</h3><p>One search box across your classes' notes and your own, with the matching words&nbsp;highlighted.</p></div>
+    <div class="card reveal">
+      <h3><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6v5.5c0 4.2 3 7.6 7 9 4-1.4 7-4.8 7-9V6z"/></svg></span>Secure sign-in</h3><p>University email only. Add two-step verification with an authenticator app, or sign in with a passkey - Touch ID, your phone or a security&nbsp;key.</p></div>
+  </div>
+</div></section>
+
+<section class="paper" id="privacy"><div class="wrap promise">
+  <div class="reveal">
+    <h2>Your notes stay yours</h2>
+    <svg class="pencil" viewBox="0 0 120 12"><path d="M2 8 C 30 2, 60 11, 118 5"/></svg>
+    <ul class="plist">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Lecturers never read your notes - they see class-wide figures, and where the class disagrees, without&nbsp;names.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Classmates never see who wrote what - only how&nbsp;many.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Lines you keep private never leave your&nbsp;page.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Anonymous questions stay anonymous - even to the class&nbsp;rep.</li>
+    </ul>
+  </div>
+  <div class="lock reveal">
+    <div class="serif" style="font-size:22px;font-weight:600">Week 3 · Transport layer</div>
+    <div class="row">TCP numbers every byte so lost data is resent.</div>
+    <div class="row"><span class="pv">Tutorial moved to Thursday - tell Aiman 🔒</span></div>
+    <div class="row">Flow control stops a fast sender flooding a slow receiver.</div>
+    <div class="menu"><div>Don't share this</div><div>Bold</div><div>Italic</div></div>
+    <div class="cap">Select text, then choose Don't share this (right-click, or tap Options on a phone). It stays on your page and never reaches the class&nbsp;notes.</div>
+  </div>
+</div></section>
+
+<section class="band" id="lecturers"><div class="wrap">
+  <h2 class="reveal">See what landed - and what didn't - the same week</h2>
+  <p class="sub">Coverage is feedback on the teaching, not on the students. You see class-wide figures, and where the class disagrees, without names - never anyone's&nbsp;notes.</p>
+  <div class="grid">
+    <div class="card reveal">
+      <h3><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Class dashboard</h3><p>How many students took notes each week, weeks worth checking, and where the class disagrees - answer it for everyone at&nbsp;once.</p></div>
+    <div class="card reveal">
+      <h3><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5.5h15v10h-8l-4.5 4v-4h-2.5z"/></svg></span>Topics needing attention</h3><p>What students keep asking, grouped into topics - shown only when at least three students asked, with reworded&nbsp;examples.</p></div>
+    <div class="card reveal">
+      <h3><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.3"/><path d="M16 14.2a4.6 4.6 0 0 1 4.5 4.8"/></svg></span>Run the class</h3><p>Create a class, show the join code full screen with a QR, appoint a class rep, post weekly tasks, and answer anonymous&nbsp;questions.</p></div>
+  </div>
+</div></section>
+
+<section class="final"><div class="wrap" style="position:relative">
+  <h2 class="reveal">Start with your class</h2>
+  <p class="sub reveal">Create an account with your university email, then join your class with the code from your lecturer or class&nbsp;rep.</p>
+  <div class="cta reveal"><button class="btn light" type="button" data-go="signup">Create account</button><button class="btn ghost" type="button" data-go="signin">Sign in</button></div>
+  <div class="note-small reveal" style="margin-top:18px">Teaching? <button type="button" class="linkbtn" data-go="lecturer">Request lecturer access</button></div>
+</div></section>
+<footer><div class="wrap"><span>NoteSynth · Final Year Project · Asia Pacific University · 2026</span><span>One complete set of class notes, built from everyone's.</span></div></footer>
+
+<script>
+(function () {
+  function send(type, data) { window.parent.postMessage(Object.assign({isStreamlitMessage: true, type: type}, data || {}), "*"); }
+  function height() { send("streamlit:setFrameHeight", {height: Math.ceil(document.documentElement.getBoundingClientRect().height)}); }
+  send("streamlit:componentReady", {apiVersion: 1});
+  window.addEventListener("message", function (e) { if (e.data && e.data.type === "streamlit:render") height(); });
+  new ResizeObserver(height).observe(document.body);
+  window.addEventListener("load", height);
+  var n = 0;
+  document.querySelectorAll("[data-go]").forEach(function (b) {
+    b.addEventListener("click", function () { n += 1; send("streamlit:setComponentValue", {value: {go: b.getAttribute("data-go"), n: n + "-" + Date.now()}, dataType: "json"}); });
+  });
+  var burger = document.querySelector(".burger"), mnav = document.getElementById("mnav");
+  function menu(open) { mnav.classList.toggle("open", open); burger.setAttribute("aria-expanded", open ? "true" : "false"); }
+  burger.addEventListener("click", function (e) { e.stopPropagation(); menu(!mnav.classList.contains("open")); });
+  mnav.querySelectorAll("a,button").forEach(function (x) { x.addEventListener("click", function () { menu(false); }); });
+  document.addEventListener("click", function (e) { if (!mnav.contains(e.target)) menu(false); });
+  document.addEventListener("keydown", function (e) {               // Escape closes the phone menu
+    if (e.key === "Escape" && mnav.classList.contains("open")) { menu(false); burger.focus(); }
+  });
+  document.querySelectorAll("a[data-to]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();                                          // scroll the page that holds this frame too
+      var t = document.getElementById(a.getAttribute("data-to"));
+      if (t) { t.scrollIntoView({behavior: "smooth", block: "start"}); t.setAttribute("tabindex", "-1"); t.focus({preventScroll: true}); }
+    });
+  });
+  // sections settle into place as they scroll into view (their text is visible from the start)
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      en.target.classList.add("on");
+      io.unobserve(en.target);
+    });
+  }, {threshold: 0.18});
+  document.querySelectorAll(".reveal, .paper .wrap, .band .wrap").forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>

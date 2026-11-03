@@ -1,0 +1,13 @@
+1. Transport layer role
+   - Process-to-process delivery, identified by port numbers.
+   - Socket = IP address + port number.
+2. TCP
+   a. Three-way handshake: SYN, SYN-ACK, ACK.
+   b. Sequence numbers + acknowledgements -> lost segments are retransmitted.
+   c. Flow control: receiver's window size stops the sender overwhelming it.
+   d. Congestion control: sender slows down when the network is congested.
+3. UDP
+   - Connectionless; delivery not guaranteed.
+   - Header only 8 bytes (TCP: 20+ bytes).
+   - Ports: 0-65535; 0-1023 are well-known.
+   → midterm Q likely

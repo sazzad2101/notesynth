@@ -1,0 +1,8 @@
+# NoteSynth look - ONE switch. Easiest: double-click DESIGN-NEW.command or DESIGN-ORIGINAL.command.
+#
+#   preset = "new"       Graphite design: Quintessential for the app's own text, pure-black dark mode,
+#                        notebook page styles, and each user picks fonts / theme colour in Settings.
+#   preset = "original"  Exactly how NoteSynth looked before the redesign (user choices are ignored).
+#
+# After changing it, restart NoteSynth (close its window, double-click START-NOTESYNTH).
+preset = "new"

@@ -1,0 +1,12 @@
+Week 3 - Neural Networks
+(missed the first ten minutes - get slides from Aisyah)
+Each neuron takes a weighted sum of its inputs, adds a bias, and passes the result through an activation function.
+An MLP has an input layer, one or more hidden layers and an output layer.
+The forward pass computes the outputs and then the loss.
+Backpropagation then computes the gradient of the loss with respect to every weight.
+It uses the chain rule, going layer by layer from the output back towards the input.
+At each layer, the gradient is the gradient from the layer above times that layer's local derivative.
+The weights are only updated once the backward pass has computed all the gradients.
+The backward pass costs about the same as the forward pass, which is why training deep networks is practical.
+Sigmoid and tanh saturate: for large inputs their derivative is almost zero.
+That causes vanishing gradients - early layers in a deep network barely learn.

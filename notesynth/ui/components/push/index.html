@@ -1,0 +1,155 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!--
+  NoteSynth: turning notifications on/off for THIS device (29 Oct 2026). Shown as a small banner on Live
+  questions (first time only) and as a section in Settings. Everything runs in the NoteSynth page itself
+  (window.parent, same address): the browser asks "Allow notifications?", the service worker
+  (/app/static/notesynth-sw.js) is registered, and the subscription is handed to the app, which stores it.
+  A browser only shows its "Allow?" question once; after "Block", only the browser's own site settings can
+  change it - this box then says how.
+-->
+<style id="theme"></style>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:transparent;font-family:"Source Sans Pro","Source Sans 3",-apple-system,"Segoe UI",sans-serif;
+  color:var(--ns-fg,#222);font-size:15px}
+.box{border:1px solid var(--ns-line,#ddd);background:var(--ns-surface,#fff);border-radius:10px;padding:12px 14px;display:flex;
+  gap:12px;align-items:center;flex-wrap:wrap}
+.box .t{flex:1;min-width:220px;line-height:1.4}
+.box .t b{display:block}
+.box .t span{color:var(--ns-muted,#666);font-size:13.5px}
+.bell{font-size:20px}
+button{font:inherit;font-size:14px;border-radius:8px;padding:7px 14px;cursor:pointer;border:1px solid var(--ns-line,#ccc);
+  background:var(--ns-surface,#fff);color:var(--ns-fg,#222)}
+button.pri{background:var(--ns-accent,#202124);border-color:var(--ns-accent,#202124);color:var(--ns-on,#fff)}
+button:hover{filter:brightness(.97)}
+.off{display:none}
+ol{margin:6px 0 0 18px;padding:0;color:var(--ns-muted,#666);font-size:13.5px}
+</style></head>
+<body><div id="root"></div>
+<script>
+(function () {
+  function send(type, data) { window.parent.postMessage(Object.assign({isStreamlitMessage: true, type: type}, data || {}), "*"); }
+  function setHeight() { send("streamlit:setFrameHeight", {height: Math.ceil(document.getElementById("root").getBoundingClientRect().height) + (root.innerHTML ? 4 : 0)}); }
+  function value(v) { send("streamlit:setComponentValue", {value: Object.assign(v, {n: Date.now() + "-" + Math.random()}), dataType: "json"}); }
+  var root = document.getElementById("root"), A = {}, P = window.parent, n = 0, started = false;
+  new ResizeObserver(setHeight).observe(root);
+  window.addEventListener("message", function (e) {
+    if (!(e.data && e.data.type === "streamlit:render")) return;
+    A = e.data.args || {};
+    document.getElementById("theme").textContent = A.css || "";
+    if (!started) { started = true; refresh(); }
+  });
+  send("streamlit:componentReady", {apiVersion: 1});
+
+  var SW = "/app/static/notesynth-sw.js", SCOPE = "/app/static/";
+  function supported() {
+    try { return !!(P.isSecureContext && P.navigator.serviceWorker && P.PushManager && P.Notification); } catch (e) { return false; }
+  }
+  function keyBytes(b64) {
+    var s = (b64 + "===".slice((b64.length + 3) % 4)).replace(/-/g, "+").replace(/_/g, "/"), raw = atob(s), out = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+    return out;
+  }
+  // wait until the worker is active (serviceWorker.ready never resolves here: the worker doesn't control the page)
+  function reg() {
+    return P.navigator.serviceWorker.register(SW, {scope: SCOPE}).then(function (r) {
+      if (r.active) return r;
+      return new Promise(function (ok, fail) {
+        var w = r.installing || r.waiting, t = setTimeout(function () { fail(new Error("the service worker didn't start")); }, 15000);
+        if (!w) { clearTimeout(t); return ok(r); }
+        w.addEventListener("statechange", function () {
+          if (w.state === "activated") { clearTimeout(t); ok(r); }
+          if (w.state === "redundant") { clearTimeout(t); fail(new Error("the service worker failed to install")); }
+        });
+      });
+    });
+  }
+  function current() {
+    return P.navigator.serviceWorker.getRegistration(SCOPE).then(function (r) { return r ? r.pushManager.getSubscription() : null; });
+  }
+  function subscribe() {
+    return reg().then(function (r) {
+      return r.pushManager.getSubscription().then(function (s) {
+        return s || r.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: keyBytes(A.vapid)});
+      });
+    }).then(function (s) {
+      value({event: "on", subscription: s.toJSON(), origin: P.location.origin, browser: navigator.userAgent});
+      return s;
+    });
+  }
+  function notNow() { try { return P.localStorage.getItem("ns-push-notnow") === "1"; } catch (e) { return false; } }
+  // "Turn off here" is remembered on this device, so an allowed browser isn't quietly subscribed again
+  function turnedOff(v) {
+    try { if (v === undefined) return P.localStorage.getItem("ns-push-off") === "1";
+          if (v) P.localStorage.setItem("ns-push-off", "1"); else P.localStorage.removeItem("ns-push-off"); } catch (e) {}
+    return false;
+  }
+
+  function render(html) { root.innerHTML = html; setHeight(); }
+  function blockedHelp() {
+    return "<ol><li>Click the icon at the left of the address bar (a lock or sliders).</li>" +
+           "<li>Find <b>Notifications</b> and choose <b>Allow</b>.</li><li>Reload this page.</li></ol>" +
+           "<span>On a phone: browser menu &rarr; Settings &rarr; Site settings &rarr; Notifications.</span>";
+  }
+
+  function refresh() {
+    var banner = A.mode === "banner";
+    if (!supported()) {
+      return render(banner ? "" : "<div class='box'><span class='bell'>&#128277;</span><div class='t'><b>This browser can't get NoteSynth notifications</b>" +
+        "<span>Use Chrome, Edge, Firefox or Safari on a computer or an Android phone. iPhone and iPad aren't supported yet" +
+        (P.isSecureContext === false ? ", and the page needs a secure (https) address" : "") + ".</span></div></div>");
+    }
+    var perm = P.Notification.permission;
+    if (perm === "denied") {
+      render(banner ? "" : "<div class='box'><span class='bell'>&#128277;</span><div class='t'><b>Notifications are blocked in this browser</b>" +
+        "<span>Browsers ask only once, so NoteSynth can't ask again. To turn them on:</span>" + blockedHelp() +
+        "</div><button id='again'>Check again</button></div>");
+      return bind("again", refresh);
+    }
+    if (perm === "granted") {
+      return current().then(function (s) {
+        if (!s && turnedOff()) {                        // the student turned it off on this device
+          if (banner) return render("");
+          render("<div class='box'><span class='bell'>&#128277;</span><div class='t'><b>Notifications are off for this device</b>" +
+                 "<span>Turn them on to hear when your lecturer starts live questions.</span></div>" +
+                 "<button class='pri' id='on'>Turn on notifications</button></div>");
+          return bind("on", function () { turnedOff(false); subscribe().then(function () { refresh(); }, function (e) { render(errBox(e)); }); });
+        }
+        if (!s) {                                       // allowed before (or the subscription expired): subscribe quietly
+          return subscribe().then(function () { refresh(); }, function (e) { render(banner ? "" : errBox(e)); });
+        }
+        if (!A.stored) value({event: "on", subscription: s.toJSON(), origin: P.location.origin, browser: navigator.userAgent});
+        if (banner) return render("");
+        render("<div class='box'><span class='bell'>&#128276;</span><div class='t'><b>Notifications are on for this device</b>" +
+               "<span>You'll get one when your lecturer starts live questions in one of your classes.</span></div>" +
+               "<button id='off'>Turn off here</button></div>");
+        bind("off", function () {
+          turnedOff(true);
+          s.unsubscribe().then(function () { value({event: "off", endpoint: s.endpoint}); refresh(); });
+        });
+      });
+    }
+    // not asked yet
+    if (banner && notNow()) return render("");
+    render("<div class='box'><span class='bell'>&#128276;</span><div class='t'><b>Get a notification when live questions start</b>" +
+           "<span>Your browser will ask once. You can change it later in Settings.</span></div>" +
+           (banner ? "<button id='later'>Not now</button>" : "") + "<button class='pri' id='on'>Turn on notifications</button></div>");
+    bind("on", function () {
+      // asked straight from the click (browsers only show the question in response to a click)
+      turnedOff(false);
+      P.Notification.requestPermission().then(function (p) {
+        if (p === "granted") subscribe().then(function () { refresh(); }, function (e) { render(errBox(e)); });
+        else refresh();
+      });
+    });
+    bind("later", function () { try { P.localStorage.setItem("ns-push-notnow", "1"); } catch (e) {} render(""); });
+  }
+  function errBox(e) {
+    var why = (e && e.message) ? " (" + String(e.message).replace(/[<>&]/g, "") + ")" : "";
+    return "<div class='box'><div class='t'><b>Couldn't turn notifications on</b><span>Check your internet connection and try again." + why + "</span></div>" +
+           "<button id='retry' onclick='location.reload()'>Try again</button></div>";
+  }
+  function bind(id, fn) { var b = document.getElementById(id); if (b) b.addEventListener("click", fn); }
+})();
+</script></body></html>

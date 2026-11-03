@@ -1,0 +1,219 @@
+{
+  "week": 2,
+  "title": "Gradient Descent",
+  "facts": [
+    {
+      "id": "F01",
+      "text": "A loss (cost) function measures how wrong the model's predictions are.",
+      "students": [
+        "s1",
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "n_students": 4
+    },
+    {
+      "id": "F02",
+      "text": "Mean squared error (MSE) is the usual loss for regression.",
+      "students": [
+        "s1",
+        "s3",
+        "s5"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F03",
+      "text": "Cross-entropy (log loss) is the usual loss for classification.",
+      "students": [
+        "s1",
+        "s5",
+        "s6"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F04",
+      "text": "Gradient descent moves each parameter in the direction opposite to the gradient of the loss.",
+      "students": [
+        "s1",
+        "s2",
+        "s4",
+        "s6"
+      ],
+      "n_students": 4
+    },
+    {
+      "id": "F05",
+      "text": "The update rule is w = w - learning rate x gradient.",
+      "students": [
+        "s1",
+        "s2",
+        "s5",
+        "s6"
+      ],
+      "n_students": 4
+    },
+    {
+      "id": "F06",
+      "text": "The learning rate controls the size of each step.",
+      "students": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "n_students": 4
+    },
+    {
+      "id": "F07",
+      "text": "A learning rate that is too large makes training overshoot or diverge.",
+      "students": [
+        "s1",
+        "s2",
+        "s6"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F08",
+      "text": "A learning rate that is too small makes training very slow.",
+      "students": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F09",
+      "text": "Batch gradient descent computes the gradient over the whole training set for each update.",
+      "students": [
+        "s1",
+        "s4",
+        "s5"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F10",
+      "text": "Stochastic gradient descent updates using one example at a time; it is noisier but faster.",
+      "students": [
+        "s1",
+        "s2",
+        "s6"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F11",
+      "text": "Mini-batch gradient descent uses small batches, for example 32 or 64 examples.",
+      "students": [
+        "s2",
+        "s5",
+        "s6"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F12",
+      "text": "An epoch is one full pass through the training data.",
+      "students": [
+        "s1",
+        "s2",
+        "s3",
+        "s6"
+      ],
+      "n_students": 4
+    },
+    {
+      "id": "F13",
+      "text": "Linear regression fits y = wx + b.",
+      "students": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F14",
+      "text": "Logistic regression applies the sigmoid to a linear combination to output a probability.",
+      "students": [
+        "s1",
+        "s3",
+        "s5",
+        "s6"
+      ],
+      "n_students": 4
+    },
+    {
+      "id": "F15",
+      "text": "The sigmoid outputs values between 0 and 1.",
+      "students": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F16",
+      "text": "If the loss is not convex, gradient descent can get stuck in a local minimum.",
+      "students": [
+        "s3"
+      ],
+      "n_students": 1
+    },
+    {
+      "id": "F17",
+      "text": "Scaling (normalising) the features helps gradient descent converge faster.",
+      "students": [
+        "s5"
+      ],
+      "n_students": 1
+    },
+    {
+      "id": "F18",
+      "text": "Momentum adds a fraction of the previous update to smooth and speed up the descent.",
+      "students": [
+        "s1"
+      ],
+      "n_students": 1
+    }
+  ],
+  "contradictions": {
+    "C1": {
+      "fact": "F10",
+      "right_version": "Stochastic gradient descent updates using one example at a time; it is noisier but faster.",
+      "wrong_version": "Stochastic gradient descent uses the whole dataset for each update.",
+      "students_right": [
+        "s1",
+        "s2",
+        "s6"
+      ],
+      "students_wrong": [
+        "s4"
+      ]
+    },
+    "C2": {
+      "fact": "F15",
+      "right_version": "The sigmoid outputs values between 0 and 1.",
+      "wrong_version": "The sigmoid outputs values between -1 and 1.",
+      "students_right": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "students_wrong": [
+        "s6"
+      ]
+    }
+  },
+  "gaps": [
+    "F16",
+    "F17",
+    "F18"
+  ]
+}

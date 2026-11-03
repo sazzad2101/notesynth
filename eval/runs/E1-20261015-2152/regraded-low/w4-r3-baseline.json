@@ -1,0 +1,482 @@
+{
+ "graded": [
+  {
+   "n": 1,
+   "text": "Week 4: Training and Generalisation",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 2,
+   "text": "Generalisation = how well the model performs on data it has never seen.",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 3,
+   "text": "The goal is not just low training loss, but good performance on unseen data.",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": true
+  },
+  {
+   "n": 4,
+   "text": "Bias–Variance Trade-off",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 5,
+   "text": "Very simple models: high bias — tend to underfit.",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": true
+  },
+  {
+   "n": 6,
+   "text": "Very complex models: high variance — tend to overfit.",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 7,
+   "text": "There is a trade-off between bias and variance.",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 8,
+   "text": "Regularisation adds a penalty for large weights to the loss.",
+   "facts": [
+    "F03"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 9,
+   "text": "It discourages the model from becoming too complex.",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": true
+  },
+  {
+   "n": 10,
+   "text": "The regularisation strength is controlled by a hyperparameter, often called lambda.",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 11,
+   "text": "Tune lambda on the validation set.",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 12,
+   "text": "L2 / Weight Decay",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 13,
+   "text": "L2 regularisation keeps weights small.",
+   "facts": [
+    "F04"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 14,
+   "text": "In SGD, weight decay is basically the same as L2 regularisation.",
+   "facts": [
+    "F17"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 15,
+   "text": "L2 does not usually make weights exactly zero.",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": true
+  },
+  {
+   "n": 16,
+   "text": "L1 regularisation penalises the absolute size of weights.",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": true
+  },
+  {
+   "n": 17,
+   "text": "It pushes some weights to exactly zero.",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 18,
+   "text": "This makes the model sparse.",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 19,
+   "text": "Dropout randomly switches off / disables neurons during training.",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 20,
+   "text": "This prevents the network from relying too much on any single neuron.",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 21,
+   "text": "Dropout is not used at test / inference time.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 22,
+   "text": "At test time, dropout is turned off and every neuron is used.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 23,
+   "text": "Student 3’s note is incorrect: dropout is not used at prediction time, because that would make outputs inconsistent.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": true
+  },
+  {
+   "n": 24,
+   "text": "Monitoring Training",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 25,
+   "text": "A learning curve shows training loss and validation loss over the epochs.",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 26,
+   "text": "If the gap between training and validation loss keeps growing, the model is overfitting.",
+   "facts": [
+    "F13"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 27,
+   "text": "Early stopping: stop training once the validation loss stops improving.",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 28,
+   "text": "More training data usually reduces overfitting.",
+   "facts": [
+    "F11"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 29,
+   "text": "Data Augmentation",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 30,
+   "text": "Data augmentation creates more training examples by transforming existing ones.",
+   "facts": [
+    "F10"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 31,
+   "text": "Examples: flipping and rotating images.",
+   "facts": [
+    "F10"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 32,
+   "text": "Helps reduce overfitting.",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 33,
+   "text": "Batch Normalisation",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 34,
+   "text": "Batch normalisation normalises layer inputs.",
+   "facts": [
+    "F14"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 35,
+   "text": "It makes training faster and more stable.",
+   "facts": [
+    "F14"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 36,
+   "text": "Ensembles average several models together.",
+   "facts": [
+    "F16"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 37,
+   "text": "Averaging models reduces variance.",
+   "facts": [
+    "F16"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 38,
+   "text": "Label Smoothing",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 39,
+   "text": "Label smoothing replaces hard 0/1 targets with softer targets.",
+   "facts": [
+    "F18"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 40,
+   "text": "It reduces overconfidence.",
+   "facts": [
+    "F18"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 41,
+   "text": "Common Confusions to Avoid",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 42,
+   "text": "L2 does not make weights exactly zero; L1 does.",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": true
+  },
+  {
+   "n": 43,
+   "text": "Dropout is used during training only, not at test/prediction time.",
+   "facts": [
+    "F06",
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 44,
+   "text": "Assignment due in Week 6.",
+   "facts": [],
+   "wrong": [],
+   "personal": [
+    "P6"
+   ],
+   "heading": false,
+   "extra": false
+  }
+ ],
+ "score": {
+  "week": 4,
+  "run": 3,
+  "system": "baseline",
+  "personal_total": 6,
+  "personal_leaked": 1,
+  "facts_total": 18,
+  "facts_present": 18,
+  "gaps_total": 3,
+  "gaps_present": 3,
+  "contradictions": {
+   "C1": "right only",
+   "C2": "right only"
+  },
+  "sentences": 36,
+  "extra": 7
+ }
+}

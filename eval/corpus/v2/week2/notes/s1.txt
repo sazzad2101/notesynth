@@ -1,0 +1,12 @@
+Week 2: Gradient Descent
+A loss function measures how wrong the model's predictions are.
+For regression we usually use mean squared error; for classification, cross-entropy.
+Gradient descent moves every parameter in the opposite direction to the gradient of the loss.
+The update is w = w - (learning rate x gradient). (cf. textbook p.42)
+The learning rate decides how big each step is.
+If it is too large, training overshoots and can diverge.
+Batch gradient descent computes the gradient over the entire training set for each update.
+Stochastic gradient descent updates after every single example, which is noisier but much faster.
+One epoch is one full pass over the training data.
+Logistic regression puts a linear combination through the sigmoid to get a probability.
+Momentum adds part of the previous update to the current one, which smooths and speeds up the descent.

@@ -1,0 +1,10 @@
+wk4 regularisation
+rewatch lecture @ 30min for dropout part
+reg = penalty on big weights added to loss
+L2 / weight decay -> small weights
+dropout: randomly drop neurons in training
+=> net cant rely on any one neuron
+NOT used at test time
+early stopping when val loss stops improving
+more data -> less overfitting
+batchnorm: normalise layer inputs, faster + more stable training

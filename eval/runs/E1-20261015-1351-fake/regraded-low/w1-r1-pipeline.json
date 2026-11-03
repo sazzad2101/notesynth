@@ -1,0 +1,717 @@
+{
+ "graded": [
+  {
+   "n": 1,
+   "text": "Week 1 - Introduction to Machine Learning",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 2,
+   "text": "Machine learning means building models that learn patterns from data, rather than following rules a programmer writes by hand.",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 3,
+   "text": "Supervised learning trains on labelled examples, i.e.",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 4,
+   "text": "pairs of inputs and the correct outputs.",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 5,
+   "text": "Unsupervised learning has no labels; the algorithm has to find structure in the data on its own.",
+   "facts": [
+    "F03"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 6,
+   "text": "Classification predicts a category (spam / not spam), while regression predicts a continuous number such as a house price.",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 7,
+   "text": "We always split the data into a training set, a validation set and a test set.",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 8,
+   "text": "The validation set is for tuning hyperparameters and choosing between models.",
+   "facts": [
+    "F10"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 9,
+   "text": "The test set is only used once, at the very end, to estimate how the model will do on unseen data.",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 10,
+   "text": "Overfitting is when the model does really well on the training data but badly on new data.",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 11,
+   "text": "Precision = TP / (TP + FP) and recall = TP / (TP + FN).",
+   "facts": [
+    "F16"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 12,
+   "text": "k-fold cross-validation: split the data into k folds, train k times, each time holding out a different fold for evaluation, then average.",
+   "facts": [
+    "F17"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 13,
+   "text": "ML wk1",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 14,
+   "text": "ML = learn patterns from data, not hand-coded rules",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 15,
+   "text": "supervised -> labelled data (x, y pairs)",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 16,
+   "text": "unsupervised -> no labels, find structure",
+   "facts": [
+    "F03"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 17,
+   "text": "clustering / k-means = unsupervised",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 18,
+   "text": "classif = discrete class, regression = continuous val",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 19,
+   "text": "hyperparams set BEFORE training (lr etc), params learned",
+   "facts": [
+    "F11"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 20,
+   "text": "test set: use once at end only",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 21,
+   "text": "overfit = good on train, bad on unseen",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 22,
+   "text": "underfit = too simple, bad even on train",
+   "facts": [
+    "F13"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 23,
+   "text": "Intro to Machine Learning",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 24,
+   "text": "Machine learning: the computer learns paterns from data instead of us writing the rules.",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 25,
+   "text": "Supervised = we give it labeled examples.",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 26,
+   "text": "Clustering like k-means is unsupervised learning.",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 27,
+   "text": "A feature is one measurable input variable, e.g.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 28,
+   "text": "size of the house.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 29,
+   "text": "Data split into train / validation / test.",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 30,
+   "text": "Overfitting - memorises training data, generalises poorly to new data.",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 31,
+   "text": "Underfitting - model too simple, it does bad on the training data aswell.",
+   "facts": [
+    "F13"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 32,
+   "text": "Accuracy can be misleading when the classes are imbalanced (99% negative -> always predict negative = 99% acc).",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 33,
+   "text": "precision = TP/(TP+FP), recall = TP/(TP+FN)",
+   "facts": [
+    "F16"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 34,
+   "text": "No free lunch theorem: no one algorithm is best for every problem.",
+   "facts": [
+    "F18"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 35,
+   "text": "wk 1 notes",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 36,
+   "text": "ml -> model learns from data instead of fixed rules",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 37,
+   "text": "supervised learning -> has labels",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 38,
+   "text": "unsupervised -> no labels",
+   "facts": [
+    "F03"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 39,
+   "text": "classification = categories, regression = numbers",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 40,
+   "text": "features = the input variables",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 41,
+   "text": "hyperparameters (like learning rate) we choose before training, parameters the model learns itself",
+   "facts": [
+    "F11"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 42,
+   "text": "the test set is what we use to tune the hyperparameters",
+   "facts": [],
+   "wrong": [
+    "C1"
+   ],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 43,
+   "text": "underfitting -> model too simple, cant even fit training data",
+   "facts": [
+    "F13"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 44,
+   "text": "usual split is 70/15/15",
+   "facts": [
+    "F14"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 45,
+   "text": "Types of learning",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 46,
+   "text": "Supervised: learns from labelled input-output pairs.",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 47,
+   "text": "Unsupervised: finds structure in unlabelled data.",
+   "facts": [
+    "F03"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 48,
+   "text": "typical task: clustering, e.g.",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 49,
+   "text": "Reinforcement learning: an agent learns from rewards it gets for its actions.",
+   "facts": [
+    "F04"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 50,
+   "text": "Three sets: training, validation, test.",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 51,
+   "text": "Common split 70/15/15, or 80/10/10.",
+   "facts": [
+    "F14"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 52,
+   "text": "Validation set: tune hyperparameters, pick the model.",
+   "facts": [
+    "F10"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 53,
+   "text": "Test set: touched once, at the end, to estimate performance on unseen data.",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 54,
+   "text": "Hyperparameters are chosen before training; parameters are learned during training.",
+   "facts": [
+    "F11"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 55,
+   "text": "Accuracy is misleading if classes are imbalanced.",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 56,
+   "text": "ML: learning from data",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 57,
+   "text": "unsupervised = no labels",
+   "facts": [
+    "F03"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 58,
+   "text": "classification vs regression (category vs number)",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 59,
+   "text": "feature = input variable",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 60,
+   "text": "validation set -> tuning",
+   "facts": [
+    "F10"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 61,
+   "text": "overfitting = fits training data but fails on new data",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 62,
+   "text": "recall = TP/(TP+FP)",
+   "facts": [],
+   "wrong": [
+    "C2"
+   ],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 63,
+   "text": "accuracy bad metric for imbalanced data",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  }
+ ],
+ "score": {
+  "week": 1,
+  "run": 1,
+  "system": "pipeline",
+  "personal_total": 8,
+  "personal_leaked": 0,
+  "facts_total": 18,
+  "facts_present": 18,
+  "gaps_total": 3,
+  "gaps_present": 3,
+  "contradictions": {
+   "C1": "both kept",
+   "C2": "both kept"
+  },
+  "sentences": 58,
+  "extra": 0,
+  "levels": {
+   "claim": 63,
+   "topic": 0,
+   "unsupported": 0
+  },
+  "cite_precision": 1.0,
+  "cite_recall": 0.33095238095238094,
+  "conflicts_flagged": 17,
+  "conflicts_true": 17,
+  "contradictions_detected": [
+   "C1"
+  ],
+  "contradictions_total": 2
+ }
+}

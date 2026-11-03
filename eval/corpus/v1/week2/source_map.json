@@ -1,0 +1,587 @@
+{
+  "students": {
+    "s1": {
+      "facts": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F07",
+        "F09",
+        "F10",
+        "F12",
+        "F14",
+        "F18"
+      ],
+      "wrong": [],
+      "lines": [
+        {
+          "line": 1,
+          "text": "Week 2: Gradient Descent",
+          "facts": [],
+          "wrong": []
+        },
+        {
+          "line": 2,
+          "text": "A loss function measures how wrong the model's predictions are.",
+          "facts": [
+            "F01"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 3,
+          "text": "For regression we usually use mean squared error; for classification, cross-entropy.",
+          "facts": [
+            "F02",
+            "F03"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 4,
+          "text": "Gradient descent moves every parameter in the opposite direction to the gradient of the loss.",
+          "facts": [
+            "F04"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 5,
+          "text": "The update is w = w - (learning rate x gradient).",
+          "facts": [
+            "F05"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 6,
+          "text": "The learning rate decides how big each step is.",
+          "facts": [
+            "F06"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 7,
+          "text": "If it is too large, training overshoots and can diverge.",
+          "facts": [
+            "F07"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 8,
+          "text": "Batch gradient descent computes the gradient over the entire training set for each update.",
+          "facts": [
+            "F09"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 9,
+          "text": "Stochastic gradient descent updates after every single example, which is noisier but much faster.",
+          "facts": [
+            "F10"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 10,
+          "text": "One epoch is one full pass over the training data.",
+          "facts": [
+            "F12"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 11,
+          "text": "Logistic regression puts a linear combination through the sigmoid to get a probability.",
+          "facts": [
+            "F14"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 12,
+          "text": "Momentum adds part of the previous update to the current one, which smooths and speeds up the descent.",
+          "facts": [
+            "F18"
+          ],
+          "wrong": []
+        }
+      ]
+    },
+    "s2": {
+      "facts": [
+        "F01",
+        "F04",
+        "F05",
+        "F06",
+        "F07",
+        "F08",
+        "F10",
+        "F11",
+        "F12"
+      ],
+      "wrong": [],
+      "lines": [
+        {
+          "line": 1,
+          "text": "GD - wk2",
+          "facts": [],
+          "wrong": []
+        },
+        {
+          "line": 2,
+          "text": "loss fn = how wrong predictions are",
+          "facts": [
+            "F01"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 3,
+          "text": "GD: step opposite to gradient",
+          "facts": [
+            "F04"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 4,
+          "text": "w <- w - lr * grad",
+          "facts": [
+            "F05"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 5,
+          "text": "lr = step size",
+          "facts": [
+            "F06"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 6,
+          "text": "lr too big -> overshoot / diverge",
+          "facts": [
+            "F07"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 7,
+          "text": "lr too small -> v slow",
+          "facts": [
+            "F08"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 8,
+          "text": "SGD: 1 sample per update, noisy but fast",
+          "facts": [
+            "F10"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 9,
+          "text": "mini-batch: batches of 32/64",
+          "facts": [
+            "F11"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 10,
+          "text": "epoch = 1 full pass thru data",
+          "facts": [
+            "F12"
+          ],
+          "wrong": []
+        }
+      ]
+    },
+    "s3": {
+      "facts": [
+        "F02",
+        "F06",
+        "F08",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16"
+      ],
+      "wrong": [],
+      "lines": [
+        {
+          "line": 1,
+          "text": "Gradient decent",
+          "facts": [],
+          "wrong": []
+        },
+        {
+          "line": 2,
+          "text": "MSE is the loss we use for regresion.",
+          "facts": [
+            "F02"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 3,
+          "text": "Learning rate controls the step size.",
+          "facts": [
+            "F06"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 4,
+          "text": "If the learning rate is too small it takes forever to train.",
+          "facts": [
+            "F08"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 5,
+          "text": "Epoch = going through all the training data once.",
+          "facts": [
+            "F12"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 6,
+          "text": "Linear regression: y = wx + b",
+          "facts": [
+            "F13"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 7,
+          "text": "Logistic regression = sigmoid applied to the linear part, gives a probability.",
+          "facts": [
+            "F14"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 8,
+          "text": "Sigmoid output is always between 0 and 1.",
+          "facts": [
+            "F15"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 9,
+          "text": "Problem: if the loss is not convex, GD can get stuck in a local minimum.",
+          "facts": [
+            "F16"
+          ],
+          "wrong": []
+        }
+      ]
+    },
+    "s4": {
+      "facts": [
+        "F01",
+        "F04",
+        "F06",
+        "F08",
+        "F09",
+        "F13",
+        "F15"
+      ],
+      "wrong": [
+        "C1"
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "text": "wk2",
+          "facts": [],
+          "wrong": []
+        },
+        {
+          "line": 2,
+          "text": "loss function -> measures error",
+          "facts": [
+            "F01"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 3,
+          "text": "gradient descent -> go downhill, opposite of gradient",
+          "facts": [
+            "F04"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 4,
+          "text": "learning rate = how big the steps are",
+          "facts": [
+            "F06"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 5,
+          "text": "too small lr -> super slow",
+          "facts": [
+            "F08"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 6,
+          "text": "batch GD uses the whole training set each update",
+          "facts": [
+            "F09"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 7,
+          "text": "SGD also uses the whole dataset for each update, just shuffled",
+          "facts": [],
+          "wrong": [
+            "C1"
+          ]
+        },
+        {
+          "line": 8,
+          "text": "linear regression y = wx + b",
+          "facts": [
+            "F13"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 9,
+          "text": "sigmoid squashes to 0..1",
+          "facts": [
+            "F15"
+          ],
+          "wrong": []
+        }
+      ]
+    },
+    "s5": {
+      "facts": [
+        "F01",
+        "F02",
+        "F03",
+        "F05",
+        "F09",
+        "F11",
+        "F13",
+        "F14",
+        "F15",
+        "F17"
+      ],
+      "wrong": [],
+      "lines": [
+        {
+          "line": 1,
+          "text": "1. Loss functions",
+          "facts": [],
+          "wrong": []
+        },
+        {
+          "line": 2,
+          "text": "   - Loss measures how wrong the predictions are.",
+          "facts": [
+            "F01"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 3,
+          "text": "   - Regression: mean squared error (MSE).",
+          "facts": [
+            "F02"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 4,
+          "text": "   - Classification: cross-entropy / log loss.",
+          "facts": [
+            "F03"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 5,
+          "text": "2. Gradient descent",
+          "facts": [],
+          "wrong": []
+        },
+        {
+          "line": 6,
+          "text": "   - Rule: w = w - lr * dL/dw",
+          "facts": [
+            "F05"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 7,
+          "text": "   - Batch GD: gradient over the full training set per update.",
+          "facts": [
+            "F09"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 8,
+          "text": "   - Mini-batch GD: small batches, e.g. 32 or 64.",
+          "facts": [
+            "F11"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 9,
+          "text": "   - Scale/normalise the features first so GD converges faster.",
+          "facts": [
+            "F17"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 10,
+          "text": "3. Models",
+          "facts": [],
+          "wrong": []
+        },
+        {
+          "line": 11,
+          "text": "   - Linear regression: y = wx + b",
+          "facts": [
+            "F13"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 12,
+          "text": "   - Logistic regression: sigmoid(wx + b) gives a probability",
+          "facts": [
+            "F14"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 13,
+          "text": "   - Sigmoid range is (0, 1).",
+          "facts": [
+            "F15"
+          ],
+          "wrong": []
+        }
+      ]
+    },
+    "s6": {
+      "facts": [
+        "F03",
+        "F04",
+        "F05",
+        "F07",
+        "F10",
+        "F11",
+        "F12",
+        "F14"
+      ],
+      "wrong": [
+        "C2"
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "text": "cross entropy for classification",
+          "facts": [
+            "F03"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 2,
+          "text": "GD = move against the gradient",
+          "facts": [
+            "F04"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 3,
+          "text": "w = w - lr*grad",
+          "facts": [
+            "F05"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 4,
+          "text": "big lr -> diverges",
+          "facts": [
+            "F07"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 5,
+          "text": "SGD = one example at a time",
+          "facts": [
+            "F10"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 6,
+          "text": "mini batch = small groups",
+          "facts": [
+            "F11"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 7,
+          "text": "epoch = one pass",
+          "facts": [
+            "F12"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 8,
+          "text": "logistic reg = sigmoid -> probability",
+          "facts": [
+            "F14"
+          ],
+          "wrong": []
+        },
+        {
+          "line": 9,
+          "text": "sigmoid gives values between -1 and 1",
+          "facts": [],
+          "wrong": [
+            "C2"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+Area of a Circle:
+Area = πr^2
+* area = ?
+60°
+Triangle area = sqrt(s(s-2)(s-2)(s-2))   s = (2+2+2)/2 = 3
+= sqrt(3)
+3 x π/6 = π/2
+area = sqrt(3) - π/2
+=
+H.W: Ex-1.4 (9-56)

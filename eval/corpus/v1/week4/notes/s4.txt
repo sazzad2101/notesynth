@@ -1,0 +1,9 @@
+wk 4
+regularisation -> punish large weights
+L2 makes weights exactly 0
+dropout -> randomly turn neurons off when training
+so no single neuron gets relied on too much
+early stopping -> stop when val loss stops getting better
+augmentation = flip/rotate images for more data
+learning curve = train vs val loss per epoch
+lambda (reg strength) is a hyperparameter, tune on validation

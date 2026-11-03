@@ -1,0 +1,10 @@
+Week 4 - Application Layer
+The application layer provides network services directly to the applications people use.
+DNS translates domain names such as apu.edu.my into IP addresses.
+DNS is organised as a hierarchy: root servers, top-level domain servers, then authoritative servers.
+HTTP works as request and response between a client and a server.
+HTTP is stateless - every request stands on its own - which is why websites use cookies to remember state.
+Status codes: 200 OK, 404 not found, 500 internal server error.
+SMTP is the protocol used to send email between mail servers.
+IMAP keeps the mail on the server, whereas POP3 normally downloads it and deletes it from the server.
+(revise this whole week with Aiman on Sunday)

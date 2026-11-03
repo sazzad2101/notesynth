@@ -1,0 +1,9 @@
+Lecture 3
+TCP is connection-oriented and reliable, so data sure reach.
+UDP no connection, the data maybe cannot reach also.
+TCP connect using two-way handshake, send SYN then ACK.
+UDP better for video call and online game because need fast.
+HTTP use port 80, HTTPS use port 443.
+Socket is IP address together with port number.
+Multiplexing means many apps can share network, each one use different port.
+ask lecturer during consultation hour on Friday

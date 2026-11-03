@@ -1,0 +1,9 @@
+NN wk3
+neuron = weighted sum + bias -> activation
+no nonlinearity => whole net collapses to 1 linear layer
+backprop = gradient of loss wrt every weight
+chain rule, output -> input
+weights updated layer by layer as the error goes back
+vanishing grads: early layers learn v slowly
+ReLU helps b/c derivative = 1 for x > 0
+multi-class output -> softmax

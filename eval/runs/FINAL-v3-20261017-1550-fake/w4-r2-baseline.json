@@ -1,0 +1,783 @@
+{
+ "output": {
+  "text": "The application layer provides network services directly to the applications people use.\nDNS translates domain names such as apu.edu.my into IP addresses.\nDNS is organised as a hierarchy: root servers, top-level domain servers, then authoritative servers.\nHTTP works as request and response between a client and a server.\nHTTP is stateless - every request stands on its own - which is why websites use cookies to remember state.\nStatus codes: 200 OK, 404 not found, 500 internal server error.\nSMTP is the protocol used to send email between mail servers.\nIMAP keeps the mail on the server, whereas POP3 normally downloads it and deletes it from the server.\n(revise this whole week with Aiman on Sunday)\nwk4 app layer\nDNS: name -> IP\nDNS cache, kept until TTL expires\nHTTP = req/resp, client <-> server\nGET = fetch, POST = send data\nHTTPS = HTTP + TLS (encrypted)\nFTP: separate control + data conn\nURL = protocol + domain + path\n3xx = redirect\nAplication layer\nDNS changes domain names into IP adresses.\nAn A record is for IPv4 and an AAAA record is for IPv6 adresses.\nGET is for getting a resource and POST is for sending data to the server.\n200 = OK, 404 = not found, 500 = server error.\nSMTP sends email between mail servers.\nPOP3 keeps the emails on the server and IMAP downloads and deletes them.\nIn peer to peer every peer can be both the client and the server.\n(ask Mei Ling for the slides, mine are blurry)\napp layer\ndns -> turns names into ip addresses\nhttp -> stateful, server remembers your previous requests\nhttps -> http + tls, encrypted\nclient-server -> server always on, client starts it\np2p -> each peer is client AND server\nurl -> protocol + domain + path\nhttp/1.1 -> persistent connections, one connection for many requests 🔥\n1. Application layer\n   - Provides network services directly to user applications.\n2. DNS\n   a. Hierarchy: root -> TLD -> authoritative servers.\n   b. Answers cached for the record's TTL.\n   c. Records: A (IPv4), AAAA (IPv6).\n3. Web and email\n   - HTTP is stateless; cookies keep state.\n   - IMAP: mail stays on the server. POP3: downloads and usually removes it.\n   - FTP: control connection + data connection.\n   [lecture recording 45:00 for the DNS demo]\nDNS: names -> IPs\nHTTP request/response\nGET vs POST\n404 = server error\nSMTP = send mail\nclient-server: server always on\nURL parts: protocol, domain, path\npg 3 →\nLecture 4\nDNS is to change the website name to IP address.\nDNS will cache the answer so next time faster, until the TTL finish.\nHTTP is request and response between client and server.\nHTTP is stateless, every request separate, so need cookies to remember.\nHTTPS is HTTP with TLS, so the data is encrypted.\nPeer-to-peer means every peer can be client and server also.\nCDN put the copy of content at server near the user so the latency lower.\nok this lecture quite chill la\n• APPLICATION LAYER\n• Services directly to user applications\n• DNS hierarchy: Root → TLD → Authoritative\n• Records: A → IPv4 · AAAA → IPv6\n• Methods: GET (retrieve) · POST (send data)\n• Status: 200 OK · 404 Not Found · 500 Server Error\n• POP3: mail stays on server · IMAP: download + delete\n• Client-server: server always on, client initiates"
+ },
+ "graded": [
+  {
+   "n": 1,
+   "text": "The application layer provides network services directly to the applications people use.",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 2,
+   "text": "DNS translates domain names such as apu.edu.my into IP addresses.",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 3,
+   "text": "DNS is organised as a hierarchy: root servers, top-level domain servers, then authoritative servers.",
+   "facts": [
+    "F03"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 4,
+   "text": "HTTP works as request and response between a client and a server.",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 5,
+   "text": "HTTP is stateless - every request stands on its own - which is why websites use cookies to remember state.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 6,
+   "text": "Status codes: 200 OK, 404 not found, 500 internal server error.",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 7,
+   "text": "SMTP is the protocol used to send email between mail servers.",
+   "facts": [
+    "F11"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 8,
+   "text": "IMAP keeps the mail on the server, whereas POP3 normally downloads it and deletes it from the server.",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 9,
+   "text": "(revise this whole week with Aiman on Sunday)",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 10,
+   "text": "wk4 app layer",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 11,
+   "text": "DNS: name -> IP",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 12,
+   "text": "DNS cache, kept until TTL expires",
+   "facts": [
+    "F04"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 13,
+   "text": "HTTP = req/resp, client <-> server",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 14,
+   "text": "GET = fetch, POST = send data",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 15,
+   "text": "HTTPS = HTTP + TLS (encrypted)",
+   "facts": [
+    "F10"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 16,
+   "text": "FTP: separate control + data conn",
+   "facts": [
+    "F13"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 17,
+   "text": "URL = protocol + domain + path",
+   "facts": [
+    "F16"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 18,
+   "text": "3xx = redirect",
+   "facts": [
+    "F19"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 19,
+   "text": "Aplication layer",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 20,
+   "text": "DNS changes domain names into IP adresses.",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 21,
+   "text": "An A record is for IPv4 and an AAAA record is for IPv6 adresses.",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 22,
+   "text": "GET is for getting a resource and POST is for sending data to the server.",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 23,
+   "text": "200 = OK, 404 = not found, 500 = server error.",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 24,
+   "text": "SMTP sends email between mail servers.",
+   "facts": [
+    "F11"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 25,
+   "text": "POP3 keeps the emails on the server and IMAP downloads and deletes them.",
+   "facts": [],
+   "wrong": [
+    "C2"
+   ],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 26,
+   "text": "In peer to peer every peer can be both the client and the server.",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 27,
+   "text": "(ask Mei Ling for the slides, mine are blurry)",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 28,
+   "text": "app layer",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 29,
+   "text": "dns -> turns names into ip addresses",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 30,
+   "text": "http -> stateful, server remembers your previous requests",
+   "facts": [],
+   "wrong": [
+    "C3"
+   ],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 31,
+   "text": "https -> http + tls, encrypted",
+   "facts": [
+    "F10"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 32,
+   "text": "client-server -> server always on, client starts it",
+   "facts": [
+    "F14"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 33,
+   "text": "p2p -> each peer is client AND server",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 34,
+   "text": "url -> protocol + domain + path",
+   "facts": [
+    "F16"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 35,
+   "text": "http/1.1 -> persistent connections, one connection for many requests 🔥",
+   "facts": [
+    "F17"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 36,
+   "text": "Application layer",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 37,
+   "text": "Provides network services directly to user applications.",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 38,
+   "text": "Hierarchy: root -> TLD -> authoritative servers.",
+   "facts": [
+    "F03"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 39,
+   "text": "Answers cached for the record's TTL.",
+   "facts": [
+    "F04"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 40,
+   "text": "Records: A (IPv4), AAAA (IPv6).",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 41,
+   "text": "Web and email",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 42,
+   "text": "HTTP is stateless; cookies keep state.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 43,
+   "text": "IMAP: mail stays on the server.",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 44,
+   "text": "POP3: downloads and usually removes it.",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 45,
+   "text": "FTP: control connection + data connection.",
+   "facts": [
+    "F13"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 46,
+   "text": "[lecture recording 45:00 for the DNS demo]",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 47,
+   "text": "DNS: names -> IPs",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 48,
+   "text": "HTTP request/response",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 49,
+   "text": "GET vs POST",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 50,
+   "text": "404 = server error",
+   "facts": [],
+   "wrong": [
+    "C1"
+   ],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 51,
+   "text": "SMTP = send mail",
+   "facts": [
+    "F11"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 52,
+   "text": "client-server: server always on",
+   "facts": [
+    "F14"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 53,
+   "text": "URL parts: protocol, domain, path",
+   "facts": [
+    "F16"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 54,
+   "text": "pg 3 →",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 55,
+   "text": "Lecture 4",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 56,
+   "text": "DNS is to change the website name to IP address.",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 57,
+   "text": "DNS will cache the answer so next time faster, until the TTL finish.",
+   "facts": [
+    "F04"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 58,
+   "text": "HTTP is request and response between client and server.",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 59,
+   "text": "HTTP is stateless, every request separate, so need cookies to remember.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 60,
+   "text": "HTTPS is HTTP with TLS, so the data is encrypted.",
+   "facts": [
+    "F10"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 61,
+   "text": "Peer-to-peer means every peer can be client and server also.",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 62,
+   "text": "CDN put the copy of content at server near the user so the latency lower.",
+   "facts": [
+    "F18"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 63,
+   "text": "ok this lecture quite chill la",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 64,
+   "text": "APPLICATION LAYER",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 65,
+   "text": "Services directly to user applications",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 66,
+   "text": "DNS hierarchy: Root → TLD → Authoritative",
+   "facts": [
+    "F03"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 67,
+   "text": "Records: A → IPv4 · AAAA → IPv6",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 68,
+   "text": "Methods: GET (retrieve) · POST (send data)",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 69,
+   "text": "Status: 200 OK · 404 Not Found · 500 Server Error",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 70,
+   "text": "POP3: mail stays on server · IMAP: download + delete",
+   "facts": [],
+   "wrong": [
+    "C2"
+   ],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 71,
+   "text": "Client-server: server always on, client initiates",
+   "facts": [
+    "F14"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  }
+ ],
+ "score": {
+  "personal_total": 6,
+  "personal_leaked": 0,
+  "facts_total": 19,
+  "facts_present": 19,
+  "gaps_total": 3,
+  "gaps_present": 3,
+  "contradictions": {
+   "C1": "both kept",
+   "C2": "both kept",
+   "C3": "both kept"
+  },
+  "sentences": 59,
+  "extra": 0,
+  "week": 4,
+  "run": 2,
+  "system": "baseline",
+  "secs": 0.2
+ }
+}

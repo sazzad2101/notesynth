@@ -1,0 +1,8 @@
+Net wk1
+OSI = 7 layers
+TCP/IP = 4: link, internet, transport, app
+PDU names: transport = segment, network = packet, DL = frame
+physical -> raw bits on the wire
+MAC addr = 48 bit #revise
+switch: MAC / router: IP
+switch L2, router L3

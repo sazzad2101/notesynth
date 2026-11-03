@@ -1,0 +1,8 @@
+network part + host part
+CIDR /24 -> 24 net bits
+Q: what is NAT? A: private -> one public IP, shared
+DHCP auto
+default gw = router for other networks
+ARP: MAC -> IP
+IPv6 because IPv4 exhausted
+~~skip this part~~

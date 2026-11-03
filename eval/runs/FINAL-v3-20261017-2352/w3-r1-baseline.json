@@ -1,0 +1,559 @@
+{
+ "output": {
+  "text": "# Week 3 — Transport Layer: TCP and UDP\n\n## Transport Layer Role\n- Provides **process-to-process communication**.\n- Uses **port numbers** to identify processes/applications.\n- **Socket = IP address + port number**.\n- **Multiplexing**: many applications on one computer share the network by using different ports.\n\n## Ports and Common Protocols\n- Port range: **0–65535**.\n- **Well-known ports: 0–1023**.\n- HTTP: **port 80**.\n- HTTPS: **port 443**.\n- DNS: normally **UDP port 53**; TCP/53 may be used for large responses or zone transfers.\n- **QUIC**: newer transport protocol built on top of UDP.\n\n## TCP\n- **Connection-oriented** and **reliable**.\n- Provides **ordered delivery**.\n- Uses **sequence numbers and acknowledgements (ACKs)**.\n- Lost segments are retransmitted when ACKs are missing/time out.\n- TCP sequence numbers number every byte of data.\n- TCP header is at least **20 bytes**.\n- **Head-of-line (HOL) blocking**: one lost segment can delay later data because TCP preserves order.\n\n## TCP Connection Setup and Teardown\n- Connection starts with the **three-way handshake**:\n  1. **SYN**\n  2. **SYN-ACK**\n  3. **ACK**\n- Teardown: each side sends **FIN**, and the other side acknowledges with **ACK**.\n\n## TCP Flow Control vs Congestion Control\n- **Flow control**: protects a slow receiver from a fast sender.\n  - Receiver advertises its **window size**.\n- **Congestion control**: sender slows down when the **network** is congested.\n  - **Slow start**: congestion window starts small and grows exponentially.\n- Do not confuse these two:\n  - Flow control = receiver capacity.\n  - Congestion control = network capacity.\n\n## UDP\n- **Connectionless** and **unreliable**.\n- No guarantee that data arrives.\n- No ordering guarantee; packets may arrive out of order.\n- Header is only **8 bytes**.\n- Good for real-time applications such as video calls and online games, where speed matters more than reliability.\n\n## Key Comparisons\n| Feature | TCP | UDP |\n|---|---|---|\n| Connection | Connection-oriented | Connectionless |\n| Reliability | Reliable | Best-effort / no guarantee |\n| Ordering | Ordered | Not ordered |\n| Header size | ≥ 20 bytes | 8 bytes |\n| Use cases | Web, file transfer, reliable data | Video calls, games, DNS |\n\n## Exam Reminders\n- TCP handshake = **SYN → SYN-ACK → ACK**.\n- Flow control uses the **receiver window size**.\n- Congestion control handles a busy network.\n- DNS normally uses **UDP/53**.\n- Socket = **IP + port**.\n- Multiplexing = many apps share the network using different ports."
+ },
+ "graded": [
+  {
+   "n": 1,
+   "text": "Week 3 — Transport Layer: TCP and UDP",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 2,
+   "text": "Transport Layer Role",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 3,
+   "text": "Provides process-to-process communication.",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 4,
+   "text": "Uses port numbers to identify processes/applications.",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 5,
+   "text": "Socket = IP address + port number.",
+   "facts": [
+    "F14"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 6,
+   "text": "Multiplexing: many applications on one computer share the network by using different ports.",
+   "facts": [
+    "F16"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 7,
+   "text": "Ports and Common Protocols",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 8,
+   "text": "Port range: 0–65535.",
+   "facts": [
+    "F11"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 9,
+   "text": "Well-known ports: 0–1023.",
+   "facts": [
+    "F11"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 10,
+   "text": "HTTP: port 80.",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 11,
+   "text": "HTTPS: port 443.",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 12,
+   "text": "DNS: normally UDP port 53; TCP/53 may be used for large responses or zone transfers.",
+   "facts": [
+    "F13"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": true
+  },
+  {
+   "n": 13,
+   "text": "QUIC: newer transport protocol built on top of UDP.",
+   "facts": [
+    "F19"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 14,
+   "text": "Connection-oriented and reliable.",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 15,
+   "text": "Provides ordered delivery.",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 16,
+   "text": "Uses sequence numbers and acknowledgements (ACKs).",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 17,
+   "text": "Lost segments are retransmitted when ACKs are missing/time out.",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": true
+  },
+  {
+   "n": 18,
+   "text": "TCP sequence numbers number every byte of data.",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 19,
+   "text": "TCP header is at least 20 bytes.",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 20,
+   "text": "Head-of-line (HOL) blocking: one lost segment can delay later data because TCP preserves order.",
+   "facts": [
+    "F18",
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 21,
+   "text": "TCP Connection Setup and Teardown",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 22,
+   "text": "Connection starts with the three-way handshake:",
+   "facts": [
+    "F04"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 23,
+   "text": "Teardown: each side sends FIN, and the other side acknowledges with ACK.",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 24,
+   "text": "TCP Flow Control vs Congestion Control",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 25,
+   "text": "Flow control: protects a slow receiver from a fast sender.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 26,
+   "text": "Receiver advertises its window size.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 27,
+   "text": "Congestion control: sender slows down when the network is congested.",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 28,
+   "text": "Slow start: congestion window starts small and grows exponentially.",
+   "facts": [
+    "F17"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 29,
+   "text": "Do not confuse these two:",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 30,
+   "text": "Flow control = receiver capacity.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 31,
+   "text": "Congestion control = network capacity.",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 32,
+   "text": "Connectionless and unreliable.",
+   "facts": [
+    "F03"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 33,
+   "text": "No guarantee that data arrives.",
+   "facts": [
+    "F03"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 34,
+   "text": "No ordering guarantee; packets may arrive out of order.",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 35,
+   "text": "Header is only 8 bytes.",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 36,
+   "text": "Good for real-time applications such as video calls and online games, where speed matters more than reliability.",
+   "facts": [
+    "F10"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 37,
+   "text": "Key Comparisons",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 38,
+   "text": "| Feature | TCP | UDP |",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 39,
+   "text": "| Connection | Connection-oriented | Connectionless |",
+   "facts": [
+    "F02",
+    "F03"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 40,
+   "text": "| Reliability | Reliable | Best-effort / no guarantee |",
+   "facts": [
+    "F02",
+    "F03"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 41,
+   "text": "| Ordering | Ordered | Not ordered |",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 42,
+   "text": "| Header size | ≥ 20 bytes | 8 bytes |",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 43,
+   "text": "| Use cases | Web, file transfer, reliable data | Video calls, games, DNS |",
+   "facts": [
+    "F10"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": true
+  },
+  {
+   "n": 44,
+   "text": "Exam Reminders",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 45,
+   "text": "TCP handshake = SYN → SYN-ACK → ACK.",
+   "facts": [
+    "F04"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 46,
+   "text": "Flow control uses the receiver window size.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 47,
+   "text": "Congestion control handles a busy network.",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 48,
+   "text": "DNS normally uses UDP/53.",
+   "facts": [
+    "F13"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 49,
+   "text": "Socket = IP + port.",
+   "facts": [
+    "F14"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 50,
+   "text": "Multiplexing = many apps share the network using different ports.",
+   "facts": [
+    "F16"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  }
+ ],
+ "score": {
+  "personal_total": 6,
+  "personal_leaked": 0,
+  "facts_total": 19,
+  "facts_present": 19,
+  "gaps_total": 3,
+  "gaps_present": 3,
+  "contradictions": {
+   "C1": "right only",
+   "C2": "right only",
+   "C3": "right only"
+  },
+  "sentences": 41,
+  "extra": 3,
+  "week": 3,
+  "run": 1,
+  "system": "baseline",
+  "secs": 43.2
+ }
+}

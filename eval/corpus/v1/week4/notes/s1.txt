@@ -1,0 +1,12 @@
+Week 4 - Training and Generalisation
+Generalisation is how well the model does on data it has never seen.
+Bias-variance trade-off: very simple models have high bias, very complex ones have high variance.
+Regularisation adds a penalty for large weights to the loss.
+L2 (weight decay) keeps the weights small.
+L1 pushes some weights to exactly zero, so the model becomes sparse.
+Dropout randomly switches off neurons during training.
+At test time dropout is turned off and every neuron is used.
+A learning curve shows training and validation loss over the epochs.
+When the gap between the two keeps growing, the model is overfitting.
+Early stopping: stop training once the validation loss stops improving.
+Ensembles - averaging several models - reduce variance.

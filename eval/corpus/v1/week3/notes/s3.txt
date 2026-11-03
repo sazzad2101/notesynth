@@ -1,0 +1,9 @@
+Neural networks
+ReLU(x) = max(0, x)
+Backpropogation finds the gradient of the loss for each weight.
+Sigmoid saturates so the derivative goes to zero at the extremes.
+This gives the vanishing gradient problem, the first layers hardly learn.
+ReLU fixes this a lot since its derivative is 1 when the input is positive.
+Softmax makes the outputs into probabilities that add up to 1.
+Dont initialise all weights the same, otherwise every neuron learns the same thing - use random init.
+Exploding gradients -> use gradient clipping.

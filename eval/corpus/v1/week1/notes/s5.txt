@@ -1,0 +1,13 @@
+1. Types of learning
+   a. Supervised: learns from labelled input-output pairs.
+   b. Unsupervised: finds structure in unlabelled data.
+      - typical task: clustering, e.g. k-means
+   c. Reinforcement learning: an agent learns from rewards it gets for its actions.
+2. Data
+   - Three sets: training, validation, test.
+   - Common split 70/15/15, or 80/10/10.
+   - Validation set: tune hyperparameters, pick the model.
+   - Test set: touched once, at the end, to estimate performance on unseen data.
+   - Hyperparameters are chosen before training; parameters are learned during training.
+3. Evaluation
+   - Accuracy is misleading if classes are imbalanced.

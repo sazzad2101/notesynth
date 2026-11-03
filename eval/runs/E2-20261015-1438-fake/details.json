@@ -1,0 +1,5307 @@
+{
+ "tuning": {
+  "s_old": {
+   "threshold": 0.1,
+   "dev": {
+    "kept_true": 114,
+    "withheld_true": 0,
+    "kept_ungrounded": 10,
+    "withheld_ungrounded": 0,
+    "balanced": 0.5
+   },
+   "test": {
+    "kept_true": 109,
+    "withheld_true": 0,
+    "kept_ungrounded": 7,
+    "withheld_ungrounded": 0,
+    "balanced": 0.5
+   },
+   "test_cov": {
+    "coverage": 1.0,
+    "gaps": 1.0,
+    "both_kept_per_week": 2
+   },
+   "all_cov": {
+    "coverage": 1.0,
+    "gaps": 1.0,
+    "both_kept_per_week": 2
+   },
+   "test_at_0.5": {
+    "kept_true": 109,
+    "withheld_true": 0,
+    "kept_ungrounded": 7,
+    "withheld_ungrounded": 0,
+    "balanced": 0.5
+   },
+   "test_cov_at_0.5": {
+    "coverage": 1.0,
+    "gaps": 1.0,
+    "both_kept_per_week": 2
+   }
+  },
+  "s_new": {
+   "threshold": 0.1,
+   "dev": {
+    "kept_true": 114,
+    "withheld_true": 0,
+    "kept_ungrounded": 10,
+    "withheld_ungrounded": 0,
+    "balanced": 0.5
+   },
+   "test": {
+    "kept_true": 109,
+    "withheld_true": 0,
+    "kept_ungrounded": 7,
+    "withheld_ungrounded": 0,
+    "balanced": 0.5
+   },
+   "test_cov": {
+    "coverage": 1.0,
+    "gaps": 1.0,
+    "both_kept_per_week": 2
+   },
+   "all_cov": {
+    "coverage": 1.0,
+    "gaps": 1.0,
+    "both_kept_per_week": 2
+   },
+   "test_at_0.5": {
+    "kept_true": 105,
+    "withheld_true": 4,
+    "kept_ungrounded": 7,
+    "withheld_ungrounded": 0,
+    "balanced": 0.481651376146789
+   },
+   "test_cov_at_0.5": {
+    "coverage": 0.9722222222222222,
+    "gaps": 0.8333333333333333,
+    "both_kept_per_week": 2
+   }
+  }
+ },
+ "grid": [
+  [
+   0.1,
+   0.5,
+   0.5
+  ],
+  [
+   0.15,
+   0.5,
+   0.5
+  ],
+  [
+   0.2,
+   0.5,
+   0.5
+  ],
+  [
+   0.25,
+   0.5,
+   0.5
+  ],
+  [
+   0.3,
+   0.5,
+   0.5
+  ],
+  [
+   0.35,
+   0.5,
+   0.4956140350877193
+  ],
+  [
+   0.4,
+   0.5,
+   0.4956140350877193
+  ],
+  [
+   0.45,
+   0.5,
+   0.49122807017543857
+  ],
+  [
+   0.5,
+   0.5,
+   0.4780701754385965
+  ],
+  [
+   0.55,
+   0.5,
+   0.45614035087719296
+  ],
+  [
+   0.6,
+   0.5,
+   0.4298245614035088
+  ],
+  [
+   0.65,
+   0.5,
+   0.38596491228070173
+  ],
+  [
+   0.7,
+   0.5,
+   0.2982456140350877
+  ],
+  [
+   0.75,
+   0.5,
+   0.22807017543859648
+  ],
+  [
+   0.8,
+   0.5,
+   0.13157894736842105
+  ],
+  [
+   0.85,
+   0.5,
+   0.06140350877192982
+  ],
+  [
+   0.9,
+   0.5,
+   0.02631578947368421
+  ]
+ ],
+ "detection": {
+  "1": {
+   "e1_nli_only": {
+    "flagged": 0,
+    "true": 0,
+    "caught": [],
+    "pairs": []
+   },
+   "stage1_candidates": {
+    "flagged": 2,
+    "true": 0,
+    "caught": [],
+    "pairs": [
+     "[s3] Underfitting - model too simple, it does bad on the training data aswell.  <>  [s6] overfitting = fits training data but fails on new data",
+     "[s1] Overfitting is when the model does really well on the training data but badly on new data.  <>  [s4] underfitting -> model too simple, cant even fit training data"
+    ]
+   },
+   "two_stage": {
+    "flagged": 1,
+    "true": 0,
+    "caught": [],
+    "pairs": [
+     "[s1] Overfitting is when the model does really well on the training data but badly on new data.  <>  [s4] underfitting -> model too simple, cant even fit training data"
+    ]
+   }
+  },
+  "2": {
+   "e1_nli_only": {
+    "flagged": 0,
+    "true": 0,
+    "caught": [],
+    "pairs": []
+   },
+   "stage1_candidates": {
+    "flagged": 0,
+    "true": 0,
+    "caught": [],
+    "pairs": []
+   },
+   "two_stage": {
+    "flagged": 0,
+    "true": 0,
+    "caught": [],
+    "pairs": []
+   }
+  },
+  "3": {
+   "e1_nli_only": {
+    "flagged": 0,
+    "true": 0,
+    "caught": [],
+    "pairs": []
+   },
+   "stage1_candidates": {
+    "flagged": 0,
+    "true": 0,
+    "caught": [],
+    "pairs": []
+   },
+   "two_stage": {
+    "flagged": 0,
+    "true": 0,
+    "caught": [],
+    "pairs": []
+   }
+  },
+  "4": {
+   "e1_nli_only": {
+    "flagged": 0,
+    "true": 0,
+    "caught": [],
+    "pairs": []
+   },
+   "stage1_candidates": {
+    "flagged": 0,
+    "true": 0,
+    "caught": [],
+    "pairs": []
+   },
+   "two_stage": {
+    "flagged": 0,
+    "true": 0,
+    "caught": [],
+    "pairs": []
+   }
+  }
+ },
+ "sentences": [
+  {
+   "week": 1,
+   "run": 1,
+   "claims": [
+    {
+     "text": "Week 1 - Introduction to Machine Learning",
+     "cites": [
+      1
+     ],
+     "grounded": false,
+     "facts": [],
+     "wrong": []
+    },
+    {
+     "text": "Machine learning means building models that learn patterns from data, rather than following rules a programmer writes by hand.",
+     "cites": [
+      2
+     ],
+     "grounded": true,
+     "facts": [
+      "F01"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Supervised learning trains on labelled examples, i.e.",
+     "cites": [
+      3
+     ],
+     "grounded": true,
+     "facts": [
+      "F02"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "pairs of inputs and the correct outputs.",
+     "cites": [
+      4
+     ],
+     "grounded": true,
+     "facts": [
+      "F02"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Unsupervised learning has no labels; the algorithm has to find structure in the data on its own.",
+     "cites": [
+      5
+     ],
+     "grounded": true,
+     "facts": [
+      "F03"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Classification predicts a category (spam / not spam), while regression predicts a continuous number such as a house price.",
+     "cites": [
+      6
+     ],
+     "grounded": true,
+     "facts": [
+      "F05"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "We always split the data into a training set, a validation set and a test set.",
+     "cites": [
+      7
+     ],
+     "grounded": true,
+     "facts": [
+      "F08"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "The validation set is for tuning hyperparameters and choosing between models.",
+     "cites": [
+      8
+     ],
+     "grounded": true,
+     "facts": [
+      "F10"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "The test set is only used once, at the very end, to estimate how the model will do on unseen data.",
+     "cites": [
+      9
+     ],
+     "grounded": true,
+     "facts": [
+      "F09"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Overfitting is when the model does really well on the training data but badly on new data.",
+     "cites": [
+      10
+     ],
+     "grounded": true,
+     "facts": [
+      "F12"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Precision = TP / (TP + FP) and recall = TP / (TP + FN).",
+     "cites": [
+      11
+     ],
+     "grounded": true,
+     "facts": [
+      "F16"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "k-fold cross-validation: split the data into k folds, train k times, each time holding out a different fold for evaluation, then average.",
+     "cites": [
+      12
+     ],
+     "grounded": true,
+     "facts": [
+      "F17"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "ML wk1",
+     "cites": [
+      13
+     ],
+     "grounded": false,
+     "facts": [],
+     "wrong": []
+    },
+    {
+     "text": "ML = learn patterns from data, not hand-coded rules",
+     "cites": [
+      14
+     ],
+     "grounded": true,
+     "facts": [
+      "F01"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "supervised -> labelled data (x, y pairs)",
+     "cites": [
+      15
+     ],
+     "grounded": true,
+     "facts": [
+      "F02"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "unsupervised -> no labels, find structure",
+     "cites": [
+      16
+     ],
+     "grounded": true,
+     "facts": [
+      "F03"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "clustering / k-means = unsupervised",
+     "cites": [
+      17
+     ],
+     "grounded": true,
+     "facts": [
+      "F06"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "classif = discrete class, regression = continuous val",
+     "cites": [
+      18
+     ],
+     "grounded": true,
+     "facts": [
+      "F05"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "hyperparams set BEFORE training (lr etc), params learned",
+     "cites": [
+      19
+     ],
+     "grounded": true,
+     "facts": [
+      "F11"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "test set: use once at end only",
+     "cites": [
+      20
+     ],
+     "grounded": true,
+     "facts": [
+      "F09"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "overfit = good on train, bad on unseen",
+     "cites": [
+      21
+     ],
+     "grounded": true,
+     "facts": [
+      "F12"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "underfit = too simple, bad even on train",
+     "cites": [
+      22
+     ],
+     "grounded": true,
+     "facts": [
+      "F13"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Intro to Machine Learning",
+     "cites": [
+      23
+     ],
+     "grounded": false,
+     "facts": [],
+     "wrong": []
+    },
+    {
+     "text": "Machine learning: the computer learns paterns from data instead of us writing the rules.",
+     "cites": [
+      24
+     ],
+     "grounded": true,
+     "facts": [
+      "F01"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Supervised = we give it labeled examples.",
+     "cites": [
+      25
+     ],
+     "grounded": true,
+     "facts": [
+      "F02"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Clustering like k-means is unsupervised learning.",
+     "cites": [
+      26
+     ],
+     "grounded": true,
+     "facts": [
+      "F06"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "A feature is one measurable input variable, e.g.",
+     "cites": [
+      27
+     ],
+     "grounded": true,
+     "facts": [
+      "F07"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "size of the house.",
+     "cites": [
+      28
+     ],
+     "grounded": true,
+     "facts": [
+      "F07"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Data split into train / validation / test.",
+     "cites": [
+      29
+     ],
+     "grounded": true,
+     "facts": [
+      "F08"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Overfitting - memorises training data, generalises poorly to new data.",
+     "cites": [
+      30
+     ],
+     "grounded": true,
+     "facts": [
+      "F12"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Underfitting - model too simple, it does bad on the training data aswell.",
+     "cites": [
+      31
+     ],
+     "grounded": true,
+     "facts": [
+      "F13"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Accuracy can be misleading when the classes are imbalanced (99% negative -> always predict negative = 99% acc).",
+     "cites": [
+      32
+     ],
+     "grounded": true,
+     "facts": [
+      "F15"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "precision = TP/(TP+FP), recall = TP/(TP+FN)",
+     "cites": [
+      33
+     ],
+     "grounded": true,
+     "facts": [
+      "F16"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "No free lunch theorem: no one algorithm is best for every problem.",
+     "cites": [
+      34
+     ],
+     "grounded": true,
+     "facts": [
+      "F18"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "wk 1 notes",
+     "cites": [
+      35
+     ],
+     "grounded": false,
+     "facts": [],
+     "wrong": []
+    },
+    {
+     "text": "ml -> model learns from data instead of fixed rules",
+     "cites": [
+      36
+     ],
+     "grounded": true,
+     "facts": [
+      "F01"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "supervised learning -> has labels",
+     "cites": [
+      37
+     ],
+     "grounded": true,
+     "facts": [
+      "F02"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "unsupervised -> no labels",
+     "cites": [
+      38
+     ],
+     "grounded": true,
+     "facts": [
+      "F03"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "classification = categories, regression = numbers",
+     "cites": [
+      39
+     ],
+     "grounded": true,
+     "facts": [
+      "F05"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "features = the input variables",
+     "cites": [
+      40
+     ],
+     "grounded": true,
+     "facts": [
+      "F07"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "hyperparameters (like learning rate) we choose before training, parameters the model learns itself",
+     "cites": [
+      41
+     ],
+     "grounded": true,
+     "facts": [
+      "F11"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "the test set is what we use to tune the hyperparameters",
+     "cites": [
+      42
+     ],
+     "grounded": true,
+     "facts": [],
+     "wrong": [
+      "C1"
+     ]
+    },
+    {
+     "text": "underfitting -> model too simple, cant even fit training data",
+     "cites": [
+      43
+     ],
+     "grounded": true,
+     "facts": [
+      "F13"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "usual split is 70/15/15",
+     "cites": [
+      44
+     ],
+     "grounded": true,
+     "facts": [
+      "F14"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Types of learning",
+     "cites": [
+      45
+     ],
+     "grounded": false,
+     "facts": [],
+     "wrong": []
+    },
+    {
+     "text": "Supervised: learns from labelled input-output pairs.",
+     "cites": [
+      46
+     ],
+     "grounded": true,
+     "facts": [
+      "F02"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Unsupervised: finds structure in unlabelled data.",
+     "cites": [
+      47
+     ],
+     "grounded": true,
+     "facts": [
+      "F03"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "typical task: clustering, e.g.",
+     "cites": [
+      48
+     ],
+     "grounded": true,
+     "facts": [
+      "F06"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Reinforcement learning: an agent learns from rewards it gets for its actions.",
+     "cites": [
+      49
+     ],
+     "grounded": true,
+     "facts": [
+      "F04"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Three sets: training, validation, test.",
+     "cites": [
+      50
+     ],
+     "grounded": true,
+     "facts": [
+      "F08"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Common split 70/15/15, or 80/10/10.",
+     "cites": [
+      51
+     ],
+     "grounded": true,
+     "facts": [
+      "F14"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Validation set: tune hyperparameters, pick the model.",
+     "cites": [
+      52
+     ],
+     "grounded": true,
+     "facts": [
+      "F10"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Test set: touched once, at the end, to estimate performance on unseen data.",
+     "cites": [
+      53
+     ],
+     "grounded": true,
+     "facts": [
+      "F09"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Hyperparameters are chosen before training; parameters are learned during training.",
+     "cites": [
+      54
+     ],
+     "grounded": true,
+     "facts": [
+      "F11"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Accuracy is misleading if classes are imbalanced.",
+     "cites": [
+      55
+     ],
+     "grounded": true,
+     "facts": [
+      "F15"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "ML: learning from data",
+     "cites": [
+      56
+     ],
+     "grounded": true,
+     "facts": [
+      "F01"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "unsupervised = no labels",
+     "cites": [
+      57
+     ],
+     "grounded": true,
+     "facts": [
+      "F03"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "classification vs regression (category vs number)",
+     "cites": [
+      58
+     ],
+     "grounded": true,
+     "facts": [
+      "F05"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "feature = input variable",
+     "cites": [
+      59
+     ],
+     "grounded": true,
+     "facts": [
+      "F07"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "validation set -> tuning",
+     "cites": [
+      60
+     ],
+     "grounded": true,
+     "facts": [
+      "F10"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "overfitting = fits training data but fails on new data",
+     "cites": [
+      61
+     ],
+     "grounded": true,
+     "facts": [
+      "F12"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "recall = TP/(TP+FP)",
+     "cites": [
+      62
+     ],
+     "grounded": true,
+     "facts": [],
+     "wrong": [
+      "C2"
+     ]
+    },
+    {
+     "text": "accuracy bad metric for imbalanced data",
+     "cites": [
+      63
+     ],
+     "grounded": true,
+     "facts": [
+      "F15"
+     ],
+     "wrong": []
+    }
+   ],
+   "s_old": [
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 1
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 2
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 3
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 4
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 5
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 6
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 7
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 8
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 9
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 10
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 11
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 12
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 13
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 14
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 15
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 16
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 17
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 18
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 19
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 20
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 21
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 22
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 23
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 24
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 25
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 26
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 27
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 28
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 29
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 30
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 31
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 32
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 33
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 34
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 35
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 36
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 37
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 38
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 39
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 40
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 41
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 42
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 43
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 44
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 45
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 46
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 47
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 48
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 49
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 50
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 51
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 52
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 53
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 54
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 55
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 56
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 57
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 58
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 59
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 60
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 61
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 62
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 63
+    }
+   ],
+   "s_new": [
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 1
+    },
+    {
+     "cited": 0.8571428571428571,
+     "best": 0.8571428571428571,
+     "best_id": 2
+    },
+    {
+     "cited": 0.45493562231759654,
+     "best": 0.7210884353741497,
+     "best_id": 4
+    },
+    {
+     "cited": 0.5970149253731343,
+     "best": 0.5970149253731343,
+     "best_id": 4
+    },
+    {
+     "cited": 0.8240343347639485,
+     "best": 0.8240343347639485,
+     "best_id": 5
+    },
+    {
+     "cited": 0.7155425219941349,
+     "best": 0.7554179566563467,
+     "best_id": 7
+    },
+    {
+     "cited": 0.5591397849462365,
+     "best": 0.6666666666666666,
+     "best_id": 8
+    },
+    {
+     "cited": 0.6609442060085837,
+     "best": 0.6609442060085837,
+     "best_id": 8
+    },
+    {
+     "cited": 0.7153284671532847,
+     "best": 0.7153284671532847,
+     "best_id": 9
+    },
+    {
+     "cited": 0.6451612903225806,
+     "best": 0.7627118644067796,
+     "best_id": 11
+    },
+    {
+     "cited": 0.5472636815920398,
+     "best": 0.5472636815920398,
+     "best_id": 11
+    },
+    {
+     "cited": 0.8303030303030303,
+     "best": 0.8303030303030303,
+     "best_id": 12
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 13
+    },
+    {
+     "cited": 0.9357798165137615,
+     "best": 0.9357798165137615,
+     "best_id": 14
+    },
+    {
+     "cited": 0.6060606060606061,
+     "best": 0.6557377049180327,
+     "best_id": 16
+    },
+    {
+     "cited": 0.6666666666666666,
+     "best": 0.6949152542372882,
+     "best_id": 17
+    },
+    {
+     "cited": 0.625,
+     "best": 0.625,
+     "best_id": 17
+    },
+    {
+     "cited": 0.7464788732394366,
+     "best": 0.7464788732394366,
+     "best_id": 18
+    },
+    {
+     "cited": 0.6746987951807228,
+     "best": 0.7832167832167832,
+     "best_id": 20
+    },
+    {
+     "cited": 0.5128205128205128,
+     "best": 0.6060606060606061,
+     "best_id": 21
+    },
+    {
+     "cited": 0.7102803738317757,
+     "best": 0.7102803738317757,
+     "best_id": 21
+    },
+    {
+     "cited": 0.6722689075630253,
+     "best": 0.6722689075630253,
+     "best_id": 22
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 23
+    },
+    {
+     "cited": 0.8712871287128713,
+     "best": 0.8712871287128713,
+     "best_id": 24
+    },
+    {
+     "cited": 0.47953216374269003,
+     "best": 0.6212121212121212,
+     "best_id": 26
+    },
+    {
+     "cited": 0.7,
+     "best": 0.7,
+     "best_id": 26
+    },
+    {
+     "cited": 0.6575342465753424,
+     "best": 0.8347826086956521,
+     "best_id": 28
+    },
+    {
+     "cited": 0.4235294117647059,
+     "best": 0.45569620253164556,
+     "best_id": 29
+    },
+    {
+     "cited": 0.8155339805825242,
+     "best": 0.8155339805825242,
+     "best_id": 29
+    },
+    {
+     "cited": 0.7650273224043715,
+     "best": 0.7650273224043715,
+     "best_id": 30
+    },
+    {
+     "cited": 0.6728110599078341,
+     "best": 0.7215189873417721,
+     "best_id": 44
+    },
+    {
+     "cited": 0.75,
+     "best": 0.8345864661654135,
+     "best_id": 33
+    },
+    {
+     "cited": 0.43434343434343436,
+     "best": 0.5620915032679739,
+     "best_id": 34
+    },
+    {
+     "cited": 0.75,
+     "best": 0.75,
+     "best_id": 34
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 35
+    },
+    {
+     "cited": 0.9026548672566371,
+     "best": 0.9026548672566371,
+     "best_id": 36
+    },
+    {
+     "cited": 0.559322033898305,
+     "best": 0.717391304347826,
+     "best_id": 38
+    },
+    {
+     "cited": 0.5952380952380952,
+     "best": 0.6388888888888888,
+     "best_id": 57
+    },
+    {
+     "cited": 0.7903225806451613,
+     "best": 0.7903225806451613,
+     "best_id": 39
+    },
+    {
+     "cited": 0.5454545454545454,
+     "best": 0.6329113924050633,
+     "best_id": 60
+    },
+    {
+     "cited": 0.8634361233480177,
+     "best": 0.8634361233480177,
+     "best_id": 41
+    },
+    {
+     "cited": 0.5263157894736842,
+     "best": 0.6395348837209303,
+     "best_id": 43
+    },
+    {
+     "cited": 0.6853932584269663,
+     "best": 0.8356164383561644,
+     "best_id": 44
+    },
+    {
+     "cited": 0.42592592592592593,
+     "best": 0.42592592592592593,
+     "best_id": 44
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 45
+    },
+    {
+     "cited": 0.8524590163934426,
+     "best": 0.8524590163934426,
+     "best_id": 46
+    },
+    {
+     "cited": 0.6490066225165563,
+     "best": 0.7596899224806202,
+     "best_id": 48
+    },
+    {
+     "cited": 0.5454545454545454,
+     "best": 0.5454545454545454,
+     "best_id": 48
+    },
+    {
+     "cited": 0.8324324324324325,
+     "best": 0.8324324324324325,
+     "best_id": 49
+    },
+    {
+     "cited": 0.5,
+     "best": 0.6842105263157895,
+     "best_id": 51
+    },
+    {
+     "cited": 0.6363636363636364,
+     "best": 0.6363636363636364,
+     "best_id": 51
+    },
+    {
+     "cited": 0.7464788732394366,
+     "best": 0.7464788732394366,
+     "best_id": 52
+    },
+    {
+     "cited": 0.7352941176470589,
+     "best": 0.7352941176470589,
+     "best_id": 53
+    },
+    {
+     "cited": 0.6859504132231405,
+     "best": 0.7685185185185185,
+     "best_id": 55
+    },
+    {
+     "cited": 0.5384615384615384,
+     "best": 0.5384615384615384,
+     "best_id": 55
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 56
+    },
+    {
+     "cited": 0.676056338028169,
+     "best": 0.676056338028169,
+     "best_id": 57
+    },
+    {
+     "cited": 0.7967479674796748,
+     "best": 0.7967479674796748,
+     "best_id": 58
+    },
+    {
+     "cited": 0.4897959183673469,
+     "best": 0.6575342465753424,
+     "best_id": 60
+    },
+    {
+     "cited": 0.6575342465753424,
+     "best": 0.6575342465753424,
+     "best_id": 60
+    },
+    {
+     "cited": 0.8120300751879699,
+     "best": 0.84375,
+     "best_id": 62
+    },
+    {
+     "cited": 0.40860215053763443,
+     "best": 0.48717948717948717,
+     "best_id": 63
+    },
+    {
+     "cited": 0.7959183673469388,
+     "best": 0.7959183673469388,
+     "best_id": 63
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "run": 1,
+   "claims": [
+    {
+     "text": "Week 2: Gradient Descent",
+     "cites": [
+      1
+     ],
+     "grounded": false,
+     "facts": [],
+     "wrong": []
+    },
+    {
+     "text": "A loss function measures how wrong the model's predictions are.",
+     "cites": [
+      2
+     ],
+     "grounded": true,
+     "facts": [
+      "F01"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "For regression we usually use mean squared error; for classification, cross-entropy.",
+     "cites": [
+      3
+     ],
+     "grounded": true,
+     "facts": [
+      "F02",
+      "F03"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Gradient descent moves every parameter in the opposite direction to the gradient of the loss.",
+     "cites": [
+      4
+     ],
+     "grounded": true,
+     "facts": [
+      "F04"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "The update is w = w - (learning rate x gradient).",
+     "cites": [
+      5
+     ],
+     "grounded": true,
+     "facts": [
+      "F05"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "The learning rate decides how big each step is.",
+     "cites": [
+      6
+     ],
+     "grounded": true,
+     "facts": [
+      "F06"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "If it is too large, training overshoots and can diverge.",
+     "cites": [
+      7
+     ],
+     "grounded": true,
+     "facts": [
+      "F07"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Batch gradient descent computes the gradient over the entire training set for each update.",
+     "cites": [
+      8
+     ],
+     "grounded": true,
+     "facts": [
+      "F09"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Stochastic gradient descent updates after every single example, which is noisier but much faster.",
+     "cites": [
+      9
+     ],
+     "grounded": true,
+     "facts": [
+      "F10"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "One epoch is one full pass over the training data.",
+     "cites": [
+      10
+     ],
+     "grounded": true,
+     "facts": [
+      "F12"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Logistic regression puts a linear combination through the sigmoid to get a probability.",
+     "cites": [
+      11
+     ],
+     "grounded": true,
+     "facts": [
+      "F14"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Momentum adds part of the previous update to the current one, which smooths and speeds up the descent.",
+     "cites": [
+      12
+     ],
+     "grounded": true,
+     "facts": [
+      "F18"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "GD - wk2",
+     "cites": [
+      13
+     ],
+     "grounded": false,
+     "facts": [],
+     "wrong": []
+    },
+    {
+     "text": "loss fn = how wrong predictions are",
+     "cites": [
+      14
+     ],
+     "grounded": true,
+     "facts": [
+      "F01"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "GD: step opposite to gradient",
+     "cites": [
+      15
+     ],
+     "grounded": true,
+     "facts": [
+      "F04"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "w <- w - lr * grad",
+     "cites": [
+      16
+     ],
+     "grounded": true,
+     "facts": [
+      "F05"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "lr = step size",
+     "cites": [
+      17
+     ],
+     "grounded": true,
+     "facts": [
+      "F06"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "lr too big -> overshoot / diverge",
+     "cites": [
+      18
+     ],
+     "grounded": true,
+     "facts": [
+      "F07"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "lr too small -> v slow",
+     "cites": [
+      19
+     ],
+     "grounded": true,
+     "facts": [
+      "F08"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "SGD: 1 sample per update, noisy but fast",
+     "cites": [
+      20
+     ],
+     "grounded": true,
+     "facts": [
+      "F10"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "mini-batch: batches of 32/64",
+     "cites": [
+      21
+     ],
+     "grounded": true,
+     "facts": [
+      "F11"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "epoch = 1 full pass thru data",
+     "cites": [
+      22
+     ],
+     "grounded": true,
+     "facts": [
+      "F12"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Gradient decent",
+     "cites": [
+      23
+     ],
+     "grounded": false,
+     "facts": [],
+     "wrong": []
+    },
+    {
+     "text": "MSE is the loss we use for regresion.",
+     "cites": [
+      24
+     ],
+     "grounded": true,
+     "facts": [
+      "F02"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Learning rate controls the step size.",
+     "cites": [
+      25
+     ],
+     "grounded": true,
+     "facts": [
+      "F06"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "If the learning rate is too small it takes forever to train.",
+     "cites": [
+      26
+     ],
+     "grounded": true,
+     "facts": [
+      "F08"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Epoch = going through all the training data once.",
+     "cites": [
+      27
+     ],
+     "grounded": true,
+     "facts": [
+      "F12"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Linear regression: y = wx + b",
+     "cites": [
+      28
+     ],
+     "grounded": true,
+     "facts": [
+      "F13"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Logistic regression = sigmoid applied to the linear part, gives a probability.",
+     "cites": [
+      29
+     ],
+     "grounded": true,
+     "facts": [
+      "F14"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Sigmoid output is always between 0 and 1.",
+     "cites": [
+      30
+     ],
+     "grounded": true,
+     "facts": [
+      "F15"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Problem: if the loss is not convex, GD can get stuck in a local minimum.",
+     "cites": [
+      31
+     ],
+     "grounded": true,
+     "facts": [
+      "F16"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "loss function -> measures error",
+     "cites": [
+      32
+     ],
+     "grounded": true,
+     "facts": [
+      "F01"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "gradient descent -> go downhill, opposite of gradient",
+     "cites": [
+      33
+     ],
+     "grounded": true,
+     "facts": [
+      "F04"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "learning rate = how big the steps are",
+     "cites": [
+      34
+     ],
+     "grounded": true,
+     "facts": [
+      "F06"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "too small lr -> super slow",
+     "cites": [
+      35
+     ],
+     "grounded": true,
+     "facts": [
+      "F08"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "batch GD uses the whole training set each update",
+     "cites": [
+      36
+     ],
+     "grounded": true,
+     "facts": [
+      "F09"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "SGD also uses the whole dataset for each update, just shuffled",
+     "cites": [
+      37
+     ],
+     "grounded": true,
+     "facts": [],
+     "wrong": [
+      "C1"
+     ]
+    },
+    {
+     "text": "linear regression y = wx + b",
+     "cites": [
+      38
+     ],
+     "grounded": true,
+     "facts": [
+      "F13"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "sigmoid squashes to 0..1",
+     "cites": [
+      39
+     ],
+     "grounded": true,
+     "facts": [
+      "F15"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Loss functions",
+     "cites": [
+      40
+     ],
+     "grounded": false,
+     "facts": [],
+     "wrong": []
+    },
+    {
+     "text": "Loss measures how wrong the predictions are.",
+     "cites": [
+      41
+     ],
+     "grounded": true,
+     "facts": [
+      "F01"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Regression: mean squared error (MSE).",
+     "cites": [
+      42
+     ],
+     "grounded": true,
+     "facts": [
+      "F02"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Classification: cross-entropy / log loss.",
+     "cites": [
+      43
+     ],
+     "grounded": true,
+     "facts": [
+      "F03"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Gradient descent",
+     "cites": [
+      44
+     ],
+     "grounded": false,
+     "facts": [],
+     "wrong": []
+    },
+    {
+     "text": "Rule: w = w - lr * dL/dw",
+     "cites": [
+      45
+     ],
+     "grounded": true,
+     "facts": [
+      "F05"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Batch GD: gradient over the full training set per update.",
+     "cites": [
+      46
+     ],
+     "grounded": true,
+     "facts": [
+      "F09"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Mini-batch GD: small batches, e.g.",
+     "cites": [
+      47
+     ],
+     "grounded": true,
+     "facts": [
+      "F11"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "32 or 64.",
+     "cites": [
+      48
+     ],
+     "grounded": true,
+     "facts": [
+      "F11"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Scale/normalise the features first so GD converges faster.",
+     "cites": [
+      49
+     ],
+     "grounded": true,
+     "facts": [
+      "F17"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Linear regression: y = wx + b",
+     "cites": [
+      50
+     ],
+     "grounded": true,
+     "facts": [
+      "F13"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Logistic regression: sigmoid(wx + b) gives a probability",
+     "cites": [
+      51
+     ],
+     "grounded": true,
+     "facts": [
+      "F14"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Sigmoid range is (0, 1).",
+     "cites": [
+      52
+     ],
+     "grounded": true,
+     "facts": [
+      "F15"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "cross entropy for classification",
+     "cites": [
+      53
+     ],
+     "grounded": true,
+     "facts": [
+      "F03"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "GD = move against the gradient",
+     "cites": [
+      54
+     ],
+     "grounded": true,
+     "facts": [
+      "F04"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "w = w - lr*grad",
+     "cites": [
+      55
+     ],
+     "grounded": true,
+     "facts": [
+      "F05"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "big lr -> diverges",
+     "cites": [
+      56
+     ],
+     "grounded": true,
+     "facts": [
+      "F07"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "SGD = one example at a time",
+     "cites": [
+      57
+     ],
+     "grounded": true,
+     "facts": [
+      "F10"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "mini batch = small groups",
+     "cites": [
+      58
+     ],
+     "grounded": true,
+     "facts": [
+      "F11"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "epoch = one pass",
+     "cites": [
+      59
+     ],
+     "grounded": true,
+     "facts": [
+      "F12"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "logistic reg = sigmoid -> probability",
+     "cites": [
+      60
+     ],
+     "grounded": true,
+     "facts": [
+      "F14"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "sigmoid gives values between -1 and 1",
+     "cites": [
+      61
+     ],
+     "grounded": true,
+     "facts": [],
+     "wrong": [
+      "C2"
+     ]
+    }
+   ],
+   "s_old": [
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 1
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 2
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 3
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 4
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 5
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 6
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 7
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 8
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 9
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 10
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 11
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 12
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 13
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 14
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 15
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 16
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 17
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 18
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 19
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 20
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 21
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 22
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 23
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 24
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 25
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 26
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 27
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 28
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 29
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 30
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 31
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 32
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 33
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 34
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 35
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 36
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 37
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 38
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 39
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 40
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 41
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 42
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 43
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 44
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 45
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 46
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 47
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 48
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 49
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 28
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 51
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 52
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 53
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 54
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 55
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 56
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 57
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 58
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 59
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 60
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 61
+    }
+   ],
+   "s_new": [
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 1
+    },
+    {
+     "cited": 0.8344370860927153,
+     "best": 0.8688524590163934,
+     "best_id": 41
+    },
+    {
+     "cited": 0.7241379310344828,
+     "best": 0.7361963190184049,
+     "best_id": 43
+    },
+    {
+     "cited": 0.6863468634686347,
+     "best": 0.788135593220339,
+     "best_id": 5
+    },
+    {
+     "cited": 0.5104166666666666,
+     "best": 0.6712328767123288,
+     "best_id": 6
+    },
+    {
+     "cited": 0.6527777777777778,
+     "best": 0.6527777777777778,
+     "best_id": 6
+    },
+    {
+     "cited": 0.7,
+     "best": 0.7,
+     "best_id": 7
+    },
+    {
+     "cited": 0.759493670886076,
+     "best": 0.759493670886076,
+     "best_id": 8
+    },
+    {
+     "cited": 0.6807017543859649,
+     "best": 0.7918367346938775,
+     "best_id": 10
+    },
+    {
+     "cited": 0.5050505050505051,
+     "best": 0.5370370370370371,
+     "best_id": 22
+    },
+    {
+     "cited": 0.7733333333333333,
+     "best": 0.7733333333333333,
+     "best_id": 11
+    },
+    {
+     "cited": 0.6986301369863014,
+     "best": 0.6986301369863014,
+     "best_id": 12
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 13
+    },
+    {
+     "cited": 0.8860759493670886,
+     "best": 0.8860759493670886,
+     "best_id": 14
+    },
+    {
+     "cited": 0.6170212765957447,
+     "best": 0.7532467532467533,
+     "best_id": 16
+    },
+    {
+     "cited": 0.5454545454545454,
+     "best": 0.7058823529411765,
+     "best_id": 17
+    },
+    {
+     "cited": 0.5957446808510638,
+     "best": 0.5957446808510638,
+     "best_id": 17
+    },
+    {
+     "cited": 0.8148148148148148,
+     "best": 0.8148148148148148,
+     "best_id": 18
+    },
+    {
+     "cited": 0.5641025641025641,
+     "best": 0.5641025641025641,
+     "best_id": 19
+    },
+    {
+     "cited": 0.7766990291262136,
+     "best": 0.7766990291262136,
+     "best_id": 20
+    },
+    {
+     "cited": 0.5773195876288659,
+     "best": 0.6944444444444444,
+     "best_id": 48
+    },
+    {
+     "cited": 0.6666666666666666,
+     "best": 0.6666666666666666,
+     "best_id": 22
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 23
+    },
+    {
+     "cited": 0.8222222222222222,
+     "best": 0.8222222222222222,
+     "best_id": 24
+    },
+    {
+     "cited": 0.6607142857142857,
+     "best": 0.6607142857142857,
+     "best_id": 25
+    },
+    {
+     "cited": 0.759493670886076,
+     "best": 0.759493670886076,
+     "best_id": 26
+    },
+    {
+     "cited": 0.6163522012578616,
+     "best": 0.765625,
+     "best_id": 28
+    },
+    {
+     "cited": 0.5370370370370371,
+     "best": 0.6829268292682927,
+     "best_id": 39
+    },
+    {
+     "cited": 0.8387096774193549,
+     "best": 0.8387096774193549,
+     "best_id": 29
+    },
+    {
+     "cited": 0.5093167701863354,
+     "best": 0.5290322580645161,
+     "best_id": 31
+    },
+    {
+     "cited": 0.7741935483870968,
+     "best": 0.7741935483870968,
+     "best_id": 31
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 32
+    },
+    {
+     "cited": 0.7681159420289855,
+     "best": 0.7681159420289855,
+     "best_id": 33
+    },
+    {
+     "cited": 0.578125,
+     "best": 0.7326732673267327,
+     "best_id": 35
+    },
+    {
+     "cited": 0.5777777777777777,
+     "best": 0.5777777777777777,
+     "best_id": 35
+    },
+    {
+     "cited": 0.7804878048780488,
+     "best": 0.7804878048780488,
+     "best_id": 36
+    },
+    {
+     "cited": 0.7167630057803468,
+     "best": 0.8104575163398693,
+     "best_id": 38
+    },
+    {
+     "cited": 0.47058823529411764,
+     "best": 0.691358024691358,
+     "best_id": 39
+    },
+    {
+     "cited": 0.6233766233766234,
+     "best": 0.6233766233766234,
+     "best_id": 39
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 40
+    },
+    {
+     "cited": 0.8543689320388349,
+     "best": 0.8543689320388349,
+     "best_id": 41
+    },
+    {
+     "cited": 0.6218487394957983,
+     "best": 0.6379310344827587,
+     "best_id": 43
+    },
+    {
+     "cited": 0.6833333333333333,
+     "best": 0.8282828282828283,
+     "best_id": 44
+    },
+    {
+     "cited": 0.43243243243243246,
+     "best": 0.967741935483871,
+     "best_id": 23
+    },
+    {
+     "cited": 0.7384615384615385,
+     "best": 0.7384615384615385,
+     "best_id": 45
+    },
+    {
+     "cited": 0.8201438848920863,
+     "best": 0.8201438848920863,
+     "best_id": 46
+    },
+    {
+     "cited": 0.5396825396825397,
+     "best": 0.8717948717948718,
+     "best_id": 48
+    },
+    {
+     "cited": 0.33962264150943394,
+     "best": 0.33962264150943394,
+     "best_id": 48
+    },
+    {
+     "cited": 0.9206349206349206,
+     "best": 0.9206349206349206,
+     "best_id": 49
+    },
+    {
+     "cited": 0.49572649572649574,
+     "best": 0.6829268292682927,
+     "best_id": 39
+    },
+    {
+     "cited": 0.7887323943661971,
+     "best": 0.8175182481751825,
+     "best_id": 52
+    },
+    {
+     "cited": 0.45714285714285713,
+     "best": 0.45714285714285713,
+     "best_id": 52
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 53
+    },
+    {
+     "cited": 0.6451612903225806,
+     "best": 0.7894736842105263,
+     "best_id": 55
+    },
+    {
+     "cited": 0.4918032786885246,
+     "best": 0.6122448979591837,
+     "best_id": 56
+    },
+    {
+     "cited": 0.6923076923076923,
+     "best": 0.6923076923076923,
+     "best_id": 56
+    },
+    {
+     "cited": 0.7397260273972602,
+     "best": 0.7397260273972602,
+     "best_id": 57
+    },
+    {
+     "cited": 0.6410256410256411,
+     "best": 0.746268656716418,
+     "best_id": 59
+    },
+    {
+     "cited": 0.5517241379310345,
+     "best": 0.5517241379310345,
+     "best_id": 59
+    },
+    {
+     "cited": 0.8131868131868132,
+     "best": 0.8131868131868132,
+     "best_id": 60
+    },
+    {
+     "cited": 0.6607142857142857,
+     "best": 0.6607142857142857,
+     "best_id": 61
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "run": 1,
+   "claims": [
+    {
+     "text": "Week 3 - Neural Networks",
+     "cites": [
+      1
+     ],
+     "grounded": false,
+     "facts": [],
+     "wrong": []
+    },
+    {
+     "text": "Each neuron takes a weighted sum of its inputs, adds a bias, and passes the result through an activation function.",
+     "cites": [
+      2
+     ],
+     "grounded": true,
+     "facts": [
+      "F01"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "An MLP has an input layer, one or more hidden layers and an output layer.",
+     "cites": [
+      3
+     ],
+     "grounded": true,
+     "facts": [
+      "F12"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "The forward pass computes the outputs and then the loss.",
+     "cites": [
+      4
+     ],
+     "grounded": true,
+     "facts": [
+      "F04"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Backpropagation then computes the gradient of the loss with respect to every weight.",
+     "cites": [
+      5
+     ],
+     "grounded": true,
+     "facts": [
+      "F05"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "It uses the chain rule, going layer by layer from the output back towards the input.",
+     "cites": [
+      6
+     ],
+     "grounded": true,
+     "facts": [
+      "F06"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "At each layer, the gradient is the gradient from the layer above times that layer's local derivative.",
+     "cites": [
+      7
+     ],
+     "grounded": true,
+     "facts": [
+      "F07"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "The weights are only updated once the backward pass has computed all the gradients.",
+     "cites": [
+      8
+     ],
+     "grounded": true,
+     "facts": [
+      "F08"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "The backward pass costs about the same as the forward pass, which is why training deep networks is practical.",
+     "cites": [
+      9
+     ],
+     "grounded": true,
+     "facts": [
+      "F16"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Sigmoid and tanh saturate: for large inputs their derivative is almost zero.",
+     "cites": [
+      10
+     ],
+     "grounded": true,
+     "facts": [
+      "F09"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "That causes vanishing gradients - early layers in a deep network barely learn.",
+     "cites": [
+      11
+     ],
+     "grounded": true,
+     "facts": [
+      "F10"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "NN wk3",
+     "cites": [
+      12
+     ],
+     "grounded": false,
+     "facts": [],
+     "wrong": []
+    },
+    {
+     "text": "neuron = weighted sum + bias -> activation",
+     "cites": [
+      13
+     ],
+     "grounded": true,
+     "facts": [
+      "F01"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "no nonlinearity => whole net collapses to 1 linear layer",
+     "cites": [
+      14
+     ],
+     "grounded": true,
+     "facts": [
+      "F02"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "backprop = gradient of loss wrt every weight",
+     "cites": [
+      15
+     ],
+     "grounded": true,
+     "facts": [
+      "F05"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "chain rule, output -> input",
+     "cites": [
+      16
+     ],
+     "grounded": true,
+     "facts": [
+      "F06"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "weights updated layer by layer as the error goes back",
+     "cites": [
+      17
+     ],
+     "grounded": true,
+     "facts": [],
+     "wrong": [
+      "C1"
+     ]
+    },
+    {
+     "text": "vanishing grads: early layers learn v slowly",
+     "cites": [
+      18
+     ],
+     "grounded": true,
+     "facts": [
+      "F10"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "ReLU helps b/c derivative = 1 for x > 0",
+     "cites": [
+      19
+     ],
+     "grounded": true,
+     "facts": [
+      "F11"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "multi-class output -> softmax",
+     "cites": [
+      20
+     ],
+     "grounded": true,
+     "facts": [
+      "F13"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Neural networks",
+     "cites": [
+      21
+     ],
+     "grounded": false,
+     "facts": [],
+     "wrong": []
+    },
+    {
+     "text": "ReLU(x) = max(0, x)",
+     "cites": [
+      22
+     ],
+     "grounded": true,
+     "facts": [
+      "F03"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Backpropogation finds the gradient of the loss for each weight.",
+     "cites": [
+      23
+     ],
+     "grounded": true,
+     "facts": [
+      "F05"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Sigmoid saturates so the derivative goes to zero at the extremes.",
+     "cites": [
+      24
+     ],
+     "grounded": true,
+     "facts": [
+      "F09"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "This gives the vanishing gradient problem, the first layers hardly learn.",
+     "cites": [
+      25
+     ],
+     "grounded": true,
+     "facts": [
+      "F10"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "ReLU fixes this a lot since its derivative is 1 when the input is positive.",
+     "cites": [
+      26
+     ],
+     "grounded": true,
+     "facts": [
+      "F11"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Softmax makes the outputs into probabilities that add up to 1.",
+     "cites": [
+      27
+     ],
+     "grounded": true,
+     "facts": [
+      "F14"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Dont initialise all weights the same, otherwise every neuron learns the same thing - use random init.",
+     "cites": [
+      28
+     ],
+     "grounded": true,
+     "facts": [
+      "F15"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Exploding gradients -> use gradient clipping.",
+     "cites": [
+      29
+     ],
+     "grounded": true,
+     "facts": [
+      "F17"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "wk3 neural nets",
+     "cites": [
+      30
+     ],
+     "grounded": false,
+     "facts": [],
+     "wrong": []
+    },
+    {
+     "text": "neuron -> weighted sum of inputs + bias, then activation",
+     "cites": [
+      31
+     ],
+     "grounded": true,
+     "facts": [
+      "F01"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "need nonlinear activations or its just a linear model",
+     "cites": [
+      32
+     ],
+     "grounded": true,
+     "facts": [
+      "F02"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "relu gives values between 0 and 1",
+     "cites": [
+      33
+     ],
+     "grounded": true,
+     "facts": [],
+     "wrong": [
+      "C2"
+     ]
+    },
+    {
+     "text": "mlp = input, hidden, output layers",
+     "cites": [
+      34
+     ],
+     "grounded": true,
+     "facts": [
+      "F12"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "forward pass -> get output + loss",
+     "cites": [
+      35
+     ],
+     "grounded": true,
+     "facts": [
+      "F04"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "backprop uses chain rule backwards through the layers",
+     "cites": [
+      36
+     ],
+     "grounded": true,
+     "facts": [
+      "F06"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "each layer updates its weights straight away during the backward pass",
+     "cites": [
+      37
+     ],
+     "grounded": true,
+     "facts": [],
+     "wrong": [
+      "C1"
+     ]
+    },
+    {
+     "text": "softmax at the output for multi class",
+     "cites": [
+      38
+     ],
+     "grounded": true,
+     "facts": [
+      "F13"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "softmax probs sum to 1",
+     "cites": [
+      39
+     ],
+     "grounded": true,
+     "facts": [
+      "F14"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "random init not all same weights",
+     "cites": [
+      40
+     ],
+     "grounded": true,
+     "facts": [
+      "F15"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "MLP: input layer, hidden layer(s), output layer.",
+     "cites": [
+      41
+     ],
+     "grounded": true,
+     "facts": [
+      "F12"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Neuron: weighted sum + bias, then activation function.",
+     "cites": [
+      42
+     ],
+     "grounded": true,
+     "facts": [
+      "F01"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Non-linear activations are essential; without them the layers collapse into one linear layer.",
+     "cites": [
+      43
+     ],
+     "grounded": true,
+     "facts": [
+      "F02"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "ReLU: max(0, x).",
+     "cites": [
+      44
+     ],
+     "grounded": true,
+     "facts": [
+      "F03"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Output for multi-class: softmax, which turns scores into probabilities summing to 1.",
+     "cites": [
+      45
+     ],
+     "grounded": true,
+     "facts": [
+      "F13",
+      "F14"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "'Dying ReLU': a neuron that outputs 0 for every input and stops learning.",
+     "cites": [
+      46
+     ],
+     "grounded": true,
+     "facts": [
+      "F18"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Forward pass: outputs, then loss.",
+     "cites": [
+      47
+     ],
+     "grounded": true,
+     "facts": [
+      "F04"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Backpropagation: gradient of the loss w.r.t.",
+     "cites": [
+      48
+     ],
+     "grounded": true,
+     "facts": [
+      "F05"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "every weight.",
+     "cites": [
+      49
+     ],
+     "grounded": true,
+     "facts": [
+      "F15"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Gradient at a layer = gradient from above x local derivative.",
+     "cites": [
+      50
+     ],
+     "grounded": true,
+     "facts": [
+      "F07"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Update the weights after the backward pass is complete.",
+     "cites": [
+      51
+     ],
+     "grounded": true,
+     "facts": [
+      "F08"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "relu = max(0,x)",
+     "cites": [
+      52
+     ],
+     "grounded": true,
+     "facts": [
+      "F03"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "forward pass -> loss",
+     "cites": [
+      53
+     ],
+     "grounded": true,
+     "facts": [
+      "F04"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "backprop = chain rule backwards",
+     "cites": [
+      54
+     ],
+     "grounded": true,
+     "facts": [
+      "F06"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "grad at layer = grad above * local derivative",
+     "cites": [
+      55
+     ],
+     "grounded": true,
+     "facts": [
+      "F07"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "update weights after full backward pass",
+     "cites": [
+      56
+     ],
+     "grounded": true,
+     "facts": [
+      "F08"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "sigmoid/tanh saturate -> derivative ~0",
+     "cites": [
+      57
+     ],
+     "grounded": true,
+     "facts": [
+      "F09"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "relu derivative 1 for positive inputs",
+     "cites": [
+      58
+     ],
+     "grounded": true,
+     "facts": [
+      "F11"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "random weight init",
+     "cites": [
+      59
+     ],
+     "grounded": true,
+     "facts": [
+      "F15"
+     ],
+     "wrong": []
+    }
+   ],
+   "s_old": [
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 1
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 2
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 3
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 4
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 5
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 6
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 7
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 8
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 9
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 10
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 11
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 12
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 13
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 14
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 15
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 16
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 17
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 18
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 19
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 20
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 21
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 22
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 23
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 24
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 25
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 26
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 27
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 28
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 29
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 30
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 31
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 32
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 33
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 34
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 35
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 36
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 37
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 38
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 39
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 40
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 41
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 42
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 43
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 44
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 45
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 46
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 47
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 48
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 49
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 50
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 51
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 52
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 53
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 54
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 55
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 56
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 57
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 58
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 59
+    }
+   ],
+   "s_new": [
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 1
+    },
+    {
+     "cited": 0.9011857707509882,
+     "best": 0.9011857707509882,
+     "best_id": 2
+    },
+    {
+     "cited": 0.5593869731800766,
+     "best": 0.7272727272727273,
+     "best_id": 41
+    },
+    {
+     "cited": 0.6021505376344086,
+     "best": 0.6021505376344086,
+     "best_id": 4
+    },
+    {
+     "cited": 0.7466666666666667,
+     "best": 0.7605633802816901,
+     "best_id": 49
+    },
+    {
+     "cited": 0.6640316205533597,
+     "best": 0.6640316205533597,
+     "best_id": 6
+    },
+    {
+     "cited": 0.7038327526132404,
+     "best": 0.7062937062937062,
+     "best_id": 8
+    },
+    {
+     "cited": 0.6194029850746269,
+     "best": 0.6194029850746269,
+     "best_id": 8
+    },
+    {
+     "cited": 0.7218543046357616,
+     "best": 0.7389830508474576,
+     "best_id": 10
+    },
+    {
+     "cited": 0.5801526717557252,
+     "best": 0.658008658008658,
+     "best_id": 11
+    },
+    {
+     "cited": 0.6695278969957081,
+     "best": 0.6695278969957081,
+     "best_id": 11
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 12
+    },
+    {
+     "cited": 0.9230769230769231,
+     "best": 0.9230769230769231,
+     "best_id": 13
+    },
+    {
+     "cited": 0.7225806451612903,
+     "best": 0.7225806451612903,
+     "best_id": 14
+    },
+    {
+     "cited": 0.6068965517241379,
+     "best": 0.8235294117647058,
+     "best_id": 49
+    },
+    {
+     "cited": 0.5454545454545454,
+     "best": 0.5454545454545454,
+     "best_id": 16
+    },
+    {
+     "cited": 0.7910447761194029,
+     "best": 0.7910447761194029,
+     "best_id": 17
+    },
+    {
+     "cited": 0.6197183098591549,
+     "best": 0.6875,
+     "best_id": 19
+    },
+    {
+     "cited": 0.6341463414634146,
+     "best": 0.7222222222222222,
+     "best_id": 20
+    },
+    {
+     "cited": 0.5918367346938775,
+     "best": 0.5918367346938775,
+     "best_id": 20
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 21
+    },
+    {
+     "cited": 0.7037037037037037,
+     "best": 0.8823529411764706,
+     "best_id": 52
+    },
+    {
+     "cited": 0.863013698630137,
+     "best": 0.863013698630137,
+     "best_id": 23
+    },
+    {
+     "cited": 0.6701030927835051,
+     "best": 0.6701030927835051,
+     "best_id": 24
+    },
+    {
+     "cited": 0.6886792452830188,
+     "best": 0.6886792452830188,
+     "best_id": 25
+    },
+    {
+     "cited": 0.6696428571428571,
+     "best": 0.704225352112676,
+     "best_id": 27
+    },
+    {
+     "cited": 0.62,
+     "best": 0.62,
+     "best_id": 27
+    },
+    {
+     "cited": 0.7622641509433963,
+     "best": 0.8145161290322581,
+     "best_id": 29
+    },
+    {
+     "cited": 0.46875,
+     "best": 0.46875,
+     "best_id": 29
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 30
+    },
+    {
+     "cited": 0.875,
+     "best": 0.875,
+     "best_id": 31
+    },
+    {
+     "cited": 0.6503067484662577,
+     "best": 0.7571428571428571,
+     "best_id": 33
+    },
+    {
+     "cited": 0.55,
+     "best": 0.6534653465346535,
+     "best_id": 34
+    },
+    {
+     "cited": 0.6666666666666666,
+     "best": 0.7560975609756098,
+     "best_id": 41
+    },
+    {
+     "cited": 0.6534653465346535,
+     "best": 0.6534653465346535,
+     "best_id": 35
+    },
+    {
+     "cited": 0.7571428571428571,
+     "best": 0.7571428571428571,
+     "best_id": 36
+    },
+    {
+     "cited": 0.71875,
+     "best": 0.7840909090909091,
+     "best_id": 38
+    },
+    {
+     "cited": 0.5138888888888888,
+     "best": 0.7628865979381443,
+     "best_id": 39
+    },
+    {
+     "cited": 0.5365853658536586,
+     "best": 0.5714285714285714,
+     "best_id": 40
+    },
+    {
+     "cited": 0.735632183908046,
+     "best": 0.735632183908046,
+     "best_id": 40
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 41
+    },
+    {
+     "cited": 0.6878980891719745,
+     "best": 0.7378640776699029,
+     "best_id": 13
+    },
+    {
+     "cited": 0.7717842323651453,
+     "best": 0.916256157635468,
+     "best_id": 44
+    },
+    {
+     "cited": 0.25396825396825395,
+     "best": 0.8387096774193549,
+     "best_id": 52
+    },
+    {
+     "cited": 0.9081081081081082,
+     "best": 0.9081081081081082,
+     "best_id": 45
+    },
+    {
+     "cited": 0.6320346320346321,
+     "best": 0.8111111111111111,
+     "best_id": 47
+    },
+    {
+     "cited": 0.4714285714285714,
+     "best": 0.5945945945945946,
+     "best_id": 48
+    },
+    {
+     "cited": 0.7213114754098361,
+     "best": 0.8627450980392157,
+     "best_id": 49
+    },
+    {
+     "cited": 0.36619718309859156,
+     "best": 0.36619718309859156,
+     "best_id": 49
+    },
+    {
+     "cited": 0.8970588235294118,
+     "best": 0.8970588235294118,
+     "best_id": 50
+    },
+    {
+     "cited": 0.6395348837209303,
+     "best": 0.6395348837209303,
+     "best_id": 51
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 52
+    },
+    {
+     "cited": 0.7142857142857143,
+     "best": 0.7142857142857143,
+     "best_id": 53
+    },
+    {
+     "cited": 0.7469879518072289,
+     "best": 0.7469879518072289,
+     "best_id": 54
+    },
+    {
+     "cited": 0.7377049180327869,
+     "best": 0.7377049180327869,
+     "best_id": 55
+    },
+    {
+     "cited": 0.6290322580645161,
+     "best": 0.6666666666666666,
+     "best_id": 57
+    },
+    {
+     "cited": 0.6551724137931034,
+     "best": 0.6666666666666666,
+     "best_id": 58
+    },
+    {
+     "cited": 0.6548672566371682,
+     "best": 0.7956989247311828,
+     "best_id": 59
+    },
+    {
+     "cited": 0.4864864864864865,
+     "best": 0.4864864864864865,
+     "best_id": 59
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "run": 1,
+   "claims": [
+    {
+     "text": "Week 4 - Training and Generalisation",
+     "cites": [
+      1
+     ],
+     "grounded": false,
+     "facts": [],
+     "wrong": []
+    },
+    {
+     "text": "Generalisation is how well the model does on data it has never seen.",
+     "cites": [
+      2
+     ],
+     "grounded": true,
+     "facts": [
+      "F01"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Bias-variance trade-off: very simple models have high bias, very complex ones have high variance.",
+     "cites": [
+      3
+     ],
+     "grounded": true,
+     "facts": [
+      "F02"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Regularisation adds a penalty for large weights to the loss.",
+     "cites": [
+      4
+     ],
+     "grounded": true,
+     "facts": [
+      "F03"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "L2 (weight decay) keeps the weights small.",
+     "cites": [
+      5
+     ],
+     "grounded": true,
+     "facts": [
+      "F04"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "L1 pushes some weights to exactly zero, so the model becomes sparse.",
+     "cites": [
+      6
+     ],
+     "grounded": true,
+     "facts": [
+      "F05"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Dropout randomly switches off neurons during training.",
+     "cites": [
+      7
+     ],
+     "grounded": true,
+     "facts": [
+      "F06"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "At test time dropout is turned off and every neuron is used.",
+     "cites": [
+      8
+     ],
+     "grounded": true,
+     "facts": [
+      "F07"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "A learning curve shows training and validation loss over the epochs.",
+     "cites": [
+      9
+     ],
+     "grounded": true,
+     "facts": [
+      "F12"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "When the gap between the two keeps growing, the model is overfitting.",
+     "cites": [
+      10
+     ],
+     "grounded": true,
+     "facts": [
+      "F13"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Early stopping: stop training once the validation loss stops improving.",
+     "cites": [
+      11
+     ],
+     "grounded": true,
+     "facts": [
+      "F09"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Ensembles - averaging several models - reduce variance.",
+     "cites": [
+      12
+     ],
+     "grounded": true,
+     "facts": [
+      "F16"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "wk4 regularisation",
+     "cites": [
+      13
+     ],
+     "grounded": false,
+     "facts": [],
+     "wrong": []
+    },
+    {
+     "text": "reg = penalty on big weights added to loss",
+     "cites": [
+      14
+     ],
+     "grounded": true,
+     "facts": [
+      "F03"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "L2 / weight decay -> small weights",
+     "cites": [
+      15
+     ],
+     "grounded": true,
+     "facts": [
+      "F04"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "dropout: randomly drop neurons in training",
+     "cites": [
+      16
+     ],
+     "grounded": true,
+     "facts": [
+      "F06"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "=> net cant rely on any one neuron",
+     "cites": [
+      17
+     ],
+     "grounded": true,
+     "facts": [
+      "F08"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "NOT used at test time",
+     "cites": [
+      18
+     ],
+     "grounded": true,
+     "facts": [
+      "F07"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "early stopping when val loss stops improving",
+     "cites": [
+      19
+     ],
+     "grounded": true,
+     "facts": [
+      "F09"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "more data -> less overfitting",
+     "cites": [
+      20
+     ],
+     "grounded": true,
+     "facts": [
+      "F11"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "batchnorm: normalise layer inputs, faster + more stable training",
+     "cites": [
+      21
+     ],
+     "grounded": true,
+     "facts": [
+      "F14"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Generalisation = how good the model is on unseen data.",
+     "cites": [
+      22
+     ],
+     "grounded": true,
+     "facts": [
+      "F01"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Bias vs variance: simple model = high bias, complex model = high varience.",
+     "cites": [
+      23
+     ],
+     "grounded": true,
+     "facts": [
+      "F02"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Dropout turns off random neurons while training.",
+     "cites": [
+      24
+     ],
+     "grounded": true,
+     "facts": [
+      "F06"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Dropout is also used when the model makes predictions, so the output stays consistant.",
+     "cites": [
+      25
+     ],
+     "grounded": true,
+     "facts": [],
+     "wrong": [
+      "C1"
+     ]
+    },
+    {
+     "text": "Data augmentation - make more training images by flipping and rotating the ones we have.",
+     "cites": [
+      26
+     ],
+     "grounded": true,
+     "facts": [
+      "F10"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Getting more data usually reduces overfitting.",
+     "cites": [
+      27
+     ],
+     "grounded": true,
+     "facts": [
+      "F11"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Big gap between train and validation loss = overfitting.",
+     "cites": [
+      28
+     ],
+     "grounded": true,
+     "facts": [
+      "F13"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Weight decay in SGD is basically the same thing as L2 regularisation.",
+     "cites": [
+      29
+     ],
+     "grounded": true,
+     "facts": [
+      "F17"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "wk 4",
+     "cites": [
+      30
+     ],
+     "grounded": false,
+     "facts": [],
+     "wrong": []
+    },
+    {
+     "text": "regularisation -> punish large weights",
+     "cites": [
+      31
+     ],
+     "grounded": true,
+     "facts": [
+      "F03"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "L2 makes weights exactly 0",
+     "cites": [
+      32
+     ],
+     "grounded": true,
+     "facts": [],
+     "wrong": [
+      "C2"
+     ]
+    },
+    {
+     "text": "dropout -> randomly turn neurons off when training",
+     "cites": [
+      33
+     ],
+     "grounded": true,
+     "facts": [
+      "F06"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "so no single neuron gets relied on too much",
+     "cites": [
+      34
+     ],
+     "grounded": true,
+     "facts": [
+      "F08"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "early stopping -> stop when val loss stops getting better",
+     "cites": [
+      35
+     ],
+     "grounded": true,
+     "facts": [
+      "F09"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "augmentation = flip/rotate images for more data",
+     "cites": [
+      36
+     ],
+     "grounded": true,
+     "facts": [
+      "F10"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "learning curve = train vs val loss per epoch",
+     "cites": [
+      37
+     ],
+     "grounded": true,
+     "facts": [
+      "F12"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "lambda (reg strength) is a hyperparameter, tune on validation",
+     "cites": [
+      38
+     ],
+     "grounded": true,
+     "facts": [
+      "F15"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "L2 / weight decay: keeps weights small.",
+     "cites": [
+      39
+     ],
+     "grounded": true,
+     "facts": [
+      "F04"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "L1: drives some weights to exactly zero (sparse).",
+     "cites": [
+      40
+     ],
+     "grounded": true,
+     "facts": [
+      "F05"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Strength lambda is a hyperparameter, tuned on the validation set.",
+     "cites": [
+      41
+     ],
+     "grounded": true,
+     "facts": [
+      "F15"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Dropout: randomly disables neurons during training so the network doesn't depend on any single one.",
+     "cites": [
+      42
+     ],
+     "grounded": true,
+     "facts": [
+      "F06",
+      "F08"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Dropout is switched off at inference.",
+     "cites": [
+      43
+     ],
+     "grounded": true,
+     "facts": [
+      "F07"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Label smoothing: replace hard 0/1 targets with softer ones to reduce overconfidence.",
+     "cites": [
+      44
+     ],
+     "grounded": true,
+     "facts": [
+      "F18"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Goal is generalisation: performance on unseen data.",
+     "cites": [
+      45
+     ],
+     "grounded": true,
+     "facts": [
+      "F01"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Learning curve: training and validation loss per epoch.",
+     "cites": [
+      46
+     ],
+     "grounded": true,
+     "facts": [
+      "F12"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Data augmentation: flips, rotations etc.",
+     "cites": [
+      47
+     ],
+     "grounded": true,
+     "facts": [
+      "F10"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "to create more examples.",
+     "cites": [
+      48
+     ],
+     "grounded": true,
+     "facts": [
+      "F10"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "Batch normalisation: normalises layer inputs; faster, more stable training.",
+     "cites": [
+      49
+     ],
+     "grounded": true,
+     "facts": [
+      "F14"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "bias-variance: simple = high bias, complex = high variance",
+     "cites": [
+      50
+     ],
+     "grounded": true,
+     "facts": [
+      "F02"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "regularisation = weight penalty",
+     "cites": [
+      51
+     ],
+     "grounded": true,
+     "facts": [
+      "F03"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "L1 -> some weights become 0",
+     "cites": [
+      52
+     ],
+     "grounded": true,
+     "facts": [
+      "F05"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "early stopping on val loss",
+     "cites": [
+      53
+     ],
+     "grounded": true,
+     "facts": [
+      "F09"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "more data helps overfitting",
+     "cites": [
+      54
+     ],
+     "grounded": true,
+     "facts": [
+      "F11"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "train/val gap growing = overfit",
+     "cites": [
+      55
+     ],
+     "grounded": true,
+     "facts": [
+      "F13"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "batch norm stabilises training",
+     "cites": [
+      56
+     ],
+     "grounded": true,
+     "facts": [
+      "F14"
+     ],
+     "wrong": []
+    },
+    {
+     "text": "tune lambda on val set",
+     "cites": [
+      57
+     ],
+     "grounded": true,
+     "facts": [
+      "F15"
+     ],
+     "wrong": []
+    }
+   ],
+   "s_old": [
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 1
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 2
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 3
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 4
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 5
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 6
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 7
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 8
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 9
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 10
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 11
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 12
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 13
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 14
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 15
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 16
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 17
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 18
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 19
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 20
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 21
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 22
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 23
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 24
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 25
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 26
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 27
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 28
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 29
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 30
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 31
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 32
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 33
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 34
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 35
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 36
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 37
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 38
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 39
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 40
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 41
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 42
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 43
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 44
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 45
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 46
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 47
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 48
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 49
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 50
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 51
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 52
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 53
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 54
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 55
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 56
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 57
+    }
+   ],
+   "s_new": [
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 1
+    },
+    {
+     "cited": 0.7861271676300579,
+     "best": 0.7861271676300579,
+     "best_id": 2
+    },
+    {
+     "cited": 0.7376425855513308,
+     "best": 0.7607843137254902,
+     "best_id": 4
+    },
+    {
+     "cited": 0.5504587155963303,
+     "best": 0.7361963190184049,
+     "best_id": 5
+    },
+    {
+     "cited": 0.5793103448275863,
+     "best": 0.8888888888888888,
+     "best_id": 39
+    },
+    {
+     "cited": 0.7597765363128491,
+     "best": 0.7597765363128491,
+     "best_id": 6
+    },
+    {
+     "cited": 0.6101694915254238,
+     "best": 0.6390532544378699,
+     "best_id": 8
+    },
+    {
+     "cited": 0.6857142857142857,
+     "best": 0.6857142857142857,
+     "best_id": 8
+    },
+    {
+     "cited": 0.6903553299492385,
+     "best": 0.6903553299492385,
+     "best_id": 9
+    },
+    {
+     "cited": 0.6666666666666666,
+     "best": 0.6666666666666666,
+     "best_id": 10
+    },
+    {
+     "cited": 0.6698113207547169,
+     "best": 0.7171717171717171,
+     "best_id": 12
+    },
+    {
+     "cited": 0.6043956043956044,
+     "best": 0.6043956043956044,
+     "best_id": 12
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 13
+    },
+    {
+     "cited": 0.8155339805825242,
+     "best": 0.8155339805825242,
+     "best_id": 14
+    },
+    {
+     "cited": 0.6126126126126126,
+     "best": 0.7397260273972602,
+     "best_id": 39
+    },
+    {
+     "cited": 0.7058823529411765,
+     "best": 0.7058823529411765,
+     "best_id": 16
+    },
+    {
+     "cited": 0.6126126126126126,
+     "best": 0.7555555555555555,
+     "best_id": 18
+    },
+    {
+     "cited": 0.5454545454545454,
+     "best": 0.5454545454545454,
+     "best_id": 18
+    },
+    {
+     "cited": 0.8,
+     "best": 0.8,
+     "best_id": 19
+    },
+    {
+     "cited": 0.5631067961165048,
+     "best": 0.5783132530120482,
+     "best_id": 54
+    },
+    {
+     "cited": 0.810126582278481,
+     "best": 0.810126582278481,
+     "best_id": 21
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 22
+    },
+    {
+     "cited": 0.729064039408867,
+     "best": 0.8484848484848485,
+     "best_id": 50
+    },
+    {
+     "cited": 0.5614035087719298,
+     "best": 0.576,
+     "best_id": 33
+    },
+    {
+     "cited": 0.7782805429864253,
+     "best": 0.7782805429864253,
+     "best_id": 25
+    },
+    {
+     "cited": 0.6692015209125475,
+     "best": 0.7892376681614349,
+     "best_id": 27
+    },
+    {
+     "cited": 0.5082872928176796,
+     "best": 0.6174496644295302,
+     "best_id": 28
+    },
+    {
+     "cited": 0.7044025157232704,
+     "best": 0.7044025157232704,
+     "best_id": 28
+    },
+    {
+     "cited": 0.7076923076923077,
+     "best": 0.7076923076923077,
+     "best_id": 29
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 30
+    },
+    {
+     "cited": 0.9382716049382716,
+     "best": 0.9382716049382716,
+     "best_id": 31
+    },
+    {
+     "cited": 0.5714285714285714,
+     "best": 0.5714285714285714,
+     "best_id": 32
+    },
+    {
+     "cited": 0.7874015748031497,
+     "best": 0.7874015748031497,
+     "best_id": 33
+    },
+    {
+     "cited": 0.6277372262773723,
+     "best": 0.6277372262773723,
+     "best_id": 34
+    },
+    {
+     "cited": 0.7215189873417721,
+     "best": 0.7215189873417721,
+     "best_id": 35
+    },
+    {
+     "cited": 0.618421052631579,
+     "best": 0.6762589928057554,
+     "best_id": 37
+    },
+    {
+     "cited": 0.6470588235294118,
+     "best": 0.6470588235294118,
+     "best_id": 37
+    },
+    {
+     "cited": 0.7305389221556886,
+     "best": 0.7305389221556886,
+     "best_id": 38
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 39
+    },
+    {
+     "cited": 0.7101449275362319,
+     "best": 0.7101449275362319,
+     "best_id": 40
+    },
+    {
+     "cited": 0.7222222222222222,
+     "best": 0.7222222222222222,
+     "best_id": 41
+    },
+    {
+     "cited": 0.75,
+     "best": 0.8389830508474576,
+     "best_id": 43
+    },
+    {
+     "cited": 0.42528735632183906,
+     "best": 0.46540880503144655,
+     "best_id": 44
+    },
+    {
+     "cited": 0.8155339805825242,
+     "best": 0.8155339805825242,
+     "best_id": 44
+    },
+    {
+     "cited": 0.5454545454545454,
+     "best": 0.6455696202531646,
+     "best_id": 46
+    },
+    {
+     "cited": 0.6790123456790124,
+     "best": 0.7284768211920529,
+     "best_id": 47
+    },
+    {
+     "cited": 0.5882352941176471,
+     "best": 0.7619047619047619,
+     "best_id": 48
+    },
+    {
+     "cited": 0.5393258426966292,
+     "best": 0.5393258426966292,
+     "best_id": 48
+    },
+    {
+     "cited": 0.8571428571428571,
+     "best": 0.8571428571428571,
+     "best_id": 49
+    },
+    {
+     "cited": 1.0,
+     "best": 1.0,
+     "best_id": 50
+    },
+    {
+     "cited": 0.512396694214876,
+     "best": 0.6888888888888889,
+     "best_id": 52
+    },
+    {
+     "cited": 0.627906976744186,
+     "best": 0.6666666666666666,
+     "best_id": 53
+    },
+    {
+     "cited": 0.65,
+     "best": 0.65,
+     "best_id": 53
+    },
+    {
+     "cited": 0.6666666666666666,
+     "best": 0.6666666666666666,
+     "best_id": 54
+    },
+    {
+     "cited": 0.6888888888888889,
+     "best": 0.6888888888888889,
+     "best_id": 55
+    },
+    {
+     "cited": 0.6521739130434783,
+     "best": 0.7228915662650602,
+     "best_id": 57
+    },
+    {
+     "cited": 0.5866666666666667,
+     "best": 0.5866666666666667,
+     "best_id": 57
+    }
+   ]
+  }
+ ]
+}

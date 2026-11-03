@@ -1,0 +1,13 @@
+# Streamlit settings for the ORIGINAL design (how NoteSynth looked before the 18 Oct redesign).
+[theme]
+primaryColor = "#2f6690"
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+enableStaticServing = true    # serves notesynth/ui/static (the notifications service worker, 29 Oct)
+headless = true    # no first-run email prompt; START-NOTESYNTH opens the browser itself
+
+[browser]
+gatherUsageStats = false

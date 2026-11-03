@@ -1,0 +1,10 @@
+Generalisation
+Generalisation = how good the model is on unseen data.
+Bias vs variance: simple model = high bias, complex model = high varience.
+Dropout turns off random neurons while training.
+Dropout is also used when the model makes predictions, so the output stays consistant.
+(idk if this is right)
+Data augmentation - make more training images by flipping and rotating the ones we have.
+Getting more data usually reduces overfitting.
+Big gap between train and validation loss = overfitting.
+Weight decay in SGD is basically the same thing as L2 regularisation.

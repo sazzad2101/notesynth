@@ -1,0 +1,14 @@
+Carbohydrates:
+has aldehyde / ketone
+many alcohol groups
+polyhydroxy aldehydes
+polyhydroxy ketones
+-> ends with (-ose)
+-> if aldehyde (-Aldo)
+-> if ketone (-keto)
+-> number of carbons
+* polysaccharides (more than 20 monosaccharides)
+R^1-C(=O)-H + R^2-OH -> R^1-C(OH)(H)-OR^2
+hemiacetal
+R^1-C(=O)-R^2 + R^3-OH -> R^1-C(OH)(R^2)-OR^3
+hemiketal

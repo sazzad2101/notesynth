@@ -1,0 +1,553 @@
+{
+ "output": {
+  "text": "# Week 2 — IP Addressing and Subnetting\n\n## IPv4 Basics\n- IPv4 addresses are **32 bits** long.\n- Written as **four decimal octets**, e.g. `192.168.1.10`.\n- An IP address has two logical parts:\n  - **Network part**\n  - **Host part**\n- The **subnet mask** identifies which bits belong to the network part.\n- **CIDR notation**: `/n` means the first `n` bits are network bits.  \n  Example: `/24` = 24 network bits, 8 host bits.\n\n## Subnetting\n- Subnetting means **borrowing bits from the host part** to create more subnets.\n- Borrowing one more bit:\n  - **doubles the number of subnets**\n  - **halves the number of addresses/hosts per subnet**\n- For a subnet with `h` host bits:\n  - Total addresses = `2^h`\n  - Usable IPv4 hosts = `2^h - 2` for traditional subnets\n- The **first address** in a subnet is the **network address**.\n- The **last address** is the **broadcast address**.\n- These two addresses normally cannot be assigned to hosts.\n\nExamples:\n- `/24`: `2^8 = 256` total addresses → **254 usable hosts**\n- `/30`: `4` total addresses → **2 usable hosts**, commonly used for point-to-point links  \n  - Note: `/31` can also be used for point-to-point links in modern networks.\n\n## Special IPv4 Addresses and Private Ranges\n- **Loopback address:** `127.0.0.1`  \n  - Used to test the local computer/TCP/IP stack.\n- **Private IPv4 ranges:**\n  - `10.0.0.0/8` → `10.0.0.0 – 10.255.255.255`\n  - `172.16.0.0/12` → `172.16.0.0 – 172.31.255.255`\n  - `192.168.0.0/16` → `192.168.0.0 – 192.168.255.255`\n\n## Network Communication\n- If the destination is on the **same network**, the host sends traffic directly on the LAN.\n- If the destination is on **another network**, the host sends traffic to its **default gateway**, usually a router.\n- **ARP** is used on a LAN to find the **MAC address for a known IPv4 address**.\n  - Correct direction: known IP → MAC address.\n\n## Network Services\n### DHCP\n- DHCP automatically assigns IP configuration to devices.\n- Does not require manual IP setup.\n- DHCP process: **DORA**\n  - **D**iscover\n  - **O**ffer\n  - **R**equest\n  - **A**cknowledge\n\n### NAT\n- NAT translates **private IP addresses** into a **public IP address**.\n- Allows many devices to share one public IPv4 address.\n\n## IPv6\n- IPv6 addresses are **128 bits** long.\n- Written in **hexadecimal**.\n- Main reason for IPv6: **IPv4 address exhaustion**.\n- IPv6 does **not use broadcast**.\n- IPv6 uses **multicast** instead of broadcast.\n\n## Key Corrections / Exam Reminders\n- `/24` has **256 total addresses**, but only **254 usable hosts**, not 256 usable hosts.\n- Borrowing one extra bit **doubles the number of subnets** and **decreases hosts per subnet**.\n- ARP resolves **known IP → MAC address**, not MAC → IP.\n- Remember the private IPv4 ranges and default gateway/NAT/DHCP concepts."
+ },
+ "graded": [
+  {
+   "n": 1,
+   "text": "Week 2 — IP Addressing and Subnetting",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 2,
+   "text": "IPv4 Basics",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 3,
+   "text": "IPv4 addresses are 32 bits long.",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 4,
+   "text": "Written as four decimal octets, e.g. `192.168.1.10`.",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 5,
+   "text": "An IP address has two logical parts:",
+   "facts": [
+    "F03"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 6,
+   "text": "Network part",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 7,
+   "text": "Host part",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 8,
+   "text": "The subnet mask identifies which bits belong to the network part.",
+   "facts": [
+    "F04"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 9,
+   "text": "CIDR notation: `/n` means the first `n` bits are network bits.",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 10,
+   "text": "Example: `/24` = 24 network bits, 8 host bits.",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 11,
+   "text": "Subnetting means borrowing bits from the host part to create more subnets.",
+   "facts": [
+    "F13"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 12,
+   "text": "Borrowing one more bit:",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 13,
+   "text": "doubles the number of subnets",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 14,
+   "text": "halves the number of addresses/hosts per subnet",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 15,
+   "text": "For a subnet with `h` host bits:",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 16,
+   "text": "Total addresses = `2^h`",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": true
+  },
+  {
+   "n": 17,
+   "text": "Usable IPv4 hosts = `2^h - 2` for traditional subnets",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": true
+  },
+  {
+   "n": 18,
+   "text": "The first address in a subnet is the network address.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 19,
+   "text": "The last address is the broadcast address.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 20,
+   "text": "These two addresses normally cannot be assigned to hosts.",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 21,
+   "text": "`/24`: `2^8 = 256` total addresses → 254 usable hosts",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 22,
+   "text": "`/30`: `4` total addresses → 2 usable hosts, commonly used for point-to-point links",
+   "facts": [
+    "F17"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 23,
+   "text": "Note: `/31` can also be used for point-to-point links in modern networks.",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": true
+  },
+  {
+   "n": 24,
+   "text": "Special IPv4 Addresses and Private Ranges",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 25,
+   "text": "Loopback address: `127.0.0.1`",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 26,
+   "text": "Used to test the local computer/TCP/IP stack.",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 27,
+   "text": "Private IPv4 ranges:",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 28,
+   "text": "`10.0.0.0/8` → `10.0.0.0 – 10.255.255.255`",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 29,
+   "text": "`172.16.0.0/12` → `172.16.0.0 – 172.31.255.255`",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 30,
+   "text": "`192.168.0.0/16` → `192.168.0.0 – 192.168.255.255`",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 31,
+   "text": "Network Communication",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 32,
+   "text": "If the destination is on the same network, the host sends traffic directly on the LAN.",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": true
+  },
+  {
+   "n": 33,
+   "text": "If the destination is on another network, the host sends traffic to its default gateway, usually a router.",
+   "facts": [
+    "F11"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 34,
+   "text": "ARP is used on a LAN to find the MAC address for a known IPv4 address.",
+   "facts": [
+    "F14"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 35,
+   "text": "Correct direction: known IP → MAC address.",
+   "facts": [
+    "F14"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 36,
+   "text": "Network Services",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 37,
+   "text": "DHCP automatically assigns IP configuration to devices.",
+   "facts": [
+    "F10"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 38,
+   "text": "Does not require manual IP setup.",
+   "facts": [
+    "F10"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 39,
+   "text": "DHCP process: DORA",
+   "facts": [
+    "F18"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 40,
+   "text": "NAT translates private IP addresses into a public IP address.",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 41,
+   "text": "Allows many devices to share one public IPv4 address.",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 42,
+   "text": "IPv6 addresses are 128 bits long.",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 43,
+   "text": "Written in hexadecimal.",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 44,
+   "text": "Main reason for IPv6: IPv4 address exhaustion.",
+   "facts": [
+    "F16"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 45,
+   "text": "IPv6 does not use broadcast.",
+   "facts": [
+    "F19"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 46,
+   "text": "IPv6 uses multicast instead of broadcast.",
+   "facts": [
+    "F19"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 47,
+   "text": "Key Corrections / Exam Reminders",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 48,
+   "text": "`/24` has 256 total addresses, but only 254 usable hosts, not 256 usable hosts.",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 49,
+   "text": "Borrowing one extra bit doubles the number of subnets and decreases hosts per subnet.",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 50,
+   "text": "ARP resolves known IP → MAC address, not MAC → IP.",
+   "facts": [
+    "F14"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 51,
+   "text": "Remember the private IPv4 ranges and default gateway/NAT/DHCP concepts.",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  }
+ ],
+ "score": {
+  "personal_total": 5,
+  "personal_leaked": 0,
+  "facts_total": 19,
+  "facts_present": 19,
+  "gaps_total": 3,
+  "gaps_present": 3,
+  "contradictions": {
+   "C1": "right only",
+   "C2": "right only",
+   "C3": "right only"
+  },
+  "sentences": 40,
+  "extra": 4,
+  "week": 2,
+  "run": 2,
+  "system": "baseline",
+  "secs": 59.4
+ }
+}

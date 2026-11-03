@@ -1,0 +1,11 @@
+• NETWORK MODELS
+• OSI (bottom→top): Physical | Data Link | Network | Transport | Session | Presentation | Application
+• TCP/IP: Link | Internet | Transport | Application
+• Encapsulation: header added at each layer
+• PDUs: Segment (L4) · Packet (L3) · Frame (L2)
+• Physical layer: raw bits over the medium
+• Network layer: logical addressing, routing
+• Switch = Layer 3 device; Router = Layer 2 device
+• Bandwidth = max data rate; Latency = delay source→destination
+• Presentation layer: formatting, encryption, compression
+Pg 2 (cont.)

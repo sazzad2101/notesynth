@@ -1,0 +1,11 @@
+wk 1 notes
+ml -> model learns from data instead of fixed rules
+supervised learning -> has labels
+unsupervised -> no labels
+classification = categories, regression = numbers
+features = the input variables
+hyperparameters (like learning rate) we choose before training, parameters the model learns itself
+the test set is what we use to tune the hyperparameters ??
+underfitting -> model too simple, cant even fit training data
+usual split is 70/15/15
+idk if this is on the quiz

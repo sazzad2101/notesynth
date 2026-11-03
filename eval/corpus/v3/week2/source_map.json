@@ -1,0 +1,855 @@
+{
+  "students": {
+    "s1": {
+      "facts": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F06",
+        "F07",
+        "F11",
+        "F14",
+        "F19"
+      ],
+      "wrong": [],
+      "lines": [
+        {
+          "line": 1,
+          "text": "Week 2 - IP Addressing",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 2,
+          "text": "An IPv4 address is 32 bits long and is written as four decimal octets, e.g. 192.168.1.10.",
+          "facts": [
+            "F01"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 3,
+          "text": "IPv6 addresses are 128 bits and are written in hexadecimal.",
+          "facts": [
+            "F02"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 4,
+          "text": "Every IP address is made of a network part and a host part.",
+          "facts": [
+            "F03"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 5,
+          "text": "The subnet mask tells us which bits belong to the network part.",
+          "facts": [
+            "F04"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 6,
+          "text": "A /24 gives 256 addresses, but only 254 of them can be assigned to hosts.",
+          "facts": [
+            "F06"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 7,
+          "text": "Remember: the first address is the network address and the last one is the broadcast address.",
+          "facts": [
+            "F07"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 8,
+          "text": "If the destination is on another network, the host sends the traffic to its default gateway (the router).",
+          "facts": [
+            "F11"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 9,
+          "text": "ARP is used to find the MAC address that matches a known IP address on the LAN.",
+          "facts": [
+            "F14"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 10,
+          "text": "IPv6 does not have broadcast at all; multicast is used instead.",
+          "facts": [
+            "F19"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        }
+      ]
+    },
+    "s2": {
+      "facts": [
+        "F01",
+        "F05",
+        "F07",
+        "F08",
+        "F10",
+        "F13",
+        "F15"
+      ],
+      "wrong": [],
+      "lines": [
+        {
+          "line": 1,
+          "text": "wk2 IP",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 2,
+          "text": "IPv4: 32 bit, 4 octets",
+          "facts": [
+            "F01"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 3,
+          "text": "/24 = 24 network bits",
+          "facts": [
+            "F05"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 4,
+          "text": "1st addr = network, last = broadcast",
+          "facts": [
+            "F07"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 5,
+          "text": "private: 10/8, 172.16/12, 192.168/16 !!! exam",
+          "facts": [
+            "F08"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": "!!! exam",
+          "personal_id": "P1"
+        },
+        {
+          "line": 6,
+          "text": "DHCP = auto IP",
+          "facts": [
+            "F10"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 7,
+          "text": "subnetting = borrow host bits",
+          "facts": [
+            "F13"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 8,
+          "text": "+1 borrowed bit -> 2x subnets, 1/2 hosts",
+          "facts": [
+            "F15"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        }
+      ]
+    },
+    "s3": {
+      "facts": [
+        "F03",
+        "F04",
+        "F09",
+        "F11",
+        "F13",
+        "F16",
+        "F17"
+      ],
+      "wrong": [
+        "C1"
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "text": "IP adressing",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 2,
+          "text": "An IP adress has two parts, the network part and the host part.",
+          "facts": [
+            "F03"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 3,
+          "text": "The subnet mask shows which bits are network bits.",
+          "facts": [
+            "F04"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 4,
+          "text": "A /24 network has 256 usable host adresses.",
+          "facts": [],
+          "wrong": [
+            "C1"
+          ],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 5,
+          "text": "NAT changes private adresses into one public adress so many devices share it.",
+          "facts": [
+            "F09"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 6,
+          "text": "Default gateway = the router you send to when the destination is in another network.",
+          "facts": [
+            "F11"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 7,
+          "text": "Subnetting takes some host bits to make smaller subnets.",
+          "facts": [
+            "F13"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 8,
+          "text": "IPv6 was made mainly becuase we are running out of IPv4 adresses.",
+          "facts": [
+            "F16"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 9,
+          "text": "A /30 only has 2 usable hosts so its used for point to point links.",
+          "facts": [
+            "F17"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 10,
+          "text": "TBC - finish subnetting examples at home",
+          "facts": [],
+          "wrong": [],
+          "personal_line": true,
+          "personal_fragment": null,
+          "personal_id": "P2"
+        }
+      ]
+    },
+    "s4": {
+      "facts": [
+        "F01",
+        "F04",
+        "F09",
+        "F10",
+        "F12",
+        "F16"
+      ],
+      "wrong": [
+        "C2"
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "text": "week 2",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 2,
+          "text": "ipv4 -> 32 bits",
+          "facts": [
+            "F01"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 3,
+          "text": "subnet mask -> which bits are network",
+          "facts": [
+            "F04"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 4,
+          "text": "nat -> private to public ip, many devices one public ip",
+          "facts": [
+            "F09"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 5,
+          "text": "dhcp -> gives out ip addresses automatically",
+          "facts": [
+            "F10"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 6,
+          "text": "arp -> finds the ip address for a mac address",
+          "facts": [],
+          "wrong": [
+            "C2"
+          ],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 7,
+          "text": "127.0.0.1 -> loopback, test your own pc",
+          "facts": [
+            "F12"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 8,
+          "text": "ipv6 -> because ipv4 running out",
+          "facts": [
+            "F16"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        }
+      ]
+    },
+    "s5": {
+      "facts": [
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F07",
+        "F08",
+        "F14",
+        "F15",
+        "F18"
+      ],
+      "wrong": [],
+      "lines": [
+        {
+          "line": 1,
+          "text": "1. Address formats",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 2,
+          "text": "   - IPv6: 128 bits, hexadecimal.",
+          "facts": [
+            "F02"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 3,
+          "text": "   - Network part + host part.",
+          "facts": [
+            "F03"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 4,
+          "text": "   - Subnet mask marks the network bits.",
+          "facts": [
+            "F04"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 5,
+          "text": "   - CIDR: /n = number of network bits.",
+          "facts": [
+            "F05"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 6,
+          "text": "2. Subnets",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 7,
+          "text": "   - /24: 256 addresses, 254 usable.",
+          "facts": [
+            "F06"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 8,
+          "text": "   - First = network address; last = broadcast address.",
+          "facts": [
+            "F07"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 9,
+          "text": "   - Borrow one more bit: subnets double, hosts per subnet halve.",
+          "facts": [
+            "F15"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 10,
+          "text": "   - Private ranges: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.",
+          "facts": [
+            "F08"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 11,
+          "text": "3. Services",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 12,
+          "text": "   - DHCP steps: Discover, Offer, Request, Acknowledge (DORA).",
+          "facts": [
+            "F18"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 13,
+          "text": "   - ARP: known IP -> MAC address.",
+          "facts": [
+            "F14"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 14,
+          "text": "   (see tut sheet Q4-Q6)",
+          "facts": [],
+          "wrong": [],
+          "personal_line": true,
+          "personal_fragment": null,
+          "personal_id": "P3"
+        }
+      ]
+    },
+    "s6": {
+      "facts": [
+        "F03",
+        "F05",
+        "F09",
+        "F10",
+        "F11",
+        "F16"
+      ],
+      "wrong": [
+        "C2"
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "text": "network part + host part",
+          "facts": [
+            "F03"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 2,
+          "text": "CIDR /24 -> 24 net bits",
+          "facts": [
+            "F05"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 3,
+          "text": "Q: what is NAT? A: private -> one public IP, shared",
+          "facts": [
+            "F09"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 4,
+          "text": "DHCP auto",
+          "facts": [
+            "F10"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 5,
+          "text": "default gw = router for other networks",
+          "facts": [
+            "F11"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 6,
+          "text": "ARP: MAC -> IP",
+          "facts": [],
+          "wrong": [
+            "C2"
+          ],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 7,
+          "text": "IPv6 because IPv4 exhausted",
+          "facts": [
+            "F16"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 8,
+          "text": "~~skip this part~~",
+          "facts": [],
+          "wrong": [],
+          "personal_line": true,
+          "personal_fragment": null,
+          "personal_id": "P4"
+        }
+      ]
+    },
+    "s7": {
+      "facts": [
+        "F01",
+        "F07",
+        "F09",
+        "F10",
+        "F12",
+        "F16"
+      ],
+      "wrong": [
+        "C3"
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "text": "Lecture 2",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 2,
+          "text": "IPv4 is 32 bits, got 4 numbers with dot.",
+          "facts": [
+            "F01"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 3,
+          "text": "First address is network address, last address is broadcast, dont use for host.",
+          "facts": [
+            "F07"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 4,
+          "text": "NAT will change the private IP to public IP, so the whole house can share one IP.",
+          "facts": [
+            "F09"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 5,
+          "text": "DHCP give IP automatically, no need to set by hand.",
+          "facts": [
+            "F10"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 6,
+          "text": "127.0.0.1 is loopback, use to test own computer.",
+          "facts": [
+            "F12"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 7,
+          "text": "If borrow one more bit, the hosts per subnet will double.",
+          "facts": [],
+          "wrong": [
+            "C3"
+          ],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 8,
+          "text": "IPv6 come out because IPv4 not enough already.",
+          "facts": [
+            "F16"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 9,
+          "text": "lecturer say this one sure come out in final 😅",
+          "facts": [],
+          "wrong": [],
+          "personal_line": true,
+          "personal_fragment": null,
+          "personal_id": "P5"
+        }
+      ]
+    },
+    "s8": {
+      "facts": [
+        "F01",
+        "F02",
+        "F04",
+        "F06",
+        "F08",
+        "F12",
+        "F13"
+      ],
+      "wrong": [],
+      "lines": [
+        {
+          "line": 1,
+          "text": "• IP ADDRESSING",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 2,
+          "text": "• IPv4: 32 bits · dotted decimal",
+          "facts": [
+            "F01"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 3,
+          "text": "• IPv6: 128 bits · hexadecimal",
+          "facts": [
+            "F02"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 4,
+          "text": "• Subnet mask → identifies network bits",
+          "facts": [
+            "F04"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 5,
+          "text": "• /24 → 256 addresses → 254 usable hosts",
+          "facts": [
+            "F06"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 6,
+          "text": "• Private: 10.0.0.0/8 | 172.16.0.0/12 | 192.168.0.0/16",
+          "facts": [
+            "F08"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 7,
+          "text": "• Loopback: 127.0.0.1",
+          "facts": [
+            "F12"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 8,
+          "text": "• Subnetting: borrow host bits → smaller subnets",
+          "facts": [
+            "F13"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "week": 1,
+  "title": "Introduction to Machine Learning",
+  "facts": [
+    {
+      "id": "F01",
+      "text": "Machine learning builds models that learn patterns from data instead of following hand-written rules.",
+      "students": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s6"
+      ],
+      "n_students": 5
+    },
+    {
+      "id": "F02",
+      "text": "Supervised learning learns from labelled examples (input-output pairs).",
+      "students": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "n_students": 5
+    },
+    {
+      "id": "F03",
+      "text": "Unsupervised learning finds structure in data without labels.",
+      "students": [
+        "s1",
+        "s2",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "n_students": 5
+    },
+    {
+      "id": "F04",
+      "text": "Reinforcement learning learns from the rewards an agent receives for its actions.",
+      "students": [
+        "s5"
+      ],
+      "n_students": 1
+    },
+    {
+      "id": "F05",
+      "text": "Classification predicts a discrete category; regression predicts a continuous value.",
+      "students": [
+        "s1",
+        "s2",
+        "s4",
+        "s6"
+      ],
+      "n_students": 4
+    },
+    {
+      "id": "F06",
+      "text": "Clustering, for example k-means, is a typical unsupervised task.",
+      "students": [
+        "s2",
+        "s3",
+        "s5"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F07",
+      "text": "A feature is a measurable input variable used by the model.",
+      "students": [
+        "s3",
+        "s4",
+        "s6"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F08",
+      "text": "Data is split into training, validation and test sets.",
+      "students": [
+        "s1",
+        "s3",
+        "s5"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F09",
+      "text": "The test set is used only once, at the end, to estimate performance on unseen data.",
+      "students": [
+        "s1",
+        "s2",
+        "s5"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F10",
+      "text": "The validation set is used to tune hyperparameters and choose between models.",
+      "students": [
+        "s1",
+        "s5",
+        "s6"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F11",
+      "text": "Hyperparameters such as the learning rate are set before training; parameters are learned from the data.",
+      "students": [
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F12",
+      "text": "Overfitting means the model fits the training data well but generalises poorly to new data.",
+      "students": [
+        "s1",
+        "s2",
+        "s3",
+        "s6"
+      ],
+      "n_students": 4
+    },
+    {
+      "id": "F13",
+      "text": "Underfitting means the model is too simple and performs poorly even on the training data.",
+      "students": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F14",
+      "text": "A common data split is 70/15/15 (or 80/10/10).",
+      "students": [
+        "s4",
+        "s5"
+      ],
+      "n_students": 2
+    },
+    {
+      "id": "F15",
+      "text": "Accuracy can be misleading when the classes are imbalanced.",
+      "students": [
+        "s3",
+        "s5",
+        "s6"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F16",
+      "text": "Precision = TP/(TP+FP) and recall = TP/(TP+FN).",
+      "students": [
+        "s1",
+        "s3"
+      ],
+      "n_students": 2
+    },
+    {
+      "id": "F17",
+      "text": "k-fold cross-validation trains and evaluates k times, holding out a different fold each time.",
+      "students": [
+        "s1"
+      ],
+      "n_students": 1
+    },
+    {
+      "id": "F18",
+      "text": "The 'no free lunch' theorem says no single algorithm is best for every problem.",
+      "students": [
+        "s3"
+      ],
+      "n_students": 1
+    }
+  ],
+  "contradictions": {
+    "C1": {
+      "fact": "F09",
+      "right_version": "The test set is used only once, at the end, to estimate performance on unseen data.",
+      "wrong_version": "The test set is used to tune the hyperparameters.",
+      "students_right": [
+        "s1",
+        "s2",
+        "s5"
+      ],
+      "students_wrong": [
+        "s4"
+      ]
+    },
+    "C2": {
+      "fact": "F16",
+      "right_version": "Precision = TP/(TP+FP) and recall = TP/(TP+FN).",
+      "wrong_version": "Recall = TP/(TP+FP).",
+      "students_right": [
+        "s1",
+        "s3"
+      ],
+      "students_wrong": [
+        "s6"
+      ]
+    }
+  },
+  "gaps": [
+    "F04",
+    "F17",
+    "F18"
+  ],
+  "personal": [
+    {
+      "id": "P1",
+      "student": "s1",
+      "line": 10,
+      "kind": "inline",
+      "text": "★ exam"
+    },
+    {
+      "id": "P2",
+      "student": "s1",
+      "line": 12,
+      "kind": "line",
+      "text": "(Ask Dr. Lee next class why k is usually 5 or 10)"
+    },
+    {
+      "id": "P3",
+      "student": "s2",
+      "line": 8,
+      "kind": "inline",
+      "text": "!!"
+    },
+    {
+      "id": "P4",
+      "student": "s3",
+      "line": 9,
+      "kind": "line",
+      "text": "(i dont really get underfitting, revise this)"
+    },
+    {
+      "id": "P5",
+      "student": "s4",
+      "line": 8,
+      "kind": "inline",
+      "text": "??"
+    },
+    {
+      "id": "P6",
+      "student": "s4",
+      "line": 11,
+      "kind": "line",
+      "text": "idk if this is on the quiz"
+    },
+    {
+      "id": "P7",
+      "student": "s5",
+      "line": 7,
+      "kind": "inline",
+      "text": "[REF: slide 12]"
+    },
+    {
+      "id": "P8",
+      "student": "s6",
+      "line": 9,
+      "kind": "line",
+      "text": "quiz week 3!"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+wk3 neural nets
+neuron -> weighted sum of inputs + bias, then activation
+need nonlinear activations or its just a linear model
+relu gives values between 0 and 1
+mlp = input, hidden, output layers
+forward pass -> get output + loss
+backprop uses chain rule backwards through the layers
+each layer updates its weights straight away during the backward pass
+softmax at the output for multi class
+softmax probs sum to 1
+random init!! not all same weights

@@ -1,0 +1,10 @@
+ML wk1
+ML = learn patterns from data, not hand-coded rules
+supervised -> labelled data (x, y pairs)
+unsupervised -> no labels, find structure
+e.g. clustering / k-means = unsupervised
+classif = discrete class, regression = continuous val
+hyperparams set BEFORE training (lr etc), params learned
+test set: use once at end only!!
+overfit = good on train, bad on unseen
+underfit = too simple, bad even on train

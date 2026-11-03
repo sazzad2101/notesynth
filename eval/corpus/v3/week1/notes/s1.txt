@@ -1,0 +1,12 @@
+Week 1 - Network Models
+A computer network connects devices so that they can share data and resources.
+A protocol defines the format and the order of the messages that devices exchange.
+The OSI reference model has seven layers.
+From the bottom up they are: physical, data link, network, transport, session, presentation and application.
+Each layer offers services to the layer above it and relies on the layer below.
+Encapsulation: as data moves down the stack, every layer adds its own header.
+At the receiver the reverse happens (decapsulation): each layer strips its header on the way up.
+The data link layer delivers frames inside a local network using MAC addresses.
+The network layer is responsible for logical (IP) addressing and for routing between networks.
+A switch forwards frames based on MAC addresses, whereas a router forwards packets based on IP addresses.
+Q for consultation: why do we still learn OSI if everyone uses TCP/IP?

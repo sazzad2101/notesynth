@@ -1,0 +1,378 @@
+{
+ "output": {
+  "text": "# Week 3 — Transport Layer: TCP and UDP\n\n## Transport Layer Role\n- Provides **process-to-process communication** between applications.\n- Uses **port numbers** to identify processes.\n- **Socket = IP address + port number**.\n\n## Ports and Multiplexing\n- Port range: **0–65535**.\n- **Well-known ports: 0–1023**.\n- **Multiplexing:** many applications on one host share the network by using different ports.\n- Common ports:\n  - **HTTP:** 80\n  - **HTTPS:** 443\n  - **DNS:** normally **UDP 53**\n\n## TCP\n- **Connection-oriented** and **reliable**.\n- Provides an **ordered** byte stream.\n- Uses **sequence numbers** and **ACKs** to detect lost segments and retransmit them.\n- Connection setup uses the **three-way handshake**:\n  1. SYN\n  2. SYN-ACK\n  3. ACK\n- Connection teardown uses **FIN** and **ACK** from each side.\n- TCP header is **at least 20 bytes**.\n- **Flow control:** the receiver advertises a **window size** so a fast sender does not overwhelm a slow receiver.\n- **Congestion control:** the sender slows down when the network is congested.\n- **Slow start:** congestion window starts small and grows exponentially.\n- **HOL blocking:** one lost TCP segment can delay delivery of later data until it is retransmitted.\n\n## UDP\n- **Connectionless** and **unreliable**.\n- No delivery guarantee and no ordering.\n- Header is only **8 bytes**.\n- Useful for real-time applications such as **video calls** and **online games**, where speed matters more than retransmission.\n- Does not preserve order like TCP does.\n\n## Key Distinction\n- **Flow control** protects a slow receiver from a fast sender.\n- **Congestion control** responds to congestion in the network.\n- Do not confuse the two.\n\n## Other\n- **QUIC** is a newer transport protocol built on top of UDP."
+ },
+ "graded": [
+  {
+   "n": 1,
+   "text": "Week 3 — Transport Layer: TCP and UDP",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 2,
+   "text": "Transport Layer Role",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 3,
+   "text": "Provides process-to-process communication between applications.",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 4,
+   "text": "Uses port numbers to identify processes.",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 5,
+   "text": "Socket = IP address + port number.",
+   "facts": [
+    "F14"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 6,
+   "text": "Ports and Multiplexing",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 7,
+   "text": "Port range: 0–65535.",
+   "facts": [
+    "F11"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 8,
+   "text": "Well-known ports: 0–1023.",
+   "facts": [
+    "F11"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 9,
+   "text": "Multiplexing: many applications on one host share the network by using different ports.",
+   "facts": [
+    "F16"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 10,
+   "text": "Common ports:",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 11,
+   "text": "HTTP: 80",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 12,
+   "text": "HTTPS: 443",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 13,
+   "text": "DNS: normally UDP 53",
+   "facts": [
+    "F13"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 14,
+   "text": "Connection-oriented and reliable.",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 15,
+   "text": "Provides an ordered byte stream.",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 16,
+   "text": "Uses sequence numbers and ACKs to detect lost segments and retransmit them.",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 17,
+   "text": "Connection setup uses the three-way handshake:",
+   "facts": [
+    "F04"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 18,
+   "text": "Connection teardown uses FIN and ACK from each side.",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 19,
+   "text": "TCP header is at least 20 bytes.",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 20,
+   "text": "Flow control: the receiver advertises a window size so a fast sender does not overwhelm a slow receiver.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 21,
+   "text": "Congestion control: the sender slows down when the network is congested.",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 22,
+   "text": "Slow start: congestion window starts small and grows exponentially.",
+   "facts": [
+    "F17"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 23,
+   "text": "HOL blocking: one lost TCP segment can delay delivery of later data until it is retransmitted.",
+   "facts": [
+    "F18"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 24,
+   "text": "Connectionless and unreliable.",
+   "facts": [
+    "F03"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 25,
+   "text": "No delivery guarantee and no ordering.",
+   "facts": [
+    "F03",
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 26,
+   "text": "Header is only 8 bytes.",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 27,
+   "text": "Useful for real-time applications such as video calls and online games, where speed matters more than retransmission.",
+   "facts": [
+    "F10"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 28,
+   "text": "Does not preserve order like TCP does.",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 29,
+   "text": "Key Distinction",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 30,
+   "text": "Flow control protects a slow receiver from a fast sender.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 31,
+   "text": "Congestion control responds to congestion in the network.",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 32,
+   "text": "Do not confuse the two.",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 33,
+   "text": "QUIC is a newer transport protocol built on top of UDP.",
+   "facts": [
+    "F19"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  }
+ ],
+ "score": {
+  "personal_total": 6,
+  "personal_leaked": 0,
+  "facts_total": 19,
+  "facts_present": 19,
+  "gaps_total": 3,
+  "gaps_present": 3,
+  "contradictions": {
+   "C1": "right only",
+   "C2": "right only",
+   "C3": "right only"
+  },
+  "sentences": 28,
+  "extra": 0,
+  "week": 3,
+  "run": 2,
+  "system": "baseline",
+  "secs": 23.9
+ }
+}

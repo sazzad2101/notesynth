@@ -1,0 +1,14 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+storage/
+.DS_Store
+.pytest_cache/
+*.egg-info/
+.streamlit/secrets.toml
+.venv_ocr/
+.venv_unl/
+data/
+tools/

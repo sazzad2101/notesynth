@@ -1,0 +1,10 @@
+Week 2 - IP Addressing
+An IPv4 address is 32 bits long and is written as four decimal octets, e.g. 192.168.1.10.
+IPv6 addresses are 128 bits and are written in hexadecimal.
+Every IP address is made of a network part and a host part.
+The subnet mask tells us which bits belong to the network part.
+A /24 gives 256 addresses, but only 254 of them can be assigned to hosts.
+Remember: the first address is the network address and the last one is the broadcast address.
+If the destination is on another network, the host sends the traffic to its default gateway (the router).
+ARP is used to find the MAC address that matches a known IP address on the LAN.
+IPv6 does not have broadcast at all; multicast is used instead.

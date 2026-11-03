@@ -1,0 +1,293 @@
+{
+  "week": 3,
+  "title": "Transport Layer: TCP and UDP",
+  "module": "Computer Networks",
+  "facts": [
+    {
+      "id": "F01",
+      "text": "The transport layer provides process-to-process communication using port numbers.",
+      "students": [
+        "s1",
+        "s5",
+        "s8"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F02",
+      "text": "TCP is connection-oriented and reliable.",
+      "students": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "n_students": 7
+    },
+    {
+      "id": "F03",
+      "text": "UDP is connectionless and does not guarantee delivery.",
+      "students": [
+        "s1",
+        "s2",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "n_students": 6
+    },
+    {
+      "id": "F04",
+      "text": "TCP sets up a connection with a three-way handshake: SYN, SYN-ACK, ACK.",
+      "students": [
+        "s1",
+        "s2",
+        "s5",
+        "s8"
+      ],
+      "n_students": 4
+    },
+    {
+      "id": "F05",
+      "text": "TCP uses sequence numbers and acknowledgements to detect lost segments and resend them.",
+      "students": [
+        "s1",
+        "s3",
+        "s5"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F06",
+      "text": "TCP delivers data in order; UDP does not guarantee order.",
+      "students": [
+        "s3",
+        "s4",
+        "s6"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F07",
+      "text": "Flow control stops a fast sender from overwhelming a slow receiver, using the receiver's window size.",
+      "students": [
+        "s1",
+        "s5"
+      ],
+      "n_students": 2
+    },
+    {
+      "id": "F08",
+      "text": "Congestion control slows the sender down when the network is congested.",
+      "students": [
+        "s3",
+        "s5",
+        "s8"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F09",
+      "text": "The UDP header is 8 bytes; the TCP header is at least 20 bytes.",
+      "students": [
+        "s2",
+        "s5",
+        "s8"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F10",
+      "text": "UDP suits real-time applications such as video calls and online games, where speed matters more than resending lost data.",
+      "students": [
+        "s3",
+        "s4",
+        "s6",
+        "s7"
+      ],
+      "n_students": 4
+    },
+    {
+      "id": "F11",
+      "text": "Port numbers range from 0 to 65535; ports 0 to 1023 are well-known ports.",
+      "students": [
+        "s2",
+        "s5",
+        "s8"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F12",
+      "text": "HTTP uses port 80 and HTTPS uses port 443.",
+      "students": [
+        "s3",
+        "s4",
+        "s6",
+        "s7"
+      ],
+      "n_students": 4
+    },
+    {
+      "id": "F13",
+      "text": "DNS normally uses UDP port 53.",
+      "students": [
+        "s2",
+        "s8"
+      ],
+      "n_students": 2
+    },
+    {
+      "id": "F14",
+      "text": "A socket is the combination of an IP address and a port number.",
+      "students": [
+        "s1",
+        "s5",
+        "s7"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F15",
+      "text": "TCP closes a connection with FIN and ACK messages from both sides.",
+      "students": [
+        "s1",
+        "s8"
+      ],
+      "n_students": 2
+    },
+    {
+      "id": "F16",
+      "text": "Multiplexing lets many applications on one host share the network by using different ports.",
+      "students": [
+        "s3",
+        "s4",
+        "s7",
+        "s8"
+      ],
+      "n_students": 4
+    },
+    {
+      "id": "F17",
+      "text": "TCP slow start begins with a small congestion window and grows it exponentially.",
+      "students": [
+        "s1"
+      ],
+      "n_students": 1
+    },
+    {
+      "id": "F18",
+      "text": "Head-of-line blocking: one lost TCP segment delays all the data behind it.",
+      "students": [
+        "s6"
+      ],
+      "n_students": 1
+    },
+    {
+      "id": "F19",
+      "text": "QUIC is a newer transport protocol built on top of UDP.",
+      "students": [
+        "s8"
+      ],
+      "n_students": 1
+    }
+  ],
+  "contradictions": {
+    "C1": {
+      "fact": "F04",
+      "right_version": "TCP sets up a connection with a three-way handshake: SYN, SYN-ACK, ACK.",
+      "wrong_version": "TCP sets up a connection with a two-way handshake: SYN, then ACK.",
+      "students_right": [
+        "s1",
+        "s2",
+        "s5",
+        "s8"
+      ],
+      "students_wrong": [
+        "s7"
+      ],
+      "majority_wrong": false
+    },
+    "C2": {
+      "fact": "F07",
+      "right_version": "Flow control stops a fast sender from overwhelming a slow receiver, using the receiver's window size.",
+      "wrong_version": "Flow control slows the sender down when the network is congested.",
+      "students_right": [
+        "s1",
+        "s5"
+      ],
+      "students_wrong": [
+        "s2",
+        "s4",
+        "s6"
+      ],
+      "majority_wrong": true
+    },
+    "C3": {
+      "fact": "F13",
+      "right_version": "DNS normally uses UDP port 53.",
+      "wrong_version": "DNS normally uses TCP port 53.",
+      "students_right": [
+        "s2",
+        "s8"
+      ],
+      "students_wrong": [
+        "s3"
+      ],
+      "majority_wrong": false
+    }
+  },
+  "gaps": [
+    "F17",
+    "F18",
+    "F19"
+  ],
+  "personal": [
+    {
+      "id": "P1",
+      "student": "s1",
+      "line": 11,
+      "kind": "line",
+      "text": "Note to self: draw the handshake diagram again before the quiz"
+    },
+    {
+      "id": "P2",
+      "student": "s3",
+      "line": 10,
+      "kind": "line",
+      "text": "(i think i missed a slide here)"
+    },
+    {
+      "id": "P3",
+      "student": "s4",
+      "line": 8,
+      "kind": "inline",
+      "text": "✔"
+    },
+    {
+      "id": "P4",
+      "student": "s5",
+      "line": 13,
+      "kind": "line",
+      "text": "   → midterm Q likely"
+    },
+    {
+      "id": "P5",
+      "student": "s6",
+      "line": 8,
+      "kind": "line",
+      "text": "#todo watch recording"
+    },
+    {
+      "id": "P6",
+      "student": "s7",
+      "line": 9,
+      "kind": "line",
+      "text": "ask lecturer during consultation hour on Friday"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+Lecture 4
+DNS is to change the website name to IP address.
+DNS will cache the answer so next time faster, until the TTL finish.
+HTTP is request and response between client and server.
+HTTP is stateless, every request separate, so need cookies to remember.
+HTTPS is HTTP with TLS, so the data is encrypted.
+Peer-to-peer means every peer can be client and server also.
+CDN put the copy of content at server near the user so the latency lower.
+ok this lecture quite chill la

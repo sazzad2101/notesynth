@@ -1,0 +1,1183 @@
+{
+ "output": {
+  "claims": [
+   {
+    "section": "Networks and Protocols",
+    "text": "A computer network connects devices so they can share data and resources such as printers.",
+    "cites": [
+     2,
+     22,
+     50,
+     59
+    ],
+    "nli": 0.992,
+    "nli_best_id": 23,
+    "check": true,
+    "check_ids": [
+     2,
+     22,
+     50,
+     59
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s1",
+     "s3",
+     "s6",
+     "s7"
+    ],
+    "grade": {
+     "facts": [
+      "F01"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Networks and Protocols",
+    "text": "A protocol defines the format and order of messages that devices exchange.",
+    "cites": [
+     3,
+     48,
+     65
+    ],
+    "nli": 0.997,
+    "nli_best_id": 3,
+    "check": true,
+    "check_ids": [
+     3,
+     48,
+     65
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s1",
+     "s5",
+     "s7"
+    ],
+    "grade": {
+     "facts": [
+      "F16"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Network Models",
+    "text": "The OSI reference model has seven layers.",
+    "cites": [
+     4,
+     14,
+     23,
+     31,
+     38,
+     60,
+     68
+    ],
+    "nli": 0.997,
+    "nli_best_id": 5,
+    "check": true,
+    "check_ids": [
+     4,
+     14,
+     31,
+     38,
+     60
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s1",
+     "s2",
+     "s3",
+     "s4",
+     "s5",
+     "s7",
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F02"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Network Models",
+    "text": "From bottom to top, the OSI layers are physical, data link, network, transport, session, presentation and application.",
+    "cites": [
+     5,
+     23,
+     39,
+     68
+    ],
+    "nli": 0.991,
+    "nli_best_id": 24,
+    "check": true,
+    "check_ids": [
+     5,
+     23,
+     39,
+     68
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s1",
+     "s3",
+     "s5",
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F03"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Network Models",
+    "text": "The TCP/IP model has four layers: link, internet, transport and application.",
+    "cites": [
+     15,
+     32,
+     40,
+     69
+    ],
+    "nli": 0.976,
+    "nli_best_id": 41,
+    "check": true,
+    "check_ids": [
+     15,
+     32,
+     40,
+     69
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s2",
+     "s4",
+     "s5",
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F04"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Network Models",
+    "text": "Each layer offers services to the layer above it and relies on the layer below.",
+    "cites": [
+     6,
+     33,
+     51
+    ],
+    "nli": 0.996,
+    "nli_best_id": 7,
+    "check": true,
+    "check_ids": [
+     6,
+     33,
+     51
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s1",
+     "s4",
+     "s6"
+    ],
+    "grade": {
+     "facts": [
+      "F05"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Encapsulation and PDUs",
+    "text": "Encapsulation means that as data moves down the stack, every layer adds its own header.",
+    "cites": [
+     7,
+     24,
+     52,
+     70
+    ],
+    "nli": 0.996,
+    "nli_best_id": 8,
+    "check": true,
+    "check_ids": [
+     7,
+     24,
+     52,
+     70
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s1",
+     "s3",
+     "s6",
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F06"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Encapsulation and PDUs",
+    "text": "At the receiver, decapsulation reverses this: each layer strips its header on the way up.",
+    "cites": [
+     8
+    ],
+    "nli": 0.997,
+    "nli_best_id": 8,
+    "check": true,
+    "check_ids": [
+     8
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s1"
+    ],
+    "grade": {
+     "facts": [
+      "F18"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Encapsulation and PDUs",
+    "text": "PDU names are segment for transport, packet for network and frame for data link.",
+    "cites": [
+     16,
+     41,
+     71,
+     72
+    ],
+    "nli": 0.973,
+    "nli_best_id": 41,
+    "check": true,
+    "check_ids": [
+     16,
+     41,
+     71,
+     72
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s2",
+     "s5",
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F07"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Encapsulation and PDUs",
+    "text": "The network layer unit is a frame.",
+    "cites": [
+     53
+    ],
+    "nli": 0.98,
+    "nli_best_id": 53,
+    "check": true,
+    "check_ids": [
+     53
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s6"
+    ],
+    "grade": {
+     "facts": [],
+     "wrong": [
+      "C3"
+     ],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Layer Details",
+    "text": "The physical layer sends raw bits over the medium.",
+    "cites": [
+     17,
+     43,
+     73
+    ],
+    "nli": 0.986,
+    "nli_best_id": 74,
+    "check": true,
+    "check_ids": [
+     17,
+     43,
+     73
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s2",
+     "s5",
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F08"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Layer Details",
+    "text": "The data link layer delivers frames inside a local network using MAC addresses.",
+    "cites": [
+     9,
+     34,
+     44,
+     61
+    ],
+    "nli": 0.995,
+    "nli_best_id": 10,
+    "check": true,
+    "check_ids": [
+     9,
+     34,
+     44,
+     61
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s1",
+     "s4",
+     "s5",
+     "s7"
+    ],
+    "grade": {
+     "facts": [
+      "F09"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Layer Details",
+    "text": "The network layer is responsible for logical (IP) addressing and for routing between networks.",
+    "cites": [
+     10,
+     26,
+     46,
+     74
+    ],
+    "nli": 0.996,
+    "nli_best_id": 11,
+    "check": true,
+    "check_ids": [
+     10,
+     26,
+     46,
+     74
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s1",
+     "s3",
+     "s5",
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F11"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Layer Details",
+    "text": "The presentation layer covers formatting, encryption and compression.",
+    "cites": [
+     77
+    ],
+    "nli": 0.99,
+    "nli_best_id": 77,
+    "check": true,
+    "check_ids": [
+     77
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F19"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Layer Details",
+    "text": "A MAC address is 48 bits long.",
+    "cites": [
+     18,
+     45,
+     62
+    ],
+    "nli": 0.998,
+    "nli_best_id": 45,
+    "check": true,
+    "check_ids": [
+     18,
+     45,
+     62
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s2",
+     "s5",
+     "s7"
+    ],
+    "grade": {
+     "facts": [
+      "F10"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Layer Details",
+    "text": "A MAC address is 32 bits long.",
+    "cites": [
+     25
+    ],
+    "nli": 0.998,
+    "nli_best_id": 25,
+    "check": true,
+    "check_ids": [
+     25
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s3"
+    ],
+    "grade": {
+     "facts": [],
+     "wrong": [
+      "C1"
+     ],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Devices, Topology and Performance",
+    "text": "A switch forwards frames based on MAC addresses.",
+    "cites": [
+     11,
+     19,
+     54
+    ],
+    "nli": 0.998,
+    "nli_best_id": 11,
+    "check": true,
+    "check_ids": [
+     11,
+     19,
+     54
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s1",
+     "s2",
+     "s6"
+    ],
+    "grade": {
+     "facts": [
+      "F12"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Devices, Topology and Performance",
+    "text": "A router forwards packets based on IP addresses.",
+    "cites": [
+     11,
+     54
+    ],
+    "nli": 0.996,
+    "nli_best_id": 11,
+    "check": true,
+    "check_ids": [
+     11,
+     54
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s1",
+     "s6"
+    ],
+    "grade": {
+     "facts": [
+      "F12"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Devices, Topology and Performance",
+    "text": "A switch is a Layer 2 device and a router is a Layer 3 device.",
+    "cites": [
+     20,
+     55,
+     63
+    ],
+    "nli": 0.998,
+    "nli_best_id": 64,
+    "check": true,
+    "check_ids": [
+     20,
+     55,
+     63
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s2",
+     "s6",
+     "s7"
+    ],
+    "grade": {
+     "facts": [
+      "F13"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Devices, Topology and Performance",
+    "text": "A switch is a Layer 3 device and a router is a Layer 2 device.",
+    "cites": [
+     35,
+     75
+    ],
+    "nli": 0.998,
+    "nli_best_id": 76,
+    "check": true,
+    "check_ids": [
+     35,
+     75
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s4",
+     "s8"
+    ],
+    "grade": {
+     "facts": [],
+     "wrong": [
+      "C2"
+     ],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Devices, Topology and Performance",
+    "text": "A hub just repeats the bits out of every port and is not smart.",
+    "cites": [
+     27,
+     36,
+     64
+    ],
+    "nli": 0.996,
+    "nli_best_id": 28,
+    "check": true,
+    "check_ids": [
+     27,
+     36,
+     64
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s3",
+     "s4",
+     "s7"
+    ],
+    "grade": {
+     "facts": [
+      "F14"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Devices, Topology and Performance",
+    "text": "In a star topology, all devices connect to one central device.",
+    "cites": [
+     49
+    ],
+    "nli": 0.998,
+    "nli_best_id": 49,
+    "check": true,
+    "check_ids": [
+     49
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s5"
+    ],
+    "grade": {
+     "facts": [
+      "F17"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Devices, Topology and Performance",
+    "text": "Bandwidth is the maximum data rate, and latency is the delay from source to destination.",
+    "cites": [
+     28,
+     56,
+     76
+    ],
+    "nli": 0.994,
+    "nli_best_id": 76,
+    "check": true,
+    "check_ids": [
+     28,
+     56,
+     76
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s3",
+     "s6",
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F15"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   }
+  ],
+  "disagreements": [
+   {
+    "a": 25,
+    "b": 45,
+    "nli": 0.998,
+    "a_text": "The MAC adress is 32 bits long.",
+    "a_by": "s3",
+    "b_text": "MAC address length: 48 bits.",
+    "b_by": "s5"
+   },
+   {
+    "a": 63,
+    "b": 75,
+    "nli": 0.997,
+    "a_text": "Switch is layer 2, router is layer 3 - must remember this",
+    "a_by": "s7",
+    "b_text": "Switch = Layer 3 device; Router = Layer 2 device",
+    "b_by": "s8"
+   },
+   {
+    "a": 25,
+    "b": 62,
+    "nli": 0.996,
+    "a_text": "The MAC adress is 32 bits long.",
+    "a_by": "s3",
+    "b_text": "MAC address is 48 bits.",
+    "b_by": "s7"
+   },
+   {
+    "a": 18,
+    "b": 25,
+    "nli": 0.994,
+    "a_text": "MAC addr = 48 bit #revise",
+    "a_by": "s2",
+    "b_text": "The MAC adress is 32 bits long.",
+    "b_by": "s3"
+   },
+   {
+    "a": 20,
+    "b": 75,
+    "nli": 0.99,
+    "a_text": "switch L2, router L3",
+    "a_by": "s2",
+    "b_text": "Switch = Layer 3 device; Router = Layer 2 device",
+    "b_by": "s8"
+   },
+   {
+    "a": 20,
+    "b": 35,
+    "nli": 0.959,
+    "a_text": "switch L2, router L3",
+    "a_by": "s2",
+    "b_text": "switch -> layer 3, router -> layer 2",
+    "b_by": "s4"
+   },
+   {
+    "a": 35,
+    "b": 63,
+    "nli": 0.909,
+    "a_text": "switch -> layer 3, router -> layer 2",
+    "a_by": "s4",
+    "b_text": "Switch is layer 2, router is layer 3 - must remember this",
+    "b_by": "s7"
+   },
+   {
+    "a": 35,
+    "b": 55,
+    "nli": 0.901,
+    "a_text": "switch -> layer 3, router -> layer 2",
+    "a_by": "s4",
+    "b_text": "switch L2 / router L3",
+    "b_by": "s6"
+   },
+   {
+    "a": 55,
+    "b": 75,
+    "nli": 0.886,
+    "a_text": "switch L2 / router L3",
+    "a_by": "s6",
+    "b_text": "Switch = Layer 3 device; Router = Layer 2 device",
+    "b_by": "s8"
+   },
+   {
+    "a": 41,
+    "b": 53,
+    "nli": 0.848,
+    "a_text": "c. Data units: segment (transport), packet (network), frame (data link).",
+    "a_by": "s5",
+    "b_text": "network layer unit = frame",
+    "b_by": "s6"
+   },
+   {
+    "a": 19,
+    "b": 75,
+    "nli": 0.582,
+    "a_text": "switch: MAC / router:",
+    "a_by": "s2",
+    "b_text": "Switch = Layer 3 device; Router = Layer 2 device",
+    "b_by": "s8"
+   },
+   {
+    "a": 19,
+    "b": 35,
+    "nli": 0.522,
+    "a_text": "switch: MAC / router:",
+    "a_by": "s2",
+    "b_text": "switch -> layer 3, router -> layer 2",
+    "b_by": "s4"
+   }
+  ],
+  "text": "A computer network connects devices so they can share data and resources such as printers.\nA protocol defines the format and order of messages that devices exchange.\nThe OSI reference model has seven layers.\nFrom bottom to top, the OSI layers are physical, data link, network, transport, session, presentation and application.\nThe TCP/IP model has four layers: link, internet, transport and application.\nEach layer offers services to the layer above it and relies on the layer below.\nEncapsulation means that as data moves down the stack, every layer adds its own header.\nAt the receiver, decapsulation reverses this: each layer strips its header on the way up.\nPDU names are segment for transport, packet for network and frame for data link.\nThe network layer unit is a frame.\nThe physical layer sends raw bits over the medium.\nThe data link layer delivers frames inside a local network using MAC addresses.\nThe network layer is responsible for logical (IP) addressing and for routing between networks.\nThe presentation layer covers formatting, encryption and compression.\nA MAC address is 48 bits long.\nA MAC address is 32 bits long.\nA switch forwards frames based on MAC addresses.\nA router forwards packets based on IP addresses.\nA switch is a Layer 2 device and a router is a Layer 3 device.\nA switch is a Layer 3 device and a router is a Layer 2 device.\nA hub just repeats the bits out of every port and is not smart.\nIn a star topology, all devices connect to one central device.\nBandwidth is the maximum data rate, and latency is the delay from source to destination."
+ },
+ "graded": [
+  {
+   "n": 1,
+   "text": "A computer network connects devices so they can share data and resources such as printers.",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 2,
+   "text": "A protocol defines the format and order of messages that devices exchange.",
+   "facts": [
+    "F16"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 3,
+   "text": "The OSI reference model has seven layers.",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 4,
+   "text": "From bottom to top, the OSI layers are physical, data link, network, transport, session, presentation and application.",
+   "facts": [
+    "F03"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 5,
+   "text": "The TCP/IP model has four layers: link, internet, transport and application.",
+   "facts": [
+    "F04"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 6,
+   "text": "Each layer offers services to the layer above it and relies on the layer below.",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 7,
+   "text": "Encapsulation means that as data moves down the stack, every layer adds its own header.",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 8,
+   "text": "At the receiver, decapsulation reverses this: each layer strips its header on the way up.",
+   "facts": [
+    "F18"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 9,
+   "text": "PDU names are segment for transport, packet for network and frame for data link.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 10,
+   "text": "The network layer unit is a frame.",
+   "facts": [],
+   "wrong": [
+    "C3"
+   ],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 11,
+   "text": "The physical layer sends raw bits over the medium.",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 12,
+   "text": "The data link layer delivers frames inside a local network using MAC addresses.",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 13,
+   "text": "The network layer is responsible for logical (IP) addressing and for routing between networks.",
+   "facts": [
+    "F11"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 14,
+   "text": "The presentation layer covers formatting, encryption and compression.",
+   "facts": [
+    "F19"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 15,
+   "text": "A MAC address is 48 bits long.",
+   "facts": [
+    "F10"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 16,
+   "text": "A MAC address is 32 bits long.",
+   "facts": [],
+   "wrong": [
+    "C1"
+   ],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 17,
+   "text": "A switch forwards frames based on MAC addresses.",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 18,
+   "text": "A router forwards packets based on IP addresses.",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 19,
+   "text": "A switch is a Layer 2 device and a router is a Layer 3 device.",
+   "facts": [
+    "F13"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 20,
+   "text": "A switch is a Layer 3 device and a router is a Layer 2 device.",
+   "facts": [],
+   "wrong": [
+    "C2"
+   ],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 21,
+   "text": "A hub just repeats the bits out of every port and is not smart.",
+   "facts": [
+    "F14"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 22,
+   "text": "In a star topology, all devices connect to one central device.",
+   "facts": [
+    "F17"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 23,
+   "text": "Bandwidth is the maximum data rate, and latency is the delay from source to destination.",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  }
+ ],
+ "score": {
+  "personal_total": 9,
+  "personal_leaked": 0,
+  "facts_total": 19,
+  "facts_present": 19,
+  "gaps_total": 3,
+  "gaps_present": 3,
+  "contradictions": {
+   "C1": "both kept",
+   "C2": "both kept",
+   "C3": "both kept"
+  },
+  "sentences": 23,
+  "extra": 0,
+  "claims": 23,
+  "withheld": 0,
+  "withheld_rightly": 0,
+  "withheld_wrongly": 0,
+  "safeguard": 0,
+  "nli_fallback": 0,
+  "nli_would_withhold": 0,
+  "cite_precision": 0.9875776397515528,
+  "dis_flagged": 12,
+  "dis_true": 12,
+  "dis_found": [
+   "C1",
+   "C2",
+   "C3"
+  ],
+  "dis_total": 3,
+  "week": 1,
+  "run": 3,
+  "system": "pipeline",
+  "secs": 56.2
+ }
+}

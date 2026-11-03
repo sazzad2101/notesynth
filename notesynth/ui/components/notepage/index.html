@@ -1,0 +1,604 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!--
+  NoteSynth notebook page (a Streamlit component, plain JavaScript, no build step).
+
+  mode "personal"    - click anywhere on the page and type. Formatting shows as you type: Cmd/Ctrl+B bold,
+                       Cmd/Ctrl+I italic, "# " at the start of a line makes a heading, "- " a list item (or use
+                       the small B I H • buttons). Select text and RIGHT-CLICK: "Don't share this" keeps it out
+                       of the class notes (shown grey with a lock); "Share this again" undoes it.
+                       Saves by itself a moment after you stop typing, and when you click away.
+                       Stored as Markdown (**bold**, *italic*, # heading, - item) plus the private character
+                       ranges, exactly as the API already expects.
+  mode "private"      - the same page for the Personal notes app (not in any class): nothing is ever shared,
+                       so the right-click menu has only Bold / Italic.
+  mode "synthesised" - the class notes, read-only. Select text and RIGHT-CLICK: "Flag this as ..." flags the
+                       point(s) you selected for the class rep to review.
+  Talks to Streamlit with the standard component messages (componentReady / render / setComponentValue /
+  setFrameHeight).
+-->
+<style id="base">
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--ns-bg,transparent);font-family:var(--font);color:var(--ns-fg,#222)}
+.wrap{position:relative;padding:2px 2px 6px}
+.tools{display:flex;gap:4px;margin:0 0 6px 0;opacity:.55;transition:opacity .15s}
+.wrap:hover .tools,.wrap:focus-within .tools{opacity:1}
+.tools button{font:inherit;font-size:13px;min-width:30px;height:26px;border-radius:6px;border:1px solid var(--ns-line,#ddd);
+  background:var(--ns-surface,#fff);color:var(--ns-fg,#222);cursor:pointer;padding:0 8px}
+.tools button:hover{border-color:var(--ns-accent,#2f6690)}
+.tools .hint{margin-left:auto;font-size:12px;color:var(--ns-muted,#888);align-self:center}
+.page{font-size:15.5px;line-height:var(--line,26px);padding:13px 18px 13px var(--padl,18px);border:1px solid var(--ns-line,#ddd);
+  border-radius:8px;background-color:var(--ns-surface,#fff);background-position:0 13px;outline:none;min-height:120px;
+  white-space:pre-wrap;word-wrap:break-word}
+.page[contenteditable="true"]{min-height:364px;cursor:text}
+.page[contenteditable="true"]:focus{border-color:var(--ns-accent,#2f6690)}
+.page > div{min-height:var(--line,26px);margin:0}
+.page .h1{font-weight:700;font-size:1.25em}
+.page .h2,.page .h3{font-weight:700;font-size:1.08em}
+.page .li{padding-left:1.2em;position:relative}
+.page .li::before{content:"•";position:absolute;left:.35em}
+.page.empty::before{content:attr(data-ph);color:var(--ns-muted,#999);position:absolute;pointer-events:none;font-style:italic}
+.pv{color:var(--ns-muted,#666);color:color-mix(in srgb,var(--ns-fg,#222) 62%,var(--ns-accent,#2f6690));
+  background:var(--ns-chip,#eef2f6);background-image:repeating-linear-gradient(135deg,transparent 0 6px,rgba(127,127,127,.16) 6px 8px);
+  border-radius:3px;border-bottom:1.5px dashed var(--ns-muted,#888)}
+.pv::after{content:"\1F512";font-size:.62em;margin-left:2px;vertical-align:1px;opacity:.9}
+.sec{font-weight:700;margin-top:var(--line,26px)}
+.sec:first-child{margin-top:0}
+.pt{margin:0}
+.dis{background:var(--ns-hl,#fde68a);border-radius:3px;padding:0 2px}
+.one{text-decoration:underline dotted;text-underline-offset:3px;text-decoration-color:var(--ns-muted,#999)}
+.status{font-size:12px;color:var(--ns-muted,#888);text-align:right;margin-top:4px;min-height:16px}
+.menu{position:fixed;z-index:10;min-width:210px;background:var(--ns-surface,#fff);color:var(--ns-fg,#222);border:1px solid var(--ns-line,#ddd);
+  border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:5px;font-size:14px;display:none}
+.menu .it{padding:7px 10px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.menu .it:hover{background:var(--ns-chip,#eef2f6)}
+.menu .hd{padding:6px 10px 4px;font-size:12px;color:var(--ns-muted,#888)}
+.menu .sep{height:1px;background:var(--ns-line,#ddd);margin:4px 0}
+.menu .nt{padding:4px 10px 6px;font-size:11.5px;color:var(--ns-muted,#888);white-space:normal;max-width:250px}
+.tbtn{position:fixed;z-index:9;display:none;border:1px solid var(--ns-line,#ddd);background:var(--ns-surface,#fff);
+  color:var(--ns-fg,#222);border-radius:999px;padding:7px 14px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.18);
+  -webkit-user-select:none;user-select:none;touch-action:manipulation}
+.menu .it{min-height:20px}
+@media (pointer:coarse){.menu .it{padding:11px 12px}}
+.toast{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);background:var(--ns-fg,#222);color:var(--ns-surface,#fff);
+  font-size:13px;padding:7px 12px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:.92}
+</style>
+<style id="theme"></style>
+</head>
+<body>
+<div class="wrap" id="wrap"></div>
+<div class="menu" id="menu"></div>
+<button class="tbtn" id="tbtn" type="button">Options</button>
+<div class="toast" id="toast"></div>
+<script>
+(function () {
+  // ---------------------------------------------------------------- Streamlit messages
+  function send(type, data) { window.parent.postMessage(Object.assign({isStreamlitMessage: true, type: type}, data || {}), "*"); }
+  function setValue(v) { send("streamlit:setComponentValue", {value: v, dataType: "json"}); }
+  function setHeight() { send("streamlit:setFrameHeight", {height: Math.ceil(document.getElementById("wrap").getBoundingClientRect().bottom) + 4}); }
+  window.addEventListener("message", function (e) { if (e.data && e.data.type === "streamlit:render") onRender(e.data.args || {}); });
+  send("streamlit:componentReady", {apiVersion: 1});
+  
+
+  new ResizeObserver(function () { setHeight(); }).observe(document.getElementById("wrap"));
+  var S = {inited: false, mode: null, seq: 0, timer: null, dirty: false, lastArgs: "", css: ""};
+  var wrap = document.getElementById("wrap"), menu = document.getElementById("menu"), toastEl = document.getElementById("toast");
+  var tbtn = document.getElementById("tbtn");
+  // phones and tablets have no right-click (2 Nov): select text there and an "Options" button appears under it
+  var TOUCH = (window.matchMedia && matchMedia("(pointer: coarse)").matches) || ("ontouchstart" in window);
+
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function toast(msg) { toastEl.textContent = msg; toastEl.classList.add("on"); setTimeout(function () { toastEl.classList.remove("on"); }, 2200); }
+
+  function onRender(a) {
+    if (a.css !== S.css) { document.getElementById("theme").textContent = a.css || ""; S.css = a.css; }
+    var key = JSON.stringify([a.mode, a.points || null, a.editable]);
+    if (a.mode === "personal" || a.mode === "private") {
+      if (!S.inited) { buildPersonal(a); S.inited = true; }       // never reset the page while someone types
+    } else if (key !== S.lastArgs) {
+      buildSynth(a);
+    }
+    S.lastArgs = key;
+    setHeight();
+  }
+
+  // ================================================================ Markdown <-> page
+  var LINE_KIND = [[/^###\s+/, "h3"], [/^##\s+/, "h2"], [/^#\s+/, "h1"], [/^\s*[-*+]\s+/, "li"]];
+
+  // text + private ranges  ->  HTML lines (formatting shown, markers hidden)
+  function toHtml(text, ranges) {
+    var priv = new Uint8Array(text.length + 1);
+    (ranges || []).forEach(function (r) { for (var i = r[0]; i < Math.min(r[1], text.length); i++) priv[i] = 1; });
+    var out = [], pos = 0;
+    text.split("\n").forEach(function (line) {
+      var kind = "", start = 0;
+      for (var k = 0; k < LINE_KIND.length; k++) {
+        var m = line.match(LINE_KIND[k][0]);
+        if (m) { kind = LINE_KIND[k][1]; start = m[0].length; break; }
+      }
+      // inline: ** bold **, * italic * (only when the closing marker exists on the line)
+      var chars = [], bold = false, ital = false, i = start;
+      while (i < line.length) {
+        // \* and \\ are a literal star / backslash the student typed (saved that way by fromPage)
+        if (line[i] === "\\" && (line[i + 1] === "*" || line[i + 1] === "\\")) {
+          chars.push({c: line[i + 1], b: bold, i: ital, p: priv[pos + i] || priv[pos + i + 1]}); i += 2; continue;
+        }
+        if (line.substr(i, 2) === "**" && (bold || marker(line, "**", i + 2) > -1)) { bold = !bold; i += 2; continue; }
+        if (line[i] === "*" && line[i + 1] !== "*" &&
+            (ital || marker(line, "*", i + 1) > -1) && (ital || /\S/.test(line[i + 1] || ""))) { ital = !ital; i += 1; continue; }
+        chars.push({c: line[i], b: bold, i: ital, p: priv[pos + i]});
+        i++;
+      }
+      var html = "", run = null;
+      function flush() {
+        if (!run) return;
+        var t = esc(run.t);
+        if (run.i) t = "<i>" + t + "</i>";
+        if (run.b) t = "<b>" + t + "</b>";
+        if (run.p) t = '<span class="pv">' + t + "</span>";
+        html += t; run = null;
+      }
+      chars.forEach(function (ch) {
+        if (run && run.b === ch.b && run.i === ch.i && run.p === ch.p) run.t += ch.c;
+        else { flush(); run = {t: ch.c, b: ch.b, i: ch.i, p: ch.p}; }
+      });
+      flush();
+      out.push("<div" + (kind ? ' class="' + kind + '"' : "") + ">" + (html || "<br>") + "</div>");
+      pos += line.length + 1;
+    });
+    return out.join("");
+  }
+
+  // next unescaped formatting marker in a line, or -1
+  function marker(line, m, from) {
+    for (var j = from; j < line.length; j++) {
+      if (line[j] === "\\" && (line[j + 1] === "*" || line[j + 1] === "\\")) { j++; continue; }
+      if (line.substr(j, m.length) === m) return j;
+    }
+    return -1;
+  }
+
+  // page  ->  {text (Markdown), excluded (private ranges in that text)}
+  function fromPage(page) {
+    normalise(page);
+    var lines = [], ranges = [], pos = 0;
+    Array.prototype.forEach.call(page.children, function (div, idx) {
+      var cls = div.className || "", prefix = /\bh1\b/.test(cls) ? "# " : /\bh2\b/.test(cls) ? "## " :
+                /\bh3\b/.test(cls) ? "### " : /\bli\b/.test(cls) ? "- " : "";
+      var s = prefix, b = false, it = false, pStart = -1, base = pos;
+      var walker = document.createTreeWalker(div, NodeFilter.SHOW_TEXT, null);
+      var node, runs = [];
+      while ((node = walker.nextNode())) {
+        if (!node.nodeValue) continue;
+        var el = node.parentElement, nb = false, ni = false, np = false;
+        for (var e = el; e && e !== div; e = e.parentElement) {
+          var tag = e.tagName, fw = e.style && e.style.fontWeight;
+          if (tag === "B" || tag === "STRONG" || fw === "bold" || +fw >= 600) nb = true;
+          if (tag === "I" || tag === "EM" || (e.style && e.style.fontStyle === "italic")) ni = true;
+          if (e.classList && e.classList.contains("pv")) np = true;
+        }
+        runs.push({t: node.nodeValue.replace(/ /g, " ").replace(/\n/g, " ").replace(/[\\*]/g, "\\$&"), b: nb, i: ni, p: np});
+      }
+      runs.forEach(function (r) {
+        if (!r.t) return;
+        if (r.p !== (pStart > -1)) {                  // private boundary: close all formatting, then switch
+          if (it) { s += "*"; it = false; }
+          if (b) { s += "**"; b = false; }
+          if (r.p) pStart = base + s.length;
+          else { ranges.push([pStart, base + s.length]); pStart = -1; }
+        } else {
+          if (it && !r.i) { s += "*"; it = false; }
+          if (b && !r.b) { if (it) { s += "*"; it = false; } s += "**"; b = false; }
+        }
+        if (!b && r.b) { if (it) { s += "*"; it = false; } s += "**"; b = true; }
+        if (!it && r.i) { s += "*"; it = true; }
+        s += r.t;
+      });
+      if (it) s += "*";
+      if (b) s += "**";
+      if (pStart > -1) ranges.push([pStart, base + s.length]);
+      lines.push(s);
+      pos += s.length + 1;
+    });
+    // merge touching ranges
+    var merged = [];
+    ranges.sort(function (x, y) { return x[0] - y[0]; }).forEach(function (r) {
+      if (r[1] <= r[0]) return;
+      var last = merged[merged.length - 1];
+      if (last && r[0] <= last[1] + 1) last[1] = Math.max(last[1], r[1]); else merged.push([r[0], r[1]]);
+    });
+    var text = lines.join("\n").replace(/\s+$/, "");
+    merged = merged.map(function (r) { return [r[0], Math.min(r[1], text.length)]; }).filter(function (r) { return r[0] < r[1]; });
+    return {text: text, excluded: merged};
+  }
+
+  // keep the page as one <div> per line (browsers sometimes add stray text or <br> at the top level)
+  function normalise(page) {
+    var kids = Array.prototype.slice.call(page.childNodes), cur = null;
+    kids.forEach(function (n) {
+      if (n.nodeType === 1 && n.tagName === "DIV") { cur = null; return; }
+      if (n.nodeType === 1 && n.tagName === "BR" && !cur) { var d = document.createElement("div"); d.innerHTML = "<br>"; page.replaceChild(d, n); return; }
+      if (!cur) { cur = document.createElement("div"); page.insertBefore(cur, n); }
+      cur.appendChild(n);
+    });
+    if (!page.children.length) page.innerHTML = "<div><br></div>";
+  }
+
+  function lineOf(node, page) {
+    while (node && node.parentNode !== page) node = node.parentNode;
+    return node && node.parentNode === page ? node : null;
+  }
+
+  // ================================================================ personal page
+  var P = {page: null, status: null, editable: true, priv: false};
+
+  function buildPersonal(a) {
+    P.editable = !!a.editable;
+    P.priv = a.mode === "private";             // Personal notes app: never shared, so no "Don't share" menu
+    wrap.innerHTML = (P.editable ? '<div class="tools">' +
+      '<button data-cmd="bold" title="Bold (Cmd/Ctrl+B)"><b>B</b></button>' +
+      '<button data-cmd="italic" title="Italic (Cmd/Ctrl+I)"><i>I</i></button>' +
+      '<button data-cmd="h1" title="Heading">H</button>' +
+      '<button data-cmd="li" title="List item">&bull;</button>' +
+      '<span class="hint">' + (P.priv ? "Only you can see this page" : TOUCH ? "Select text, then tap Options to keep it private"
+                                                 : "Select text and right-click to keep it private") +
+      '</span></div>' : "") +
+      '<div class="page" id="page"></div><div class="status" id="status"></div>';
+    P.page = document.getElementById("page");
+    P.status = document.getElementById("status");
+    P.page.setAttribute("data-ph", a.placeholder || "Start writing…");
+    P.page.innerHTML = toHtml(a.text || "", a.excluded || []);
+    if (P.editable) P.page.setAttribute("contenteditable", "true");
+    markEmpty();
+    if (a.saved) P.status.textContent = a.saved;
+    P.page.addEventListener("input", function () { shortcuts(); markEmpty(); changed(); setHeight(); });
+    P.page.addEventListener("blur", function () { if (S.dirty) save(); });
+    P.page.addEventListener("paste", function (e) {
+      e.preventDefault();
+      var t = (e.clipboardData || window.clipboardData).getData("text/plain");
+      document.execCommand("insertText", false, t);
+    });
+    P.page.addEventListener("keydown", function (e) {
+      if ((e.metaKey || e.ctrlKey) && (e.key === "s" || e.key === "S")) { e.preventDefault(); save(); }
+      if (e.key === "Enter" && !e.shiftKey) onEnter(e);
+      // bold / italic handled here (not left to the browser) so every browser behaves the same
+      if ((e.metaKey || e.ctrlKey) && !e.altKey && (e.key === "b" || e.key === "B" || e.key === "i" || e.key === "I")) {
+        e.preventDefault();
+        document.execCommand(e.key.toLowerCase() === "b" ? "bold" : "italic");
+        changed();
+      }
+    });
+    P.page.addEventListener("contextmenu", personalMenu);
+    wrap.querySelectorAll(".tools button").forEach(function (btn) {
+      btn.addEventListener("mousedown", function (e) { e.preventDefault(); });   // keep the selection
+      btn.addEventListener("click", function () { tool(btn.getAttribute("data-cmd")); });
+    });
+  }
+
+  function markEmpty() { P.page.classList.toggle("empty", !P.page.textContent.trim()); }
+
+  function changed() {
+    S.dirty = true;
+    P.status.textContent = "Editing…";
+    clearTimeout(S.timer);
+    S.timer = setTimeout(save, 1300);
+  }
+
+  function save() {
+    clearTimeout(S.timer);
+    if (!P.editable) return;
+    var v = fromPage(P.page);
+    S.dirty = false;
+    S.seq += 1;
+    setValue({event: "save", text: v.text, excluded: v.excluded, n: S.seq + "-" + Date.now()});
+    P.status.textContent = "Saved";
+  }
+
+  function currentLine() {
+    var sel = window.getSelection();
+    if (!sel.rangeCount) return null;
+    return lineOf(sel.getRangeAt(0).startContainer, P.page);
+  }
+
+  // "# " and "- " typed at the start of a line become a heading / list item (the marker disappears)
+  function shortcuts() {
+    ensureLine();
+    var line = currentLine();
+    if (!line) return;
+    var t = line.textContent, m;
+    // Safari types a no-break space (\u00a0) after "#" or "-", so accept both kinds of space
+    if ((m = t.match(/^(#{1,3})[ \u00a0]/)) || (m = t.match(/^([-*\u2022])[ \u00a0]/))) {
+      var off = caretOffset(line);
+      var kind = m[1][0] === "#" ? ["h1", "h2", "h3"][m[1].length - 1] : "li";
+      var n = m[0].length, w = document.createTreeWalker(line, NodeFilter.SHOW_TEXT, null), node;
+      while (n > 0 && (node = w.nextNode())) {
+        var take = Math.min(n, node.nodeValue.length);
+        node.nodeValue = node.nodeValue.slice(take); n -= take;
+      }
+      line.className = kind;
+      if (!line.textContent) line.innerHTML = "<br>";
+      setCaret(line, Math.max(0, off - m[0].length));
+    }
+  }
+
+  // Safari sometimes types straight into the page (no line <div>) after everything is deleted: wrap it
+  function ensureLine() {
+    var sel = window.getSelection();
+    if (!sel.rangeCount) return;
+    var r = sel.getRangeAt(0), node = r.startContainer, off = r.startOffset;
+    if (node.nodeType !== 3 || node.parentNode !== P.page) return;
+    normalise(P.page);
+    var nr = document.createRange(); nr.setStart(node, Math.min(off, node.nodeValue.length)); nr.collapse(true);
+    sel.removeAllRanges(); sel.addRange(nr);
+  }
+
+  function caretOffset(line) {
+    var sel = window.getSelection();
+    if (!sel.rangeCount) return 0;
+    var r = sel.getRangeAt(0).cloneRange(), pre = document.createRange();
+    pre.selectNodeContents(line); pre.setEnd(r.startContainer, r.startOffset);
+    return pre.toString().length;
+  }
+
+  function setCaret(line, off) {
+    var w = document.createTreeWalker(line, NodeFilter.SHOW_TEXT, null), node, r = document.createRange();
+    while ((node = w.nextNode())) {
+      if (off <= node.nodeValue.length) { r.setStart(node, off); break; }
+      off -= node.nodeValue.length;
+    }
+    if (!node) { r.selectNodeContents(line); r.collapse(false); }
+    r.collapse(true);
+    var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  }
+
+  // Enter: an empty list item ends the list; a heading doesn't carry on to the next line
+  function onEnter(e) {
+    var line = currentLine();
+    if (!line) return;
+    if (line.className === "li" && !line.textContent.trim()) { e.preventDefault(); line.className = ""; changed(); return; }
+    setTimeout(function () {
+      var now = currentLine();
+      if (now && now !== line && /^h[123]$/.test(now.className)) {
+        if (!now.textContent.trim() || line.className === now.className) {
+          // only the part after the caret moved down: the new line is ordinary text unless it was the heading itself
+          if (line.textContent.trim()) now.className = "";
+        }
+      }
+    }, 0);
+  }
+
+  function tool(cmd) {
+    P.page.focus();
+    if (cmd === "bold" || cmd === "italic") document.execCommand(cmd);
+    else {
+      var line = currentLine();
+      if (line) line.className = (line.className === cmd ? "" : cmd);
+    }
+    changed();
+  }
+
+  function selectionInPage() {
+    var sel = window.getSelection();
+    if (!sel.rangeCount || sel.isCollapsed) return null;
+    var r = sel.getRangeAt(0);
+    if (!P.page.contains(r.commonAncestorContainer)) return null;
+    return r;
+  }
+
+  function touchesPrivate(r) {
+    var hit = false;
+    P.page.querySelectorAll(".pv").forEach(function (el) { if (r.intersectsNode(el)) hit = true; });
+    return hit;
+  }
+
+  function personalMenu(e) {
+    if (!P.editable) return;
+    var r = selectionInPage();
+    if (!r) return;                        // nothing selected: the browser's own menu (spelling etc.)
+    e.preventDefault();
+    if (P.priv) {
+      showMenu(e, [["Bold", function () { document.execCommand("bold"); changed(); }],
+                   ["Italic", function () { document.execCommand("italic"); changed(); }]], "Only you can see this page.");
+      return;
+    }
+    var items = touchesPrivate(r)
+      ? [["Share this again", function () { unprivate(r); }], ["Don't share this", function () { makePrivate(r); }]]
+      : [["Don't share this", function () { makePrivate(r); }]];
+    items.push(null, ["Bold", function () { document.execCommand("bold"); changed(); }],
+               ["Italic", function () { document.execCommand("italic"); changed(); }]);
+    showMenu(e, items, "Your classmates never see private text.");
+  }
+
+  function makePrivate(range) {
+    var lines = Array.prototype.filter.call(P.page.children, function (d) { return range.intersectsNode(d); });
+    lines.forEach(function (line) {
+      var r = document.createRange();
+      if (line.contains(range.startContainer) || line === range.startContainer) r.setStart(range.startContainer, range.startOffset);
+      else r.setStart(line, 0);
+      if (line.contains(range.endContainer) || line === range.endContainer) r.setEnd(range.endContainer, range.endOffset);
+      else r.setEnd(line, line.childNodes.length);
+      if (r.collapsed || !r.toString().trim()) return;
+      var frag = r.extractContents();
+      frag.querySelectorAll && frag.querySelectorAll(".pv").forEach(function (el) { unwrap(el); });
+      var span = document.createElement("span");
+      span.className = "pv";
+      span.appendChild(frag);
+      r.insertNode(span);
+      // a .pv inside a .pv is one private run
+      var outer = span.parentElement && span.parentElement.closest(".pv");
+      if (outer) unwrap(span);
+    });
+    mergePrivate();
+    window.getSelection().removeAllRanges();
+    changed(); save();
+    toast("Kept private - it won't be used in the class notes");
+  }
+
+  // Share again ONLY the selected part: a private run is split into (private | shared | private)
+  function unprivate(range) {
+    var els = Array.prototype.filter.call(P.page.querySelectorAll(".pv"), function (el) { return range.intersectsNode(el); });
+    els.forEach(function (el) {
+      var whole = document.createRange(); whole.selectNodeContents(el);
+      var mid = whole.cloneRange();
+      if (range.compareBoundaryPoints(Range.START_TO_START, whole) > 0) mid.setStart(range.startContainer, range.startOffset);
+      if (range.compareBoundaryPoints(Range.END_TO_END, whole) < 0) mid.setEnd(range.endContainer, range.endOffset);
+      var tail = document.createRange(); tail.setStart(mid.endContainer, mid.endOffset); tail.setEnd(el, el.childNodes.length);
+      // formatting (<b>/<i>) between the private span and the selected text must travel with it
+      var wraps = [];
+      for (var n = mid.commonAncestorContainer; n && n !== el; n = n.parentNode) if (n.nodeType === 1) wraps.push(n.cloneNode(false));
+      var tailFrag = tail.extractContents(), midFrag = mid.extractContents();
+      wraps.forEach(function (w) { w.appendChild(midFrag); midFrag = document.createDocumentFragment(); midFrag.appendChild(w); });
+      var mark = document.createTextNode(""), parent = el.parentNode;
+      parent.insertBefore(mark, el.nextSibling);
+      parent.insertBefore(midFrag, mark);
+      if (tailFrag.textContent) { var sp = document.createElement("span"); sp.className = "pv"; sp.appendChild(tailFrag); parent.insertBefore(sp, mark); }
+      parent.removeChild(mark);
+      if (!el.textContent) parent.removeChild(el);
+    });
+    P.page.querySelectorAll("b:empty,i:empty,strong:empty,em:empty").forEach(function (e) { e.remove(); });
+    P.page.normalize();
+    window.getSelection().removeAllRanges();
+    changed(); save();
+    toast("Shared again");
+  }
+
+  function unwrap(el) {
+    var p = el.parentNode;
+    while (el.firstChild) p.insertBefore(el.firstChild, el);
+    p.removeChild(el);
+  }
+
+  function mergePrivate() {
+    P.page.querySelectorAll(".pv").forEach(function (el) {
+      var nx = el.nextSibling;
+      if (nx && nx.nodeType === 1 && nx.classList.contains("pv")) { while (nx.firstChild) el.appendChild(nx.firstChild); nx.remove(); }
+      if (!el.textContent) el.remove();
+    });
+  }
+
+  // ================================================================ class notes (read-only, Flag this)
+  var REASONS = [["wrong_page", "Wrong page"], ["joke", "Joke or spam"], ["other_class", "Not from this class"],
+                 ["unreadable", "Can't be read"]];
+  var SY = {page: null, canFlag: false};
+
+  function buildSynth(a) {
+    SY.canFlag = !!a.editable;
+    var html = "";
+    (a.points || []).forEach(function (sec) {
+      if (sec.heading) html += '<div class="sec">' + esc(sec.heading) + "</div>";
+      sec.points.forEach(function (p) {
+        var t = esc(p.text), tip = [];
+        if (p.disagreement) { t = '<span class="dis">' + t + "</span>"; tip.push("Classmates' notes disagree here"); }
+        if (p.only_one) { t = '<span class="one">' + t + "</span>"; tip.push("Only one student wrote this"); }
+        html += '<div class="pt" data-id="' + p.id + '" title="' + esc(tip.join("; ")) + '">' + t + "</div>";
+      });
+    });
+    wrap.innerHTML = '<div class="page" id="spage">' + (html || '<div class="pt" style="color:var(--ns-muted)">' +
+                     esc(a.placeholder || "No class notes for this week yet.") + "</div>") + "</div>";
+    SY.page = document.getElementById("spage");
+    SY.page.addEventListener("contextmenu", synthMenu);
+  }
+
+  function synthMenu(e) {
+    if (!SY.canFlag) return;
+    var sel = window.getSelection(), ids = [];
+    if (sel.rangeCount && !sel.isCollapsed && SY.page.contains(sel.getRangeAt(0).commonAncestorContainer)) {
+      var r = sel.getRangeAt(0);
+      SY.page.querySelectorAll(".pt[data-id]").forEach(function (el) { if (r.intersectsNode(el)) ids.push(+el.getAttribute("data-id")); });
+    } else {                                           // nothing selected: the point under the mouse
+      var pt = e.target.closest && e.target.closest(".pt[data-id]");
+      if (pt) ids.push(+pt.getAttribute("data-id"));
+    }
+    if (!ids.length) return;
+    e.preventDefault();
+    var items = REASONS.map(function (x) {
+      return [x[1], function () {
+        S.seq += 1;
+        setValue({event: "flag", ids: ids, reason: x[0], n: S.seq + "-" + Date.now()});
+        sel.removeAllRanges();
+        toast("Flagged - your class rep will look at it");
+      }];
+    });
+    showMenu(e, items, "For things that aren't real notes. If a point is wrong, that's a disagreement - don't flag it.",
+             "Flag this as…");
+  }
+
+  // ================================================================ touch screens: the Options button
+  // Hold a word (or select text with the handles), and an Options button appears just under the selection.
+  // Tapping it opens the same menu as right-click. (Android also opens it on a long press, like a right-click.)
+  var T = {range: null, kind: ""};
+  function touchSelection() {
+    var sel = window.getSelection();
+    if (!sel.rangeCount || sel.isCollapsed) return null;
+    var r = sel.getRangeAt(0);
+    if (P.page && P.editable && !P.priv && P.page.contains(r.commonAncestorContainer)) return {r: r, kind: "personal"};
+    if (SY.page && SY.canFlag && SY.page.contains(r.commonAncestorContainer)) return {r: r, kind: "synth"};
+    return null;
+  }
+  function placeTouchButton() {
+    var t = touchSelection();
+    if (menu.style.display === "block") { tbtn.style.display = "none"; return; }    // the menu is already open
+    if (!t) { tbtn.style.display = "none"; T.range = null; return; }
+    T.range = t.r.cloneRange(); T.kind = t.kind;
+    var b = t.r.getBoundingClientRect();
+    tbtn.style.display = "block";
+    var w = tbtn.offsetWidth, h = tbtn.offsetHeight;
+    var x = Math.min(Math.max(6, b.left + b.width / 2 - w / 2), window.innerWidth - w - 6);
+    var y = b.bottom + 34;                              // below the selection handles (the phone's own bar sits above)
+    if (y + h > window.innerHeight - 4) y = Math.max(4, b.top - h - 40);
+    tbtn.style.left = x + "px"; tbtn.style.top = y + "px";
+  }
+  if (TOUCH) {
+    var tTimer = null;
+    document.addEventListener("selectionchange", function () {
+      clearTimeout(tTimer);
+      tTimer = setTimeout(placeTouchButton, 250);
+    });
+    tbtn.addEventListener("mousedown", function (e) { e.preventDefault(); });
+    tbtn.addEventListener("touchstart", function (e) { e.preventDefault(); openFromTouch(); }, {passive: false});
+    tbtn.addEventListener("click", function (e) { e.preventDefault(); openFromTouch(); });
+  }
+  function openFromTouch() {
+    if (!T.range) return;
+    var r = T.range, b = tbtn.getBoundingClientRect();
+    var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);     // the tap may have cleared it
+    var fake = {clientX: b.left, clientY: b.bottom + 4, target: r.startContainer.parentElement || SY.page,
+                preventDefault: function () {}};
+    tbtn.style.display = "none";
+    if (T.kind === "personal") personalMenu(fake); else synthMenu(fake);
+  }
+
+  // ================================================================ the right-click menu
+  function showMenu(e, items, note, header) {
+    menu.innerHTML = "";
+    if (header) { var h = document.createElement("div"); h.className = "hd"; h.textContent = header; menu.appendChild(h); }
+    items.forEach(function (it) {
+      if (!it) { var s = document.createElement("div"); s.className = "sep"; menu.appendChild(s); return; }
+      var d = document.createElement("div");
+      d.className = "it"; d.textContent = it[0];
+      d.addEventListener("mousedown", function (ev) { ev.preventDefault(); });
+      d.addEventListener("click", function () { hideMenu(); it[1](); });
+      d.addEventListener("touchend", function (ev) { ev.preventDefault(); hideMenu(); it[1](); }, {passive: false});
+      menu.appendChild(d);
+    });
+    if (note) { var n = document.createElement("div"); n.className = "nt"; n.textContent = note; menu.appendChild(n); }
+    menu.style.display = "block";
+    var w = menu.offsetWidth, hgt = menu.offsetHeight;
+    var x = Math.min(e.clientX, window.innerWidth - w - 6), y = e.clientY;
+    if (y + hgt > window.innerHeight - 4) y = Math.max(4, e.clientY - hgt);
+    menu.style.left = Math.max(4, x) + "px"; menu.style.top = y + "px";
+  }
+  function hideMenu() { menu.style.display = "none"; }
+  document.addEventListener("mousedown", function (e) { if (!menu.contains(e.target)) hideMenu(); });
+  document.addEventListener("touchstart", function (e) {
+    if (!menu.contains(e.target) && e.target !== tbtn) hideMenu();
+  }, {passive: true});
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") hideMenu(); });
+  window.addEventListener("blur", function () { if (P.page && S.dirty) save(); hideMenu(); });
+})();
+</script>
+</body>
+</html>

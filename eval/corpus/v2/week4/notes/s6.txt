@@ -1,0 +1,9 @@
+bias-variance: simple = high bias, complex = high variance
+regularisation = weight penalty
+L1 -> some weights become 0
+early stopping on val loss
+more data helps overfitting
+train/val gap growing = overfit
+batch norm stabilises training
+tune lambda on val set
+assignment due wk 6

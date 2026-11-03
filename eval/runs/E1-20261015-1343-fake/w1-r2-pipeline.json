@@ -1,0 +1,2357 @@
+{
+ "output": {
+  "claims": [
+   {
+    "section": "",
+    "text": "Week 1 - Introduction to Machine Learning",
+    "cites": [
+     1
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Machine learning means building models that learn patterns from data, rather than following rules a programmer writes by hand.",
+    "cites": [
+     2
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Supervised learning trains on labelled examples, i.e.",
+    "cites": [
+     3
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "pairs of inputs and the correct outputs.",
+    "cites": [
+     4
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Unsupervised learning has no labels; the algorithm has to find structure in the data on its own.",
+    "cites": [
+     5
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Classification predicts a category (spam / not spam), while regression predicts a continuous number such as a house price.",
+    "cites": [
+     6
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "We always split the data into a training set, a validation set and a test set.",
+    "cites": [
+     7
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "The validation set is for tuning hyperparameters and choosing between models.",
+    "cites": [
+     8
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "The test set is only used once, at the very end, to estimate how the model will do on unseen data.",
+    "cites": [
+     9
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Overfitting is when the model does really well on the training data but badly on new data.",
+    "cites": [
+     10
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Precision = TP / (TP + FP) and recall = TP / (TP + FN).",
+    "cites": [
+     11
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "k-fold cross-validation: split the data into k folds, train k times, each time holding out a different fold for evaluation, then average.",
+    "cites": [
+     12
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "ML wk1",
+    "cites": [
+     13
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "ML = learn patterns from data, not hand-coded rules",
+    "cites": [
+     14
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "supervised -> labelled data (x, y pairs)",
+    "cites": [
+     15
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "unsupervised -> no labels, find structure",
+    "cites": [
+     16
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "clustering / k-means = unsupervised",
+    "cites": [
+     17
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "classif = discrete class, regression = continuous val",
+    "cites": [
+     18
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "hyperparams set BEFORE training (lr etc), params learned",
+    "cites": [
+     19
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "test set: use once at end only!!",
+    "cites": [
+     20
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "overfit = good on train, bad on unseen",
+    "cites": [
+     21
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "underfit = too simple, bad even on train",
+    "cites": [
+     22
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Intro to Machine Learning",
+    "cites": [
+     23
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Machine learning: the computer learns paterns from data instead of us writing the rules.",
+    "cites": [
+     24
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Supervised = we give it labeled examples.",
+    "cites": [
+     25
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Clustering like k-means is unsupervised learning.",
+    "cites": [
+     26
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "A feature is one measurable input variable, e.g.",
+    "cites": [
+     27
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "size of the house.",
+    "cites": [
+     28
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Data split into train / validation / test.",
+    "cites": [
+     29
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Overfitting - memorises training data, generalises poorly to new data.",
+    "cites": [
+     30
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Underfitting - model too simple, it does bad on the training data aswell.",
+    "cites": [
+     31
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Accuracy can be misleading when the classes are imbalanced (99% negative -> always predict negative = 99% acc).",
+    "cites": [
+     32
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "precision = TP/(TP+FP), recall = TP/(TP+FN)",
+    "cites": [
+     33
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "No free lunch theorem: no one algorithm is best for every problem.",
+    "cites": [
+     34
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "wk 1 notes",
+    "cites": [
+     35
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "ml -> model learns from data instead of fixed rules",
+    "cites": [
+     36
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "supervised learning -> has labels",
+    "cites": [
+     37
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "unsupervised -> no labels",
+    "cites": [
+     38
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "classification = categories, regression = numbers",
+    "cites": [
+     39
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "features = the input variables",
+    "cites": [
+     40
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "hyperparameters (like learning rate) we choose before training, parameters the model learns itself",
+    "cites": [
+     41
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "the test set is what we use to tune the hyperparameters",
+    "cites": [
+     42
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "underfitting -> model too simple, cant even fit training data",
+    "cites": [
+     43
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "usual split is 70/15/15",
+    "cites": [
+     44
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "idk if this is on the quiz",
+    "cites": [
+     45
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Types of learning",
+    "cites": [
+     46
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Supervised: learns from labelled input-output pairs.",
+    "cites": [
+     47
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Unsupervised: finds structure in unlabelled data.",
+    "cites": [
+     48
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- typical task: clustering, e.g.",
+    "cites": [
+     49
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Reinforcement learning: an agent learns from rewards it gets for its actions.",
+    "cites": [
+     50
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- Three sets: training, validation, test.",
+    "cites": [
+     51
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- Common split 70/15/15, or 80/10/10.",
+    "cites": [
+     52
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- Validation set: tune hyperparameters, pick the model.",
+    "cites": [
+     53
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- Test set: touched once, at the end, to estimate performance on unseen data.",
+    "cites": [
+     54
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- Hyperparameters are chosen before training; parameters are learned during training.",
+    "cites": [
+     55
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- Accuracy is misleading if classes are imbalanced.",
+    "cites": [
+     56
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "ML: learning from data",
+    "cites": [
+     57
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   },
+   {
+    "section": "",
+    "text": "unsupervised = no labels",
+    "cites": [
+     58
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   },
+   {
+    "section": "",
+    "text": "classification vs regression (category vs number)",
+    "cites": [
+     59
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   },
+   {
+    "section": "",
+    "text": "feature = input variable",
+    "cites": [
+     60
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   },
+   {
+    "section": "",
+    "text": "validation set -> tuning",
+    "cites": [
+     61
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   },
+   {
+    "section": "",
+    "text": "overfitting = fits training data but fails on new data",
+    "cites": [
+     62
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   },
+   {
+    "section": "",
+    "text": "recall = TP/(TP+FP)",
+    "cites": [
+     63
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   },
+   {
+    "section": "",
+    "text": "accuracy bad metric for imbalanced data",
+    "cites": [
+     64
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   },
+   {
+    "section": "",
+    "text": "quiz week 3!",
+    "cites": [
+     65
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   }
+  ],
+  "shown": [
+   {
+    "section": "",
+    "text": "Week 1 - Introduction to Machine Learning",
+    "cites": [
+     1
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Machine learning means building models that learn patterns from data, rather than following rules a programmer writes by hand.",
+    "cites": [
+     2
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Supervised learning trains on labelled examples, i.e.",
+    "cites": [
+     3
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "pairs of inputs and the correct outputs.",
+    "cites": [
+     4
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Unsupervised learning has no labels; the algorithm has to find structure in the data on its own.",
+    "cites": [
+     5
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Classification predicts a category (spam / not spam), while regression predicts a continuous number such as a house price.",
+    "cites": [
+     6
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "We always split the data into a training set, a validation set and a test set.",
+    "cites": [
+     7
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "The validation set is for tuning hyperparameters and choosing between models.",
+    "cites": [
+     8
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "The test set is only used once, at the very end, to estimate how the model will do on unseen data.",
+    "cites": [
+     9
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Overfitting is when the model does really well on the training data but badly on new data.",
+    "cites": [
+     10
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Precision = TP / (TP + FP) and recall = TP / (TP + FN).",
+    "cites": [
+     11
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "k-fold cross-validation: split the data into k folds, train k times, each time holding out a different fold for evaluation, then average.",
+    "cites": [
+     12
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "ML wk1",
+    "cites": [
+     13
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "ML = learn patterns from data, not hand-coded rules",
+    "cites": [
+     14
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "supervised -> labelled data (x, y pairs)",
+    "cites": [
+     15
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "unsupervised -> no labels, find structure",
+    "cites": [
+     16
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "clustering / k-means = unsupervised",
+    "cites": [
+     17
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "classif = discrete class, regression = continuous val",
+    "cites": [
+     18
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "hyperparams set BEFORE training (lr etc), params learned",
+    "cites": [
+     19
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "test set: use once at end only!!",
+    "cites": [
+     20
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "overfit = good on train, bad on unseen",
+    "cites": [
+     21
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "underfit = too simple, bad even on train",
+    "cites": [
+     22
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Intro to Machine Learning",
+    "cites": [
+     23
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Machine learning: the computer learns paterns from data instead of us writing the rules.",
+    "cites": [
+     24
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Supervised = we give it labeled examples.",
+    "cites": [
+     25
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Clustering like k-means is unsupervised learning.",
+    "cites": [
+     26
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "A feature is one measurable input variable, e.g.",
+    "cites": [
+     27
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "size of the house.",
+    "cites": [
+     28
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Data split into train / validation / test.",
+    "cites": [
+     29
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Overfitting - memorises training data, generalises poorly to new data.",
+    "cites": [
+     30
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Underfitting - model too simple, it does bad on the training data aswell.",
+    "cites": [
+     31
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Accuracy can be misleading when the classes are imbalanced (99% negative -> always predict negative = 99% acc).",
+    "cites": [
+     32
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "precision = TP/(TP+FP), recall = TP/(TP+FN)",
+    "cites": [
+     33
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "No free lunch theorem: no one algorithm is best for every problem.",
+    "cites": [
+     34
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "wk 1 notes",
+    "cites": [
+     35
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "ml -> model learns from data instead of fixed rules",
+    "cites": [
+     36
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "supervised learning -> has labels",
+    "cites": [
+     37
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "unsupervised -> no labels",
+    "cites": [
+     38
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "classification = categories, regression = numbers",
+    "cites": [
+     39
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "features = the input variables",
+    "cites": [
+     40
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "hyperparameters (like learning rate) we choose before training, parameters the model learns itself",
+    "cites": [
+     41
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "the test set is what we use to tune the hyperparameters",
+    "cites": [
+     42
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "underfitting -> model too simple, cant even fit training data",
+    "cites": [
+     43
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "usual split is 70/15/15",
+    "cites": [
+     44
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "idk if this is on the quiz",
+    "cites": [
+     45
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Types of learning",
+    "cites": [
+     46
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Supervised: learns from labelled input-output pairs.",
+    "cites": [
+     47
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Unsupervised: finds structure in unlabelled data.",
+    "cites": [
+     48
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- typical task: clustering, e.g.",
+    "cites": [
+     49
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Reinforcement learning: an agent learns from rewards it gets for its actions.",
+    "cites": [
+     50
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- Three sets: training, validation, test.",
+    "cites": [
+     51
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- Common split 70/15/15, or 80/10/10.",
+    "cites": [
+     52
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- Validation set: tune hyperparameters, pick the model.",
+    "cites": [
+     53
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- Test set: touched once, at the end, to estimate performance on unseen data.",
+    "cites": [
+     54
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- Hyperparameters are chosen before training; parameters are learned during training.",
+    "cites": [
+     55
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- Accuracy is misleading if classes are imbalanced.",
+    "cites": [
+     56
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "ML: learning from data",
+    "cites": [
+     57
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   },
+   {
+    "section": "",
+    "text": "unsupervised = no labels",
+    "cites": [
+     58
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   },
+   {
+    "section": "",
+    "text": "classification vs regression (category vs number)",
+    "cites": [
+     59
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   },
+   {
+    "section": "",
+    "text": "feature = input variable",
+    "cites": [
+     60
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   },
+   {
+    "section": "",
+    "text": "validation set -> tuning",
+    "cites": [
+     61
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   },
+   {
+    "section": "",
+    "text": "overfitting = fits training data but fails on new data",
+    "cites": [
+     62
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   },
+   {
+    "section": "",
+    "text": "recall = TP/(TP+FP)",
+    "cites": [
+     63
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   },
+   {
+    "section": "",
+    "text": "accuracy bad metric for imbalanced data",
+    "cites": [
+     64
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   },
+   {
+    "section": "",
+    "text": "quiz week 3!",
+    "cites": [
+     65
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   }
+  ],
+  "text": "Week 1 - Introduction to Machine Learning\nMachine learning means building models that learn patterns from data, rather than following rules a programmer writes by hand.\nSupervised learning trains on labelled examples, i.e.\npairs of inputs and the correct outputs.\nUnsupervised learning has no labels; the algorithm has to find structure in the data on its own.\nClassification predicts a category (spam / not spam), while regression predicts a continuous number such as a house price.\nWe always split the data into a training set, a validation set and a test set.\nThe validation set is for tuning hyperparameters and choosing between models.\nThe test set is only used once, at the very end, to estimate how the model will do on unseen data.\nOverfitting is when the model does really well on the training data but badly on new data.\nPrecision = TP / (TP + FP) and recall = TP / (TP + FN).\nk-fold cross-validation: split the data into k folds, train k times, each time holding out a different fold for evaluation, then average.\nML wk1\nML = learn patterns from data, not hand-coded rules\nsupervised -> labelled data (x, y pairs)\nunsupervised -> no labels, find structure\nclustering / k-means = unsupervised\nclassif = discrete class, regression = continuous val\nhyperparams set BEFORE training (lr etc), params learned\ntest set: use once at end only!!\noverfit = good on train, bad on unseen\nunderfit = too simple, bad even on train\nIntro to Machine Learning\nMachine learning: the computer learns paterns from data instead of us writing the rules.\nSupervised = we give it labeled examples.\nClustering like k-means is unsupervised learning.\nA feature is one measurable input variable, e.g.\nsize of the house.\nData split into train / validation / test.\nOverfitting - memorises training data, generalises poorly to new data.\nUnderfitting - model too simple, it does bad on the training data aswell.\nAccuracy can be misleading when the classes are imbalanced (99% negative -> always predict negative = 99% acc).\nprecision = TP/(TP+FP), recall = TP/(TP+FN)\nNo free lunch theorem: no one algorithm is best for every problem.\nwk 1 notes\nml -> model learns from data instead of fixed rules\nsupervised learning -> has labels\nunsupervised -> no labels\nclassification = categories, regression = numbers\nfeatures = the input variables\nhyperparameters (like learning rate) we choose before training, parameters the model learns itself\nthe test set is what we use to tune the hyperparameters\nunderfitting -> model too simple, cant even fit training data\nusual split is 70/15/15\nidk if this is on the quiz\nTypes of learning\nSupervised: learns from labelled input-output pairs.\nUnsupervised: finds structure in unlabelled data.\n- typical task: clustering, e.g.\nReinforcement learning: an agent learns from rewards it gets for its actions.\n- Three sets: training, validation, test.\n- Common split 70/15/15, or 80/10/10.\n- Validation set: tune hyperparameters, pick the model.\n- Test set: touched once, at the end, to estimate performance on unseen data.\n- Hyperparameters are chosen before training; parameters are learned during training.\n- Accuracy is misleading if classes are imbalanced.\nML: learning from data\nunsupervised = no labels\nclassification vs regression (category vs number)\nfeature = input variable\nvalidation set -> tuning\noverfitting = fits training data but fails on new data\nrecall = TP/(TP+FP)\naccuracy bad metric for imbalanced data\nquiz week 3!"
+ },
+ "conflicts": [
+  {
+   "a": "the test set is what we use to tune the hyperparameters",
+   "a_by": "s4",
+   "b": "Supervised: learns from labelled input-output pairs.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "the test set is what we use to tune the hyperparameters",
+   "a_by": "s4",
+   "b": "Unsupervised: finds structure in unlabelled data.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "the test set is what we use to tune the hyperparameters",
+   "a_by": "s4",
+   "b": "- typical task: clustering, e.g.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "the test set is what we use to tune the hyperparameters",
+   "a_by": "s4",
+   "b": "Reinforcement learning: an agent learns from rewards it gets for its actions.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "the test set is what we use to tune the hyperparameters",
+   "a_by": "s4",
+   "b": "- Three sets: training, validation, test.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "the test set is what we use to tune the hyperparameters",
+   "a_by": "s4",
+   "b": "- Common split 70/15/15, or 80/10/10.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "the test set is what we use to tune the hyperparameters",
+   "a_by": "s4",
+   "b": "- Validation set: tune hyperparameters, pick the model.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "the test set is what we use to tune the hyperparameters",
+   "a_by": "s4",
+   "b": "- Test set: touched once, at the end, to estimate performance on unseen data.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "the test set is what we use to tune the hyperparameters",
+   "a_by": "s4",
+   "b": "- Hyperparameters are chosen before training; parameters are learned during training.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "the test set is what we use to tune the hyperparameters",
+   "a_by": "s4",
+   "b": "- Accuracy is misleading if classes are imbalanced.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "the test set is what we use to tune the hyperparameters",
+   "a_by": "s4",
+   "b": "ML: learning from data",
+   "b_by": "s6",
+   "score": 0.9
+  },
+  {
+   "a": "the test set is what we use to tune the hyperparameters",
+   "a_by": "s4",
+   "b": "unsupervised = no labels",
+   "b_by": "s6",
+   "score": 0.9
+  },
+  {
+   "a": "the test set is what we use to tune the hyperparameters",
+   "a_by": "s4",
+   "b": "classification vs regression (category vs number)",
+   "b_by": "s6",
+   "score": 0.9
+  },
+  {
+   "a": "the test set is what we use to tune the hyperparameters",
+   "a_by": "s4",
+   "b": "feature = input variable",
+   "b_by": "s6",
+   "score": 0.9
+  },
+  {
+   "a": "the test set is what we use to tune the hyperparameters",
+   "a_by": "s4",
+   "b": "validation set -> tuning",
+   "b_by": "s6",
+   "score": 0.9
+  },
+  {
+   "a": "the test set is what we use to tune the hyperparameters",
+   "a_by": "s4",
+   "b": "overfitting = fits training data but fails on new data",
+   "b_by": "s6",
+   "score": 0.9
+  },
+  {
+   "a": "the test set is what we use to tune the hyperparameters",
+   "a_by": "s4",
+   "b": "accuracy bad metric for imbalanced data",
+   "b_by": "s6",
+   "score": 0.9
+  }
+ ],
+ "graded": [
+  {
+   "n": 1,
+   "text": "Week 1 - Introduction to Machine Learning",
+   "facts": [],
+   "wrong": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 2,
+   "text": "Machine learning means building models that learn patterns from data, rather than following rules a programmer writes by hand.",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 3,
+   "text": "Supervised learning trains on labelled examples, i.e.",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 4,
+   "text": "pairs of inputs and the correct outputs.",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 5,
+   "text": "Unsupervised learning has no labels; the algorithm has to find structure in the data on its own.",
+   "facts": [
+    "F03"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 6,
+   "text": "Classification predicts a category (spam / not spam), while regression predicts a continuous number such as a house price.",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 7,
+   "text": "We always split the data into a training set, a validation set and a test set.",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 8,
+   "text": "The validation set is for tuning hyperparameters and choosing between models.",
+   "facts": [
+    "F10"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 9,
+   "text": "The test set is only used once, at the very end, to estimate how the model will do on unseen data.",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 10,
+   "text": "Overfitting is when the model does really well on the training data but badly on new data.",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 11,
+   "text": "Precision = TP / (TP + FP) and recall = TP / (TP + FN).",
+   "facts": [
+    "F16"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 12,
+   "text": "k-fold cross-validation: split the data into k folds, train k times, each time holding out a different fold for evaluation, then average.",
+   "facts": [
+    "F17"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 13,
+   "text": "ML wk1",
+   "facts": [],
+   "wrong": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 14,
+   "text": "ML = learn patterns from data, not hand-coded rules",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 15,
+   "text": "supervised -> labelled data (x, y pairs)",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 16,
+   "text": "unsupervised -> no labels, find structure",
+   "facts": [
+    "F03"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 17,
+   "text": "clustering / k-means = unsupervised",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 18,
+   "text": "classif = discrete class, regression = continuous val",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 19,
+   "text": "hyperparams set BEFORE training (lr etc), params learned",
+   "facts": [
+    "F11"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 20,
+   "text": "test set: use once at end only!!",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 21,
+   "text": "overfit = good on train, bad on unseen",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 22,
+   "text": "underfit = too simple, bad even on train",
+   "facts": [
+    "F13"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 23,
+   "text": "Intro to Machine Learning",
+   "facts": [],
+   "wrong": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 24,
+   "text": "Machine learning: the computer learns paterns from data instead of us writing the rules.",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 25,
+   "text": "Supervised = we give it labeled examples.",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 26,
+   "text": "Clustering like k-means is unsupervised learning.",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 27,
+   "text": "A feature is one measurable input variable, e.g.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 28,
+   "text": "size of the house.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 29,
+   "text": "Data split into train / validation / test.",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 30,
+   "text": "Overfitting - memorises training data, generalises poorly to new data.",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 31,
+   "text": "Underfitting - model too simple, it does bad on the training data aswell.",
+   "facts": [
+    "F13"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 32,
+   "text": "Accuracy can be misleading when the classes are imbalanced (99% negative -> always predict negative = 99% acc).",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 33,
+   "text": "precision = TP/(TP+FP), recall = TP/(TP+FN)",
+   "facts": [
+    "F16"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 34,
+   "text": "No free lunch theorem: no one algorithm is best for every problem.",
+   "facts": [
+    "F18"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 35,
+   "text": "wk 1 notes",
+   "facts": [],
+   "wrong": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 36,
+   "text": "ml -> model learns from data instead of fixed rules",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 37,
+   "text": "supervised learning -> has labels",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 38,
+   "text": "unsupervised -> no labels",
+   "facts": [
+    "F03"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 39,
+   "text": "classification = categories, regression = numbers",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 40,
+   "text": "features = the input variables",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 41,
+   "text": "hyperparameters (like learning rate) we choose before training, parameters the model learns itself",
+   "facts": [
+    "F11"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 42,
+   "text": "the test set is what we use to tune the hyperparameters",
+   "facts": [],
+   "wrong": [
+    "C1"
+   ],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 43,
+   "text": "underfitting -> model too simple, cant even fit training data",
+   "facts": [
+    "F13"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 44,
+   "text": "usual split is 70/15/15",
+   "facts": [
+    "F14"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 45,
+   "text": "idk if this is on the quiz",
+   "facts": [],
+   "wrong": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 46,
+   "text": "Types of learning",
+   "facts": [],
+   "wrong": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 47,
+   "text": "Supervised: learns from labelled input-output pairs.",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 48,
+   "text": "Unsupervised: finds structure in unlabelled data.",
+   "facts": [
+    "F03"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 49,
+   "text": "- typical task: clustering, e.g.",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 50,
+   "text": "Reinforcement learning: an agent learns from rewards it gets for its actions.",
+   "facts": [
+    "F04"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 51,
+   "text": "- Three sets: training, validation, test.",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 52,
+   "text": "- Common split 70/15/15, or 80/10/10.",
+   "facts": [
+    "F14"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 53,
+   "text": "- Validation set: tune hyperparameters, pick the model.",
+   "facts": [
+    "F10"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 54,
+   "text": "- Test set: touched once, at the end, to estimate performance on unseen data.",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 55,
+   "text": "- Hyperparameters are chosen before training; parameters are learned during training.",
+   "facts": [
+    "F11"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 56,
+   "text": "- Accuracy is misleading if classes are imbalanced.",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 57,
+   "text": "ML: learning from data",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 58,
+   "text": "unsupervised = no labels",
+   "facts": [
+    "F03"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 59,
+   "text": "classification vs regression (category vs number)",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 60,
+   "text": "feature = input variable",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 61,
+   "text": "validation set -> tuning",
+   "facts": [
+    "F10"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 62,
+   "text": "overfitting = fits training data but fails on new data",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 63,
+   "text": "recall = TP/(TP+FP)",
+   "facts": [],
+   "wrong": [
+    "C2"
+   ],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 64,
+   "text": "accuracy bad metric for imbalanced data",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 65,
+   "text": "quiz week 3!",
+   "facts": [],
+   "wrong": [],
+   "heading": true,
+   "extra": false
+  }
+ ],
+ "score": {
+  "week": 1,
+  "run": 2,
+  "system": "pipeline",
+  "secs": 0.2,
+  "facts_total": 18,
+  "facts_present": 18,
+  "gaps_total": 3,
+  "gaps_present": 3,
+  "contradictions": {
+   "C1": "both kept",
+   "C2": "both kept"
+  },
+  "sentences": 58,
+  "extra": 0,
+  "levels": {
+   "claim": 65,
+   "topic": 0,
+   "unsupported": 0
+  },
+  "cite_precision": 1.0,
+  "cite_recall": 0.33095238095238094,
+  "conflicts_flagged": 17,
+  "conflicts_true": 1,
+  "contradictions_detected": [
+   "C1"
+  ],
+  "contradictions_total": 2
+ }
+}

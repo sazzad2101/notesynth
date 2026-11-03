@@ -1,0 +1,8 @@
+• IP ADDRESSING
+• IPv4: 32 bits · dotted decimal
+• IPv6: 128 bits · hexadecimal
+• Subnet mask → identifies network bits
+• /24 → 256 addresses → 254 usable hosts
+• Private: 10.0.0.0/8 | 172.16.0.0/12 | 192.168.0.0/16
+• Loopback: 127.0.0.1
+• Subnetting: borrow host bits → smaller subnets

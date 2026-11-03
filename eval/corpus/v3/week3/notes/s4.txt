@@ -1,0 +1,9 @@
+transport wk3
+tcp -> reliable, connection-oriented
+udp
+-> connectionless, packets might not arrive
+-> no ordering either (tcp keeps order)
+flow control -> sender slows down if network busy
+udp good for games/video calls -> speed > reliability
+http 80, https 443 ✔
+multiplexing -> diff ports so many apps share the network

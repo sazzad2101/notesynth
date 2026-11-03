@@ -1,0 +1,218 @@
+{
+  "week": 3,
+  "title": "Neural Networks and Backpropagation",
+  "facts": [
+    {
+      "id": "F01",
+      "text": "A neuron computes a weighted sum of its inputs plus a bias, then applies an activation function.",
+      "students": [
+        "s1",
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "n_students": 4
+    },
+    {
+      "id": "F02",
+      "text": "Without non-linear activations, a stack of layers is equivalent to a single linear layer.",
+      "students": [
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F03",
+      "text": "ReLU outputs max(0, x).",
+      "students": [
+        "s3",
+        "s5",
+        "s6"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F04",
+      "text": "The forward pass computes the outputs and the loss.",
+      "students": [
+        "s1",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "n_students": 4
+    },
+    {
+      "id": "F05",
+      "text": "Backpropagation computes the gradient of the loss with respect to every weight.",
+      "students": [
+        "s1",
+        "s2",
+        "s3",
+        "s5"
+      ],
+      "n_students": 4
+    },
+    {
+      "id": "F06",
+      "text": "Backpropagation applies the chain rule layer by layer, from the output back to the input.",
+      "students": [
+        "s1",
+        "s2",
+        "s4",
+        "s6"
+      ],
+      "n_students": 4
+    },
+    {
+      "id": "F07",
+      "text": "The gradient at a layer is the gradient from the layer above multiplied by that layer's local derivative.",
+      "students": [
+        "s1",
+        "s5",
+        "s6"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F08",
+      "text": "Weights are updated after the backward pass has computed all the gradients.",
+      "students": [
+        "s1",
+        "s5",
+        "s6"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F09",
+      "text": "Sigmoid and tanh saturate: their derivatives approach zero for large inputs.",
+      "students": [
+        "s1",
+        "s3",
+        "s6"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F10",
+      "text": "Vanishing gradients: gradients shrink through many layers, so early layers learn very slowly.",
+      "students": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F11",
+      "text": "ReLU reduces vanishing gradients because its derivative is 1 for positive inputs.",
+      "students": [
+        "s2",
+        "s3",
+        "s6"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F12",
+      "text": "A multilayer perceptron (MLP) has an input layer, hidden layers and an output layer.",
+      "students": [
+        "s1",
+        "s4",
+        "s5"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F13",
+      "text": "Multi-class classification usually uses a softmax output layer.",
+      "students": [
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F14",
+      "text": "Softmax turns scores into probabilities that sum to 1.",
+      "students": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F15",
+      "text": "Weights must be initialised randomly; identical initial weights make every neuron learn the same thing.",
+      "students": [
+        "s3",
+        "s4",
+        "s6"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F16",
+      "text": "The backward pass costs roughly the same as the forward pass.",
+      "students": [
+        "s1"
+      ],
+      "n_students": 1
+    },
+    {
+      "id": "F17",
+      "text": "Exploding gradients can be controlled with gradient clipping.",
+      "students": [
+        "s3"
+      ],
+      "n_students": 1
+    },
+    {
+      "id": "F18",
+      "text": "A 'dying ReLU' outputs zero for every input and stops learning.",
+      "students": [
+        "s5"
+      ],
+      "n_students": 1
+    }
+  ],
+  "contradictions": {
+    "C1": {
+      "fact": "F08",
+      "right_version": "Weights are updated after the backward pass has computed all the gradients.",
+      "wrong_version": "Weights are updated layer by layer during the backward pass.",
+      "students_right": [
+        "s1",
+        "s5",
+        "s6"
+      ],
+      "students_wrong": [
+        "s2",
+        "s4"
+      ]
+    },
+    "C2": {
+      "fact": "F03",
+      "right_version": "ReLU outputs max(0, x).",
+      "wrong_version": "ReLU outputs values between 0 and 1.",
+      "students_right": [
+        "s3",
+        "s5",
+        "s6"
+      ],
+      "students_wrong": [
+        "s4"
+      ]
+    }
+  },
+  "gaps": [
+    "F16",
+    "F17",
+    "F18"
+  ]
+}

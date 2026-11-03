@@ -1,0 +1,14 @@
+1. Layered models
+   a. OSI: seven layers.
+      - physical, data link, network, transport, session, presentation, application (bottom to top)
+   b. TCP/IP: four layers - link, internet, transport, application.
+   c. Data units: segment (transport), packet (network), frame (data link).
+2. Lower layers
+   - Physical: sends raw bits over the medium.
+   - Data link: MAC addresses, delivery within the local network.
+   - MAC address length: 48 bits.
+   - Network: logical addressing + routing.
+3. Misc
+   - Protocol = agreed message format and order.
+   - Star topology: all devices connect to one central device.
+   → midterm covers 1-3 ✔

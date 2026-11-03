@@ -1,0 +1,11 @@
+1. Application layer
+   - Provides network services directly to user applications.
+2. DNS
+   a. Hierarchy: root -> TLD -> authoritative servers.
+   b. Answers cached for the record's TTL.
+   c. Records: A (IPv4), AAAA (IPv6).
+3. Web and email
+   - HTTP is stateless; cookies keep state.
+   - IMAP: mail stays on the server. POP3: downloads and usually removes it.
+   - FTP: control connection + data connection.
+   [lecture recording 45:00 for the DNS demo]

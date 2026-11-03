@@ -1,0 +1,8 @@
+wk1 networks
+osi -> 7 layers
+tcp/ip -> 4 layers (link, internet, transport, application)
+each layer -> serves the one above, uses the one below
+data link -> MAC addresses, frames in the LAN
+switch -> layer 3, router -> layer 2
+hub -> sends bits out every port
+bandwidth -> max rate, latency -> delay 😭 confusing

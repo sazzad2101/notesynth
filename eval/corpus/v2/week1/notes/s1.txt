@@ -1,0 +1,12 @@
+Week 1 - Introduction to Machine Learning
+Machine learning means building models that learn patterns from data, rather than following rules a programmer writes by hand.
+Supervised learning trains on labelled examples, i.e. pairs of inputs and the correct outputs.
+Unsupervised learning has no labels; the algorithm has to find structure in the data on its own.
+Classification predicts a category (spam / not spam), while regression predicts a continuous number such as a house price.
+We always split the data into a training set, a validation set and a test set.
+The validation set is for tuning hyperparameters and choosing between models.
+The test set is only used once, at the very end, to estimate how the model will do on unseen data.
+Overfitting is when the model does really well on the training data but badly on new data.
+Precision = TP / (TP + FP) and recall = TP / (TP + FN). ★ exam
+k-fold cross-validation: split the data into k folds, train k times, each time holding out a different fold for evaluation, then average.
+(Ask Dr. Lee next class why k is usually 5 or 10)

@@ -1,0 +1,51 @@
+Model: deepseek-flash at https://api.deepseek.com
+
+--- run 1 (4.4s, 1048 tokens): 8 claims, 8 cited, 0 invented
+   [1, 9]  Backpropagation computes the gradient of the loss for every weight, i.e., how much each weight contributed to the loss.
+   [2]  Backprop is the chain rule applied backwards through the layers.
+   [3]  The forward pass computes the output and the loss first.
+   [4]  The gradient at a layer equals the gradient from above times the local derivative.
+   [5]  Weights are updated after the full backward pass has finished.
+   [6]  Weights are updated layer by layer as the error moves backwards.
+   [7]  Sigmoid saturates, so its derivative is close to zero at the extremes.
+   [8]  In deep sigmoid networks the early layers barely learn because gradients vanish.
+
+--- run 2 (7.3s, 1739 tokens): 8 claims, 8 cited, 0 invented
+   [1, 9]  Backpropagation computes the gradient of the loss for every weight and works out how much each weight contributed to the loss.
+   [2]  Backprop is the chain rule applied backwards through the layers.
+   [3]  The forward pass computes the output and the loss first.
+   [4]  The gradient at a layer equals the gradient from above times the local derivative.
+   [5]  Weights are updated after the full backward pass has finished.
+   [6]  Weights are updated layer by layer as the error moves backwards.
+   [7]  Sigmoid saturates, so its derivative is close to zero at the extremes.
+   [8]  In deep sigmoid networks the early layers barely learn because gradients vanish.
+
+--- run 3 (7.4s, 1690 tokens): 8 claims, 8 cited, 0 invented
+   [1, 9]  Backpropagation computes the gradient of the loss for every weight, working out how much each weight contributed to the loss.
+   [2]  Backprop is the chain rule applied backwards through the layers.
+   [3]  The forward pass computes the output and the loss first.
+   [4]  The gradient at a layer equals the gradient from above times the local derivative.
+   [5]  Weights are updated after the full backward pass has finished.
+   [6]  Weights are updated layer by layer as the error moves backwards.
+   [7]  Sigmoid saturates, so its derivative is close to zero at the extremes.
+   [8]  In deep sigmoid networks, the early layers barely learn because gradients vanish.
+
+--- app path: synthesise() returned 8 claims in 7.1s
+   [Backpropagation and Gradients] [1, 9]  Backpropagation computes the loss gradient for every weight, determining how much each weight contributed to the loss.
+   [Backpropagation and Gradients] [2]  Backpropagation is the chain rule applied backwards through the layers.
+   [Backpropagation and Gradients] [4]  At a layer, the gradient equals the gradient from above multiplied by the local derivative.
+   [Forward Pass] [3]  The forward pass computes the output and the loss first.
+   [Weight Updates] [5]  Weights are updated after the full backward pass has finished.
+   [Weight Updates] [6]  Weights are updated layer by layer as the error moves backwards.
+   [Sigmoid and Vanishing Gradients] [7]  Sigmoid saturates, so its derivative is close to zero at the extremes.
+   [Sigmoid and Vanishing Gradients] [8]  In deep sigmoid networks, the early layers barely learn because gradients vanish.
+   app path keeps both versions as plain notes: yes
+
+SUMMARY
+  Claims cited        : 24/24 (100%)   target 100%
+  Invented source ids : 0   target 0
+  Disagreement kept   : 3/3
+  Duplicates merged   : 3/3
+  Average time        : 6.4s per call
+
+VERDICT: PASS - DeepSeek direct is ready to be the default.

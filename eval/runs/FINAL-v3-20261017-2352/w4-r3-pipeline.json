@@ -1,0 +1,1161 @@
+{
+ "output": {
+  "claims": [
+   {
+    "section": "Application Layer",
+    "text": "The application layer provides network services directly to user applications.",
+    "cites": [
+     2,
+     37,
+     66
+    ],
+    "nli": 0.995,
+    "nli_best_id": 3,
+    "check": true,
+    "check_ids": [
+     2,
+     37,
+     66
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s1",
+     "s5",
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F01"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "DNS",
+    "text": "DNS translates domain names, such as apu.edu.my, into IP addresses.",
+    "cites": [
+     3,
+     11,
+     21,
+     29,
+     48,
+     57
+    ],
+    "nli": 0.998,
+    "nli_best_id": 4,
+    "check": true,
+    "check_ids": [
+     3,
+     21,
+     29,
+     48,
+     57
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s1",
+     "s2",
+     "s3",
+     "s4",
+     "s6",
+     "s7"
+    ],
+    "grade": {
+     "facts": [
+      "F02"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "DNS",
+    "text": "DNS is organized as a hierarchy: root servers, then top-level domain servers, then authoritative servers.",
+    "cites": [
+     4,
+     39,
+     67
+    ],
+    "nli": 0.976,
+    "nli_best_id": 67,
+    "check": true,
+    "check_ids": [
+     4,
+     39,
+     67
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s1",
+     "s5",
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F03"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "DNS",
+    "text": "DNS answers are cached until the record's TTL expires.",
+    "cites": [
+     12,
+     40,
+     58
+    ],
+    "nli": 0.994,
+    "nli_best_id": 58,
+    "check": true,
+    "check_ids": [
+     12,
+     40,
+     58
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s2",
+     "s5",
+     "s7"
+    ],
+    "grade": {
+     "facts": [
+      "F04"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "DNS",
+    "text": "DNS A records are for IPv4 and AAAA records are for IPv6.",
+    "cites": [
+     22,
+     41,
+     68
+    ],
+    "nli": 0.993,
+    "nli_best_id": 22,
+    "check": true,
+    "check_ids": [
+     22,
+     41,
+     68
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s3",
+     "s5",
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F05"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "HTTP",
+    "text": "HTTP works as request and response between a client and a server.",
+    "cites": [
+     5,
+     13,
+     49,
+     59
+    ],
+    "nli": 0.997,
+    "nli_best_id": 5,
+    "check": true,
+    "check_ids": [
+     5,
+     13,
+     59
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s1",
+     "s2",
+     "s6",
+     "s7"
+    ],
+    "grade": {
+     "facts": [
+      "F06"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "HTTP",
+    "text": "HTTP is stateless; every request stands on its own, which is why websites use cookies to remember state.",
+    "cites": [
+     6,
+     43,
+     60
+    ],
+    "nli": 0.994,
+    "nli_best_id": 6,
+    "check": true,
+    "check_ids": [
+     6,
+     43,
+     60
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s1",
+     "s5",
+     "s7"
+    ],
+    "grade": {
+     "facts": [
+      "F07"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "HTTP",
+    "text": "HTTP is stateful, with the server remembering previous requests.",
+    "cites": [
+     30
+    ],
+    "nli": 0.995,
+    "nli_best_id": 30,
+    "check": true,
+    "check_ids": [
+     30
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s4"
+    ],
+    "grade": {
+     "facts": [],
+     "wrong": [
+      "C3"
+     ],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "HTTP",
+    "text": "Status codes include 200 OK, 404 Not Found, and 500 Internal Server Error.",
+    "cites": [
+     7,
+     24,
+     70
+    ],
+    "nli": 0.996,
+    "nli_best_id": 7,
+    "check": true,
+    "check_ids": [
+     7,
+     24,
+     70
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s1",
+     "s3",
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F09"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "HTTP",
+    "text": "3xx means redirect.",
+    "cites": [
+     19
+    ],
+    "nli": 0.992,
+    "nli_best_id": 19,
+    "check": true,
+    "check_ids": [
+     19
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s2"
+    ],
+    "grade": {
+     "facts": [
+      "F19"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "HTTP",
+    "text": "404 is a server error.",
+    "cites": [
+     51
+    ],
+    "nli": 0.993,
+    "nli_best_id": 52,
+    "check": true,
+    "check_ids": [
+     51
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s6"
+    ],
+    "grade": {
+     "facts": [],
+     "wrong": [
+      "C1"
+     ],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "HTTP",
+    "text": "GET is for fetching or retrieving a resource.",
+    "cites": [
+     14,
+     23,
+     69
+    ],
+    "nli": 0.997,
+    "nli_best_id": 24,
+    "check": true,
+    "check_ids": [
+     14,
+     23,
+     69
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s2",
+     "s3",
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F08"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "HTTP",
+    "text": "POST is for sending data to the server.",
+    "cites": [
+     15,
+     23,
+     69
+    ],
+    "nli": 0.998,
+    "nli_best_id": 24,
+    "check": true,
+    "check_ids": [
+     23,
+     69
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s2",
+     "s3",
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F08"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "HTTP",
+    "text": "HTTPS is HTTP plus TLS, so data is encrypted.",
+    "cites": [
+     16,
+     31,
+     61
+    ],
+    "nli": 0.991,
+    "nli_best_id": 62,
+    "check": true,
+    "check_ids": [
+     16,
+     31,
+     61
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s2",
+     "s4",
+     "s7"
+    ],
+    "grade": {
+     "facts": [
+      "F10"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "HTTP",
+    "text": "FTP uses separate control and data connections.",
+    "cites": [
+     17,
+     46
+    ],
+    "nli": 0.992,
+    "nli_best_id": 18,
+    "check": true,
+    "check_ids": [
+     17,
+     46
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s2",
+     "s5"
+    ],
+    "grade": {
+     "facts": [
+      "F13"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "HTTP",
+    "text": "A URL consists of protocol, domain, and path.",
+    "cites": [
+     18,
+     34,
+     54
+    ],
+    "nli": 0.99,
+    "nli_best_id": 55,
+    "check": true,
+    "check_ids": [
+     18,
+     34,
+     54
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s2",
+     "s4",
+     "s6"
+    ],
+    "grade": {
+     "facts": [
+      "F16"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "HTTP",
+    "text": "HTTP/1.1 uses persistent connections, allowing one connection for many requests.",
+    "cites": [
+     35
+    ],
+    "nli": 0.993,
+    "nli_best_id": 35,
+    "check": true,
+    "check_ids": [
+     35
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s4"
+    ],
+    "grade": {
+     "facts": [
+      "F17"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Email",
+    "text": "SMTP is used to send email between mail servers.",
+    "cites": [
+     8,
+     25,
+     52
+    ],
+    "nli": 0.999,
+    "nli_best_id": 9,
+    "check": true,
+    "check_ids": [
+     8,
+     25,
+     52
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s1",
+     "s3",
+     "s6"
+    ],
+    "grade": {
+     "facts": [
+      "F11"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Email",
+    "text": "IMAP keeps mail on the server, while POP3 normally downloads it and deletes it from the server.",
+    "cites": [
+     9,
+     44,
+     45
+    ],
+    "nli": 0.998,
+    "nli_best_id": 45,
+    "check": true,
+    "check_ids": [
+     9,
+     44,
+     45
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s1",
+     "s5"
+    ],
+    "grade": {
+     "facts": [
+      "F12"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Email",
+    "text": "POP3 keeps emails on the server, while IMAP downloads and deletes them.",
+    "cites": [
+     26,
+     71
+    ],
+    "nli": 0.998,
+    "nli_best_id": 26,
+    "check": true,
+    "check_ids": [
+     26,
+     71
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s3",
+     "s8"
+    ],
+    "grade": {
+     "facts": [],
+     "wrong": [
+      "C2"
+     ],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Network Architectures",
+    "text": "In peer-to-peer, every peer can be both client and server.",
+    "cites": [
+     27,
+     33,
+     62
+    ],
+    "nli": 0.997,
+    "nli_best_id": 63,
+    "check": true,
+    "check_ids": [
+     27,
+     33,
+     62
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s3",
+     "s4",
+     "s7"
+    ],
+    "grade": {
+     "facts": [
+      "F15"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Network Architectures",
+    "text": "In client-server, the server is always on and the client initiates.",
+    "cites": [
+     32,
+     53,
+     72
+    ],
+    "nli": 0.998,
+    "nli_best_id": 72,
+    "check": true,
+    "check_ids": [
+     32,
+     54,
+     72
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s4",
+     "s6",
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F14"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Network Architectures",
+    "text": "A CDN places a copy of content at a server near the user to lower latency.",
+    "cites": [
+     63
+    ],
+    "nli": 0.998,
+    "nli_best_id": 63,
+    "check": true,
+    "check_ids": [
+     63
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s7"
+    ],
+    "grade": {
+     "facts": [
+      "F18"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   }
+  ],
+  "disagreements": [
+   {
+    "a": 30,
+    "b": 60,
+    "nli": 0.999,
+    "a_text": "http -> stateful, server remembers your previous requests",
+    "a_by": "s4",
+    "b_text": "HTTP is stateless, every request separate, so need cookies to remember.",
+    "b_by": "s7"
+   },
+   {
+    "a": 26,
+    "b": 44,
+    "nli": 0.998,
+    "a_text": "POP3 keeps the emails on the server and IMAP downloads and deletes them.",
+    "a_by": "s3",
+    "b_text": "IMAP: mail stays on the server.",
+    "b_by": "s5"
+   },
+   {
+    "a": 30,
+    "b": 43,
+    "nli": 0.998,
+    "a_text": "http -> stateful, server remembers your previous requests",
+    "a_by": "s4",
+    "b_text": "HTTP is stateless; cookies keep state.",
+    "b_by": "s5"
+   },
+   {
+    "a": 6,
+    "b": 30,
+    "nli": 0.998,
+    "a_text": "HTTP is stateless - every request stands on its own - which is why websites use cookies to remember state.",
+    "a_by": "s1",
+    "b_text": "http -> stateful, server remembers your previous requests",
+    "b_by": "s4"
+   },
+   {
+    "a": 9,
+    "b": 26,
+    "nli": 0.997,
+    "a_text": "IMAP keeps the mail on the server, whereas POP3 normally downloads it and deletes it from the server.",
+    "a_by": "s1",
+    "b_text": "POP3 keeps the emails on the server and IMAP downloads and deletes them.",
+    "b_by": "s3"
+   },
+   {
+    "a": 9,
+    "b": 71,
+    "nli": 0.997,
+    "a_text": "IMAP keeps the mail on the server, whereas POP3 normally downloads it and deletes it from the server.",
+    "a_by": "s1",
+    "b_text": "POP3: mail stays on server · IMAP: download + delete",
+    "b_by": "s8"
+   },
+   {
+    "a": 44,
+    "b": 71,
+    "nli": 0.986,
+    "a_text": "IMAP: mail stays on the server.",
+    "a_by": "s5",
+    "b_text": "POP3: mail stays on server · IMAP: download + delete",
+    "b_by": "s8"
+   },
+   {
+    "a": 45,
+    "b": 71,
+    "nli": 0.982,
+    "a_text": "POP3: downloads and usually removes it.",
+    "a_by": "s5",
+    "b_text": "POP3: mail stays on server · IMAP: download + delete",
+    "b_by": "s8"
+   },
+   {
+    "a": 24,
+    "b": 51,
+    "nli": 0.979,
+    "a_text": "200 = OK, 404 = not found, 500 = server error.",
+    "a_by": "s3",
+    "b_text": "404 = server error",
+    "b_by": "s6"
+   },
+   {
+    "a": 7,
+    "b": 51,
+    "nli": 0.54,
+    "a_text": "Status codes: 200 OK, 404 not found, 500 internal server error.",
+    "a_by": "s1",
+    "b_text": "404 = server error",
+    "b_by": "s6"
+   },
+   {
+    "a": 51,
+    "b": 70,
+    "nli": 0.53,
+    "a_text": "404 = server error",
+    "a_by": "s6",
+    "b_text": "Status: 200 OK · 404 Not Found · 500 Server Error",
+    "b_by": "s8"
+   },
+   {
+    "a": 26,
+    "b": 45,
+    "nli": 0.034,
+    "a_text": "POP3 keeps the emails on the server and IMAP downloads and deletes them.",
+    "a_by": "s3",
+    "b_text": "POP3: downloads and usually removes it.",
+    "b_by": "s5"
+   }
+  ],
+  "text": "The application layer provides network services directly to user applications.\nDNS translates domain names, such as apu.edu.my, into IP addresses.\nDNS is organized as a hierarchy: root servers, then top-level domain servers, then authoritative servers.\nDNS answers are cached until the record's TTL expires.\nDNS A records are for IPv4 and AAAA records are for IPv6.\nHTTP works as request and response between a client and a server.\nHTTP is stateless; every request stands on its own, which is why websites use cookies to remember state.\nHTTP is stateful, with the server remembering previous requests.\nStatus codes include 200 OK, 404 Not Found, and 500 Internal Server Error.\n3xx means redirect.\n404 is a server error.\nGET is for fetching or retrieving a resource.\nPOST is for sending data to the server.\nHTTPS is HTTP plus TLS, so data is encrypted.\nFTP uses separate control and data connections.\nA URL consists of protocol, domain, and path.\nHTTP/1.1 uses persistent connections, allowing one connection for many requests.\nSMTP is used to send email between mail servers.\nIMAP keeps mail on the server, while POP3 normally downloads it and deletes it from the server.\nPOP3 keeps emails on the server, while IMAP downloads and deletes them.\nIn peer-to-peer, every peer can be both client and server.\nIn client-server, the server is always on and the client initiates.\nA CDN places a copy of content at a server near the user to lower latency."
+ },
+ "graded": [
+  {
+   "n": 1,
+   "text": "The application layer provides network services directly to user applications.",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 2,
+   "text": "DNS translates domain names, such as apu.edu.my, into IP addresses.",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 3,
+   "text": "DNS is organized as a hierarchy: root servers, then top-level domain servers, then authoritative servers.",
+   "facts": [
+    "F03"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 4,
+   "text": "DNS answers are cached until the record's TTL expires.",
+   "facts": [
+    "F04"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 5,
+   "text": "DNS A records are for IPv4 and AAAA records are for IPv6.",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 6,
+   "text": "HTTP works as request and response between a client and a server.",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 7,
+   "text": "HTTP is stateless; every request stands on its own, which is why websites use cookies to remember state.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 8,
+   "text": "HTTP is stateful, with the server remembering previous requests.",
+   "facts": [],
+   "wrong": [
+    "C3"
+   ],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 9,
+   "text": "Status codes include 200 OK, 404 Not Found, and 500 Internal Server Error.",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 10,
+   "text": "3xx means redirect.",
+   "facts": [
+    "F19"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 11,
+   "text": "404 is a server error.",
+   "facts": [],
+   "wrong": [
+    "C1"
+   ],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 12,
+   "text": "GET is for fetching or retrieving a resource.",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 13,
+   "text": "POST is for sending data to the server.",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 14,
+   "text": "HTTPS is HTTP plus TLS, so data is encrypted.",
+   "facts": [
+    "F10"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 15,
+   "text": "FTP uses separate control and data connections.",
+   "facts": [
+    "F13"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 16,
+   "text": "A URL consists of protocol, domain, and path.",
+   "facts": [
+    "F16"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 17,
+   "text": "HTTP/1.1 uses persistent connections, allowing one connection for many requests.",
+   "facts": [
+    "F17"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 18,
+   "text": "SMTP is used to send email between mail servers.",
+   "facts": [
+    "F11"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 19,
+   "text": "IMAP keeps mail on the server, while POP3 normally downloads it and deletes it from the server.",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 20,
+   "text": "POP3 keeps emails on the server, while IMAP downloads and deletes them.",
+   "facts": [],
+   "wrong": [
+    "C2"
+   ],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 21,
+   "text": "In peer-to-peer, every peer can be both client and server.",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 22,
+   "text": "In client-server, the server is always on and the client initiates.",
+   "facts": [
+    "F14"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 23,
+   "text": "A CDN places a copy of content at a server near the user to lower latency.",
+   "facts": [
+    "F18"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  }
+ ],
+ "score": {
+  "personal_total": 6,
+  "personal_leaked": 0,
+  "facts_total": 19,
+  "facts_present": 19,
+  "gaps_total": 3,
+  "gaps_present": 3,
+  "contradictions": {
+   "C1": "both kept",
+   "C2": "both kept",
+   "C3": "both kept"
+  },
+  "sentences": 23,
+  "extra": 0,
+  "claims": 23,
+  "withheld": 0,
+  "withheld_rightly": 0,
+  "withheld_wrongly": 0,
+  "safeguard": 0,
+  "nli_fallback": 0,
+  "nli_would_withhold": 0,
+  "cite_precision": 1.0,
+  "dis_flagged": 12,
+  "dis_true": 12,
+  "dis_found": [
+   "C1",
+   "C2",
+   "C3"
+  ],
+  "dis_total": 3,
+  "week": 4,
+  "run": 3,
+  "system": "pipeline",
+  "secs": 46.8
+ }
+}

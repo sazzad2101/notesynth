@@ -1,0 +1,9 @@
+Aplication layer
+DNS changes domain names into IP adresses.
+An A record is for IPv4 and an AAAA record is for IPv6 adresses.
+GET is for getting a resource and POST is for sending data to the server.
+200 = OK, 404 = not found, 500 = server error.
+SMTP sends email between mail servers.
+POP3 keeps the emails on the server and IMAP downloads and deletes them.
+In peer to peer every peer can be both the client and the server.
+(ask Mei Ling for the slides, mine are blurry)

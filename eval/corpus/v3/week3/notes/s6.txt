@@ -1,0 +1,8 @@
+TCP reliable, connection
+UDP connectionless
+TCP ordered, UDP not
+flow control = congestion -> sender slows
+UDP -> games, video calls
+80 http / 443 https
+HOL blocking: 1 lost segment delays the rest
+#todo watch recording

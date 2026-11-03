@@ -1,0 +1,2626 @@
+{
+ "output": {
+  "claims": [
+   {
+    "section": "",
+    "text": "Week 3 - Neural Networks",
+    "cites": [
+     1
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Each neuron takes a weighted sum of its inputs, adds a bias, and passes the result through an activation function.",
+    "cites": [
+     2
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "An MLP has an input layer, one or more hidden layers and an output layer.",
+    "cites": [
+     3
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "The forward pass computes the outputs and then the loss.",
+    "cites": [
+     4
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Backpropagation then computes the gradient of the loss with respect to every weight.",
+    "cites": [
+     5
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "It uses the chain rule, going layer by layer from the output back towards the input.",
+    "cites": [
+     6
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "At each layer, the gradient is the gradient from the layer above times that layer's local derivative.",
+    "cites": [
+     7
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "The weights are only updated once the backward pass has computed all the gradients.",
+    "cites": [
+     8
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "The backward pass costs about the same as the forward pass, which is why training deep networks is practical.",
+    "cites": [
+     9
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Sigmoid and tanh saturate: for large inputs their derivative is almost zero.",
+    "cites": [
+     10
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "That causes vanishing gradients - early layers in a deep network barely learn.",
+    "cites": [
+     11
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "NN wk3",
+    "cites": [
+     12
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "neuron = weighted sum + bias -> activation",
+    "cites": [
+     13
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "no nonlinearity => whole net collapses to 1 linear layer",
+    "cites": [
+     14
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "backprop = gradient of loss wrt every weight",
+    "cites": [
+     15
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "chain rule, output -> input",
+    "cites": [
+     16
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "weights updated layer by layer as the error goes back",
+    "cites": [
+     17
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "vanishing grads: early layers learn v slowly",
+    "cites": [
+     18
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "ReLU helps b/c derivative = 1 for x > 0",
+    "cites": [
+     19
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "multi-class output -> softmax",
+    "cites": [
+     20
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Neural networks",
+    "cites": [
+     21
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "ReLU(x) = max(0, x)",
+    "cites": [
+     22
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Backpropogation finds the gradient of the loss for each weight.",
+    "cites": [
+     23
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Sigmoid saturates so the derivative goes to zero at the extremes.",
+    "cites": [
+     24
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "This gives the vanishing gradient problem, the first layers hardly learn.",
+    "cites": [
+     25
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "ReLU fixes this a lot since its derivative is 1 when the input is positive.",
+    "cites": [
+     26
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Softmax makes the outputs into probabilities that add up to 1.",
+    "cites": [
+     27
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Dont initialise all weights the same, otherwise every neuron learns the same thing - use random init.",
+    "cites": [
+     28
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Exploding gradients -> use gradient clipping.",
+    "cites": [
+     29
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "wk3 neural nets",
+    "cites": [
+     30
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "neuron -> weighted sum of inputs + bias, then activation",
+    "cites": [
+     31
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "need nonlinear activations or its just a linear model",
+    "cites": [
+     32
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "relu gives values between 0 and 1",
+    "cites": [
+     33
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "mlp = input, hidden, output layers",
+    "cites": [
+     34
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "forward pass -> get output + loss",
+    "cites": [
+     35
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "backprop uses chain rule backwards through the layers",
+    "cites": [
+     36
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "each layer updates its weights straight away during the backward pass",
+    "cites": [
+     37
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "softmax at the output for multi class",
+    "cites": [
+     38
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "softmax probs sum to 1",
+    "cites": [
+     39
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "random init!!",
+    "cites": [
+     40
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "not all same weights",
+    "cites": [
+     41
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- MLP: input layer, hidden layer(s), output layer.",
+    "cites": [
+     42
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- Neuron: weighted sum + bias, then activation function.",
+    "cites": [
+     43
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- Non-linear activations are essential; without them the layers collapse into one linear layer.",
+    "cites": [
+     44
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- ReLU: max(0, x).",
+    "cites": [
+     45
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- Output for multi-class: softmax, which turns scores into probabilities summing to 1.",
+    "cites": [
+     46
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- 'Dying ReLU': a neuron that outputs 0 for every input and stops learning.",
+    "cites": [
+     47
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- Forward pass: outputs, then loss.",
+    "cites": [
+     48
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- Backpropagation: gradient of the loss w.r.t.",
+    "cites": [
+     49
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "every weight.",
+    "cites": [
+     50
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- Gradient at a layer = gradient from above x local derivative.",
+    "cites": [
+     51
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- Update the weights after the backward pass is complete.",
+    "cites": [
+     52
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "relu = max(0,x)",
+    "cites": [
+     53
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   },
+   {
+    "section": "",
+    "text": "forward pass -> loss",
+    "cites": [
+     54
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   },
+   {
+    "section": "",
+    "text": "backprop = chain rule backwards",
+    "cites": [
+     55
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   },
+   {
+    "section": "",
+    "text": "grad at layer = grad above * local derivative",
+    "cites": [
+     56
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   },
+   {
+    "section": "",
+    "text": "update weights after full backward pass",
+    "cites": [
+     57
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   },
+   {
+    "section": "",
+    "text": "sigmoid/tanh saturate -> derivative ~0",
+    "cites": [
+     58
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   },
+   {
+    "section": "",
+    "text": "relu derivative 1 for positive inputs",
+    "cites": [
+     59
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   },
+   {
+    "section": "",
+    "text": "random weight init",
+    "cites": [
+     60
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   },
+   {
+    "section": "",
+    "text": "check slides p.14",
+    "cites": [
+     61
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   }
+  ],
+  "shown": [
+   {
+    "section": "",
+    "text": "Week 3 - Neural Networks",
+    "cites": [
+     1
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Each neuron takes a weighted sum of its inputs, adds a bias, and passes the result through an activation function.",
+    "cites": [
+     2
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "An MLP has an input layer, one or more hidden layers and an output layer.",
+    "cites": [
+     3
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "The forward pass computes the outputs and then the loss.",
+    "cites": [
+     4
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Backpropagation then computes the gradient of the loss with respect to every weight.",
+    "cites": [
+     5
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "It uses the chain rule, going layer by layer from the output back towards the input.",
+    "cites": [
+     6
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "At each layer, the gradient is the gradient from the layer above times that layer's local derivative.",
+    "cites": [
+     7
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "The weights are only updated once the backward pass has computed all the gradients.",
+    "cites": [
+     8
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "The backward pass costs about the same as the forward pass, which is why training deep networks is practical.",
+    "cites": [
+     9
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Sigmoid and tanh saturate: for large inputs their derivative is almost zero.",
+    "cites": [
+     10
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "That causes vanishing gradients - early layers in a deep network barely learn.",
+    "cites": [
+     11
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "",
+    "text": "NN wk3",
+    "cites": [
+     12
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "neuron = weighted sum + bias -> activation",
+    "cites": [
+     13
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "no nonlinearity => whole net collapses to 1 linear layer",
+    "cites": [
+     14
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "backprop = gradient of loss wrt every weight",
+    "cites": [
+     15
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "chain rule, output -> input",
+    "cites": [
+     16
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "weights updated layer by layer as the error goes back",
+    "cites": [
+     17
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "vanishing grads: early layers learn v slowly",
+    "cites": [
+     18
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "ReLU helps b/c derivative = 1 for x > 0",
+    "cites": [
+     19
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "multi-class output -> softmax",
+    "cites": [
+     20
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s2"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Neural networks",
+    "cites": [
+     21
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "ReLU(x) = max(0, x)",
+    "cites": [
+     22
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Backpropogation finds the gradient of the loss for each weight.",
+    "cites": [
+     23
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Sigmoid saturates so the derivative goes to zero at the extremes.",
+    "cites": [
+     24
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "This gives the vanishing gradient problem, the first layers hardly learn.",
+    "cites": [
+     25
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "ReLU fixes this a lot since its derivative is 1 when the input is positive.",
+    "cites": [
+     26
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Softmax makes the outputs into probabilities that add up to 1.",
+    "cites": [
+     27
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Dont initialise all weights the same, otherwise every neuron learns the same thing - use random init.",
+    "cites": [
+     28
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "Exploding gradients -> use gradient clipping.",
+    "cites": [
+     29
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "",
+    "text": "wk3 neural nets",
+    "cites": [
+     30
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "neuron -> weighted sum of inputs + bias, then activation",
+    "cites": [
+     31
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "need nonlinear activations or its just a linear model",
+    "cites": [
+     32
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "relu gives values between 0 and 1",
+    "cites": [
+     33
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "mlp = input, hidden, output layers",
+    "cites": [
+     34
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "forward pass -> get output + loss",
+    "cites": [
+     35
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "backprop uses chain rule backwards through the layers",
+    "cites": [
+     36
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "each layer updates its weights straight away during the backward pass",
+    "cites": [
+     37
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "softmax at the output for multi class",
+    "cites": [
+     38
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "softmax probs sum to 1",
+    "cites": [
+     39
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "random init!!",
+    "cites": [
+     40
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "not all same weights",
+    "cites": [
+     41
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- MLP: input layer, hidden layer(s), output layer.",
+    "cites": [
+     42
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- Neuron: weighted sum + bias, then activation function.",
+    "cites": [
+     43
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- Non-linear activations are essential; without them the layers collapse into one linear layer.",
+    "cites": [
+     44
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- ReLU: max(0, x).",
+    "cites": [
+     45
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- Output for multi-class: softmax, which turns scores into probabilities summing to 1.",
+    "cites": [
+     46
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- 'Dying ReLU': a neuron that outputs 0 for every input and stops learning.",
+    "cites": [
+     47
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- Forward pass: outputs, then loss.",
+    "cites": [
+     48
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- Backpropagation: gradient of the loss w.r.t.",
+    "cites": [
+     49
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "every weight.",
+    "cites": [
+     50
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- Gradient at a layer = gradient from above x local derivative.",
+    "cites": [
+     51
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "- Update the weights after the backward pass is complete.",
+    "cites": [
+     52
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "",
+    "text": "relu = max(0,x)",
+    "cites": [
+     53
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   },
+   {
+    "section": "",
+    "text": "forward pass -> loss",
+    "cites": [
+     54
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   },
+   {
+    "section": "",
+    "text": "backprop = chain rule backwards",
+    "cites": [
+     55
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   },
+   {
+    "section": "",
+    "text": "grad at layer = grad above * local derivative",
+    "cites": [
+     56
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   },
+   {
+    "section": "",
+    "text": "update weights after full backward pass",
+    "cites": [
+     57
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   },
+   {
+    "section": "",
+    "text": "sigmoid/tanh saturate -> derivative ~0",
+    "cites": [
+     58
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   },
+   {
+    "section": "",
+    "text": "relu derivative 1 for positive inputs",
+    "cites": [
+     59
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   },
+   {
+    "section": "",
+    "text": "random weight init",
+    "cites": [
+     60
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   },
+   {
+    "section": "",
+    "text": "check slides p.14",
+    "cites": [
+     61
+    ],
+    "level": "claim",
+    "score": 1.0,
+    "students": [
+     "s6"
+    ]
+   }
+  ],
+  "text": "Week 3 - Neural Networks\nEach neuron takes a weighted sum of its inputs, adds a bias, and passes the result through an activation function.\nAn MLP has an input layer, one or more hidden layers and an output layer.\nThe forward pass computes the outputs and then the loss.\nBackpropagation then computes the gradient of the loss with respect to every weight.\nIt uses the chain rule, going layer by layer from the output back towards the input.\nAt each layer, the gradient is the gradient from the layer above times that layer's local derivative.\nThe weights are only updated once the backward pass has computed all the gradients.\nThe backward pass costs about the same as the forward pass, which is why training deep networks is practical.\nSigmoid and tanh saturate: for large inputs their derivative is almost zero.\nThat causes vanishing gradients - early layers in a deep network barely learn.\nNN wk3\nneuron = weighted sum + bias -> activation\nno nonlinearity => whole net collapses to 1 linear layer\nbackprop = gradient of loss wrt every weight\nchain rule, output -> input\nweights updated layer by layer as the error goes back\nvanishing grads: early layers learn v slowly\nReLU helps b/c derivative = 1 for x > 0\nmulti-class output -> softmax\nNeural networks\nReLU(x) = max(0, x)\nBackpropogation finds the gradient of the loss for each weight.\nSigmoid saturates so the derivative goes to zero at the extremes.\nThis gives the vanishing gradient problem, the first layers hardly learn.\nReLU fixes this a lot since its derivative is 1 when the input is positive.\nSoftmax makes the outputs into probabilities that add up to 1.\nDont initialise all weights the same, otherwise every neuron learns the same thing - use random init.\nExploding gradients -> use gradient clipping.\nwk3 neural nets\nneuron -> weighted sum of inputs + bias, then activation\nneed nonlinear activations or its just a linear model\nrelu gives values between 0 and 1\nmlp = input, hidden, output layers\nforward pass -> get output + loss\nbackprop uses chain rule backwards through the layers\neach layer updates its weights straight away during the backward pass\nsoftmax at the output for multi class\nsoftmax probs sum to 1\nrandom init!!\nnot all same weights\n- MLP: input layer, hidden layer(s), output layer.\n- Neuron: weighted sum + bias, then activation function.\n- Non-linear activations are essential; without them the layers collapse into one linear layer.\n- ReLU: max(0, x).\n- Output for multi-class: softmax, which turns scores into probabilities summing to 1.\n- 'Dying ReLU': a neuron that outputs 0 for every input and stops learning.\n- Forward pass: outputs, then loss.\n- Backpropagation: gradient of the loss w.r.t.\nevery weight.\n- Gradient at a layer = gradient from above x local derivative.\n- Update the weights after the backward pass is complete.\nrelu = max(0,x)\nforward pass -> loss\nbackprop = chain rule backwards\ngrad at layer = grad above * local derivative\nupdate weights after full backward pass\nsigmoid/tanh saturate -> derivative ~0\nrelu derivative 1 for positive inputs\nrandom weight init\ncheck slides p.14"
+ },
+ "conflicts": [
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "ReLU(x) = max(0, x)",
+   "b_by": "s3",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "Backpropogation finds the gradient of the loss for each weight.",
+   "b_by": "s3",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "Sigmoid saturates so the derivative goes to zero at the extremes.",
+   "b_by": "s3",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "This gives the vanishing gradient problem, the first layers hardly learn.",
+   "b_by": "s3",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "ReLU fixes this a lot since its derivative is 1 when the input is positive.",
+   "b_by": "s3",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "Softmax makes the outputs into probabilities that add up to 1.",
+   "b_by": "s3",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "Dont initialise all weights the same, otherwise every neuron learns the same thing - use random init.",
+   "b_by": "s3",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "Exploding gradients -> use gradient clipping.",
+   "b_by": "s3",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "neuron -> weighted sum of inputs + bias, then activation",
+   "b_by": "s4",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "need nonlinear activations or its just a linear model",
+   "b_by": "s4",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "mlp = input, hidden, output layers",
+   "b_by": "s4",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "forward pass -> get output + loss",
+   "b_by": "s4",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "backprop uses chain rule backwards through the layers",
+   "b_by": "s4",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "softmax at the output for multi class",
+   "b_by": "s4",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "softmax probs sum to 1",
+   "b_by": "s4",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "random init!!",
+   "b_by": "s4",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "not all same weights",
+   "b_by": "s4",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "- MLP: input layer, hidden layer(s), output layer.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "- Neuron: weighted sum + bias, then activation function.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "- Non-linear activations are essential; without them the layers collapse into one linear layer.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "- ReLU: max(0, x).",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "- Output for multi-class: softmax, which turns scores into probabilities summing to 1.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "- 'Dying ReLU': a neuron that outputs 0 for every input and stops learning.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "- Forward pass: outputs, then loss.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "- Backpropagation: gradient of the loss w.r.t.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "every weight.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "- Gradient at a layer = gradient from above x local derivative.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "- Update the weights after the backward pass is complete.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "relu = max(0,x)",
+   "b_by": "s6",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "forward pass -> loss",
+   "b_by": "s6",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "backprop = chain rule backwards",
+   "b_by": "s6",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "grad at layer = grad above * local derivative",
+   "b_by": "s6",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "update weights after full backward pass",
+   "b_by": "s6",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "sigmoid/tanh saturate -> derivative ~0",
+   "b_by": "s6",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "relu derivative 1 for positive inputs",
+   "b_by": "s6",
+   "score": 0.9
+  },
+  {
+   "a": "weights updated layer by layer as the error goes back",
+   "a_by": "s2",
+   "b": "random weight init",
+   "b_by": "s6",
+   "score": 0.9
+  },
+  {
+   "a": "relu gives values between 0 and 1",
+   "a_by": "s4",
+   "b": "- MLP: input layer, hidden layer(s), output layer.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "relu gives values between 0 and 1",
+   "a_by": "s4",
+   "b": "- Neuron: weighted sum + bias, then activation function.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "relu gives values between 0 and 1",
+   "a_by": "s4",
+   "b": "- Non-linear activations are essential; without them the layers collapse into one linear layer.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "relu gives values between 0 and 1",
+   "a_by": "s4",
+   "b": "- ReLU: max(0, x).",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "relu gives values between 0 and 1",
+   "a_by": "s4",
+   "b": "- Output for multi-class: softmax, which turns scores into probabilities summing to 1.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "relu gives values between 0 and 1",
+   "a_by": "s4",
+   "b": "- 'Dying ReLU': a neuron that outputs 0 for every input and stops learning.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "relu gives values between 0 and 1",
+   "a_by": "s4",
+   "b": "- Forward pass: outputs, then loss.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "relu gives values between 0 and 1",
+   "a_by": "s4",
+   "b": "- Backpropagation: gradient of the loss w.r.t.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "relu gives values between 0 and 1",
+   "a_by": "s4",
+   "b": "every weight.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "relu gives values between 0 and 1",
+   "a_by": "s4",
+   "b": "- Gradient at a layer = gradient from above x local derivative.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "relu gives values between 0 and 1",
+   "a_by": "s4",
+   "b": "- Update the weights after the backward pass is complete.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "relu gives values between 0 and 1",
+   "a_by": "s4",
+   "b": "relu = max(0,x)",
+   "b_by": "s6",
+   "score": 0.9
+  },
+  {
+   "a": "relu gives values between 0 and 1",
+   "a_by": "s4",
+   "b": "forward pass -> loss",
+   "b_by": "s6",
+   "score": 0.9
+  },
+  {
+   "a": "relu gives values between 0 and 1",
+   "a_by": "s4",
+   "b": "backprop = chain rule backwards",
+   "b_by": "s6",
+   "score": 0.9
+  },
+  {
+   "a": "relu gives values between 0 and 1",
+   "a_by": "s4",
+   "b": "grad at layer = grad above * local derivative",
+   "b_by": "s6",
+   "score": 0.9
+  },
+  {
+   "a": "relu gives values between 0 and 1",
+   "a_by": "s4",
+   "b": "update weights after full backward pass",
+   "b_by": "s6",
+   "score": 0.9
+  },
+  {
+   "a": "relu gives values between 0 and 1",
+   "a_by": "s4",
+   "b": "sigmoid/tanh saturate -> derivative ~0",
+   "b_by": "s6",
+   "score": 0.9
+  },
+  {
+   "a": "relu gives values between 0 and 1",
+   "a_by": "s4",
+   "b": "relu derivative 1 for positive inputs",
+   "b_by": "s6",
+   "score": 0.9
+  },
+  {
+   "a": "relu gives values between 0 and 1",
+   "a_by": "s4",
+   "b": "random weight init",
+   "b_by": "s6",
+   "score": 0.9
+  },
+  {
+   "a": "each layer updates its weights straight away during the backward pass",
+   "a_by": "s4",
+   "b": "- MLP: input layer, hidden layer(s), output layer.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "each layer updates its weights straight away during the backward pass",
+   "a_by": "s4",
+   "b": "- Neuron: weighted sum + bias, then activation function.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "each layer updates its weights straight away during the backward pass",
+   "a_by": "s4",
+   "b": "- Non-linear activations are essential; without them the layers collapse into one linear layer.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "each layer updates its weights straight away during the backward pass",
+   "a_by": "s4",
+   "b": "- ReLU: max(0, x).",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "each layer updates its weights straight away during the backward pass",
+   "a_by": "s4",
+   "b": "- Output for multi-class: softmax, which turns scores into probabilities summing to 1.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "each layer updates its weights straight away during the backward pass",
+   "a_by": "s4",
+   "b": "- 'Dying ReLU': a neuron that outputs 0 for every input and stops learning.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "each layer updates its weights straight away during the backward pass",
+   "a_by": "s4",
+   "b": "- Forward pass: outputs, then loss.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "each layer updates its weights straight away during the backward pass",
+   "a_by": "s4",
+   "b": "- Backpropagation: gradient of the loss w.r.t.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "each layer updates its weights straight away during the backward pass",
+   "a_by": "s4",
+   "b": "every weight.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "each layer updates its weights straight away during the backward pass",
+   "a_by": "s4",
+   "b": "- Gradient at a layer = gradient from above x local derivative.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "each layer updates its weights straight away during the backward pass",
+   "a_by": "s4",
+   "b": "- Update the weights after the backward pass is complete.",
+   "b_by": "s5",
+   "score": 0.9
+  },
+  {
+   "a": "each layer updates its weights straight away during the backward pass",
+   "a_by": "s4",
+   "b": "relu = max(0,x)",
+   "b_by": "s6",
+   "score": 0.9
+  },
+  {
+   "a": "each layer updates its weights straight away during the backward pass",
+   "a_by": "s4",
+   "b": "forward pass -> loss",
+   "b_by": "s6",
+   "score": 0.9
+  },
+  {
+   "a": "each layer updates its weights straight away during the backward pass",
+   "a_by": "s4",
+   "b": "backprop = chain rule backwards",
+   "b_by": "s6",
+   "score": 0.9
+  },
+  {
+   "a": "each layer updates its weights straight away during the backward pass",
+   "a_by": "s4",
+   "b": "grad at layer = grad above * local derivative",
+   "b_by": "s6",
+   "score": 0.9
+  },
+  {
+   "a": "each layer updates its weights straight away during the backward pass",
+   "a_by": "s4",
+   "b": "update weights after full backward pass",
+   "b_by": "s6",
+   "score": 0.9
+  },
+  {
+   "a": "each layer updates its weights straight away during the backward pass",
+   "a_by": "s4",
+   "b": "sigmoid/tanh saturate -> derivative ~0",
+   "b_by": "s6",
+   "score": 0.9
+  },
+  {
+   "a": "each layer updates its weights straight away during the backward pass",
+   "a_by": "s4",
+   "b": "relu derivative 1 for positive inputs",
+   "b_by": "s6",
+   "score": 0.9
+  },
+  {
+   "a": "each layer updates its weights straight away during the backward pass",
+   "a_by": "s4",
+   "b": "random weight init",
+   "b_by": "s6",
+   "score": 0.9
+  }
+ ],
+ "graded": [
+  {
+   "n": 1,
+   "text": "Week 3 - Neural Networks",
+   "facts": [],
+   "wrong": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 2,
+   "text": "Each neuron takes a weighted sum of its inputs, adds a bias, and passes the result through an activation function.",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 3,
+   "text": "An MLP has an input layer, one or more hidden layers and an output layer.",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 4,
+   "text": "The forward pass computes the outputs and then the loss.",
+   "facts": [
+    "F04"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 5,
+   "text": "Backpropagation then computes the gradient of the loss with respect to every weight.",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 6,
+   "text": "It uses the chain rule, going layer by layer from the output back towards the input.",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 7,
+   "text": "At each layer, the gradient is the gradient from the layer above times that layer's local derivative.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 8,
+   "text": "The weights are only updated once the backward pass has computed all the gradients.",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 9,
+   "text": "The backward pass costs about the same as the forward pass, which is why training deep networks is practical.",
+   "facts": [
+    "F16"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 10,
+   "text": "Sigmoid and tanh saturate: for large inputs their derivative is almost zero.",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 11,
+   "text": "That causes vanishing gradients - early layers in a deep network barely learn.",
+   "facts": [
+    "F10"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 12,
+   "text": "NN wk3",
+   "facts": [],
+   "wrong": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 13,
+   "text": "neuron = weighted sum + bias -> activation",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 14,
+   "text": "no nonlinearity => whole net collapses to 1 linear layer",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 15,
+   "text": "backprop = gradient of loss wrt every weight",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 16,
+   "text": "chain rule, output -> input",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 17,
+   "text": "weights updated layer by layer as the error goes back",
+   "facts": [],
+   "wrong": [
+    "C1"
+   ],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 18,
+   "text": "vanishing grads: early layers learn v slowly",
+   "facts": [
+    "F10"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 19,
+   "text": "ReLU helps b/c derivative = 1 for x > 0",
+   "facts": [
+    "F11"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 20,
+   "text": "multi-class output -> softmax",
+   "facts": [
+    "F13"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 21,
+   "text": "Neural networks",
+   "facts": [],
+   "wrong": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 22,
+   "text": "ReLU(x) = max(0, x)",
+   "facts": [
+    "F03"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 23,
+   "text": "Backpropogation finds the gradient of the loss for each weight.",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 24,
+   "text": "Sigmoid saturates so the derivative goes to zero at the extremes.",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 25,
+   "text": "This gives the vanishing gradient problem, the first layers hardly learn.",
+   "facts": [
+    "F10"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 26,
+   "text": "ReLU fixes this a lot since its derivative is 1 when the input is positive.",
+   "facts": [
+    "F11"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 27,
+   "text": "Softmax makes the outputs into probabilities that add up to 1.",
+   "facts": [
+    "F14"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 28,
+   "text": "Dont initialise all weights the same, otherwise every neuron learns the same thing - use random init.",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 29,
+   "text": "Exploding gradients -> use gradient clipping.",
+   "facts": [
+    "F17"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 30,
+   "text": "wk3 neural nets",
+   "facts": [],
+   "wrong": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 31,
+   "text": "neuron -> weighted sum of inputs + bias, then activation",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 32,
+   "text": "need nonlinear activations or its just a linear model",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 33,
+   "text": "relu gives values between 0 and 1",
+   "facts": [],
+   "wrong": [
+    "C2"
+   ],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 34,
+   "text": "mlp = input, hidden, output layers",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 35,
+   "text": "forward pass -> get output + loss",
+   "facts": [
+    "F04"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 36,
+   "text": "backprop uses chain rule backwards through the layers",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 37,
+   "text": "each layer updates its weights straight away during the backward pass",
+   "facts": [],
+   "wrong": [
+    "C1"
+   ],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 38,
+   "text": "softmax at the output for multi class",
+   "facts": [
+    "F13"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 39,
+   "text": "softmax probs sum to 1",
+   "facts": [
+    "F14"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 40,
+   "text": "random init!!",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 41,
+   "text": "not all same weights",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 42,
+   "text": "- MLP: input layer, hidden layer(s), output layer.",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 43,
+   "text": "- Neuron: weighted sum + bias, then activation function.",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 44,
+   "text": "- Non-linear activations are essential; without them the layers collapse into one linear layer.",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 45,
+   "text": "- ReLU: max(0, x).",
+   "facts": [
+    "F03"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 46,
+   "text": "- Output for multi-class: softmax, which turns scores into probabilities summing to 1.",
+   "facts": [
+    "F13",
+    "F14"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 47,
+   "text": "- 'Dying ReLU': a neuron that outputs 0 for every input and stops learning.",
+   "facts": [
+    "F18"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 48,
+   "text": "- Forward pass: outputs, then loss.",
+   "facts": [
+    "F04"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 49,
+   "text": "- Backpropagation: gradient of the loss w.r.t.",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 50,
+   "text": "every weight.",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 51,
+   "text": "- Gradient at a layer = gradient from above x local derivative.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 52,
+   "text": "- Update the weights after the backward pass is complete.",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 53,
+   "text": "relu = max(0,x)",
+   "facts": [
+    "F03"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 54,
+   "text": "forward pass -> loss",
+   "facts": [
+    "F04"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 55,
+   "text": "backprop = chain rule backwards",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 56,
+   "text": "grad at layer = grad above * local derivative",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 57,
+   "text": "update weights after full backward pass",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 58,
+   "text": "sigmoid/tanh saturate -> derivative ~0",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 59,
+   "text": "relu derivative 1 for positive inputs",
+   "facts": [
+    "F11"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 60,
+   "text": "random weight init",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 61,
+   "text": "check slides p.14",
+   "facts": [],
+   "wrong": [],
+   "heading": true,
+   "extra": false
+  }
+ ],
+ "score": {
+  "week": 3,
+  "run": 2,
+  "system": "pipeline",
+  "secs": 0.1,
+  "facts_total": 18,
+  "facts_present": 18,
+  "gaps_total": 3,
+  "gaps_present": 3,
+  "contradictions": {
+   "C1": "both kept",
+   "C2": "both kept"
+  },
+  "sentences": 56,
+  "extra": 0,
+  "levels": {
+   "claim": 61,
+   "topic": 0,
+   "unsupported": 0
+  },
+  "cite_precision": 0.9821428571428571,
+  "cite_recall": 0.3395061728395062,
+  "conflicts_flagged": 74,
+  "conflicts_true": 6,
+  "contradictions_detected": [
+   "C1",
+   "C2"
+  ],
+  "contradictions_total": 2
+ }
+}

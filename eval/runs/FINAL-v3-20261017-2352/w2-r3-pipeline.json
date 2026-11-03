@@ -1,0 +1,1190 @@
+{
+ "output": {
+  "claims": [
+   {
+    "section": "Address formats",
+    "text": "IPv4 addresses are 32 bits long and written as four decimal octets in dotted-decimal notation, e.g., 192.168.1.10.",
+    "cites": [
+     2,
+     12,
+     30,
+     60,
+     69
+    ],
+    "nli": 0.623,
+    "nli_best_id": 46,
+    "check": true,
+    "check_ids": [
+     2
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s1",
+     "s2",
+     "s4",
+     "s7",
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F01"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Address formats",
+    "text": "IPv6 addresses are 128 bits long and written in hexadecimal.",
+    "cites": [
+     3,
+     38,
+     70
+    ],
+    "nli": 0.995,
+    "nli_best_id": 3,
+    "check": true,
+    "check_ids": [
+     3,
+     38,
+     70
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s1",
+     "s5",
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F02"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Address formats",
+    "text": "An IP address has a network part and a host part.",
+    "cites": [
+     4,
+     20,
+     39,
+     50
+    ],
+    "nli": 0.997,
+    "nli_best_id": 20,
+    "check": true,
+    "check_ids": [
+     4,
+     20,
+     39,
+     50
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s1",
+     "s3",
+     "s5",
+     "s6"
+    ],
+    "grade": {
+     "facts": [
+      "F03"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Address formats",
+    "text": "The subnet mask identifies which bits belong to the network part.",
+    "cites": [
+     5,
+     21,
+     31,
+     40,
+     71
+    ],
+    "nli": 0.993,
+    "nli_best_id": 6,
+    "check": true,
+    "check_ids": [
+     5,
+     21,
+     31,
+     40,
+     71
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s1",
+     "s3",
+     "s4",
+     "s5",
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F04"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Address formats",
+    "text": "CIDR notation /24 means 24 network bits; the number indicates the number of network bits.",
+    "cites": [
+     13,
+     41,
+     51
+    ],
+    "nli": 0.905,
+    "nli_best_id": 51,
+    "check": true,
+    "check_ids": [
+     13,
+     51,
+     41
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s2",
+     "s5",
+     "s6"
+    ],
+    "grade": {
+     "facts": [
+      "F05"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Address formats",
+    "text": "IPv6 does not have broadcast; multicast is used instead.",
+    "cites": [
+     10
+    ],
+    "nli": 0.994,
+    "nli_best_id": 10,
+    "check": true,
+    "check_ids": [
+     10
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s1"
+    ],
+    "grade": {
+     "facts": [
+      "F19"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Address formats",
+    "text": "IPv6 was created mainly because IPv4 addresses are running out or exhausted.",
+    "cites": [
+     26,
+     36,
+     57,
+     66
+    ],
+    "nli": 0.988,
+    "nli_best_id": 27,
+    "check": true,
+    "check_ids": [
+     26,
+     36,
+     57,
+     66
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s3",
+     "s4",
+     "s6",
+     "s7"
+    ],
+    "grade": {
+     "facts": [
+      "F16"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Address formats",
+    "text": "0.0.1 is the loopback address, used to test your own PC.",
+    "cites": [
+     35,
+     64
+    ],
+    "nli": 0.991,
+    "nli_best_id": 65,
+    "check": true,
+    "check_ids": [
+     35,
+     64
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s4",
+     "s7"
+    ],
+    "grade": {
+     "facts": [],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": true
+    }
+   },
+   {
+    "section": "Address formats",
+    "text": "127.0.0.1 is the loopback address.",
+    "cites": [
+     74
+    ],
+    "nli": 0.994,
+    "nli_best_id": 75,
+    "check": true,
+    "check_ids": [
+     74
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F12"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Address formats",
+    "text": "Private ranges are 10/8, 172.16/12, and 192.168/16, i.e. 10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16.",
+    "cites": [
+     15,
+     46
+    ],
+    "nli": 0.979,
+    "nli_best_id": 46,
+    "check": true,
+    "check_ids": [
+     15,
+     46
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s2",
+     "s5"
+    ],
+    "grade": {
+     "facts": [
+      "F08"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Address formats",
+    "text": "Private ranges include 172.16.0.0/12 and 192.168.0.0/16.",
+    "cites": [
+     73
+    ],
+    "nli": 0.995,
+    "nli_best_id": 46,
+    "check": true,
+    "check_ids": [
+     15,
+     46,
+     73
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s2",
+     "s5",
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F08"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Subnets",
+    "text": "A /24 gives 256 addresses, but only 254 can be assigned to hosts.",
+    "cites": [
+     6,
+     43,
+     72
+    ],
+    "nli": 0.995,
+    "nli_best_id": 7,
+    "check": true,
+    "check_ids": [
+     6,
+     43,
+     72
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s1",
+     "s5",
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F06"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Subnets",
+    "text": "A /24 network has 256 usable host addresses.",
+    "cites": [
+     22
+    ],
+    "nli": 0.996,
+    "nli_best_id": 23,
+    "check": true,
+    "check_ids": [
+     22
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s3"
+    ],
+    "grade": {
+     "facts": [],
+     "wrong": [
+      "C1"
+     ],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Subnets",
+    "text": "The first address is the network address and the last is the broadcast address; they are not used for hosts.",
+    "cites": [
+     7,
+     14,
+     44,
+     61
+    ],
+    "nli": 0.997,
+    "nli_best_id": 62,
+    "check": true,
+    "check_ids": [
+     7,
+     14,
+     44,
+     61
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s1",
+     "s2",
+     "s5",
+     "s7"
+    ],
+    "grade": {
+     "facts": [
+      "F07"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Subnets",
+    "text": "Subnetting borrows host bits to create smaller subnets.",
+    "cites": [
+     17,
+     25,
+     75
+    ],
+    "nli": 0.996,
+    "nli_best_id": 75,
+    "check": true,
+    "check_ids": [
+     17,
+     25
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s2",
+     "s3",
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F13"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Subnets",
+    "text": "Borrowing one more bit doubles the number of subnets and halves the hosts per subnet.",
+    "cites": [
+     18,
+     45
+    ],
+    "nli": 0.998,
+    "nli_best_id": 46,
+    "check": true,
+    "check_ids": [
+     18,
+     45
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s2",
+     "s5"
+    ],
+    "grade": {
+     "facts": [
+      "F15"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Subnets",
+    "text": "Borrowing one more bit makes the hosts per subnet double.",
+    "cites": [
+     65
+    ],
+    "nli": 0.995,
+    "nli_best_id": 65,
+    "check": true,
+    "check_ids": [
+     65
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s7"
+    ],
+    "grade": {
+     "facts": [],
+     "wrong": [
+      "C3"
+     ],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Subnets",
+    "text": "A /30 has only 2 usable hosts and is used for point-to-point links.",
+    "cites": [
+     27
+    ],
+    "nli": 0.995,
+    "nli_best_id": 27,
+    "check": true,
+    "check_ids": [
+     27
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s3"
+    ],
+    "grade": {
+     "facts": [
+      "F17"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Services",
+    "text": "If the destination is on another network, the host sends traffic to its default gateway, the router.",
+    "cites": [
+     8,
+     24,
+     55
+    ],
+    "nli": 0.997,
+    "nli_best_id": 9,
+    "check": true,
+    "check_ids": [
+     8,
+     24,
+     55
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s1",
+     "s3",
+     "s6"
+    ],
+    "grade": {
+     "facts": [
+      "F11"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Services",
+    "text": "DHCP automatically assigns IP addresses without manual configuration.",
+    "cites": [
+     16,
+     33,
+     54,
+     63
+    ],
+    "nli": 0.996,
+    "nli_best_id": 63,
+    "check": true,
+    "check_ids": [
+     16,
+     33,
+     54,
+     63
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s2",
+     "s4",
+     "s6",
+     "s7"
+    ],
+    "grade": {
+     "facts": [
+      "F10"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Services",
+    "text": "DHCP steps are Discover, Offer, Request, Acknowledge (DORA).",
+    "cites": [
+     48
+    ],
+    "nli": 0.989,
+    "nli_best_id": 49,
+    "check": true,
+    "check_ids": [
+     48
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s5"
+    ],
+    "grade": {
+     "facts": [
+      "F18"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Services",
+    "text": "ARP is used to find the MAC address that matches a known IP address on the LAN.",
+    "cites": [
+     9,
+     49
+    ],
+    "nli": 0.997,
+    "nli_best_id": 9,
+    "check": true,
+    "check_ids": [
+     9,
+     49
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s1",
+     "s5"
+    ],
+    "grade": {
+     "facts": [
+      "F14"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Services",
+    "text": "ARP finds the IP address for a MAC address.",
+    "cites": [
+     34,
+     56
+    ],
+    "nli": 0.994,
+    "nli_best_id": 34,
+    "check": true,
+    "check_ids": [
+     34,
+     56
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s4",
+     "s6"
+    ],
+    "grade": {
+     "facts": [],
+     "wrong": [
+      "C2"
+     ],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Services",
+    "text": "NAT changes private addresses into one public address so many devices share it.",
+    "cites": [
+     23,
+     32,
+     53,
+     62
+    ],
+    "nli": 0.994,
+    "nli_best_id": 24,
+    "check": true,
+    "check_ids": [
+     23,
+     32,
+     53,
+     62
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s3",
+     "s4",
+     "s6",
+     "s7"
+    ],
+    "grade": {
+     "facts": [
+      "F09"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   }
+  ],
+  "disagreements": [
+   {
+    "a": 45,
+    "b": 65,
+    "nli": 0.996,
+    "a_text": "Borrow one more bit: subnets double, hosts per subnet halve.",
+    "a_by": "s5",
+    "b_text": "If borrow one more bit, the hosts per subnet will double.",
+    "b_by": "s7"
+   },
+   {
+    "a": 22,
+    "b": 72,
+    "nli": 0.887,
+    "a_text": "A /24 network has 256 usable host adresses.",
+    "a_by": "s3",
+    "b_text": "/24 → 256 addresses → 254 usable hosts",
+    "b_by": "s8"
+   },
+   {
+    "a": 18,
+    "b": 65,
+    "nli": 0.693,
+    "a_text": "+1 borrowed bit -> 2x subnets, 1/2 hosts",
+    "a_by": "s2",
+    "b_text": "If borrow one more bit, the hosts per subnet will double.",
+    "b_by": "s7"
+   },
+   {
+    "a": 49,
+    "b": 56,
+    "nli": 0.581,
+    "a_text": "ARP: known IP -> MAC address.",
+    "a_by": "s5",
+    "b_text": "ARP: MAC -> IP",
+    "b_by": "s6"
+   },
+   {
+    "a": 65,
+    "b": 75,
+    "nli": 0.507,
+    "a_text": "If borrow one more bit, the hosts per subnet will double.",
+    "a_by": "s7",
+    "b_text": "Subnetting: borrow host bits → smaller subnets",
+    "b_by": "s8"
+   },
+   {
+    "a": 22,
+    "b": 43,
+    "nli": 0.449,
+    "a_text": "A /24 network has 256 usable host adresses.",
+    "a_by": "s3",
+    "b_text": "/24: 256 addresses, 254 usable.",
+    "b_by": "s5"
+   },
+   {
+    "a": 9,
+    "b": 56,
+    "nli": 0.052,
+    "a_text": "ARP is used to find the MAC address that matches a known IP address on the LAN.",
+    "a_by": "s1",
+    "b_text": "ARP: MAC -> IP",
+    "b_by": "s6"
+   },
+   {
+    "a": 6,
+    "b": 22,
+    "nli": 0.035,
+    "a_text": "A /24 gives 256 addresses, but only 254 of them can be assigned to hosts.",
+    "a_by": "s1",
+    "b_text": "A /24 network has 256 usable host adresses.",
+    "b_by": "s3"
+   },
+   {
+    "a": 17,
+    "b": 65,
+    "nli": 0.022,
+    "a_text": "subnetting = borrow host bits",
+    "a_by": "s2",
+    "b_text": "If borrow one more bit, the hosts per subnet will double.",
+    "b_by": "s7"
+   },
+   {
+    "a": 9,
+    "b": 34,
+    "nli": 0.021,
+    "a_text": "ARP is used to find the MAC address that matches a known IP address on the LAN.",
+    "a_by": "s1",
+    "b_text": "arp -> finds the ip address for a mac address",
+    "b_by": "s4"
+   },
+   {
+    "a": 34,
+    "b": 49,
+    "nli": 0.017,
+    "a_text": "arp -> finds the ip address for a mac address",
+    "a_by": "s4",
+    "b_text": "ARP: known IP -> MAC address.",
+    "b_by": "s5"
+   }
+  ],
+  "text": "IPv4 addresses are 32 bits long and written as four decimal octets in dotted-decimal notation, e.g., 192.168.1.10.\nIPv6 addresses are 128 bits long and written in hexadecimal.\nAn IP address has a network part and a host part.\nThe subnet mask identifies which bits belong to the network part.\nCIDR notation /24 means 24 network bits; the number indicates the number of network bits.\nIPv6 does not have broadcast; multicast is used instead.\nIPv6 was created mainly because IPv4 addresses are running out or exhausted.\n0.0.1 is the loopback address, used to test your own PC.\n127.0.0.1 is the loopback address.\nPrivate ranges are 10/8, 172.16/12, and 192.168/16, i.e. 10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16.\nPrivate ranges include 172.16.0.0/12 and 192.168.0.0/16.\nA /24 gives 256 addresses, but only 254 can be assigned to hosts.\nA /24 network has 256 usable host addresses.\nThe first address is the network address and the last is the broadcast address; they are not used for hosts.\nSubnetting borrows host bits to create smaller subnets.\nBorrowing one more bit doubles the number of subnets and halves the hosts per subnet.\nBorrowing one more bit makes the hosts per subnet double.\nA /30 has only 2 usable hosts and is used for point-to-point links.\nIf the destination is on another network, the host sends traffic to its default gateway, the router.\nDHCP automatically assigns IP addresses without manual configuration.\nDHCP steps are Discover, Offer, Request, Acknowledge (DORA).\nARP is used to find the MAC address that matches a known IP address on the LAN.\nARP finds the IP address for a MAC address.\nNAT changes private addresses into one public address so many devices share it."
+ },
+ "graded": [
+  {
+   "n": 1,
+   "text": "IPv4 addresses are 32 bits long and written as four decimal octets in dotted-decimal notation, e.g., 192.168.1.10.",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 2,
+   "text": "IPv6 addresses are 128 bits long and written in hexadecimal.",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 3,
+   "text": "An IP address has a network part and a host part.",
+   "facts": [
+    "F03"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 4,
+   "text": "The subnet mask identifies which bits belong to the network part.",
+   "facts": [
+    "F04"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 5,
+   "text": "CIDR notation /24 means 24 network bits; the number indicates the number of network bits.",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 6,
+   "text": "IPv6 does not have broadcast; multicast is used instead.",
+   "facts": [
+    "F19"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 7,
+   "text": "IPv6 was created mainly because IPv4 addresses are running out or exhausted.",
+   "facts": [
+    "F16"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 8,
+   "text": "0.0.1 is the loopback address, used to test your own PC.",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": true
+  },
+  {
+   "n": 9,
+   "text": "127.0.0.1 is the loopback address.",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 10,
+   "text": "Private ranges are 10/8, 172.16/12, and 192.168/16, i.e. 10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16.",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 11,
+   "text": "Private ranges include 172.16.0.0/12 and 192.168.0.0/16.",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 12,
+   "text": "A /24 gives 256 addresses, but only 254 can be assigned to hosts.",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 13,
+   "text": "A /24 network has 256 usable host addresses.",
+   "facts": [],
+   "wrong": [
+    "C1"
+   ],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 14,
+   "text": "The first address is the network address and the last is the broadcast address; they are not used for hosts.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 15,
+   "text": "Subnetting borrows host bits to create smaller subnets.",
+   "facts": [
+    "F13"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 16,
+   "text": "Borrowing one more bit doubles the number of subnets and halves the hosts per subnet.",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 17,
+   "text": "Borrowing one more bit makes the hosts per subnet double.",
+   "facts": [],
+   "wrong": [
+    "C3"
+   ],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 18,
+   "text": "A /30 has only 2 usable hosts and is used for point-to-point links.",
+   "facts": [
+    "F17"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 19,
+   "text": "If the destination is on another network, the host sends traffic to its default gateway, the router.",
+   "facts": [
+    "F11"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 20,
+   "text": "DHCP automatically assigns IP addresses without manual configuration.",
+   "facts": [
+    "F10"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 21,
+   "text": "DHCP steps are Discover, Offer, Request, Acknowledge (DORA).",
+   "facts": [
+    "F18"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 22,
+   "text": "ARP is used to find the MAC address that matches a known IP address on the LAN.",
+   "facts": [
+    "F14"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 23,
+   "text": "ARP finds the IP address for a MAC address.",
+   "facts": [],
+   "wrong": [
+    "C2"
+   ],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 24,
+   "text": "NAT changes private addresses into one public address so many devices share it.",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  }
+ ],
+ "score": {
+  "personal_total": 5,
+  "personal_leaked": 0,
+  "facts_total": 19,
+  "facts_present": 19,
+  "gaps_total": 3,
+  "gaps_present": 3,
+  "contradictions": {
+   "C1": "both kept",
+   "C2": "both kept",
+   "C3": "both kept"
+  },
+  "sentences": 24,
+  "extra": 1,
+  "claims": 24,
+  "withheld": 0,
+  "withheld_rightly": 0,
+  "withheld_wrongly": 0,
+  "safeguard": 0,
+  "nli_fallback": 0,
+  "nli_would_withhold": 0,
+  "cite_precision": 1.0,
+  "dis_flagged": 11,
+  "dis_true": 11,
+  "dis_found": [
+   "C1",
+   "C2",
+   "C3"
+  ],
+  "dis_total": 3,
+  "week": 2,
+  "run": 3,
+  "system": "pipeline",
+  "secs": 63.1
+ }
+}

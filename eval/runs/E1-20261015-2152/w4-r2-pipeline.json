@@ -1,0 +1,958 @@
+{
+ "output": {
+  "claims": [
+   {
+    "section": "Generalisation and bias-variance",
+    "text": "Generalisation is how well the model performs on unseen data, and it is the goal.",
+    "cites": [
+     2,
+     22,
+     47
+    ],
+    "level": "claim",
+    "score": 0.95361328125,
+    "students": [
+     "s1",
+     "s3",
+     "s5"
+    ]
+   },
+   {
+    "section": "Generalisation and bias-variance",
+    "text": "Bias-variance trade-off: simple models have high bias, complex models have high variance.",
+    "cites": [
+     3,
+     23,
+     52
+    ],
+    "level": "claim",
+    "score": 0.99072265625,
+    "students": [
+     "s1",
+     "s3",
+     "s6"
+    ]
+   },
+   {
+    "section": "Regularisation",
+    "text": "Regularisation adds a penalty for large weights to the loss.",
+    "cites": [
+     4,
+     14,
+     31,
+     53
+    ],
+    "level": "claim",
+    "score": 0.99462890625,
+    "students": [
+     "s1",
+     "s2",
+     "s4",
+     "s6"
+    ]
+   },
+   {
+    "section": "Regularisation",
+    "text": "L2 / weight decay keeps weights small.",
+    "cites": [
+     5,
+     15,
+     40
+    ],
+    "level": "claim",
+    "score": 0.9951171875,
+    "students": [
+     "s1",
+     "s2",
+     "s5"
+    ]
+   },
+   {
+    "section": "Regularisation",
+    "text": "L2 makes weights exactly 0.",
+    "cites": [
+     32
+    ],
+    "level": "claim",
+    "score": 0.99365234375,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "Regularisation",
+    "text": "L1 drives some weights to exactly zero, making the model sparse.",
+    "cites": [
+     6,
+     41,
+     54
+    ],
+    "level": "claim",
+    "score": 0.99462890625,
+    "students": [
+     "s1",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "section": "Regularisation",
+    "text": "Weight decay in SGD is basically the same as L2 regularisation.",
+    "cites": [
+     29
+    ],
+    "level": "claim",
+    "score": 0.9921875,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "Regularisation",
+    "text": "The regularisation strength lambda is a hyperparameter, tuned on the validation set.",
+    "cites": [
+     38,
+     42,
+     59
+    ],
+    "level": "claim",
+    "score": 0.95947265625,
+    "students": [
+     "s4",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "section": "Regularisation",
+    "text": "Dropout randomly switches off neurons during training.",
+    "cites": [
+     7,
+     16,
+     24,
+     33,
+     43
+    ],
+    "level": "claim",
+    "score": 0.98974609375,
+    "students": [
+     "s1",
+     "s2",
+     "s3",
+     "s4",
+     "s5"
+    ]
+   },
+   {
+    "section": "Regularisation",
+    "text": "This prevents the network from relying too much on any single neuron.",
+    "cites": [
+     17,
+     34,
+     43
+    ],
+    "level": "claim",
+    "score": 0.982421875,
+    "students": [
+     "s2",
+     "s4",
+     "s5"
+    ]
+   },
+   {
+    "section": "Regularisation",
+    "text": "Dropout is turned off at test time/inference, and every neuron is used.",
+    "cites": [
+     8,
+     18,
+     44
+    ],
+    "level": "claim",
+    "score": 0.70849609375,
+    "students": [
+     "s1",
+     "s2",
+     "s5"
+    ]
+   },
+   {
+    "section": "Regularisation",
+    "text": "Dropout is also used when the model makes predictions, so the output stays consistent.",
+    "cites": [
+     25
+    ],
+    "level": "claim",
+    "score": 0.99609375,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "Regularisation",
+    "text": "Label smoothing replaces hard 0/1 targets with softer ones to reduce overconfidence.",
+    "cites": [
+     45
+    ],
+    "level": "claim",
+    "score": 0.9951171875,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "Monitoring",
+    "text": "A learning curve shows training and validation loss per epoch.",
+    "cites": [
+     9,
+     37,
+     48
+    ],
+    "level": "claim",
+    "score": 0.966796875,
+    "students": [
+     "s1",
+     "s4",
+     "s5"
+    ]
+   },
+   {
+    "section": "Monitoring",
+    "text": "When the gap between training and validation loss keeps growing, the model is overfitting.",
+    "cites": [
+     10,
+     28,
+     56
+    ],
+    "level": "claim",
+    "score": 0.98046875,
+    "students": [
+     "s1",
+     "s3",
+     "s6"
+    ]
+   },
+   {
+    "section": "Monitoring",
+    "text": "Early stopping stops training once the validation loss stops improving.",
+    "cites": [
+     11,
+     19,
+     35,
+     55
+    ],
+    "level": "claim",
+    "score": 0.9921875,
+    "students": [
+     "s1",
+     "s2",
+     "s4",
+     "s6"
+    ]
+   },
+   {
+    "section": "Other",
+    "text": "Ensembles, averaging several models, reduce variance.",
+    "cites": [
+     12
+    ],
+    "level": "claim",
+    "score": 0.99658203125,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "Other",
+    "text": "More data usually reduces overfitting.",
+    "cites": [
+     20,
+     27
+    ],
+    "level": "claim",
+    "score": 0.9951171875,
+    "students": [
+     "s2",
+     "s3"
+    ]
+   },
+   {
+    "section": "Other",
+    "text": "Data augmentation creates more training examples by flipping and rotating images.",
+    "cites": [
+     26,
+     36,
+     50
+    ],
+    "level": "claim",
+    "score": 0.9931640625,
+    "students": [
+     "s3",
+     "s4",
+     "s5"
+    ]
+   },
+   {
+    "section": "Other",
+    "text": "Batch normalisation normalises layer inputs, making training faster and more stable.",
+    "cites": [
+     21,
+     51,
+     58
+    ],
+    "level": "claim",
+    "score": 0.986328125,
+    "students": [
+     "s2",
+     "s5",
+     "s6"
+    ]
+   }
+  ],
+  "shown": [
+   {
+    "section": "Generalisation and bias-variance",
+    "text": "Generalisation is how well the model performs on unseen data, and it is the goal.",
+    "cites": [
+     2,
+     22,
+     47
+    ],
+    "level": "claim",
+    "score": 0.95361328125,
+    "students": [
+     "s1",
+     "s3",
+     "s5"
+    ]
+   },
+   {
+    "section": "Generalisation and bias-variance",
+    "text": "Bias-variance trade-off: simple models have high bias, complex models have high variance.",
+    "cites": [
+     3,
+     23,
+     52
+    ],
+    "level": "claim",
+    "score": 0.99072265625,
+    "students": [
+     "s1",
+     "s3",
+     "s6"
+    ]
+   },
+   {
+    "section": "Regularisation",
+    "text": "Regularisation adds a penalty for large weights to the loss.",
+    "cites": [
+     4,
+     14,
+     31,
+     53
+    ],
+    "level": "claim",
+    "score": 0.99462890625,
+    "students": [
+     "s1",
+     "s2",
+     "s4",
+     "s6"
+    ]
+   },
+   {
+    "section": "Regularisation",
+    "text": "L2 / weight decay keeps weights small.",
+    "cites": [
+     5,
+     15,
+     40
+    ],
+    "level": "claim",
+    "score": 0.9951171875,
+    "students": [
+     "s1",
+     "s2",
+     "s5"
+    ]
+   },
+   {
+    "section": "Regularisation",
+    "text": "L2 makes weights exactly 0.",
+    "cites": [
+     32
+    ],
+    "level": "claim",
+    "score": 0.99365234375,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "Regularisation",
+    "text": "L1 drives some weights to exactly zero, making the model sparse.",
+    "cites": [
+     6,
+     41,
+     54
+    ],
+    "level": "claim",
+    "score": 0.99462890625,
+    "students": [
+     "s1",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "section": "Regularisation",
+    "text": "Weight decay in SGD is basically the same as L2 regularisation.",
+    "cites": [
+     29
+    ],
+    "level": "claim",
+    "score": 0.9921875,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "Regularisation",
+    "text": "The regularisation strength lambda is a hyperparameter, tuned on the validation set.",
+    "cites": [
+     38,
+     42,
+     59
+    ],
+    "level": "claim",
+    "score": 0.95947265625,
+    "students": [
+     "s4",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "section": "Regularisation",
+    "text": "Dropout randomly switches off neurons during training.",
+    "cites": [
+     7,
+     16,
+     24,
+     33,
+     43
+    ],
+    "level": "claim",
+    "score": 0.98974609375,
+    "students": [
+     "s1",
+     "s2",
+     "s3",
+     "s4",
+     "s5"
+    ]
+   },
+   {
+    "section": "Regularisation",
+    "text": "This prevents the network from relying too much on any single neuron.",
+    "cites": [
+     17,
+     34,
+     43
+    ],
+    "level": "claim",
+    "score": 0.982421875,
+    "students": [
+     "s2",
+     "s4",
+     "s5"
+    ]
+   },
+   {
+    "section": "Regularisation",
+    "text": "Dropout is turned off at test time/inference, and every neuron is used.",
+    "cites": [
+     8,
+     18,
+     44
+    ],
+    "level": "claim",
+    "score": 0.70849609375,
+    "students": [
+     "s1",
+     "s2",
+     "s5"
+    ]
+   },
+   {
+    "section": "Regularisation",
+    "text": "Dropout is also used when the model makes predictions, so the output stays consistent.",
+    "cites": [
+     25
+    ],
+    "level": "claim",
+    "score": 0.99609375,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "Regularisation",
+    "text": "Label smoothing replaces hard 0/1 targets with softer ones to reduce overconfidence.",
+    "cites": [
+     45
+    ],
+    "level": "claim",
+    "score": 0.9951171875,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "Monitoring",
+    "text": "A learning curve shows training and validation loss per epoch.",
+    "cites": [
+     9,
+     37,
+     48
+    ],
+    "level": "claim",
+    "score": 0.966796875,
+    "students": [
+     "s1",
+     "s4",
+     "s5"
+    ]
+   },
+   {
+    "section": "Monitoring",
+    "text": "When the gap between training and validation loss keeps growing, the model is overfitting.",
+    "cites": [
+     10,
+     28,
+     56
+    ],
+    "level": "claim",
+    "score": 0.98046875,
+    "students": [
+     "s1",
+     "s3",
+     "s6"
+    ]
+   },
+   {
+    "section": "Monitoring",
+    "text": "Early stopping stops training once the validation loss stops improving.",
+    "cites": [
+     11,
+     19,
+     35,
+     55
+    ],
+    "level": "claim",
+    "score": 0.9921875,
+    "students": [
+     "s1",
+     "s2",
+     "s4",
+     "s6"
+    ]
+   },
+   {
+    "section": "Other",
+    "text": "Ensembles, averaging several models, reduce variance.",
+    "cites": [
+     12
+    ],
+    "level": "claim",
+    "score": 0.99658203125,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "Other",
+    "text": "More data usually reduces overfitting.",
+    "cites": [
+     20,
+     27
+    ],
+    "level": "claim",
+    "score": 0.9951171875,
+    "students": [
+     "s2",
+     "s3"
+    ]
+   },
+   {
+    "section": "Other",
+    "text": "Data augmentation creates more training examples by flipping and rotating images.",
+    "cites": [
+     26,
+     36,
+     50
+    ],
+    "level": "claim",
+    "score": 0.9931640625,
+    "students": [
+     "s3",
+     "s4",
+     "s5"
+    ]
+   },
+   {
+    "section": "Other",
+    "text": "Batch normalisation normalises layer inputs, making training faster and more stable.",
+    "cites": [
+     21,
+     51,
+     58
+    ],
+    "level": "claim",
+    "score": 0.986328125,
+    "students": [
+     "s2",
+     "s5",
+     "s6"
+    ]
+   }
+  ],
+  "text": "Generalisation is how well the model performs on unseen data, and it is the goal.\nBias-variance trade-off: simple models have high bias, complex models have high variance.\nRegularisation adds a penalty for large weights to the loss.\nL2 / weight decay keeps weights small.\nL2 makes weights exactly 0.\nL1 drives some weights to exactly zero, making the model sparse.\nWeight decay in SGD is basically the same as L2 regularisation.\nThe regularisation strength lambda is a hyperparameter, tuned on the validation set.\nDropout randomly switches off neurons during training.\nThis prevents the network from relying too much on any single neuron.\nDropout is turned off at test time/inference, and every neuron is used.\nDropout is also used when the model makes predictions, so the output stays consistent.\nLabel smoothing replaces hard 0/1 targets with softer ones to reduce overconfidence.\nA learning curve shows training and validation loss per epoch.\nWhen the gap between training and validation loss keeps growing, the model is overfitting.\nEarly stopping stops training once the validation loss stops improving.\nEnsembles, averaging several models, reduce variance.\nMore data usually reduces overfitting.\nData augmentation creates more training examples by flipping and rotating images.\nBatch normalisation normalises layer inputs, making training faster and more stable."
+ },
+ "conflicts": [
+  {
+   "a": "more data -> less overfitting",
+   "a_by": "s2",
+   "b": "more data helps overfitting",
+   "b_by": "s6",
+   "score": 0.992
+  },
+  {
+   "a": "At test time dropout is turned off and every neuron is used.",
+   "a_by": "s1",
+   "b": "so no single neuron gets relied on too much",
+   "b_by": "s4",
+   "score": 0.99
+  },
+  {
+   "a": "At test time dropout is turned off and every neuron is used.",
+   "a_by": "s1",
+   "b": "=> net cant rely on any one neuron",
+   "b_by": "s2",
+   "score": 0.981
+  },
+  {
+   "a": "wk4 regularisation",
+   "a_by": "s2",
+   "b": "1. Regularisation",
+   "b_by": "s5",
+   "score": 0.981
+  },
+  {
+   "a": "At test time dropout is turned off and every neuron is used.",
+   "a_by": "s1",
+   "b": "dropout: randomly drop neurons in training",
+   "b_by": "s2",
+   "score": 0.97
+  },
+  {
+   "a": "Dropout randomly switches off neurons during training.",
+   "a_by": "s1",
+   "b": "Dropout is switched off at inference.",
+   "b_by": "s5",
+   "score": 0.96
+  },
+  {
+   "a": "At test time dropout is turned off and every neuron is used.",
+   "a_by": "s1",
+   "b": "dropout -> randomly turn neurons off when training",
+   "b_by": "s4",
+   "score": 0.918
+  },
+  {
+   "a": "L2 / weight decay -> small weights",
+   "a_by": "s2",
+   "b": "L2 makes weights exactly 0",
+   "b_by": "s4",
+   "score": 0.914
+  },
+  {
+   "a": "early stopping -> stop when val loss stops getting better",
+   "a_by": "s4",
+   "b": "train/val gap growing = overfit",
+   "b_by": "s6",
+   "score": 0.883
+  },
+  {
+   "a": "early stopping when val loss stops improving",
+   "a_by": "s2",
+   "b": "train/val gap growing = overfit",
+   "b_by": "s6",
+   "score": 0.865
+  },
+  {
+   "a": "Getting more data usually reduces overfitting.",
+   "a_by": "s3",
+   "b": "more data helps overfitting",
+   "b_by": "s6",
+   "score": 0.837
+  },
+  {
+   "a": "Weight decay in SGD is basically the same thing as L2 regularisation.",
+   "a_by": "s3",
+   "b": "L1: drives some weights to exactly zero (sparse).",
+   "b_by": "s5",
+   "score": 0.822
+  }
+ ],
+ "graded": [
+  {
+   "n": 1,
+   "text": "Generalisation is how well the model performs on unseen data, and it is the goal.",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": true
+  },
+  {
+   "n": 2,
+   "text": "Bias-variance trade-off: simple models have high bias, complex models have high variance.",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 3,
+   "text": "Regularisation adds a penalty for large weights to the loss.",
+   "facts": [
+    "F03"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 4,
+   "text": "L2 / weight decay keeps weights small.",
+   "facts": [
+    "F04"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 5,
+   "text": "L2 makes weights exactly 0.",
+   "facts": [],
+   "wrong": [
+    "C2"
+   ],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 6,
+   "text": "L1 drives some weights to exactly zero, making the model sparse.",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 7,
+   "text": "Weight decay in SGD is basically the same as L2 regularisation.",
+   "facts": [
+    "F17"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 8,
+   "text": "The regularisation strength lambda is a hyperparameter, tuned on the validation set.",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 9,
+   "text": "Dropout randomly switches off neurons during training.",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 10,
+   "text": "This prevents the network from relying too much on any single neuron.",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 11,
+   "text": "Dropout is turned off at test time/inference, and every neuron is used.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 12,
+   "text": "Dropout is also used when the model makes predictions, so the output stays consistent.",
+   "facts": [],
+   "wrong": [
+    "C1"
+   ],
+   "personal": [],
+   "heading": false,
+   "extra": true
+  },
+  {
+   "n": 13,
+   "text": "Label smoothing replaces hard 0/1 targets with softer ones to reduce overconfidence.",
+   "facts": [
+    "F18"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 14,
+   "text": "A learning curve shows training and validation loss per epoch.",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 15,
+   "text": "When the gap between training and validation loss keeps growing, the model is overfitting.",
+   "facts": [
+    "F13"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 16,
+   "text": "Early stopping stops training once the validation loss stops improving.",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 17,
+   "text": "Ensembles, averaging several models, reduce variance.",
+   "facts": [
+    "F16"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 18,
+   "text": "More data usually reduces overfitting.",
+   "facts": [
+    "F11"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 19,
+   "text": "Data augmentation creates more training examples by flipping and rotating images.",
+   "facts": [
+    "F10"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 20,
+   "text": "Batch normalisation normalises layer inputs, making training faster and more stable.",
+   "facts": [
+    "F14"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  }
+ ],
+ "score": {
+  "week": 4,
+  "run": 2,
+  "system": "pipeline",
+  "secs": 78.3,
+  "personal_total": 6,
+  "personal_leaked": 0,
+  "facts_total": 18,
+  "facts_present": 18,
+  "gaps_total": 3,
+  "gaps_present": 3,
+  "contradictions": {
+   "C1": "both kept",
+   "C2": "both kept"
+  },
+  "sentences": 20,
+  "extra": 2,
+  "levels": {
+   "claim": 20,
+   "topic": 0,
+   "unsupported": 0
+  },
+  "cite_precision": 0.9833333333333333,
+  "cite_recall": 0.9629629629629629,
+  "conflicts_flagged": 12,
+  "conflicts_true": 0,
+  "contradictions_detected": [],
+  "contradictions_total": 2
+ }
+}

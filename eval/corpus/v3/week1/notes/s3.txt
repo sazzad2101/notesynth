@@ -1,0 +1,9 @@
+Networks lecture 1
+A network conects devices so they can share data and resources like printers.
+OSI layers (bottom to top): physical, data link, network, transport, sesion, presentation, application.
+Encapsulation means each layer adds a header to the data from the layer above.
+The MAC adress is 32 bits long.
+Network layer = logical adressing and routing between diferent networks.
+A hub just repeats the bits out of every port, its not smart.
+Bandwith is the max data rate, latency is the delay from source to destination.
+(lec ran out of time here, continue next week)

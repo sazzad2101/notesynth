@@ -1,0 +1,877 @@
+{
+ "output": {
+  "claims": [
+   {
+    "section": "Structure",
+    "text": "An MLP has an input layer, one or more hidden layers, and an output layer.",
+    "cites": [
+     3,
+     34,
+     42
+    ],
+    "level": "claim",
+    "score": 0.9970703125,
+    "students": [
+     "s1",
+     "s4",
+     "s5"
+    ]
+   },
+   {
+    "section": "Structure",
+    "text": "A neuron takes a weighted sum of its inputs, adds a bias, and passes the result through an activation function.",
+    "cites": [
+     2,
+     13,
+     31,
+     43
+    ],
+    "level": "claim",
+    "score": 0.9912109375,
+    "students": [
+     "s1",
+     "s2",
+     "s4",
+     "s5"
+    ]
+   },
+   {
+    "section": "Structure",
+    "text": "Non-linear activations are essential; without them the whole network collapses to a single linear layer.",
+    "cites": [
+     14,
+     32,
+     44
+    ],
+    "level": "claim",
+    "score": 0.98828125,
+    "students": [
+     "s2",
+     "s4",
+     "s5"
+    ]
+   },
+   {
+    "section": "Structure",
+    "text": "For multi-class output, softmax turns scores into probabilities that sum to 1.",
+    "cites": [
+     20,
+     27,
+     38,
+     39,
+     46
+    ],
+    "level": "claim",
+    "score": 0.99755859375,
+    "students": [
+     "s2",
+     "s3",
+     "s4",
+     "s5"
+    ]
+   },
+   {
+    "section": "Activation Functions and Initialization",
+    "text": "ReLU is max(0, x).",
+    "cites": [
+     22,
+     45,
+     53
+    ],
+    "level": "claim",
+    "score": 0.939453125,
+    "students": [
+     "s3",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "section": "Activation Functions and Initialization",
+    "text": "ReLU gives values between 0 and 1.",
+    "cites": [
+     33
+    ],
+    "level": "claim",
+    "score": 0.99560546875,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "Activation Functions and Initialization",
+    "text": "'Dying ReLU' is a neuron that outputs 0 for every input and stops learning.",
+    "cites": [
+     47
+    ],
+    "level": "claim",
+    "score": 0.99560546875,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "Activation Functions and Initialization",
+    "text": "Sigmoid and tanh saturate: for large inputs their derivative is almost zero.",
+    "cites": [
+     10,
+     24,
+     58
+    ],
+    "level": "claim",
+    "score": 0.98583984375,
+    "students": [
+     "s1",
+     "s3",
+     "s6"
+    ]
+   },
+   {
+    "section": "Activation Functions and Initialization",
+    "text": "ReLU helps/fixes vanishing gradients because its derivative is 1 when the input is positive.",
+    "cites": [
+     19,
+     26,
+     59
+    ],
+    "level": "unsupported",
+    "score": 0.04180908203125,
+    "students": [
+     "s2",
+     "s3",
+     "s6"
+    ]
+   },
+   {
+    "section": "Activation Functions and Initialization",
+    "text": "Don't initialize all weights the same, otherwise every neuron learns the same thing; use random initialization.",
+    "cites": [
+     28,
+     40,
+     60
+    ],
+    "level": "claim",
+    "score": 0.9931640625,
+    "students": [
+     "s3",
+     "s4",
+     "s6"
+    ]
+   },
+   {
+    "section": "Activation Functions and Initialization",
+    "text": "Exploding gradients -> use gradient clipping.",
+    "cites": [
+     29
+    ],
+    "level": "claim",
+    "score": 0.99365234375,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "Forward and Backward Pass",
+    "text": "The forward pass computes the outputs and then the loss.",
+    "cites": [
+     4,
+     35,
+     49,
+     54
+    ],
+    "level": "claim",
+    "score": 0.98095703125,
+    "students": [
+     "s1",
+     "s4",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "section": "Forward and Backward Pass",
+    "text": "Backpropagation computes the gradient of the loss with respect to every weight.",
+    "cites": [
+     5,
+     15,
+     23,
+     50
+    ],
+    "level": "claim",
+    "score": 0.994140625,
+    "students": [
+     "s1",
+     "s2",
+     "s3",
+     "s5"
+    ]
+   },
+   {
+    "section": "Forward and Backward Pass",
+    "text": "It uses the chain rule, going layer by layer from the output back towards the input.",
+    "cites": [
+     6,
+     16,
+     36,
+     55
+    ],
+    "level": "claim",
+    "score": 0.9912109375,
+    "students": [
+     "s1",
+     "s2",
+     "s4",
+     "s6"
+    ]
+   },
+   {
+    "section": "Forward and Backward Pass",
+    "text": "At each layer, the gradient is the gradient from the layer above times that layer's local derivative.",
+    "cites": [
+     7,
+     51,
+     56
+    ],
+    "level": "claim",
+    "score": 0.9814453125,
+    "students": [
+     "s1",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "section": "Forward and Backward Pass",
+    "text": "The weights are only updated once the backward pass has computed all the gradients.",
+    "cites": [
+     8,
+     52,
+     57
+    ],
+    "level": "claim",
+    "score": 0.99365234375,
+    "students": [
+     "s1",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "section": "Forward and Backward Pass",
+    "text": "Weights are updated layer by layer as the error goes back; each layer updates its weights straight away during the backward pass.",
+    "cites": [
+     17,
+     37
+    ],
+    "level": "claim",
+    "score": 0.99609375,
+    "students": [
+     "s2",
+     "s4"
+    ]
+   },
+   {
+    "section": "Forward and Backward Pass",
+    "text": "The backward pass costs about the same as the forward pass, which is why training deep networks is practical.",
+    "cites": [
+     9
+    ],
+    "level": "claim",
+    "score": 0.9951171875,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "Gradient Problems",
+    "text": "Vanishing gradients make early layers in a deep network learn very slowly or barely learn.",
+    "cites": [
+     11,
+     18,
+     25
+    ],
+    "level": "claim",
+    "score": 0.990234375,
+    "students": [
+     "s1",
+     "s2",
+     "s3"
+    ]
+   }
+  ],
+  "shown": [
+   {
+    "section": "Structure",
+    "text": "An MLP has an input layer, one or more hidden layers, and an output layer.",
+    "cites": [
+     3,
+     34,
+     42
+    ],
+    "level": "claim",
+    "score": 0.9970703125,
+    "students": [
+     "s1",
+     "s4",
+     "s5"
+    ]
+   },
+   {
+    "section": "Structure",
+    "text": "A neuron takes a weighted sum of its inputs, adds a bias, and passes the result through an activation function.",
+    "cites": [
+     2,
+     13,
+     31,
+     43
+    ],
+    "level": "claim",
+    "score": 0.9912109375,
+    "students": [
+     "s1",
+     "s2",
+     "s4",
+     "s5"
+    ]
+   },
+   {
+    "section": "Structure",
+    "text": "Non-linear activations are essential; without them the whole network collapses to a single linear layer.",
+    "cites": [
+     14,
+     32,
+     44
+    ],
+    "level": "claim",
+    "score": 0.98828125,
+    "students": [
+     "s2",
+     "s4",
+     "s5"
+    ]
+   },
+   {
+    "section": "Structure",
+    "text": "For multi-class output, softmax turns scores into probabilities that sum to 1.",
+    "cites": [
+     20,
+     27,
+     38,
+     39,
+     46
+    ],
+    "level": "claim",
+    "score": 0.99755859375,
+    "students": [
+     "s2",
+     "s3",
+     "s4",
+     "s5"
+    ]
+   },
+   {
+    "section": "Activation Functions and Initialization",
+    "text": "ReLU is max(0, x).",
+    "cites": [
+     22,
+     45,
+     53
+    ],
+    "level": "claim",
+    "score": 0.939453125,
+    "students": [
+     "s3",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "section": "Activation Functions and Initialization",
+    "text": "ReLU gives values between 0 and 1.",
+    "cites": [
+     33
+    ],
+    "level": "claim",
+    "score": 0.99560546875,
+    "students": [
+     "s4"
+    ]
+   },
+   {
+    "section": "Activation Functions and Initialization",
+    "text": "'Dying ReLU' is a neuron that outputs 0 for every input and stops learning.",
+    "cites": [
+     47
+    ],
+    "level": "claim",
+    "score": 0.99560546875,
+    "students": [
+     "s5"
+    ]
+   },
+   {
+    "section": "Activation Functions and Initialization",
+    "text": "Sigmoid and tanh saturate: for large inputs their derivative is almost zero.",
+    "cites": [
+     10,
+     24,
+     58
+    ],
+    "level": "claim",
+    "score": 0.98583984375,
+    "students": [
+     "s1",
+     "s3",
+     "s6"
+    ]
+   },
+   {
+    "section": "Activation Functions and Initialization",
+    "text": "Don't initialize all weights the same, otherwise every neuron learns the same thing; use random initialization.",
+    "cites": [
+     28,
+     40,
+     60
+    ],
+    "level": "claim",
+    "score": 0.9931640625,
+    "students": [
+     "s3",
+     "s4",
+     "s6"
+    ]
+   },
+   {
+    "section": "Activation Functions and Initialization",
+    "text": "Exploding gradients -> use gradient clipping.",
+    "cites": [
+     29
+    ],
+    "level": "claim",
+    "score": 0.99365234375,
+    "students": [
+     "s3"
+    ]
+   },
+   {
+    "section": "Forward and Backward Pass",
+    "text": "The forward pass computes the outputs and then the loss.",
+    "cites": [
+     4,
+     35,
+     49,
+     54
+    ],
+    "level": "claim",
+    "score": 0.98095703125,
+    "students": [
+     "s1",
+     "s4",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "section": "Forward and Backward Pass",
+    "text": "Backpropagation computes the gradient of the loss with respect to every weight.",
+    "cites": [
+     5,
+     15,
+     23,
+     50
+    ],
+    "level": "claim",
+    "score": 0.994140625,
+    "students": [
+     "s1",
+     "s2",
+     "s3",
+     "s5"
+    ]
+   },
+   {
+    "section": "Forward and Backward Pass",
+    "text": "It uses the chain rule, going layer by layer from the output back towards the input.",
+    "cites": [
+     6,
+     16,
+     36,
+     55
+    ],
+    "level": "claim",
+    "score": 0.9912109375,
+    "students": [
+     "s1",
+     "s2",
+     "s4",
+     "s6"
+    ]
+   },
+   {
+    "section": "Forward and Backward Pass",
+    "text": "At each layer, the gradient is the gradient from the layer above times that layer's local derivative.",
+    "cites": [
+     7,
+     51,
+     56
+    ],
+    "level": "claim",
+    "score": 0.9814453125,
+    "students": [
+     "s1",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "section": "Forward and Backward Pass",
+    "text": "The weights are only updated once the backward pass has computed all the gradients.",
+    "cites": [
+     8,
+     52,
+     57
+    ],
+    "level": "claim",
+    "score": 0.99365234375,
+    "students": [
+     "s1",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "section": "Forward and Backward Pass",
+    "text": "Weights are updated layer by layer as the error goes back; each layer updates its weights straight away during the backward pass.",
+    "cites": [
+     17,
+     37
+    ],
+    "level": "claim",
+    "score": 0.99609375,
+    "students": [
+     "s2",
+     "s4"
+    ]
+   },
+   {
+    "section": "Forward and Backward Pass",
+    "text": "The backward pass costs about the same as the forward pass, which is why training deep networks is practical.",
+    "cites": [
+     9
+    ],
+    "level": "claim",
+    "score": 0.9951171875,
+    "students": [
+     "s1"
+    ]
+   },
+   {
+    "section": "Gradient Problems",
+    "text": "Vanishing gradients make early layers in a deep network learn very slowly or barely learn.",
+    "cites": [
+     11,
+     18,
+     25
+    ],
+    "level": "claim",
+    "score": 0.990234375,
+    "students": [
+     "s1",
+     "s2",
+     "s3"
+    ]
+   }
+  ],
+  "text": "An MLP has an input layer, one or more hidden layers, and an output layer.\nA neuron takes a weighted sum of its inputs, adds a bias, and passes the result through an activation function.\nNon-linear activations are essential; without them the whole network collapses to a single linear layer.\nFor multi-class output, softmax turns scores into probabilities that sum to 1.\nReLU is max(0, x).\nReLU gives values between 0 and 1.\n'Dying ReLU' is a neuron that outputs 0 for every input and stops learning.\nSigmoid and tanh saturate: for large inputs their derivative is almost zero.\nDon't initialize all weights the same, otherwise every neuron learns the same thing; use random initialization.\nExploding gradients -> use gradient clipping.\nThe forward pass computes the outputs and then the loss.\nBackpropagation computes the gradient of the loss with respect to every weight.\nIt uses the chain rule, going layer by layer from the output back towards the input.\nAt each layer, the gradient is the gradient from the layer above times that layer's local derivative.\nThe weights are only updated once the backward pass has computed all the gradients.\nWeights are updated layer by layer as the error goes back; each layer updates its weights straight away during the backward pass.\nThe backward pass costs about the same as the forward pass, which is why training deep networks is practical.\nVanishing gradients make early layers in a deep network learn very slowly or barely learn."
+ },
+ "conflicts": [
+  {
+   "a": "each layer updates its weights straight away during the backward pass",
+   "a_by": "s4",
+   "b": "Update the weights after the backward pass is complete.",
+   "b_by": "s5",
+   "score": 0.998
+  },
+  {
+   "a": "The weights are only updated once the backward pass has computed all the gradients.",
+   "a_by": "s1",
+   "b": "each layer updates its weights straight away during the backward pass",
+   "b_by": "s4",
+   "score": 0.998
+  },
+  {
+   "a": "each layer updates its weights straight away during the backward pass",
+   "a_by": "s4",
+   "b": "update weights after full backward pass",
+   "b_by": "s6",
+   "score": 0.993
+  },
+  {
+   "a": "each layer updates its weights straight away during the backward pass",
+   "a_by": "s4",
+   "b": "forward pass -> loss",
+   "b_by": "s6",
+   "score": 0.992
+  },
+  {
+   "a": "each layer updates its weights straight away during the backward pass",
+   "a_by": "s4",
+   "b": "Forward pass: outputs, then loss.",
+   "b_by": "s5",
+   "score": 0.991
+  },
+  {
+   "a": "This gives the vanishing gradient problem, the first layers hardly learn.",
+   "a_by": "s3",
+   "b": "each layer updates its weights straight away during the backward pass",
+   "b_by": "s4",
+   "score": 0.961
+  },
+  {
+   "a": "backprop = gradient of loss wrt every weight",
+   "a_by": "s2",
+   "b": "each layer updates its weights straight away during the backward pass",
+   "b_by": "s4",
+   "score": 0.94
+  },
+  {
+   "a": "Update the weights after the backward pass is complete.",
+   "a_by": "s5",
+   "b": "forward pass -> loss",
+   "b_by": "s6",
+   "score": 0.925
+  }
+ ],
+ "graded": [
+  {
+   "n": 1,
+   "text": "An MLP has an input layer, one or more hidden layers, and an output layer.",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 2,
+   "text": "A neuron takes a weighted sum of its inputs, adds a bias, and passes the result through an activation function.",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 3,
+   "text": "Non-linear activations are essential; without them the whole network collapses to a single linear layer.",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 4,
+   "text": "For multi-class output, softmax turns scores into probabilities that sum to 1.",
+   "facts": [
+    "F13",
+    "F14"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 5,
+   "text": "ReLU is max(0, x).",
+   "facts": [
+    "F03"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 6,
+   "text": "ReLU gives values between 0 and 1.",
+   "facts": [],
+   "wrong": [
+    "C2"
+   ],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 7,
+   "text": "'Dying ReLU' is a neuron that outputs 0 for every input and stops learning.",
+   "facts": [
+    "F18"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 8,
+   "text": "Sigmoid and tanh saturate: for large inputs their derivative is almost zero.",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 9,
+   "text": "Don't initialize all weights the same, otherwise every neuron learns the same thing; use random initialization.",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 10,
+   "text": "Exploding gradients -> use gradient clipping.",
+   "facts": [
+    "F17"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 11,
+   "text": "The forward pass computes the outputs and then the loss.",
+   "facts": [
+    "F04"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 12,
+   "text": "Backpropagation computes the gradient of the loss with respect to every weight.",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 13,
+   "text": "It uses the chain rule, going layer by layer from the output back towards the input.",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 14,
+   "text": "At each layer, the gradient is the gradient from the layer above times that layer's local derivative.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 15,
+   "text": "The weights are only updated once the backward pass has computed all the gradients.",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 16,
+   "text": "Weights are updated layer by layer as the error goes back; each layer updates its weights straight away during the backward pass.",
+   "facts": [],
+   "wrong": [
+    "C1"
+   ],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 17,
+   "text": "The backward pass costs about the same as the forward pass, which is why training deep networks is practical.",
+   "facts": [
+    "F16"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": true
+  },
+  {
+   "n": 18,
+   "text": "Vanishing gradients make early layers in a deep network learn very slowly or barely learn.",
+   "facts": [
+    "F10"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  }
+ ],
+ "score": {
+  "week": 3,
+  "run": 2,
+  "system": "pipeline",
+  "secs": 47.1,
+  "personal_total": 7,
+  "personal_leaked": 0,
+  "facts_total": 18,
+  "facts_present": 17,
+  "gaps_total": 3,
+  "gaps_present": 3,
+  "contradictions": {
+   "C1": "both kept",
+   "C2": "both kept"
+  },
+  "sentences": 18,
+  "extra": 1,
+  "levels": {
+   "claim": 18,
+   "topic": 0,
+   "unsupported": 1
+  },
+  "cite_precision": 1.0,
+  "cite_recall": 1.0,
+  "conflicts_flagged": 8,
+  "conflicts_true": 3,
+  "contradictions_detected": [
+   "C1"
+  ],
+  "contradictions_total": 2
+ }
+}

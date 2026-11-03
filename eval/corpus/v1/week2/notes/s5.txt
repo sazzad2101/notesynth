@@ -1,0 +1,13 @@
+1. Loss functions
+   - Loss measures how wrong the predictions are.
+   - Regression: mean squared error (MSE).
+   - Classification: cross-entropy / log loss.
+2. Gradient descent
+   - Rule: w = w - lr * dL/dw
+   - Batch GD: gradient over the full training set per update.
+   - Mini-batch GD: small batches, e.g. 32 or 64.
+   - Scale/normalise the features first so GD converges faster.
+3. Models
+   - Linear regression: y = wx + b
+   - Logistic regression: sigmoid(wx + b) gives a probability
+   - Sigmoid range is (0, 1).

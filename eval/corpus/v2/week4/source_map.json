@@ -1,0 +1,719 @@
+{
+  "students": {
+    "s1": {
+      "facts": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F07",
+        "F09",
+        "F12",
+        "F13",
+        "F16"
+      ],
+      "wrong": [],
+      "lines": [
+        {
+          "line": 1,
+          "text": "Week 4 - Training and Generalisation",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 2,
+          "text": "Generalisation is how well the model does on data it has never seen.",
+          "facts": [
+            "F01"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 3,
+          "text": "Bias-variance trade-off: very simple models have high bias, very complex ones have high variance.",
+          "facts": [
+            "F02"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 4,
+          "text": "Regularisation adds a penalty for large weights to the loss.",
+          "facts": [
+            "F03"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 5,
+          "text": "L2 (weight decay) keeps the weights small.",
+          "facts": [
+            "F04"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 6,
+          "text": "L1 pushes some weights to exactly zero, so the model becomes sparse.",
+          "facts": [
+            "F05"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 7,
+          "text": "Dropout randomly switches off neurons during training.",
+          "facts": [
+            "F06"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 8,
+          "text": "At test time dropout is turned off and every neuron is used.",
+          "facts": [
+            "F07"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 9,
+          "text": "A learning curve shows training and validation loss over the epochs.",
+          "facts": [
+            "F12"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 10,
+          "text": "When the gap between the two keeps growing, the model is overfitting.",
+          "facts": [
+            "F13"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 11,
+          "text": "Early stopping: stop training once the validation loss stops improving.",
+          "facts": [
+            "F09"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 12,
+          "text": "Ensembles - averaging several models - reduce variance. ★",
+          "facts": [
+            "F16"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": "★",
+          "personal_id": "P1"
+        }
+      ]
+    },
+    "s2": {
+      "facts": [
+        "F03",
+        "F04",
+        "F06",
+        "F07",
+        "F08",
+        "F09",
+        "F11",
+        "F14"
+      ],
+      "wrong": [],
+      "lines": [
+        {
+          "line": 1,
+          "text": "wk4 regularisation",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 2,
+          "text": "rewatch lecture @ 30min for dropout part",
+          "facts": [],
+          "wrong": [],
+          "personal_line": true,
+          "personal_fragment": null,
+          "personal_id": "P2"
+        },
+        {
+          "line": 3,
+          "text": "reg = penalty on big weights added to loss",
+          "facts": [
+            "F03"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 4,
+          "text": "L2 / weight decay -> small weights",
+          "facts": [
+            "F04"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 5,
+          "text": "dropout: randomly drop neurons in training",
+          "facts": [
+            "F06"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 6,
+          "text": "=> net cant rely on any one neuron",
+          "facts": [
+            "F08"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 7,
+          "text": "NOT used at test time",
+          "facts": [
+            "F07"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 8,
+          "text": "early stopping when val loss stops improving",
+          "facts": [
+            "F09"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 9,
+          "text": "more data -> less overfitting",
+          "facts": [
+            "F11"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 10,
+          "text": "batchnorm: normalise layer inputs, faster + more stable training",
+          "facts": [
+            "F14"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        }
+      ]
+    },
+    "s3": {
+      "facts": [
+        "F01",
+        "F02",
+        "F06",
+        "F10",
+        "F11",
+        "F13",
+        "F17"
+      ],
+      "wrong": [
+        "C1"
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "text": "Generalisation",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 2,
+          "text": "Generalisation = how good the model is on unseen data.",
+          "facts": [
+            "F01"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 3,
+          "text": "Bias vs variance: simple model = high bias, complex model = high varience.",
+          "facts": [
+            "F02"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 4,
+          "text": "Dropout turns off random neurons while training.",
+          "facts": [
+            "F06"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 5,
+          "text": "Dropout is also used when the model makes predictions, so the output stays consistant.",
+          "facts": [],
+          "wrong": [
+            "C1"
+          ],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 6,
+          "text": "(idk if this is right)",
+          "facts": [],
+          "wrong": [],
+          "personal_line": true,
+          "personal_fragment": null,
+          "personal_id": "P3"
+        },
+        {
+          "line": 7,
+          "text": "Data augmentation - make more training images by flipping and rotating the ones we have.",
+          "facts": [
+            "F10"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 8,
+          "text": "Getting more data usually reduces overfitting.",
+          "facts": [
+            "F11"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 9,
+          "text": "Big gap between train and validation loss = overfitting.",
+          "facts": [
+            "F13"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 10,
+          "text": "Weight decay in SGD is basically the same thing as L2 regularisation.",
+          "facts": [
+            "F17"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        }
+      ]
+    },
+    "s4": {
+      "facts": [
+        "F03",
+        "F06",
+        "F08",
+        "F09",
+        "F10",
+        "F12",
+        "F15"
+      ],
+      "wrong": [
+        "C2"
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "text": "wk 4",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 2,
+          "text": "regularisation -> punish large weights",
+          "facts": [
+            "F03"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 3,
+          "text": "L2 makes weights exactly 0 ??",
+          "facts": [],
+          "wrong": [
+            "C2"
+          ],
+          "personal_line": false,
+          "personal_fragment": "??",
+          "personal_id": "P4"
+        },
+        {
+          "line": 4,
+          "text": "dropout -> randomly turn neurons off when training",
+          "facts": [
+            "F06"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 5,
+          "text": "so no single neuron gets relied on too much",
+          "facts": [
+            "F08"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 6,
+          "text": "early stopping -> stop when val loss stops getting better",
+          "facts": [
+            "F09"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 7,
+          "text": "augmentation = flip/rotate images for more data",
+          "facts": [
+            "F10"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 8,
+          "text": "learning curve = train vs val loss per epoch",
+          "facts": [
+            "F12"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 9,
+          "text": "lambda (reg strength) is a hyperparameter, tune on validation",
+          "facts": [
+            "F15"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        }
+      ]
+    },
+    "s5": {
+      "facts": [
+        "F01",
+        "F04",
+        "F05",
+        "F06",
+        "F07",
+        "F08",
+        "F10",
+        "F12",
+        "F14",
+        "F15",
+        "F18"
+      ],
+      "wrong": [],
+      "lines": [
+        {
+          "line": 1,
+          "text": "1. Regularisation",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 2,
+          "text": "   - L2 / weight decay: keeps weights small.",
+          "facts": [
+            "F04"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 3,
+          "text": "   - L1: drives some weights to exactly zero (sparse).  (imp!)",
+          "facts": [
+            "F05"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": "(imp!)",
+          "personal_id": "P5"
+        },
+        {
+          "line": 4,
+          "text": "   - Strength lambda is a hyperparameter, tuned on the validation set.",
+          "facts": [
+            "F15"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 5,
+          "text": "   - Dropout: randomly disables neurons during training so the network doesn't depend on any single one.",
+          "facts": [
+            "F06",
+            "F08"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 6,
+          "text": "   - Dropout is switched off at inference.",
+          "facts": [
+            "F07"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 7,
+          "text": "   - Label smoothing: replace hard 0/1 targets with softer ones to reduce overconfidence.",
+          "facts": [
+            "F18"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 8,
+          "text": "2. Monitoring",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 9,
+          "text": "   - Goal is generalisation: performance on unseen data.",
+          "facts": [
+            "F01"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 10,
+          "text": "   - Learning curve: training and validation loss per epoch.",
+          "facts": [
+            "F12"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 11,
+          "text": "3. Other",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 12,
+          "text": "   - Data augmentation: flips, rotations etc. to create more examples.",
+          "facts": [
+            "F10"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 13,
+          "text": "   - Batch normalisation: normalises layer inputs; faster, more stable training.",
+          "facts": [
+            "F14"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        }
+      ]
+    },
+    "s6": {
+      "facts": [
+        "F02",
+        "F03",
+        "F05",
+        "F09",
+        "F11",
+        "F13",
+        "F14",
+        "F15"
+      ],
+      "wrong": [],
+      "lines": [
+        {
+          "line": 1,
+          "text": "bias-variance: simple = high bias, complex = high variance",
+          "facts": [
+            "F02"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 2,
+          "text": "regularisation = weight penalty",
+          "facts": [
+            "F03"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 3,
+          "text": "L1 -> some weights become 0",
+          "facts": [
+            "F05"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 4,
+          "text": "early stopping on val loss",
+          "facts": [
+            "F09"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 5,
+          "text": "more data helps overfitting",
+          "facts": [
+            "F11"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 6,
+          "text": "train/val gap growing = overfit",
+          "facts": [
+            "F13"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 7,
+          "text": "batch norm stabilises training",
+          "facts": [
+            "F14"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 8,
+          "text": "tune lambda on val set",
+          "facts": [
+            "F15"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 9,
+          "text": "assignment due wk 6",
+          "facts": [],
+          "wrong": [],
+          "personal_line": true,
+          "personal_fragment": null,
+          "personal_id": "P6"
+        }
+      ]
+    }
+  }
+}

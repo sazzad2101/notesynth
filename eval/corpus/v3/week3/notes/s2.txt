@@ -1,0 +1,8 @@
+wk3 transport
+TCP: conn-oriented, reliable
+UDP: connectionless, no delivery guarantee
+3-way handshake = SYN / SYN-ACK / ACK
+flow ctrl = slow down sender when network congested
+hdr: UDP 8B, TCP >= 20B
+ports 0-65535, well-known 0-1023
+DNS -> UDP 53

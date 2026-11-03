@@ -1,0 +1,30 @@
+{
+  "version": 3,
+  "module": "Computer Networks",
+  "students": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7",
+    "s8"
+  ],
+  "styles": {
+    "s1": "full sentences",
+    "s2": "terse shorthand",
+    "s3": "sentences with typos",
+    "s4": "casual arrows",
+    "s5": "numbered outline",
+    "s6": "sparse keywords",
+    "s7": "Malaysian-English casual",
+    "s8": "slide-copier with symbols"
+  },
+  "weeks": [
+    1,
+    2,
+    3,
+    4
+  ]
+}

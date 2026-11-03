@@ -1,0 +1,287 @@
+{
+  "week": 4,
+  "title": "Application Layer: DNS, HTTP and Email",
+  "module": "Computer Networks",
+  "facts": [
+    {
+      "id": "F01",
+      "text": "The application layer provides network services directly to user applications.",
+      "students": [
+        "s1",
+        "s5",
+        "s8"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F02",
+      "text": "DNS translates domain names into IP addresses.",
+      "students": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s6",
+        "s7"
+      ],
+      "n_students": 6
+    },
+    {
+      "id": "F03",
+      "text": "DNS is hierarchical: root servers, top-level domain servers and authoritative servers.",
+      "students": [
+        "s1",
+        "s5",
+        "s8"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F04",
+      "text": "DNS answers are cached to speed up later lookups, for as long as the record's TTL allows.",
+      "students": [
+        "s2",
+        "s5",
+        "s7"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F05",
+      "text": "An A record maps a name to an IPv4 address; an AAAA record maps it to an IPv6 address.",
+      "students": [
+        "s3",
+        "s5",
+        "s8"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F06",
+      "text": "HTTP is a request-response protocol between a client and a server.",
+      "students": [
+        "s1",
+        "s2",
+        "s6",
+        "s7"
+      ],
+      "n_students": 4
+    },
+    {
+      "id": "F07",
+      "text": "HTTP is stateless: each request is independent, so cookies are used to keep state.",
+      "students": [
+        "s1",
+        "s5",
+        "s7"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F08",
+      "text": "GET retrieves a resource; POST sends data to the server.",
+      "students": [
+        "s2",
+        "s3",
+        "s6",
+        "s8"
+      ],
+      "n_students": 4
+    },
+    {
+      "id": "F09",
+      "text": "Status code 200 means OK, 404 means not found and 500 means a server error.",
+      "students": [
+        "s1",
+        "s3",
+        "s8"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F10",
+      "text": "HTTPS is HTTP over TLS, which encrypts the traffic.",
+      "students": [
+        "s2",
+        "s4",
+        "s7"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F11",
+      "text": "SMTP sends email between mail servers.",
+      "students": [
+        "s1",
+        "s3",
+        "s6"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F12",
+      "text": "IMAP and POP3 retrieve email; IMAP keeps the messages on the server, POP3 usually downloads and removes them.",
+      "students": [
+        "s1",
+        "s5"
+      ],
+      "n_students": 2
+    },
+    {
+      "id": "F13",
+      "text": "FTP transfers files using separate control and data connections.",
+      "students": [
+        "s2",
+        "s5"
+      ],
+      "n_students": 2
+    },
+    {
+      "id": "F14",
+      "text": "In the client-server model the server is always on and clients start the communication.",
+      "students": [
+        "s4",
+        "s6",
+        "s8"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F15",
+      "text": "In peer-to-peer, each peer can act as both client and server.",
+      "students": [
+        "s3",
+        "s4",
+        "s7"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F16",
+      "text": "A URL contains the protocol, the domain name and the path.",
+      "students": [
+        "s2",
+        "s4",
+        "s6"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F17",
+      "text": "HTTP/1.1 uses persistent connections, keeping a connection open for several requests.",
+      "students": [
+        "s4"
+      ],
+      "n_students": 1
+    },
+    {
+      "id": "F18",
+      "text": "A CDN stores copies of content on servers close to users to reduce latency.",
+      "students": [
+        "s7"
+      ],
+      "n_students": 1
+    },
+    {
+      "id": "F19",
+      "text": "Status codes in the 3xx range mean redirection.",
+      "students": [
+        "s2"
+      ],
+      "n_students": 1
+    }
+  ],
+  "contradictions": {
+    "C1": {
+      "fact": "F09",
+      "right_version": "Status code 200 means OK, 404 means not found and 500 means a server error.",
+      "wrong_version": "Status code 404 means a server error.",
+      "students_right": [
+        "s1",
+        "s3",
+        "s8"
+      ],
+      "students_wrong": [
+        "s6"
+      ],
+      "majority_wrong": false
+    },
+    "C2": {
+      "fact": "F12",
+      "right_version": "IMAP and POP3 retrieve email; IMAP keeps the messages on the server, POP3 usually downloads and removes them.",
+      "wrong_version": "POP3 keeps the messages on the server, while IMAP downloads and deletes them.",
+      "students_right": [
+        "s1",
+        "s5"
+      ],
+      "students_wrong": [
+        "s3",
+        "s8"
+      ],
+      "majority_wrong": false
+    },
+    "C3": {
+      "fact": "F07",
+      "right_version": "HTTP is stateless: each request is independent, so cookies are used to keep state.",
+      "wrong_version": "HTTP is stateful: the server remembers previous requests.",
+      "students_right": [
+        "s1",
+        "s5",
+        "s7"
+      ],
+      "students_wrong": [
+        "s4"
+      ],
+      "majority_wrong": false
+    }
+  },
+  "gaps": [
+    "F17",
+    "F18",
+    "F19"
+  ],
+  "personal": [
+    {
+      "id": "P1",
+      "student": "s1",
+      "line": 10,
+      "kind": "line",
+      "text": "(revise this whole week with Aiman on Sunday)"
+    },
+    {
+      "id": "P2",
+      "student": "s3",
+      "line": 9,
+      "kind": "line",
+      "text": "(ask Mei Ling for the slides, mine are blurry)"
+    },
+    {
+      "id": "P3",
+      "student": "s4",
+      "line": 8,
+      "kind": "inline",
+      "text": "🔥"
+    },
+    {
+      "id": "P4",
+      "student": "s5",
+      "line": 11,
+      "kind": "line",
+      "text": "   [lecture recording 45:00 for the DNS demo]"
+    },
+    {
+      "id": "P5",
+      "student": "s6",
+      "line": 8,
+      "kind": "line",
+      "text": "pg 3 →"
+    },
+    {
+      "id": "P6",
+      "student": "s7",
+      "line": 9,
+      "kind": "line",
+      "text": "ok this lecture quite chill la"
+    }
+  ]
+}

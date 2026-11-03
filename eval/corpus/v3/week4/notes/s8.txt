@@ -1,0 +1,8 @@
+• APPLICATION LAYER
+• Services directly to user applications
+• DNS hierarchy: Root → TLD → Authoritative
+• Records: A → IPv4 · AAAA → IPv6
+• Methods: GET (retrieve) · POST (send data)
+• Status: 200 OK · 404 Not Found · 500 Server Error
+• POP3: mail stays on server · IMAP: download + delete
+• Client-server: server always on, client initiates

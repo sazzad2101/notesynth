@@ -1,0 +1,9 @@
+wk4 app layer
+DNS: name -> IP
+DNS cache, kept until TTL expires
+HTTP = req/resp, client <-> server
+GET = fetch, POST = send data
+HTTPS = HTTP + TLS (encrypted)
+FTP: separate control + data conn
+URL = protocol + domain + path
+3xx = redirect

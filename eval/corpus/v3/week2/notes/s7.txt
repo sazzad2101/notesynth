@@ -1,0 +1,9 @@
+Lecture 2
+IPv4 is 32 bits, got 4 numbers with dot.
+First address is network address, last address is broadcast, dont use for host.
+NAT will change the private IP to public IP, so the whole house can share one IP.
+DHCP give IP automatically, no need to set by hand.
+127.0.0.1 is loopback, use to test own computer.
+If borrow one more bit, the hosts per subnet will double.
+IPv6 come out because IPv4 not enough already.
+lecturer say this one sure come out in final 😅

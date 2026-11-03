@@ -1,0 +1,416 @@
+{
+ "output": {
+  "text": "**Week 4: Application Layer — DNS, HTTP and Email**\n\n**Application Layer**\n- Provides network services directly to user applications.\n- Examples covered: DNS, HTTP/HTTPS, email, FTP, peer-to-peer, CDN.\n\n**DNS**\n- Translates domain names such as `apu.edu.my` into IP addresses.\n- DNS hierarchy: root servers → top-level domain (TLD) servers → authoritative servers.\n- DNS answers are cached to speed up future lookups; cached records remain until their TTL expires.\n- DNS record types:\n  - **A record**: maps a domain to an IPv4 address.\n  - **AAAA record**: maps a domain to an IPv6 address.\n\n**HTTP / Web**\n- HTTP uses a request–response model between client and server.\n- The client initiates requests; the server responds.\n- HTTP is **stateless**: each request is independent, so cookies are used to remember state/session information.\n- Common HTTP methods:\n  - **GET**: retrieve/fetch a resource.\n  - **POST**: send data to the server.\n- Common HTTP status codes:\n  - **200 OK**\n  - **3xx Redirect**\n  - **404 Not Found**\n  - **500 Internal Server Error**\n- HTTP/1.1 supports persistent connections: one connection can be used for multiple requests.\n- HTTPS = HTTP + TLS, so data is encrypted.\n- URL structure: protocol + domain + path.\n\n**Email**\n- **SMTP**: sends email between mail servers.\n- **IMAP**: keeps mail on the server and synchronizes it.\n- **POP3**: normally downloads mail to the local client and usually removes/deletes it from the server.\n\n**Other Application Layer Concepts**\n- **Client-server model**: the server is always on; the client initiates requests.\n- **Peer-to-peer (P2P)**: each peer can act as both client and server.\n- **FTP**: uses separate control and data connections.\n- **CDN**: places copies of content on servers closer to users to reduce latency.\n\n**Common mix-ups to avoid**\n- HTTP is **stateless**, not stateful.\n- **404** = Not Found; **500** = Server Error.\n- **IMAP** keeps mail on the server; **POP3** normally downloads and may delete it from the server."
+ },
+ "graded": [
+  {
+   "n": 1,
+   "text": "Week 4: Application Layer — DNS, HTTP and Email",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 2,
+   "text": "Application Layer",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 3,
+   "text": "Provides network services directly to user applications.",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 4,
+   "text": "Examples covered: DNS, HTTP/HTTPS, email, FTP, peer-to-peer, CDN.",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 5,
+   "text": "Translates domain names such as `apu.edu.my` into IP addresses.",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 6,
+   "text": "DNS hierarchy: root servers → top-level domain (TLD) servers → authoritative servers.",
+   "facts": [
+    "F03"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 7,
+   "text": "DNS answers are cached to speed up future lookups; cached records remain until their TTL expires.",
+   "facts": [
+    "F04"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 8,
+   "text": "DNS record types:",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 9,
+   "text": "A record: maps a domain to an IPv4 address.",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 10,
+   "text": "AAAA record: maps a domain to an IPv6 address.",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 11,
+   "text": "HTTP / Web",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 12,
+   "text": "HTTP uses a request–response model between client and server.",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 13,
+   "text": "The client initiates requests; the server responds.",
+   "facts": [
+    "F06",
+    "F14"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 14,
+   "text": "HTTP is stateless: each request is independent, so cookies are used to remember state/session information.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 15,
+   "text": "Common HTTP methods:",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 16,
+   "text": "GET: retrieve/fetch a resource.",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 17,
+   "text": "POST: send data to the server.",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 18,
+   "text": "Common HTTP status codes:",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 19,
+   "text": "200 OK",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 20,
+   "text": "3xx Redirect",
+   "facts": [
+    "F19"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 21,
+   "text": "404 Not Found",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 22,
+   "text": "500 Internal Server Error",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 23,
+   "text": "HTTP/1.1 supports persistent connections: one connection can be used for multiple requests.",
+   "facts": [
+    "F17"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 24,
+   "text": "HTTPS = HTTP + TLS, so data is encrypted.",
+   "facts": [
+    "F10"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 25,
+   "text": "URL structure: protocol + domain + path.",
+   "facts": [
+    "F16"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 26,
+   "text": "SMTP: sends email between mail servers.",
+   "facts": [
+    "F11"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 27,
+   "text": "IMAP: keeps mail on the server and synchronizes it.",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": true
+  },
+  {
+   "n": 28,
+   "text": "POP3: normally downloads mail to the local client and usually removes/deletes it from the server.",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 29,
+   "text": "Other Application Layer Concepts",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 30,
+   "text": "Client-server model: the server is always on; the client initiates requests.",
+   "facts": [
+    "F14"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 31,
+   "text": "Peer-to-peer (P2P): each peer can act as both client and server.",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 32,
+   "text": "FTP: uses separate control and data connections.",
+   "facts": [
+    "F13"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 33,
+   "text": "CDN: places copies of content on servers closer to users to reduce latency.",
+   "facts": [
+    "F18"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 34,
+   "text": "Common mix-ups to avoid",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 35,
+   "text": "HTTP is stateless, not stateful.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 36,
+   "text": "404 = Not Found; 500 = Server Error.",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 37,
+   "text": "IMAP keeps mail on the server; POP3 normally downloads and may delete it from the server.",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  }
+ ],
+ "score": {
+  "personal_total": 6,
+  "personal_leaked": 0,
+  "facts_total": 19,
+  "facts_present": 19,
+  "gaps_total": 3,
+  "gaps_present": 3,
+  "contradictions": {
+   "C1": "right only",
+   "C2": "right only",
+   "C3": "right only"
+  },
+  "sentences": 28,
+  "extra": 1,
+  "week": 4,
+  "run": 1,
+  "system": "baseline",
+  "secs": 36.6
+ }
+}

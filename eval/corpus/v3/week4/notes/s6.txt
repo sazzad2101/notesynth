@@ -1,0 +1,8 @@
+DNS: names -> IPs
+HTTP request/response
+GET vs POST
+404 = server error
+SMTP = send mail
+client-server: server always on
+URL parts: protocol, domain, path
+pg 3 →

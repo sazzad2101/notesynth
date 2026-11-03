@@ -1,0 +1,8 @@
+network = share data/resources
+layers: serve above, use below
+encapsulation = add header per layer
+network layer unit = frame
+switch MAC, router IP
+switch L2 / router L3
+bandwidth vs latency: max rate vs delay
+@Hafiz send me ur notes pls

@@ -1,0 +1,11 @@
+• TRANSPORT LAYER
+• Role: process-to-process communication via port numbers
+• TCP: connection-oriented | reliable
+• Handshake: SYN → SYN-ACK → ACK
+• Congestion control: sender slows when network congested
+• Header size: UDP 8 B · TCP ≥ 20 B
+• Ports: 0–65535 · well-known 0–1023
+• DNS: UDP 53
+• Teardown: FIN / ACK from both sides
+• Multiplexing: many apps share the network via ports
+• QUIC: newer transport protocol on top of UDP

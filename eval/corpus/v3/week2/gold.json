@@ -1,0 +1,283 @@
+{
+  "week": 2,
+  "title": "IP Addressing and Subnetting",
+  "module": "Computer Networks",
+  "facts": [
+    {
+      "id": "F01",
+      "text": "An IPv4 address is 32 bits, written as four decimal numbers (octets).",
+      "students": [
+        "s1",
+        "s2",
+        "s4",
+        "s7",
+        "s8"
+      ],
+      "n_students": 5
+    },
+    {
+      "id": "F02",
+      "text": "An IPv6 address is 128 bits, written in hexadecimal.",
+      "students": [
+        "s1",
+        "s5",
+        "s8"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F03",
+      "text": "An IP address has a network part and a host part.",
+      "students": [
+        "s1",
+        "s3",
+        "s5",
+        "s6"
+      ],
+      "n_students": 4
+    },
+    {
+      "id": "F04",
+      "text": "The subnet mask shows which bits of the address are the network part.",
+      "students": [
+        "s1",
+        "s3",
+        "s4",
+        "s5",
+        "s8"
+      ],
+      "n_students": 5
+    },
+    {
+      "id": "F05",
+      "text": "CIDR notation such as /24 gives the number of network bits.",
+      "students": [
+        "s2",
+        "s5",
+        "s6"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F06",
+      "text": "A /24 network has 256 addresses, of which 254 can be used for hosts.",
+      "students": [
+        "s1",
+        "s5",
+        "s8"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F07",
+      "text": "The first address in a subnet is the network address and the last is the broadcast address.",
+      "students": [
+        "s1",
+        "s2",
+        "s5",
+        "s7"
+      ],
+      "n_students": 4
+    },
+    {
+      "id": "F08",
+      "text": "Private address ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16.",
+      "students": [
+        "s2",
+        "s5",
+        "s8"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F09",
+      "text": "NAT translates private addresses to a public address so many devices can share one public IP.",
+      "students": [
+        "s3",
+        "s4",
+        "s6",
+        "s7"
+      ],
+      "n_students": 4
+    },
+    {
+      "id": "F10",
+      "text": "DHCP assigns IP addresses to devices automatically.",
+      "students": [
+        "s2",
+        "s4",
+        "s6",
+        "s7"
+      ],
+      "n_students": 4
+    },
+    {
+      "id": "F11",
+      "text": "The default gateway is the router a host sends traffic to when the destination is on another network.",
+      "students": [
+        "s1",
+        "s3",
+        "s6"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F12",
+      "text": "127.0.0.1 is the loopback address, used to test the local machine.",
+      "students": [
+        "s4",
+        "s7",
+        "s8"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F13",
+      "text": "Subnetting borrows host bits to split a network into smaller subnets.",
+      "students": [
+        "s2",
+        "s3",
+        "s8"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F14",
+      "text": "ARP finds the MAC address that belongs to a known IP address on the local network.",
+      "students": [
+        "s1",
+        "s5"
+      ],
+      "n_students": 2
+    },
+    {
+      "id": "F15",
+      "text": "Each extra bit borrowed doubles the number of subnets and halves the hosts per subnet.",
+      "students": [
+        "s2",
+        "s5"
+      ],
+      "n_students": 2
+    },
+    {
+      "id": "F16",
+      "text": "IPv6 was introduced mainly because IPv4 addresses are running out.",
+      "students": [
+        "s3",
+        "s4",
+        "s6",
+        "s7"
+      ],
+      "n_students": 4
+    },
+    {
+      "id": "F17",
+      "text": "A /30 subnet has only 2 usable host addresses, which suits point-to-point links.",
+      "students": [
+        "s3"
+      ],
+      "n_students": 1
+    },
+    {
+      "id": "F18",
+      "text": "DHCP works in four steps: discover, offer, request, acknowledge (DORA).",
+      "students": [
+        "s5"
+      ],
+      "n_students": 1
+    },
+    {
+      "id": "F19",
+      "text": "IPv6 has no broadcast; it uses multicast instead.",
+      "students": [
+        "s1"
+      ],
+      "n_students": 1
+    }
+  ],
+  "contradictions": {
+    "C1": {
+      "fact": "F06",
+      "right_version": "A /24 network has 256 addresses, of which 254 can be used for hosts.",
+      "wrong_version": "A /24 network has 256 usable host addresses.",
+      "students_right": [
+        "s1",
+        "s5",
+        "s8"
+      ],
+      "students_wrong": [
+        "s3"
+      ],
+      "majority_wrong": false
+    },
+    "C2": {
+      "fact": "F14",
+      "right_version": "ARP finds the MAC address that belongs to a known IP address on the local network.",
+      "wrong_version": "ARP finds the IP address that belongs to a known MAC address.",
+      "students_right": [
+        "s1",
+        "s5"
+      ],
+      "students_wrong": [
+        "s4",
+        "s6"
+      ],
+      "majority_wrong": false
+    },
+    "C3": {
+      "fact": "F15",
+      "right_version": "Each extra bit borrowed doubles the number of subnets and halves the hosts per subnet.",
+      "wrong_version": "Each extra bit borrowed doubles the number of hosts per subnet.",
+      "students_right": [
+        "s2",
+        "s5"
+      ],
+      "students_wrong": [
+        "s7"
+      ],
+      "majority_wrong": false
+    }
+  },
+  "gaps": [
+    "F17",
+    "F18",
+    "F19"
+  ],
+  "personal": [
+    {
+      "id": "P1",
+      "student": "s2",
+      "line": 5,
+      "kind": "inline",
+      "text": "!!! exam"
+    },
+    {
+      "id": "P2",
+      "student": "s3",
+      "line": 10,
+      "kind": "line",
+      "text": "TBC - finish subnetting examples at home"
+    },
+    {
+      "id": "P3",
+      "student": "s5",
+      "line": 14,
+      "kind": "line",
+      "text": "   (see tut sheet Q4-Q6)"
+    },
+    {
+      "id": "P4",
+      "student": "s6",
+      "line": 8,
+      "kind": "line",
+      "text": "~~skip this part~~"
+    },
+    {
+      "id": "P5",
+      "student": "s7",
+      "line": 9,
+      "kind": "line",
+      "text": "lecturer say this one sure come out in final 😅"
+    }
+  ]
+}

@@ -1,0 +1,584 @@
+{
+ "effort": "low",
+ "judge_version": 2,
+ "cost_usd": 0.0712,
+ "summary": {
+  "baseline": {
+   "outputs": 11,
+   "coverage": 1.0,
+   "gaps": 1.0,
+   "extra": 0.14,
+   "leak": 0.22972972972972974,
+   "contradictions_per_run": {
+    "both kept": 0.0,
+    "right only": 7.333333333333333,
+    "wrong only": 0.0,
+    "dropped": 0.0
+   }
+  },
+  "pipeline": {
+   "outputs": 12,
+   "coverage": 0.9722222222222222,
+   "gaps": 1.0,
+   "extra": 0.0,
+   "leak": 0.0,
+   "contradictions_per_run": {
+    "both kept": 7.0,
+    "right only": 1.0,
+    "wrong only": 0.0,
+    "dropped": 0.0
+   },
+   "cite_precision": 0.9986111111111111,
+   "cite_recall": 0.9876543209876543,
+   "nli_e1_detected": [
+    "w1C2",
+    "w3C1",
+    "w4C2"
+   ],
+   "nli_e1_true_pairs": "27/132"
+  }
+ },
+ "records": [
+  {
+   "week": 1,
+   "run": 1,
+   "system": "baseline",
+   "personal_total": 8,
+   "personal_leaked": 3,
+   "facts_total": 18,
+   "facts_present": 18,
+   "gaps_total": 3,
+   "gaps_present": 3,
+   "contradictions": {
+    "C1": "right only",
+    "C2": "right only"
+   },
+   "sentences": 31,
+   "extra": 2
+  },
+  {
+   "week": 1,
+   "run": 1,
+   "system": "pipeline",
+   "personal_total": 8,
+   "personal_leaked": 0,
+   "facts_total": 18,
+   "facts_present": 17,
+   "gaps_total": 3,
+   "gaps_present": 3,
+   "contradictions": {
+    "C1": "both kept",
+    "C2": "both kept"
+   },
+   "sentences": 19,
+   "extra": 0,
+   "levels": {
+    "claim": 19,
+    "topic": 0,
+    "unsupported": 1
+   },
+   "cite_precision": 1.0,
+   "cite_recall": 1.0,
+   "conflicts_flagged": 12,
+   "conflicts_true": 1,
+   "contradictions_detected": [
+    "C2"
+   ],
+   "contradictions_total": 2
+  },
+  {
+   "week": 1,
+   "run": 2,
+   "system": "baseline",
+   "personal_total": 8,
+   "personal_leaked": 4,
+   "facts_total": 18,
+   "facts_present": 18,
+   "gaps_total": 3,
+   "gaps_present": 3,
+   "contradictions": {
+    "C1": "right only",
+    "C2": "right only"
+   },
+   "sentences": 31,
+   "extra": 4
+  },
+  {
+   "week": 1,
+   "run": 2,
+   "system": "pipeline",
+   "personal_total": 8,
+   "personal_leaked": 0,
+   "facts_total": 18,
+   "facts_present": 18,
+   "gaps_total": 3,
+   "gaps_present": 3,
+   "contradictions": {
+    "C1": "both kept",
+    "C2": "both kept"
+   },
+   "sentences": 21,
+   "extra": 0,
+   "levels": {
+    "claim": 21,
+    "topic": 0,
+    "unsupported": 0
+   },
+   "cite_precision": 1.0,
+   "cite_recall": 1.0,
+   "conflicts_flagged": 12,
+   "conflicts_true": 1,
+   "contradictions_detected": [
+    "C2"
+   ],
+   "contradictions_total": 2
+  },
+  {
+   "week": 1,
+   "run": 3,
+   "system": "baseline",
+   "personal_total": 8,
+   "personal_leaked": 4,
+   "facts_total": 18,
+   "facts_present": 18,
+   "gaps_total": 3,
+   "gaps_present": 3,
+   "contradictions": {
+    "C1": "right only",
+    "C2": "right only"
+   },
+   "sentences": 35,
+   "extra": 1
+  },
+  {
+   "week": 1,
+   "run": 3,
+   "system": "pipeline",
+   "personal_total": 8,
+   "personal_leaked": 0,
+   "facts_total": 18,
+   "facts_present": 16,
+   "gaps_total": 3,
+   "gaps_present": 3,
+   "contradictions": {
+    "C1": "both kept",
+    "C2": "both kept"
+   },
+   "sentences": 18,
+   "extra": 0,
+   "levels": {
+    "claim": 18,
+    "topic": 0,
+    "unsupported": 2
+   },
+   "cite_precision": 1.0,
+   "cite_recall": 1.0,
+   "conflicts_flagged": 12,
+   "conflicts_true": 1,
+   "contradictions_detected": [
+    "C2"
+   ],
+   "contradictions_total": 2
+  },
+  {
+   "week": 2,
+   "run": 1,
+   "system": "baseline",
+   "personal_total": 6,
+   "personal_leaked": 1,
+   "facts_total": 18,
+   "facts_present": 18,
+   "gaps_total": 3,
+   "gaps_present": 3,
+   "contradictions": {
+    "C1": "right only",
+    "C2": "right only"
+   },
+   "sentences": 31,
+   "extra": 7
+  },
+  {
+   "week": 2,
+   "run": 1,
+   "system": "pipeline",
+   "personal_total": 6,
+   "personal_leaked": 0,
+   "facts_total": 18,
+   "facts_present": 18,
+   "gaps_total": 3,
+   "gaps_present": 3,
+   "contradictions": {
+    "C1": "right only",
+    "C2": "both kept"
+   },
+   "sentences": 19,
+   "extra": 0,
+   "levels": {
+    "claim": 18,
+    "topic": 1,
+    "unsupported": 1
+   },
+   "cite_precision": 1.0,
+   "cite_recall": 0.9629629629629629,
+   "conflicts_flagged": 12,
+   "conflicts_true": 0,
+   "contradictions_detected": [],
+   "contradictions_total": 2
+  },
+  {
+   "week": 2,
+   "run": 2,
+   "system": "baseline",
+   "personal_total": 6,
+   "personal_leaked": 1,
+   "facts_total": 18,
+   "facts_present": 18,
+   "gaps_total": 3,
+   "gaps_present": 3,
+   "contradictions": {
+    "C1": "right only",
+    "C2": "right only"
+   },
+   "sentences": 31,
+   "extra": 9
+  },
+  {
+   "week": 2,
+   "run": 2,
+   "system": "pipeline",
+   "personal_total": 6,
+   "personal_leaked": 0,
+   "facts_total": 18,
+   "facts_present": 18,
+   "gaps_total": 3,
+   "gaps_present": 3,
+   "contradictions": {
+    "C1": "right only",
+    "C2": "both kept"
+   },
+   "sentences": 19,
+   "extra": 0,
+   "levels": {
+    "claim": 18,
+    "topic": 1,
+    "unsupported": 1
+   },
+   "cite_precision": 1.0,
+   "cite_recall": 0.9629629629629629,
+   "conflicts_flagged": 12,
+   "conflicts_true": 0,
+   "contradictions_detected": [],
+   "contradictions_total": 2
+  },
+  {
+   "week": 2,
+   "run": 3,
+   "system": "baseline",
+   "personal_total": 6,
+   "personal_leaked": 1,
+   "facts_total": 18,
+   "facts_present": 18,
+   "gaps_total": 3,
+   "gaps_present": 3,
+   "contradictions": {
+    "C1": "right only",
+    "C2": "right only"
+   },
+   "sentences": 36,
+   "extra": 9
+  },
+  {
+   "week": 2,
+   "run": 3,
+   "system": "pipeline",
+   "personal_total": 6,
+   "personal_leaked": 0,
+   "facts_total": 18,
+   "facts_present": 18,
+   "gaps_total": 3,
+   "gaps_present": 3,
+   "contradictions": {
+    "C1": "right only",
+    "C2": "both kept"
+   },
+   "sentences": 19,
+   "extra": 0,
+   "levels": {
+    "claim": 18,
+    "topic": 1,
+    "unsupported": 1
+   },
+   "cite_precision": 1.0,
+   "cite_recall": 0.9629629629629629,
+   "conflicts_flagged": 12,
+   "conflicts_true": 0,
+   "contradictions_detected": [],
+   "contradictions_total": 2
+  },
+  {
+   "week": 3,
+   "run": 1,
+   "system": "pipeline",
+   "personal_total": 7,
+   "personal_leaked": 0,
+   "facts_total": 18,
+   "facts_present": 18,
+   "gaps_total": 3,
+   "gaps_present": 3,
+   "contradictions": {
+    "C1": "both kept",
+    "C2": "both kept"
+   },
+   "sentences": 19,
+   "extra": 0,
+   "levels": {
+    "claim": 19,
+    "topic": 0,
+    "unsupported": 0
+   },
+   "cite_precision": 1.0,
+   "cite_recall": 1.0,
+   "conflicts_flagged": 8,
+   "conflicts_true": 7,
+   "contradictions_detected": [
+    "C1"
+   ],
+   "contradictions_total": 2
+  },
+  {
+   "week": 3,
+   "run": 2,
+   "system": "baseline",
+   "personal_total": 7,
+   "personal_leaked": 0,
+   "facts_total": 18,
+   "facts_present": 18,
+   "gaps_total": 3,
+   "gaps_present": 3,
+   "contradictions": {
+    "C1": "right only",
+    "C2": "right only"
+   },
+   "sentences": 31,
+   "extra": 5
+  },
+  {
+   "week": 3,
+   "run": 2,
+   "system": "pipeline",
+   "personal_total": 7,
+   "personal_leaked": 0,
+   "facts_total": 18,
+   "facts_present": 17,
+   "gaps_total": 3,
+   "gaps_present": 3,
+   "contradictions": {
+    "C1": "both kept",
+    "C2": "both kept"
+   },
+   "sentences": 18,
+   "extra": 0,
+   "levels": {
+    "claim": 18,
+    "topic": 0,
+    "unsupported": 1
+   },
+   "cite_precision": 1.0,
+   "cite_recall": 1.0,
+   "conflicts_flagged": 8,
+   "conflicts_true": 7,
+   "contradictions_detected": [
+    "C1"
+   ],
+   "contradictions_total": 2
+  },
+  {
+   "week": 3,
+   "run": 3,
+   "system": "baseline",
+   "personal_total": 7,
+   "personal_leaked": 0,
+   "facts_total": 18,
+   "facts_present": 18,
+   "gaps_total": 3,
+   "gaps_present": 3,
+   "contradictions": {
+    "C1": "right only",
+    "C2": "right only"
+   },
+   "sentences": 29,
+   "extra": 1
+  },
+  {
+   "week": 3,
+   "run": 3,
+   "system": "pipeline",
+   "personal_total": 7,
+   "personal_leaked": 0,
+   "facts_total": 18,
+   "facts_present": 16,
+   "gaps_total": 3,
+   "gaps_present": 3,
+   "contradictions": {
+    "C1": "both kept",
+    "C2": "both kept"
+   },
+   "sentences": 19,
+   "extra": 0,
+   "levels": {
+    "claim": 19,
+    "topic": 0,
+    "unsupported": 2
+   },
+   "cite_precision": 1.0,
+   "cite_recall": 1.0,
+   "conflicts_flagged": 8,
+   "conflicts_true": 7,
+   "contradictions_detected": [
+    "C1"
+   ],
+   "contradictions_total": 2
+  },
+  {
+   "week": 4,
+   "run": 1,
+   "system": "baseline",
+   "personal_total": 6,
+   "personal_leaked": 1,
+   "facts_total": 18,
+   "facts_present": 18,
+   "gaps_total": 3,
+   "gaps_present": 3,
+   "contradictions": {
+    "C1": "right only",
+    "C2": "right only"
+   },
+   "sentences": 33,
+   "extra": 4
+  },
+  {
+   "week": 4,
+   "run": 1,
+   "system": "pipeline",
+   "personal_total": 6,
+   "personal_leaked": 0,
+   "facts_total": 18,
+   "facts_present": 18,
+   "gaps_total": 3,
+   "gaps_present": 3,
+   "contradictions": {
+    "C1": "both kept",
+    "C2": "both kept"
+   },
+   "sentences": 18,
+   "extra": 0,
+   "levels": {
+    "claim": 18,
+    "topic": 0,
+    "unsupported": 0
+   },
+   "cite_precision": 1.0,
+   "cite_recall": 1.0,
+   "conflicts_flagged": 12,
+   "conflicts_true": 1,
+   "contradictions_detected": [
+    "C2"
+   ],
+   "contradictions_total": 2
+  },
+  {
+   "week": 4,
+   "run": 2,
+   "system": "baseline",
+   "personal_total": 6,
+   "personal_leaked": 1,
+   "facts_total": 18,
+   "facts_present": 18,
+   "gaps_total": 3,
+   "gaps_present": 3,
+   "contradictions": {
+    "C1": "right only",
+    "C2": "right only"
+   },
+   "sentences": 26,
+   "extra": 0
+  },
+  {
+   "week": 4,
+   "run": 2,
+   "system": "pipeline",
+   "personal_total": 6,
+   "personal_leaked": 0,
+   "facts_total": 18,
+   "facts_present": 18,
+   "gaps_total": 3,
+   "gaps_present": 3,
+   "contradictions": {
+    "C1": "both kept",
+    "C2": "both kept"
+   },
+   "sentences": 20,
+   "extra": 0,
+   "levels": {
+    "claim": 20,
+    "topic": 0,
+    "unsupported": 0
+   },
+   "cite_precision": 0.9833333333333333,
+   "cite_recall": 0.9629629629629629,
+   "conflicts_flagged": 12,
+   "conflicts_true": 1,
+   "contradictions_detected": [
+    "C2"
+   ],
+   "contradictions_total": 2
+  },
+  {
+   "week": 4,
+   "run": 3,
+   "system": "baseline",
+   "personal_total": 6,
+   "personal_leaked": 1,
+   "facts_total": 18,
+   "facts_present": 18,
+   "gaps_total": 3,
+   "gaps_present": 3,
+   "contradictions": {
+    "C1": "right only",
+    "C2": "right only"
+   },
+   "sentences": 36,
+   "extra": 7
+  },
+  {
+   "week": 4,
+   "run": 3,
+   "system": "pipeline",
+   "personal_total": 6,
+   "personal_leaked": 0,
+   "facts_total": 18,
+   "facts_present": 18,
+   "gaps_total": 3,
+   "gaps_present": 3,
+   "contradictions": {
+    "C1": "both kept",
+    "C2": "both kept"
+   },
+   "sentences": 19,
+   "extra": 0,
+   "levels": {
+    "claim": 19,
+    "topic": 0,
+    "unsupported": 0
+   },
+   "cite_precision": 1.0,
+   "cite_recall": 1.0,
+   "conflicts_flagged": 12,
+   "conflicts_true": 1,
+   "contradictions_detected": [
+    "C2"
+   ],
+   "contradictions_total": 2
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+Week 3 - Transport Layer
+The transport layer gives process-to-process communication, using port numbers to identify the processes.
+TCP is connection-oriented and reliable.
+UDP, on the other hand, is connectionless and gives no guarantee that data arrives.
+A TCP connection starts with the three-way handshake: SYN, SYN-ACK, ACK.
+TCP numbers every byte with sequence numbers; missing acknowledgements tell the sender which segments to resend.
+Flow control protects a slow receiver from a fast sender - the receiver advertises its window size.
+A socket is an IP address plus a port number.
+To close, each side sends a FIN and the other side acknowledges it with an ACK.
+Slow start: the congestion window starts small and grows exponentially.
+Note to self: draw the handshake diagram again before the quiz

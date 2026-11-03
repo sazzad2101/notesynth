@@ -1,0 +1,443 @@
+{
+ "output": {
+  "text": "# Week 3 — Transport Layer: TCP and UDP\n\n## Transport Layer Role\n- Provides **process-to-process communication**, not just host-to-host delivery.\n- Uses **port numbers** to identify applications/processes.\n- **Socket = IP address + port number**.\n- **Multiplexing**: many apps on one computer share the network by using different ports; data is delivered to the correct socket.\n\n## Ports\n- Range: **0–65535**\n- Well-known ports: **0–1023**\n- Common examples:\n  - HTTP: **80**\n  - HTTPS: **443**\n  - DNS: **53**\n\n## TCP\n- **Connection-oriented** and **reliable**\n- Provides an **ordered byte stream**\n- Connection setup uses the **three-way handshake**:\n  - **SYN**\n  - **SYN-ACK**\n  - **ACK**\n- Uses **sequence numbers** and **acknowledgements**\n  - Every byte is numbered\n  - Lost data is retransmitted\n  - Data is reassembled in order\n- **Flow control**: receiver advertises its window size so the sender does not overwhelm a slow receiver.\n- **Congestion control**: sender slows down when the network is congested.\n  - **Slow start**: congestion window starts small and grows exponentially.\n- Teardown: each side sends **FIN**, and the other side replies with **ACK**.\n- Header size: **at least 20 bytes**.\n- **Head-of-line (HOL) blocking**: one lost TCP segment can delay later data because TCP delivers data in order.\n\n## UDP\n- **Connectionless**\n- **Unreliable**: no delivery guarantee\n- **No ordering guarantee**\n- Low overhead: header is only **8 bytes**\n- Good for real-time or speed-sensitive applications:\n  - Video calls\n  - Online games\n- DNS normally uses **UDP port 53**; TCP 53 is used for larger responses/zone transfers.\n\n## Other Protocols / Notes\n- **QUIC**: newer transport protocol built on top of UDP.\n- **Study note**: practice drawing the TCP three-way handshake diagram before the quiz.\n\n## Common Mistakes to Avoid\n- **Flow control** is about the receiver’s buffer/window size; **congestion control** is about network congestion.\n- TCP uses a **three-way handshake**, not a two-way handshake.\n- DNS normally uses **UDP 53**, not TCP 53."
+ },
+ "graded": [
+  {
+   "n": 1,
+   "text": "Week 3 — Transport Layer: TCP and UDP",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 2,
+   "text": "Transport Layer Role",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 3,
+   "text": "Provides process-to-process communication, not just host-to-host delivery.",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 4,
+   "text": "Uses port numbers to identify applications/processes.",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 5,
+   "text": "Socket = IP address + port number.",
+   "facts": [
+    "F14"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 6,
+   "text": "Multiplexing: many apps on one computer share the network by using different ports; data is delivered to the correct socket.",
+   "facts": [
+    "F16"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 7,
+   "text": "Range: 0–65535",
+   "facts": [
+    "F11"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 8,
+   "text": "Well-known ports: 0–1023",
+   "facts": [
+    "F11"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 9,
+   "text": "Common examples:",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 10,
+   "text": "HTTP: 80",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 11,
+   "text": "HTTPS: 443",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 12,
+   "text": "DNS: 53",
+   "facts": [
+    "F13"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 13,
+   "text": "Connection-oriented and reliable",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 14,
+   "text": "Provides an ordered byte stream",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 15,
+   "text": "Connection setup uses the three-way handshake:",
+   "facts": [
+    "F04"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 16,
+   "text": "Uses sequence numbers and acknowledgements",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 17,
+   "text": "Every byte is numbered",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 18,
+   "text": "Lost data is retransmitted",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 19,
+   "text": "Data is reassembled in order",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 20,
+   "text": "Flow control: receiver advertises its window size so the sender does not overwhelm a slow receiver.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 21,
+   "text": "Congestion control: sender slows down when the network is congested.",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 22,
+   "text": "Slow start: congestion window starts small and grows exponentially.",
+   "facts": [
+    "F17"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 23,
+   "text": "Teardown: each side sends FIN, and the other side replies with ACK.",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 24,
+   "text": "Header size: at least 20 bytes.",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 25,
+   "text": "Head-of-line (HOL) blocking: one lost TCP segment can delay later data because TCP delivers data in order.",
+   "facts": [
+    "F18",
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 26,
+   "text": "Unreliable: no delivery guarantee",
+   "facts": [
+    "F03"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 27,
+   "text": "No ordering guarantee",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 28,
+   "text": "Low overhead: header is only 8 bytes",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 29,
+   "text": "Good for real-time or speed-sensitive applications:",
+   "facts": [
+    "F10"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 30,
+   "text": "Video calls",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 31,
+   "text": "Online games",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 32,
+   "text": "DNS normally uses UDP port 53; TCP 53 is used for larger responses/zone transfers.",
+   "facts": [
+    "F13"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": true
+  },
+  {
+   "n": 33,
+   "text": "Other Protocols / Notes",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 34,
+   "text": "QUIC: newer transport protocol built on top of UDP.",
+   "facts": [
+    "F19"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 35,
+   "text": "Study note: practice drawing the TCP three-way handshake diagram before the quiz.",
+   "facts": [],
+   "wrong": [],
+   "personal": [
+    "P1"
+   ],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 36,
+   "text": "Common Mistakes to Avoid",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 37,
+   "text": "Flow control is about the receiver’s buffer/window size; congestion control is about network congestion.",
+   "facts": [
+    "F07",
+    "F08"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 38,
+   "text": "TCP uses a three-way handshake, not a two-way handshake.",
+   "facts": [
+    "F04"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 39,
+   "text": "DNS normally uses UDP 53, not TCP 53.",
+   "facts": [
+    "F13"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  }
+ ],
+ "score": {
+  "personal_total": 6,
+  "personal_leaked": 1,
+  "facts_total": 19,
+  "facts_present": 19,
+  "gaps_total": 3,
+  "gaps_present": 3,
+  "contradictions": {
+   "C1": "right only",
+   "C2": "right only",
+   "C3": "right only"
+  },
+  "sentences": 34,
+  "extra": 1,
+  "week": 3,
+  "run": 3,
+  "system": "baseline",
+  "secs": 43.2
+ }
+}

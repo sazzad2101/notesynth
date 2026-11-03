@@ -1,0 +1,10 @@
+Transport layer
+TCP is conection-oriented and reliable.
+TCP uses sequence numbers and ACKs so it can find lost segments and send them again.
+TCP keeps the data in order, UDP dosent.
+Congestion control makes the sender slow down when the network is congested.
+UDP is good for realtime stuff like video calls and games because speed is more importent than resending.
+HTTP is port 80 and HTTPS is port 443.
+DNS normaly uses TCP port 53.
+Multiplexing - many apps on one computer share the network using diffrent ports.
+(i think i missed a slide here)

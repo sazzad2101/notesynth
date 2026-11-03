@@ -1,0 +1,10 @@
+IP adressing
+An IP adress has two parts, the network part and the host part.
+The subnet mask shows which bits are network bits.
+A /24 network has 256 usable host adresses.
+NAT changes private adresses into one public adress so many devices share it.
+Default gateway = the router you send to when the destination is in another network.
+Subnetting takes some host bits to make smaller subnets.
+IPv6 was made mainly becuase we are running out of IPv4 adresses.
+A /30 only has 2 usable hosts so its used for point to point links.
+TBC - finish subnetting examples at home

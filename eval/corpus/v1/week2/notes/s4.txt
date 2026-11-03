@@ -1,0 +1,9 @@
+wk2
+loss function -> measures error
+gradient descent -> go downhill, opposite of gradient
+learning rate = how big the steps are
+too small lr -> super slow
+batch GD uses the whole training set each update
+SGD also uses the whole dataset for each update, just shuffled
+linear regression y = wx + b
+sigmoid squashes to 0..1

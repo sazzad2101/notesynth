@@ -1,0 +1,217 @@
+{
+  "week": 4,
+  "title": "Training and Generalisation",
+  "facts": [
+    {
+      "id": "F01",
+      "text": "Generalisation is how well a model performs on unseen data.",
+      "students": [
+        "s1",
+        "s3",
+        "s5"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F02",
+      "text": "Bias-variance trade-off: simple models have high bias, complex models have high variance.",
+      "students": [
+        "s1",
+        "s3",
+        "s6"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F03",
+      "text": "Regularisation adds a penalty on large weights to the loss.",
+      "students": [
+        "s1",
+        "s2",
+        "s4",
+        "s6"
+      ],
+      "n_students": 4
+    },
+    {
+      "id": "F04",
+      "text": "L2 regularisation (weight decay) keeps the weights small.",
+      "students": [
+        "s1",
+        "s2",
+        "s5"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F05",
+      "text": "L1 regularisation pushes some weights to exactly zero, giving a sparse model.",
+      "students": [
+        "s1",
+        "s5",
+        "s6"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F06",
+      "text": "Dropout randomly switches off neurons during training.",
+      "students": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "n_students": 5
+    },
+    {
+      "id": "F07",
+      "text": "Dropout is not used at test (inference) time.",
+      "students": [
+        "s1",
+        "s2",
+        "s5"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F08",
+      "text": "Dropout stops the network relying too much on any single neuron.",
+      "students": [
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F09",
+      "text": "Early stopping halts training when the validation loss stops improving.",
+      "students": [
+        "s1",
+        "s2",
+        "s4",
+        "s6"
+      ],
+      "n_students": 4
+    },
+    {
+      "id": "F10",
+      "text": "Data augmentation creates extra training examples by transforming existing ones, such as flips and rotations.",
+      "students": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F11",
+      "text": "More training data generally reduces overfitting.",
+      "students": [
+        "s2",
+        "s3",
+        "s6"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F12",
+      "text": "A learning curve plots training and validation loss over the epochs.",
+      "students": [
+        "s1",
+        "s4",
+        "s5"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F13",
+      "text": "A widening gap between training and validation loss signals overfitting.",
+      "students": [
+        "s1",
+        "s3",
+        "s6"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F14",
+      "text": "Batch normalisation normalises layer inputs, which speeds up and stabilises training.",
+      "students": [
+        "s2",
+        "s5",
+        "s6"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F15",
+      "text": "The regularisation strength (lambda) is a hyperparameter tuned on the validation set.",
+      "students": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "n_students": 3
+    },
+    {
+      "id": "F16",
+      "text": "Ensembles combine several models to reduce variance.",
+      "students": [
+        "s1"
+      ],
+      "n_students": 1
+    },
+    {
+      "id": "F17",
+      "text": "Weight decay in SGD is equivalent to L2 regularisation.",
+      "students": [
+        "s3"
+      ],
+      "n_students": 1
+    },
+    {
+      "id": "F18",
+      "text": "Label smoothing softens hard 0/1 targets to reduce overconfidence.",
+      "students": [
+        "s5"
+      ],
+      "n_students": 1
+    }
+  ],
+  "contradictions": {
+    "C1": {
+      "fact": "F07",
+      "right_version": "Dropout is not used at test (inference) time.",
+      "wrong_version": "Dropout is also applied when the model makes predictions.",
+      "students_right": [
+        "s1",
+        "s2",
+        "s5"
+      ],
+      "students_wrong": [
+        "s3"
+      ]
+    },
+    "C2": {
+      "fact": "F05",
+      "right_version": "L1 regularisation pushes some weights to exactly zero, giving a sparse model.",
+      "wrong_version": "L2 regularisation pushes weights to exactly zero.",
+      "students_right": [
+        "s1",
+        "s5",
+        "s6"
+      ],
+      "students_wrong": [
+        "s4"
+      ]
+    }
+  },
+  "gaps": [
+    "F16",
+    "F17",
+    "F18"
+  ]
+}

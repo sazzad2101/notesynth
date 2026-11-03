@@ -1,0 +1,43 @@
+# --- web / app layer ---
+fastapi
+uvicorn[standard]
+streamlit
+python-multipart
+httpx
+
+# --- data layer ---
+sqlalchemy
+alembic
+psycopg[binary]
+pydantic
+pydantic-settings
+python-dotenv
+
+# --- auth ---
+passlib[bcrypt]
+pyjwt
+
+# --- pipeline: text ---
+spacy
+
+# --- pipeline: models (inference only, no training) ---
+torch
+transformers
+sentence-transformers
+
+# --- pipeline: generation ---
+google-genai
+
+# --- pipeline: documents & images ---
+pillow
+opencv-python
+pdfplumber
+pymupdf
+
+# --- testing ---
+pytest
+
+# --- account security (18 Oct 2026) ---
+webauthn
+segno
+pywebpush        # push notifications when live questions start (29 Oct)

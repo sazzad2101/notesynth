@@ -1,0 +1,9 @@
+relu = max(0,x)
+forward pass -> loss
+backprop = chain rule backwards
+grad at layer = grad above * local derivative
+update weights after full backward pass
+sigmoid/tanh saturate -> derivative ~0
+relu derivative 1 for positive inputs
+random weight init
+check slides p.14

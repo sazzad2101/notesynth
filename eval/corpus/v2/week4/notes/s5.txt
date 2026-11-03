@@ -1,0 +1,13 @@
+1. Regularisation
+   - L2 / weight decay: keeps weights small.
+   - L1: drives some weights to exactly zero (sparse).  (imp!)
+   - Strength lambda is a hyperparameter, tuned on the validation set.
+   - Dropout: randomly disables neurons during training so the network doesn't depend on any single one.
+   - Dropout is switched off at inference.
+   - Label smoothing: replace hard 0/1 targets with softer ones to reduce overconfidence.
+2. Monitoring
+   - Goal is generalisation: performance on unseen data.
+   - Learning curve: training and validation loss per epoch.
+3. Other
+   - Data augmentation: flips, rotations etc. to create more examples.
+   - Batch normalisation: normalises layer inputs; faster, more stable training.

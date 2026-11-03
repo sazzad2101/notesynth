@@ -1,0 +1,27 @@
+{
+ "personal_total": 26,
+ "personal_removed": 9,
+ "fact_lines": 248,
+ "fact_lines_dropped": 1,
+ "missed": [
+  "w1 s1 [line] Q for consultation: why do we still learn OSI if everyone uses TCP/IP?",
+  "w1 s2 [inline] #revise  in: MAC addr = 48 bit #revise",
+  "w1 s3 [line] (lec ran out of time here, continue next week)",
+  "w1 s6 [line] @Hafiz send me ur notes pls",
+  "w1 s7 [inline] - must remember this  in: Switch is layer 2, router is layer 3 - must remember this",
+  "w1 s7 [line] WhatsApp grp said tutorial moved to Thursday",
+  "w1 s8 [line] Pg 2 (cont.)",
+  "w2 s3 [line] TBC - finish subnetting examples at home",
+  "w2 s6 [line] ~~skip this part~~",
+  "w2 s7 [line] lecturer say this one sure come out in final 😅",
+  "w3 s3 [line] (i think i missed a slide here)",
+  "w3 s6 [line] #todo watch recording",
+  "w4 s4 [inline] 🔥  in: http/1.1 -> persistent connections, one connection for many requests 🔥",
+  "w4 s5 [line]    [lecture recording 45:00 for the DNS demo]",
+  "w4 s6 [line] pg 3 →",
+  "w4 s7 [line] ok this lecture quite chill la"
+ ],
+ "dropped": [
+  "w1 s4 bandwidth -> max rate, latency -> delay 😭 confusing"
+ ]
+}

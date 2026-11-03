@@ -1,0 +1,9 @@
+Gradient decent
+MSE is the loss we use for regresion.
+Learning rate controls the step size.
+If the learning rate is too small it takes forever to train.
+Epoch = going through all the training data once.
+Linear regression: y = wx + b
+Logistic regression = sigmoid applied to the linear part, gives a probability.
+Sigmoid output is always between 0 and 1.
+Problem: if the loss is not convex, GD can get stuck in a local minimum.

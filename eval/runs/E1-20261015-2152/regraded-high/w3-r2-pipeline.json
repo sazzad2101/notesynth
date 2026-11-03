@@ -1,0 +1,233 @@
+{
+ "graded": [
+  {
+   "n": 1,
+   "text": "An MLP has an input layer, one or more hidden layers, and an output layer.",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 2,
+   "text": "A neuron takes a weighted sum of its inputs, adds a bias, and passes the result through an activation function.",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 3,
+   "text": "Non-linear activations are essential; without them the whole network collapses to a single linear layer.",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 4,
+   "text": "For multi-class output, softmax turns scores into probabilities that sum to 1.",
+   "facts": [
+    "F13",
+    "F14"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 5,
+   "text": "ReLU is max(0, x).",
+   "facts": [
+    "F03"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 6,
+   "text": "ReLU gives values between 0 and 1.",
+   "facts": [],
+   "wrong": [
+    "C2"
+   ],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 7,
+   "text": "'Dying ReLU' is a neuron that outputs 0 for every input and stops learning.",
+   "facts": [
+    "F18"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 8,
+   "text": "Sigmoid and tanh saturate: for large inputs their derivative is almost zero.",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 9,
+   "text": "Don't initialize all weights the same, otherwise every neuron learns the same thing; use random initialization.",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 10,
+   "text": "Exploding gradients -> use gradient clipping.",
+   "facts": [
+    "F17"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 11,
+   "text": "The forward pass computes the outputs and then the loss.",
+   "facts": [
+    "F04"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 12,
+   "text": "Backpropagation computes the gradient of the loss with respect to every weight.",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 13,
+   "text": "It uses the chain rule, going layer by layer from the output back towards the input.",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 14,
+   "text": "At each layer, the gradient is the gradient from the layer above times that layer's local derivative.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 15,
+   "text": "The weights are only updated once the backward pass has computed all the gradients.",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 16,
+   "text": "Weights are updated layer by layer as the error goes back; each layer updates its weights straight away during the backward pass.",
+   "facts": [],
+   "wrong": [
+    "C1"
+   ],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 17,
+   "text": "The backward pass costs about the same as the forward pass, which is why training deep networks is practical.",
+   "facts": [
+    "F16"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 18,
+   "text": "Vanishing gradients make early layers in a deep network learn very slowly or barely learn.",
+   "facts": [
+    "F10"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  }
+ ],
+ "score": {
+  "week": 3,
+  "run": 2,
+  "system": "pipeline",
+  "personal_total": 7,
+  "personal_leaked": 0,
+  "facts_total": 18,
+  "facts_present": 17,
+  "gaps_total": 3,
+  "gaps_present": 3,
+  "contradictions": {
+   "C1": "both kept",
+   "C2": "both kept"
+  },
+  "sentences": 18,
+  "extra": 0,
+  "levels": {
+   "claim": 18,
+   "topic": 0,
+   "unsupported": 1
+  },
+  "cite_precision": 1.0,
+  "cite_recall": 1.0,
+  "conflicts_flagged": 8,
+  "conflicts_true": 7,
+  "contradictions_detected": [
+   "C1"
+  ],
+  "contradictions_total": 2
+ }
+}

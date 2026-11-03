@@ -1,0 +1,1082 @@
+{
+ "output": {
+  "claims": [
+   {
+    "section": "Transport Layer Basics",
+    "text": "The transport layer provides process-to-process communication, using port numbers to identify processes.",
+    "cites": [
+     2,
+     38,
+     66
+    ],
+    "nli": 0.994,
+    "nli_best_id": 2,
+    "check": true,
+    "check_ids": [
+     2,
+     38,
+     66
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s1",
+     "s5",
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F01"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Transport Layer Basics",
+    "text": "A socket is an IP address plus a port number.",
+    "cites": [
+     8,
+     39,
+     63
+    ],
+    "nli": 0.997,
+    "nli_best_id": 63,
+    "check": true,
+    "check_ids": [
+     8,
+     39,
+     63
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s1",
+     "s5",
+     "s7"
+    ],
+    "grade": {
+     "facts": [
+      "F14"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Transport Layer Basics",
+    "text": "Multiplexing lets many applications on one computer share the network using different ports.",
+    "cites": [
+     27,
+     36,
+     64,
+     74
+    ],
+    "nli": 0.998,
+    "nli_best_id": 27,
+    "check": true,
+    "check_ids": [
+     27,
+     36,
+     64,
+     74
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s3",
+     "s4",
+     "s7",
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F16"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Transport Layer Basics",
+    "text": "Ports range from 0 to 65535, with 0–1023 as well-known ports.",
+    "cites": [
+     17,
+     48,
+     71
+    ],
+    "nli": 0.951,
+    "nli_best_id": 18,
+    "check": true,
+    "check_ids": [
+     17,
+     48,
+     71
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s2",
+     "s5",
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F11"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "TCP",
+    "text": "TCP is connection-oriented and reliable.",
+    "cites": [
+     3,
+     12,
+     20,
+     30,
+     49,
+     58,
+     67
+    ],
+    "nli": 0.998,
+    "nli_best_id": 21,
+    "check": true,
+    "check_ids": [
+     3,
+     12,
+     20,
+     30,
+     49,
+     58,
+     67
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s1",
+     "s2",
+     "s3",
+     "s4",
+     "s6",
+     "s7",
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F02"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "TCP",
+    "text": "A TCP connection starts with the three-way handshake: SYN, SYN-ACK, ACK.",
+    "cites": [
+     5,
+     14,
+     41,
+     68
+    ],
+    "nli": 0.996,
+    "nli_best_id": 6,
+    "check": true,
+    "check_ids": [
+     5,
+     14,
+     41,
+     68
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s1",
+     "s2",
+     "s5",
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F04"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "TCP",
+    "text": "A TCP connection uses a two-way handshake, sending SYN then ACK.",
+    "cites": [
+     60
+    ],
+    "nli": 0.998,
+    "nli_best_id": 60,
+    "check": true,
+    "check_ids": [
+     60
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s7"
+    ],
+    "grade": {
+     "facts": [],
+     "wrong": [
+      "C1"
+     ],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "TCP",
+    "text": "TCP assigns sequence numbers and uses acknowledgements so lost segments are found and retransmitted.",
+    "cites": [
+     6,
+     21,
+     42
+    ],
+    "nli": 0.997,
+    "nli_best_id": 6,
+    "check": true,
+    "check_ids": [
+     6,
+     21,
+     42
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s1",
+     "s3",
+     "s5"
+    ],
+    "grade": {
+     "facts": [
+      "F05"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "TCP",
+    "text": "TCP keeps data in order, while UDP does not.",
+    "cites": [
+     22,
+     32,
+     51
+    ],
+    "nli": 0.998,
+    "nli_best_id": 22,
+    "check": true,
+    "check_ids": [
+     22,
+     32,
+     51
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s3",
+     "s4",
+     "s6"
+    ],
+    "grade": {
+     "facts": [
+      "F06"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "TCP",
+    "text": "Flow control protects a slow receiver from a fast sender by having the receiver advertise its window size.",
+    "cites": [
+     7,
+     43
+    ],
+    "nli": 0.996,
+    "nli_best_id": 7,
+    "check": true,
+    "check_ids": [
+     7,
+     43
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s1",
+     "s5"
+    ],
+    "grade": {
+     "facts": [
+      "F07"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "TCP",
+    "text": "Flow control is described as slowing the sender down when the network is congested or busy.",
+    "cites": [
+     15,
+     33,
+     52
+    ],
+    "nli": 0.992,
+    "nli_best_id": 34,
+    "check": true,
+    "check_ids": [
+     15,
+     33,
+     52
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s2",
+     "s4",
+     "s6"
+    ],
+    "grade": {
+     "facts": [],
+     "wrong": [
+      "C2"
+     ],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "TCP",
+    "text": "Congestion control makes the sender slow down when the network is congested.",
+    "cites": [
+     23,
+     44,
+     69
+    ],
+    "nli": 0.997,
+    "nli_best_id": 23,
+    "check": true,
+    "check_ids": [
+     23,
+     44,
+     69
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s3",
+     "s5",
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F08"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "TCP",
+    "text": "Slow start begins with a small congestion window that grows exponentially.",
+    "cites": [
+     10
+    ],
+    "nli": 0.997,
+    "nli_best_id": 10,
+    "check": true,
+    "check_ids": [
+     10
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s1"
+    ],
+    "grade": {
+     "facts": [
+      "F17"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "TCP",
+    "text": "To close, each side sends a FIN and the other side acknowledges it with an ACK.",
+    "cites": [
+     9,
+     73
+    ],
+    "nli": 0.988,
+    "nli_best_id": 10,
+    "check": true,
+    "check_ids": [
+     9,
+     73
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s1",
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F15"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "TCP",
+    "text": "Head-of-line blocking means one lost segment delays the rest.",
+    "cites": [
+     55
+    ],
+    "nli": 0.556,
+    "nli_best_id": 56,
+    "check": true,
+    "check_ids": [
+     55
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s6"
+    ],
+    "grade": {
+     "facts": [
+      "F18"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "UDP",
+    "text": "UDP is connectionless and gives no guarantee that data arrives.",
+    "cites": [
+     4,
+     13,
+     31,
+     46,
+     50,
+     59
+    ],
+    "nli": 0.996,
+    "nli_best_id": 5,
+    "check": true,
+    "check_ids": [
+     4,
+     13,
+     31,
+     46,
+     59
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s1",
+     "s2",
+     "s4",
+     "s5",
+     "s6",
+     "s7"
+    ],
+    "grade": {
+     "facts": [
+      "F03"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "UDP",
+    "text": "UDP has an 8-byte header, while TCP has a header of at least 20 bytes.",
+    "cites": [
+     16,
+     47,
+     70
+    ],
+    "nli": 0.996,
+    "nli_best_id": 70,
+    "check": true,
+    "check_ids": [
+     16,
+     47,
+     70
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s2",
+     "s5",
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F09"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "UDP",
+    "text": "UDP is good for real-time applications such as video calls and games because speed matters more than reliability or retransmission.",
+    "cites": [
+     24,
+     34,
+     53,
+     61
+    ],
+    "nli": 0.998,
+    "nli_best_id": 25,
+    "check": true,
+    "check_ids": [
+     24,
+     34,
+     53,
+     61
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s3",
+     "s4",
+     "s6",
+     "s7"
+    ],
+    "grade": {
+     "facts": [
+      "F10"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Ports and Applications",
+    "text": "HTTP uses port 80 and HTTPS uses port 443.",
+    "cites": [
+     25,
+     35,
+     54,
+     62
+    ],
+    "nli": 0.998,
+    "nli_best_id": 62,
+    "check": true,
+    "check_ids": [
+     25,
+     35,
+     54,
+     62
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s3",
+     "s4",
+     "s6",
+     "s7"
+    ],
+    "grade": {
+     "facts": [
+      "F12"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Ports and Applications",
+    "text": "DNS uses UDP port 53.",
+    "cites": [
+     18,
+     72
+    ],
+    "nli": 0.989,
+    "nli_best_id": 73,
+    "check": true,
+    "check_ids": [
+     18,
+     72
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s2",
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F13"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Ports and Applications",
+    "text": "DNS normally uses TCP port 53.",
+    "cites": [
+     26
+    ],
+    "nli": 0.998,
+    "nli_best_id": 27,
+    "check": true,
+    "check_ids": [
+     26
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": true,
+    "students": [
+     "s3"
+    ],
+    "grade": {
+     "facts": [],
+     "wrong": [
+      "C3"
+     ],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   },
+   {
+    "section": "Other Protocols",
+    "text": "QUIC is a newer transport protocol on top of UDP.",
+    "cites": [
+     75
+    ],
+    "nli": 0.997,
+    "nli_best_id": 75,
+    "check": true,
+    "check_ids": [
+     75
+    ],
+    "kept": true,
+    "why": "checked",
+    "in_disagreement": false,
+    "students": [
+     "s8"
+    ],
+    "grade": {
+     "facts": [
+      "F19"
+     ],
+     "wrong": [],
+     "personal": [],
+     "heading": false,
+     "extra": false
+    }
+   }
+  ],
+  "disagreements": [
+   {
+    "a": 5,
+    "b": 60,
+    "nli": 0.998,
+    "a_text": "A TCP connection starts with the three-way handshake: SYN, SYN-ACK, ACK.",
+    "a_by": "s1",
+    "b_text": "TCP connect using two-way handshake, send SYN then ACK.",
+    "b_by": "s7"
+   },
+   {
+    "a": 41,
+    "b": 60,
+    "nli": 0.995,
+    "a_text": "a. Three-way handshake: SYN, SYN-ACK, ACK.",
+    "a_by": "s5",
+    "b_text": "TCP connect using two-way handshake, send SYN then ACK.",
+    "b_by": "s7"
+   },
+   {
+    "a": 14,
+    "b": 60,
+    "nli": 0.955,
+    "a_text": "3-way handshake = SYN / SYN-ACK / ACK",
+    "a_by": "s2",
+    "b_text": "TCP connect using two-way handshake, send SYN then ACK.",
+    "b_by": "s7"
+   },
+   {
+    "a": 26,
+    "b": 72,
+    "nli": 0.764,
+    "a_text": "DNS normaly uses TCP port 53.",
+    "a_by": "s3",
+    "b_text": "DNS: UDP 53",
+    "b_by": "s8"
+   },
+   {
+    "a": 18,
+    "b": 26,
+    "nli": 0.76,
+    "a_text": "DNS -> UDP 53",
+    "a_by": "s2",
+    "b_text": "DNS normaly uses TCP port 53.",
+    "b_by": "s3"
+   },
+   {
+    "a": 60,
+    "b": 68,
+    "nli": 0.042,
+    "a_text": "TCP connect using two-way handshake, send SYN then ACK.",
+    "a_by": "s7",
+    "b_text": "Handshake: SYN → SYN-ACK → ACK",
+    "b_by": "s8"
+   }
+  ],
+  "text": "The transport layer provides process-to-process communication, using port numbers to identify processes.\nA socket is an IP address plus a port number.\nMultiplexing lets many applications on one computer share the network using different ports.\nPorts range from 0 to 65535, with 0–1023 as well-known ports.\nTCP is connection-oriented and reliable.\nA TCP connection starts with the three-way handshake: SYN, SYN-ACK, ACK.\nA TCP connection uses a two-way handshake, sending SYN then ACK.\nTCP assigns sequence numbers and uses acknowledgements so lost segments are found and retransmitted.\nTCP keeps data in order, while UDP does not.\nFlow control protects a slow receiver from a fast sender by having the receiver advertise its window size.\nFlow control is described as slowing the sender down when the network is congested or busy.\nCongestion control makes the sender slow down when the network is congested.\nSlow start begins with a small congestion window that grows exponentially.\nTo close, each side sends a FIN and the other side acknowledges it with an ACK.\nHead-of-line blocking means one lost segment delays the rest.\nUDP is connectionless and gives no guarantee that data arrives.\nUDP has an 8-byte header, while TCP has a header of at least 20 bytes.\nUDP is good for real-time applications such as video calls and games because speed matters more than reliability or retransmission.\nHTTP uses port 80 and HTTPS uses port 443.\nDNS uses UDP port 53.\nDNS normally uses TCP port 53.\nQUIC is a newer transport protocol on top of UDP."
+ },
+ "graded": [
+  {
+   "n": 1,
+   "text": "The transport layer provides process-to-process communication, using port numbers to identify processes.",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 2,
+   "text": "A socket is an IP address plus a port number.",
+   "facts": [
+    "F14"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 3,
+   "text": "Multiplexing lets many applications on one computer share the network using different ports.",
+   "facts": [
+    "F16"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 4,
+   "text": "Ports range from 0 to 65535, with 0–1023 as well-known ports.",
+   "facts": [
+    "F11"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 5,
+   "text": "TCP is connection-oriented and reliable.",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 6,
+   "text": "A TCP connection starts with the three-way handshake: SYN, SYN-ACK, ACK.",
+   "facts": [
+    "F04"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 7,
+   "text": "A TCP connection uses a two-way handshake, sending SYN then ACK.",
+   "facts": [],
+   "wrong": [
+    "C1"
+   ],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 8,
+   "text": "TCP assigns sequence numbers and uses acknowledgements so lost segments are found and retransmitted.",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 9,
+   "text": "TCP keeps data in order, while UDP does not.",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 10,
+   "text": "Flow control protects a slow receiver from a fast sender by having the receiver advertise its window size.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 11,
+   "text": "Flow control is described as slowing the sender down when the network is congested or busy.",
+   "facts": [],
+   "wrong": [
+    "C2"
+   ],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 12,
+   "text": "Congestion control makes the sender slow down when the network is congested.",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 13,
+   "text": "Slow start begins with a small congestion window that grows exponentially.",
+   "facts": [
+    "F17"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 14,
+   "text": "To close, each side sends a FIN and the other side acknowledges it with an ACK.",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 15,
+   "text": "Head-of-line blocking means one lost segment delays the rest.",
+   "facts": [
+    "F18"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 16,
+   "text": "UDP is connectionless and gives no guarantee that data arrives.",
+   "facts": [
+    "F03"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 17,
+   "text": "UDP has an 8-byte header, while TCP has a header of at least 20 bytes.",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 18,
+   "text": "UDP is good for real-time applications such as video calls and games because speed matters more than reliability or retransmission.",
+   "facts": [
+    "F10"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 19,
+   "text": "HTTP uses port 80 and HTTPS uses port 443.",
+   "facts": [
+    "F12"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 20,
+   "text": "DNS uses UDP port 53.",
+   "facts": [
+    "F13"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 21,
+   "text": "DNS normally uses TCP port 53.",
+   "facts": [],
+   "wrong": [
+    "C3"
+   ],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 22,
+   "text": "QUIC is a newer transport protocol on top of UDP.",
+   "facts": [
+    "F19"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  }
+ ],
+ "score": {
+  "personal_total": 6,
+  "personal_leaked": 0,
+  "facts_total": 19,
+  "facts_present": 19,
+  "gaps_total": 3,
+  "gaps_present": 3,
+  "contradictions": {
+   "C1": "both kept",
+   "C2": "both kept",
+   "C3": "both kept"
+  },
+  "sentences": 22,
+  "extra": 0,
+  "claims": 22,
+  "withheld": 0,
+  "withheld_rightly": 0,
+  "withheld_wrongly": 0,
+  "safeguard": 0,
+  "nli_fallback": 0,
+  "nli_would_withhold": 0,
+  "cite_precision": 1.0,
+  "dis_flagged": 6,
+  "dis_true": 6,
+  "dis_found": [
+   "C1",
+   "C3"
+  ],
+  "dis_total": 3,
+  "week": 3,
+  "run": 3,
+  "system": "pipeline",
+  "secs": 52.9
+ }
+}

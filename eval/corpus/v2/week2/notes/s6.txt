@@ -1,0 +1,9 @@
+cross entropy for classification
+GD = move against the gradient !!!
+w = w - lr*grad
+big lr -> diverges
+SGD = one example at a time
+mini batch = small groups
+epoch = one pass
+logistic reg = sigmoid -> probability
+sigmoid gives values between -1 and 1

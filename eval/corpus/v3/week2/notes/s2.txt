@@ -1,0 +1,8 @@
+wk2 IP
+IPv4: 32 bit, 4 octets
+/24 = 24 network bits
+1st addr = network, last = broadcast
+private: 10/8, 172.16/12, 192.168/16 !!! exam
+DHCP = auto IP
+subnetting = borrow host bits
++1 borrowed bit -> 2x subnets, 1/2 hosts

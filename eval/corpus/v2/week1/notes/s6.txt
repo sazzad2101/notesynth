@@ -1,0 +1,9 @@
+ML: learning from data
+unsupervised = no labels
+classification vs regression (category vs number)
+feature = input variable
+validation set -> tuning
+overfitting = fits training data but fails on new data
+recall = TP/(TP+FP)
+accuracy bad metric for imbalanced data
+quiz week 3!

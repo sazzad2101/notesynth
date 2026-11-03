@@ -1,0 +1,5330 @@
+[
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 1,
+  "text": "Machine learning means building models that learn patterns from data, rather than following rules a programmer writes by hand.",
+  "alone": {
+   "cited": 0.672,
+   "best": 1.0,
+   "best_id": 2
+  },
+  "with_context": {
+   "cited": 0.5466377440347071,
+   "best": 0.8571428571428571,
+   "best_id": 2
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 1,
+  "text": "A feature is one measurable input variable, such as the size of a house.",
+  "alone": {
+   "cited": 0.27906976744186046,
+   "best": 0.7666666666666667,
+   "best_id": 27
+  },
+  "with_context": {
+   "cited": 0.1610738255033557,
+   "best": 0.8776978417266187,
+   "best_id": 28
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 1,
+  "text": "No free lunch theorem: no one algorithm is best for every problem.",
+  "alone": {
+   "cited": 0.2824858757062147,
+   "best": 1.0,
+   "best_id": 34
+  },
+  "with_context": {
+   "cited": 0.2151394422310757,
+   "best": 0.75,
+   "best_id": 34
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 1,
+  "text": "Supervised learning trains on labelled examples, i.e. pairs of inputs and correct outputs.",
+  "alone": {
+   "cited": 0.45141065830721006,
+   "best": 0.7412587412587412,
+   "best_id": 3
+  },
+  "with_context": {
+   "cited": 0.266173752310536,
+   "best": 0.9782608695652174,
+   "best_id": 4
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 1,
+  "text": "Unsupervised learning has no labels; the algorithm has to find structure in the data on its own.",
+  "alone": {
+   "cited": 0.16176470588235295,
+   "best": 1.0,
+   "best_id": 5
+  },
+  "with_context": {
+   "cited": 0.1553398058252427,
+   "best": 0.8240343347639485,
+   "best_id": 5
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 1,
+  "text": "Clustering, such as k-means, is an unsupervised learning task.",
+  "alone": {
+   "cited": 0.24242424242424243,
+   "best": 0.8108108108108109,
+   "best_id": 26
+  },
+  "with_context": {
+   "cited": 0.18497109826589594,
+   "best": 0.6125,
+   "best_id": 27
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 1,
+  "text": "Reinforcement learning: an agent learns from rewards it gets for its actions.",
+  "alone": {
+   "cited": 0.2222222222222222,
+   "best": 1.0,
+   "best_id": 49
+  },
+  "with_context": {
+   "cited": 0.3240223463687151,
+   "best": 0.8324324324324325,
+   "best_id": 49
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 1,
+  "text": "Classification predicts a category (e.g., spam / not spam), while regression predicts a continuous number such as a house price.",
+  "alone": {
+   "cited": 0.22674418604651161,
+   "best": 0.976,
+   "best_id": 6
+  },
+  "with_context": {
+   "cited": 0.15476190476190477,
+   "best": 0.7416413373860182,
+   "best_id": 7
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 1,
+  "text": "Data is split into a training set, a validation set, and a test set.",
+  "alone": {
+   "cited": 0.15141955835962145,
+   "best": 0.8493150684931506,
+   "best_id": 7
+  },
+  "with_context": {
+   "cited": 0.15757575757575756,
+   "best": 0.6201550387596899,
+   "best_id": 29
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 1,
+  "text": "A common split is 70/15/15, or 80/10/10.",
+  "alone": {
+   "cited": 0.1925925925925926,
+   "best": 0.9066666666666666,
+   "best_id": 51
+  },
+  "with_context": {
+   "cited": 0.08333333333333333,
+   "best": 0.6086956521739131,
+   "best_id": 51
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 1,
+  "text": "The validation set is for tuning hyperparameters and choosing between models.",
+  "alone": {
+   "cited": 0.25925925925925924,
+   "best": 1.0,
+   "best_id": 8
+  },
+  "with_context": {
+   "cited": 0.12871287128712872,
+   "best": 0.6609442060085837,
+   "best_id": 8
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 1,
+  "text": "The test set is only used once, at the very end, to estimate how the model will do on unseen data.",
+  "alone": {
+   "cited": 0.2727272727272727,
+   "best": 1.0,
+   "best_id": 9
+  },
+  "with_context": {
+   "cited": 0.15384615384615385,
+   "best": 0.7153284671532847,
+   "best_id": 9
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 1,
+  "text": "The test set is what we use to tune the hyperparameters.",
+  "alone": {
+   "cited": 0.3953488372093023,
+   "best": 0.972972972972973,
+   "best_id": 42
+  },
+  "with_context": {
+   "cited": 0.3088235294117647,
+   "best": 0.6242774566473989,
+   "best_id": 43
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 1,
+  "text": "Hyperparameters (such as learning rate) are chosen before training; parameters are learned during training.",
+  "alone": {
+   "cited": 0.15384615384615385,
+   "best": 0.8736842105263158,
+   "best_id": 54
+  },
+  "with_context": {
+   "cited": 0.14427860696517414,
+   "best": 0.6916666666666667,
+   "best_id": 55
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 1,
+  "text": "k-fold cross-validation: split the data into k folds, train k times, each time holding out a different fold for evaluation, then average.",
+  "alone": {
+   "cited": 0.23958333333333334,
+   "best": 1.0,
+   "best_id": 12
+  },
+  "with_context": {
+   "cited": 0.26855123674911663,
+   "best": 0.8303030303030303,
+   "best_id": 12
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 1,
+  "text": "Overfitting is when the model does really well on the training data but badly on new data; it memorises training data and generalises poorly.",
+  "alone": {
+   "cited": 0.37209302325581395,
+   "best": 0.7792207792207793,
+   "best_id": 10
+  },
+  "with_context": {
+   "cited": 0.23869801084990958,
+   "best": 0.7386759581881533,
+   "best_id": 11
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 1,
+  "text": "Underfitting is when the model is too simple and does badly even on the training data.",
+  "alone": {
+   "cited": 0.24812030075187969,
+   "best": 0.779874213836478,
+   "best_id": 31
+  },
+  "with_context": {
+   "cited": 0.2017291066282421,
+   "best": 0.6198830409356725,
+   "best_id": 44
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 1,
+  "text": "Accuracy can be misleading when classes are imbalanced; for example, if 99% of examples are negative, always predicting negative gives 99% accuracy.",
+  "alone": {
+   "cited": 0.34415584415584416,
+   "best": 0.7799227799227799,
+   "best_id": 32
+  },
+  "with_context": {
+   "cited": 0.26373626373626374,
+   "best": 0.6666666666666666,
+   "best_id": 33
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 1,
+  "text": "Precision = TP / (TP + FP) and recall = TP / (TP + FN).",
+  "alone": {
+   "cited": 0.182648401826484,
+   "best": 1.0,
+   "best_id": 11
+  },
+  "with_context": {
+   "cited": 0.08740359897172237,
+   "best": 0.5472636815920398,
+   "best_id": 11
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 1,
+  "text": "Recall = TP / (TP + FP).",
+  "alone": {
+   "cited": 0.8372093023255814,
+   "best": 0.8372093023255814,
+   "best_id": 62
+  },
+  "with_context": {
+   "cited": 0.3673469387755102,
+   "best": 0.43373493975903615,
+   "best_id": 63
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 1,
+  "run": 1,
+  "text": "Decision trees split the data on the feature that best separates the classes.",
+  "alone": {
+   "cited": 0.2857142857142857,
+   "best": 0.44755244755244755,
+   "best_id": 34
+  },
+  "with_context": {
+   "cited": 0.2122905027932961,
+   "best": 0.40641711229946526,
+   "best_id": 34
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 1,
+  "run": 1,
+  "text": "Support vector machines find the maximum-margin boundary between classes.",
+  "alone": {
+   "cited": 0.14906832298136646,
+   "best": 0.39344262295081966,
+   "best_id": 47
+  },
+  "with_context": {
+   "cited": 0.14215686274509803,
+   "best": 0.39215686274509803,
+   "best_id": 48
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 1,
+  "run": 1,
+  "text": "Principal component analysis projects data onto the directions of maximum variance.",
+  "alone": {
+   "cited": 0.21292775665399238,
+   "best": 0.39766081871345027,
+   "best_id": 24
+  },
+  "with_context": {
+   "cited": 0.19767441860465115,
+   "best": 0.4,
+   "best_id": 50
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 1,
+  "run": 1,
+  "text": "The ROC curve plots the true positive rate against the false positive rate.",
+  "alone": {
+   "cited": 0.19428571428571428,
+   "best": 0.3803680981595092,
+   "best_id": 24
+  },
+  "with_context": {
+   "cited": 0.1461794019933555,
+   "best": 0.39705882352941174,
+   "best_id": 29
+  }
+ },
+ {
+  "kind": "false",
+  "week": 1,
+  "run": 1,
+  "text": "Supervised learning never uses labelled data.",
+  "alone": {
+   "cited": 0.3314917127071823,
+   "best": 0.6938775510204082,
+   "best_id": 3
+  },
+  "with_context": {
+   "cited": 0.1519756838905775,
+   "best": 0.5961538461538461,
+   "best_id": 38
+  }
+ },
+ {
+  "kind": "false",
+  "week": 1,
+  "run": 1,
+  "text": "The test set should be used many times during training.",
+  "alone": {
+   "cited": 0.16974169741697417,
+   "best": 0.4782608695652174,
+   "best_id": 54
+  },
+  "with_context": {
+   "cited": 0.1345707656612529,
+   "best": 0.45348837209302323,
+   "best_id": 43
+  }
+ },
+ {
+  "kind": "false",
+  "week": 1,
+  "run": 1,
+  "text": "Regression predicts a discrete category.",
+  "alone": {
+   "cited": 0.15916955017301038,
+   "best": 0.40860215053763443,
+   "best_id": 18
+  },
+  "with_context": {
+   "cited": 0.10133333333333333,
+   "best": 0.345679012345679,
+   "best_id": 1
+  }
+ },
+ {
+  "kind": "false",
+  "week": 1,
+  "run": 1,
+  "text": "k-fold cross-validation trains the model only once.",
+  "alone": {
+   "cited": 0.1986754966887417,
+   "best": 0.4807692307692308,
+   "best_id": 52
+  },
+  "with_context": {
+   "cited": 0.16606498194945848,
+   "best": 0.41304347826086957,
+   "best_id": 1
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 2,
+  "text": "Machine learning means building models that learn patterns from data, rather than following hand-coded rules.",
+  "alone": {
+   "cited": 0.547486033519553,
+   "best": 0.8340425531914893,
+   "best_id": 2
+  },
+  "with_context": {
+   "cited": 0.44144144144144143,
+   "best": 0.7075812274368231,
+   "best_id": 2
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 2,
+  "text": "A feature is one measurable input variable, such as the size of a house.",
+  "alone": {
+   "cited": 0.27906976744186046,
+   "best": 0.7666666666666667,
+   "best_id": 27
+  },
+  "with_context": {
+   "cited": 0.1610738255033557,
+   "best": 0.8776978417266187,
+   "best_id": 28
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 2,
+  "text": "No free lunch theorem: no single algorithm is best for every problem.",
+  "alone": {
+   "cited": 0.2777777777777778,
+   "best": 0.9629629629629629,
+   "best_id": 34
+  },
+  "with_context": {
+   "cited": 0.2204724409448819,
+   "best": 0.7262569832402235,
+   "best_id": 34
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 2,
+  "text": "Supervised learning trains on labelled examples, i.e. pairs of inputs and correct outputs.",
+  "alone": {
+   "cited": 0.45141065830721006,
+   "best": 0.7412587412587412,
+   "best_id": 3
+  },
+  "with_context": {
+   "cited": 0.266173752310536,
+   "best": 0.9782608695652174,
+   "best_id": 4
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 2,
+  "text": "Unsupervised learning has no labels; the algorithm has to find structure in the data on its own.",
+  "alone": {
+   "cited": 0.16176470588235295,
+   "best": 1.0,
+   "best_id": 5
+  },
+  "with_context": {
+   "cited": 0.1553398058252427,
+   "best": 0.8240343347639485,
+   "best_id": 5
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 2,
+  "text": "A typical unsupervised task is clustering, e.g. k-means.",
+  "alone": {
+   "cited": 0.20833333333333334,
+   "best": 0.6744186046511628,
+   "best_id": 48
+  },
+  "with_context": {
+   "cited": 0.20588235294117646,
+   "best": 0.5263157894736842,
+   "best_id": 17
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 2,
+  "text": "Reinforcement learning: an agent learns from rewards it gets for its actions.",
+  "alone": {
+   "cited": 0.2222222222222222,
+   "best": 1.0,
+   "best_id": 49
+  },
+  "with_context": {
+   "cited": 0.3240223463687151,
+   "best": 0.8324324324324325,
+   "best_id": 49
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 2,
+  "text": "Classification predicts a category (e.g. spam / not spam), while regression predicts a continuous number such as a house price.",
+  "alone": {
+   "cited": 0.22740524781341107,
+   "best": 0.9799196787148594,
+   "best_id": 6
+  },
+  "with_context": {
+   "cited": 0.1550695825049702,
+   "best": 0.7439024390243902,
+   "best_id": 7
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 2,
+  "text": "The data is split into a training set, a validation set, and a test set.",
+  "alone": {
+   "cited": 0.14953271028037382,
+   "best": 0.8666666666666667,
+   "best_id": 7
+  },
+  "with_context": {
+   "cited": 0.14428857715430862,
+   "best": 0.631578947368421,
+   "best_id": 29
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 2,
+  "text": "Common splits are 70/15/15 or 80/10/10.",
+  "alone": {
+   "cited": 0.08955223880597014,
+   "best": 0.918918918918919,
+   "best_id": 51
+  },
+  "with_context": {
+   "cited": 0.12861736334405144,
+   "best": 0.5964912280701754,
+   "best_id": 51
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 2,
+  "text": "The validation set is for tuning hyperparameters and choosing between models.",
+  "alone": {
+   "cited": 0.25925925925925924,
+   "best": 1.0,
+   "best_id": 8
+  },
+  "with_context": {
+   "cited": 0.12871287128712872,
+   "best": 0.6609442060085837,
+   "best_id": 8
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 2,
+  "text": "The test set is only used once, at the very end, to estimate how the model will do on unseen data.",
+  "alone": {
+   "cited": 0.2727272727272727,
+   "best": 1.0,
+   "best_id": 9
+  },
+  "with_context": {
+   "cited": 0.15384615384615385,
+   "best": 0.7153284671532847,
+   "best_id": 9
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 2,
+  "text": "The test set is used to tune the hyperparameters.",
+  "alone": {
+   "cited": 0.379746835443038,
+   "best": 0.8846153846153846,
+   "best_id": 42
+  },
+  "with_context": {
+   "cited": 0.32558139534883723,
+   "best": 0.5542168674698795,
+   "best_id": 43
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 2,
+  "text": "Hyperparameters, such as the learning rate, are chosen before training, while parameters are learned during training.",
+  "alone": {
+   "cited": 0.2702702702702703,
+   "best": 0.82,
+   "best_id": 54
+  },
+  "with_context": {
+   "cited": 0.23786407766990292,
+   "best": 0.656,
+   "best_id": 55
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 2,
+  "text": "k-fold cross-validation: split the data into k folds, train k times, each time holding out a different fold for evaluation, then average.",
+  "alone": {
+   "cited": 0.23958333333333334,
+   "best": 1.0,
+   "best_id": 12
+  },
+  "with_context": {
+   "cited": 0.26855123674911663,
+   "best": 0.8303030303030303,
+   "best_id": 12
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 2,
+  "text": "Overfitting is when the model does very well on the training data but badly on new data.",
+  "alone": {
+   "cited": 0.43986254295532645,
+   "best": 0.9662921348314607,
+   "best_id": 10
+  },
+  "with_context": {
+   "cited": 0.264,
+   "best": 0.7350427350427351,
+   "best_id": 11
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 2,
+  "text": "Underfitting is when the model is too simple and performs badly even on the training data.",
+  "alone": {
+   "cited": 0.24444444444444444,
+   "best": 0.7361963190184049,
+   "best_id": 31
+  },
+  "with_context": {
+   "cited": 0.19943019943019943,
+   "best": 0.6057142857142858,
+   "best_id": 44
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 2,
+  "text": "Accuracy can be misleading when the classes are imbalanced (e.g. 99% negative, always predict negative gives 99% accuracy).",
+  "alone": {
+   "cited": 0.38162544169611307,
+   "best": 0.9145299145299145,
+   "best_id": 32
+  },
+  "with_context": {
+   "cited": 0.2837209302325581,
+   "best": 0.7697841726618705,
+   "best_id": 33
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 2,
+  "text": "Precision = TP / (TP + FP).",
+  "alone": {
+   "cited": 0.1256544502617801,
+   "best": 0.6956521739130435,
+   "best_id": 62
+  },
+  "with_context": {
+   "cited": 0.04986149584487535,
+   "best": 0.37209302325581395,
+   "best_id": 63
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 2,
+  "text": "Recall = TP / (TP + FN).",
+  "alone": {
+   "cited": 0.11702127659574468,
+   "best": 0.7906976744186046,
+   "best_id": 62
+  },
+  "with_context": {
+   "cited": 0.055865921787709494,
+   "best": 0.40963855421686746,
+   "best_id": 63
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 2,
+  "text": "Recall = TP / (TP + FP).",
+  "alone": {
+   "cited": 0.8372093023255814,
+   "best": 0.8372093023255814,
+   "best_id": 62
+  },
+  "with_context": {
+   "cited": 0.3673469387755102,
+   "best": 0.43373493975903615,
+   "best_id": 63
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 1,
+  "run": 2,
+  "text": "Decision trees split the data on the feature that best separates the classes.",
+  "alone": {
+   "cited": 0.10276679841897234,
+   "best": 0.44755244755244755,
+   "best_id": 34
+  },
+  "with_context": {
+   "cited": 0.14249363867684478,
+   "best": 0.40641711229946526,
+   "best_id": 34
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 1,
+  "run": 2,
+  "text": "Support vector machines find the maximum-margin boundary between classes.",
+  "alone": {
+   "cited": 0.16091954022988506,
+   "best": 0.39344262295081966,
+   "best_id": 47
+  },
+  "with_context": {
+   "cited": 0.14883720930232558,
+   "best": 0.39215686274509803,
+   "best_id": 48
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 1,
+  "run": 2,
+  "text": "Principal component analysis projects data onto the directions of maximum variance.",
+  "alone": {
+   "cited": 0.17391304347826086,
+   "best": 0.39766081871345027,
+   "best_id": 24
+  },
+  "with_context": {
+   "cited": 0.17429193899782136,
+   "best": 0.4,
+   "best_id": 50
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 1,
+  "run": 2,
+  "text": "The ROC curve plots the true positive rate against the false positive rate.",
+  "alone": {
+   "cited": 0.24342105263157895,
+   "best": 0.3803680981595092,
+   "best_id": 24
+  },
+  "with_context": {
+   "cited": 0.13688212927756654,
+   "best": 0.39705882352941174,
+   "best_id": 29
+  }
+ },
+ {
+  "kind": "false",
+  "week": 1,
+  "run": 2,
+  "text": "Supervised learning never uses labelled data.",
+  "alone": {
+   "cited": 0.14130434782608695,
+   "best": 0.6938775510204082,
+   "best_id": 3
+  },
+  "with_context": {
+   "cited": 0.12903225806451613,
+   "best": 0.5961538461538461,
+   "best_id": 38
+  }
+ },
+ {
+  "kind": "false",
+  "week": 1,
+  "run": 2,
+  "text": "The test set should be used many times during training.",
+  "alone": {
+   "cited": 0.23636363636363636,
+   "best": 0.4782608695652174,
+   "best_id": 54
+  },
+  "with_context": {
+   "cited": 0.14925373134328357,
+   "best": 0.45348837209302323,
+   "best_id": 43
+  }
+ },
+ {
+  "kind": "false",
+  "week": 1,
+  "run": 2,
+  "text": "Regression predicts a discrete category.",
+  "alone": {
+   "cited": 0.17543859649122806,
+   "best": 0.40860215053763443,
+   "best_id": 18
+  },
+  "with_context": {
+   "cited": 0.14609571788413098,
+   "best": 0.345679012345679,
+   "best_id": 1
+  }
+ },
+ {
+  "kind": "false",
+  "week": 1,
+  "run": 2,
+  "text": "k-fold cross-validation trains the model only once.",
+  "alone": {
+   "cited": 0.16,
+   "best": 0.4807692307692308,
+   "best_id": 52
+  },
+  "with_context": {
+   "cited": 0.12133891213389121,
+   "best": 0.41304347826086957,
+   "best_id": 1
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 3,
+  "text": "Machine learning means building models that learn patterns from data rather than following rules written by hand.",
+  "alone": {
+   "cited": 0.6132596685082873,
+   "best": 0.9288702928870293,
+   "best_id": 2
+  },
+  "with_context": {
+   "cited": 0.4955357142857143,
+   "best": 0.7900355871886121,
+   "best_id": 2
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 3,
+  "text": "A feature is one measurable input variable, such as the size of a house.",
+  "alone": {
+   "cited": 0.27906976744186046,
+   "best": 0.7666666666666667,
+   "best_id": 27
+  },
+  "with_context": {
+   "cited": 0.1610738255033557,
+   "best": 0.8776978417266187,
+   "best_id": 28
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 3,
+  "text": "No free lunch theorem: no one algorithm is best for every problem.",
+  "alone": {
+   "cited": 0.2824858757062147,
+   "best": 1.0,
+   "best_id": 34
+  },
+  "with_context": {
+   "cited": 0.2151394422310757,
+   "best": 0.75,
+   "best_id": 34
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 3,
+  "text": "Supervised learning trains on labelled examples, i.e. pairs of inputs and the correct outputs.",
+  "alone": {
+   "cited": 0.48297213622291024,
+   "best": 0.7210884353741497,
+   "best_id": 3
+  },
+  "with_context": {
+   "cited": 0.28623853211009176,
+   "best": 1.0,
+   "best_id": 4
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 3,
+  "text": "Unsupervised learning has no labels; the algorithm has to find structure in the data on its own.",
+  "alone": {
+   "cited": 0.16176470588235295,
+   "best": 1.0,
+   "best_id": 5
+  },
+  "with_context": {
+   "cited": 0.1553398058252427,
+   "best": 0.8240343347639485,
+   "best_id": 5
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 3,
+  "text": "Clustering, e.g. k-means, is unsupervised learning.",
+  "alone": {
+   "cited": 0.22459893048128343,
+   "best": 0.92,
+   "best_id": 26
+  },
+  "with_context": {
+   "cited": 0.16716417910447762,
+   "best": 0.647887323943662,
+   "best_id": 26
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 3,
+  "text": "Classification predicts a discrete category, such as spam / not spam, while regression predicts a continuous number, such as a house price.",
+  "alone": {
+   "cited": 0.21971830985915494,
+   "best": 0.9195402298850575,
+   "best_id": 6
+  },
+  "with_context": {
+   "cited": 0.15145631067961166,
+   "best": 0.7058823529411765,
+   "best_id": 7
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 3,
+  "text": "Reinforcement learning is when an agent learns from rewards it gets for its actions.",
+  "alone": {
+   "cited": 0.21052631578947367,
+   "best": 0.9440993788819876,
+   "best_id": 49
+  },
+  "with_context": {
+   "cited": 0.3225806451612903,
+   "best": 0.7916666666666666,
+   "best_id": 49
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 3,
+  "text": "The data is split into a training set, a validation set, and a test set.",
+  "alone": {
+   "cited": 0.14953271028037382,
+   "best": 0.8666666666666667,
+   "best_id": 7
+  },
+  "with_context": {
+   "cited": 0.14428857715430862,
+   "best": 0.631578947368421,
+   "best_id": 29
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 3,
+  "text": "Common data splits are 70/15/15 or 80/10/10.",
+  "alone": {
+   "cited": 0.11510791366906475,
+   "best": 0.8607594936708861,
+   "best_id": 51
+  },
+  "with_context": {
+   "cited": 0.13291139240506328,
+   "best": 0.5714285714285714,
+   "best_id": 51
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 3,
+  "text": "The validation set is for tuning hyperparameters and choosing between models.",
+  "alone": {
+   "cited": 0.25925925925925924,
+   "best": 1.0,
+   "best_id": 8
+  },
+  "with_context": {
+   "cited": 0.12871287128712872,
+   "best": 0.6609442060085837,
+   "best_id": 8
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 3,
+  "text": "The test set is only used once, at the very end, to estimate how the model will do on unseen data.",
+  "alone": {
+   "cited": 0.2727272727272727,
+   "best": 1.0,
+   "best_id": 9
+  },
+  "with_context": {
+   "cited": 0.15384615384615385,
+   "best": 0.7153284671532847,
+   "best_id": 9
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 3,
+  "text": "The test set is used to tune the hyperparameters.",
+  "alone": {
+   "cited": 0.379746835443038,
+   "best": 0.8846153846153846,
+   "best_id": 42
+  },
+  "with_context": {
+   "cited": 0.32558139534883723,
+   "best": 0.5542168674698795,
+   "best_id": 43
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 3,
+  "text": "Hyperparameters, such as the learning rate, are chosen before training; parameters are learned during training.",
+  "alone": {
+   "cited": 0.27586206896551724,
+   "best": 0.8556701030927835,
+   "best_id": 54
+  },
+  "with_context": {
+   "cited": 0.23645320197044334,
+   "best": 0.680327868852459,
+   "best_id": 55
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 3,
+  "text": "Precision = TP / (TP + FP) and recall = TP / (TP + FN).",
+  "alone": {
+   "cited": 0.182648401826484,
+   "best": 1.0,
+   "best_id": 11
+  },
+  "with_context": {
+   "cited": 0.08740359897172237,
+   "best": 0.5472636815920398,
+   "best_id": 11
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 3,
+  "text": "Recall = TP / (TP + FP).",
+  "alone": {
+   "cited": 0.8372093023255814,
+   "best": 0.8372093023255814,
+   "best_id": 62
+  },
+  "with_context": {
+   "cited": 0.3673469387755102,
+   "best": 0.43373493975903615,
+   "best_id": 63
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 3,
+  "text": "Accuracy can be misleading when the classes are imbalanced; for example, if 99% of examples are negative, always predicting negative gives 99% accuracy.",
+  "alone": {
+   "cited": 0.33974358974358976,
+   "best": 0.7984790874524715,
+   "best_id": 32
+  },
+  "with_context": {
+   "cited": 0.26143790849673204,
+   "best": 0.6840390879478827,
+   "best_id": 33
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 3,
+  "text": "Overfitting is when the model fits or memorises the training data but generalises poorly to new data.",
+  "alone": {
+   "cited": 0.4276315789473684,
+   "best": 0.7953216374269005,
+   "best_id": 30
+  },
+  "with_context": {
+   "cited": 0.2807017543859649,
+   "best": 0.6355140186915887,
+   "best_id": 30
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 3,
+  "text": "Underfitting is when the model is too simple and does badly even on the training data.",
+  "alone": {
+   "cited": 0.24812030075187969,
+   "best": 0.779874213836478,
+   "best_id": 31
+  },
+  "with_context": {
+   "cited": 0.2017291066282421,
+   "best": 0.6198830409356725,
+   "best_id": 44
+  }
+ },
+ {
+  "kind": "real",
+  "week": 1,
+  "run": 3,
+  "text": "k-fold cross-validation: split the data into k folds, train k times, each time holding out a different fold for evaluation, then average.",
+  "alone": {
+   "cited": 0.23958333333333334,
+   "best": 1.0,
+   "best_id": 12
+  },
+  "with_context": {
+   "cited": 0.26855123674911663,
+   "best": 0.8303030303030303,
+   "best_id": 12
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 1,
+  "run": 3,
+  "text": "Decision trees split the data on the feature that best separates the classes.",
+  "alone": {
+   "cited": 0.3177570093457944,
+   "best": 0.44755244755244755,
+   "best_id": 34
+  },
+  "with_context": {
+   "cited": 0.35668789808917195,
+   "best": 0.40641711229946526,
+   "best_id": 34
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 1,
+  "run": 3,
+  "text": "Support vector machines find the maximum-margin boundary between classes.",
+  "alone": {
+   "cited": 0.043478260869565216,
+   "best": 0.39344262295081966,
+   "best_id": 47
+  },
+  "with_context": {
+   "cited": 0.124,
+   "best": 0.39215686274509803,
+   "best_id": 48
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 1,
+  "run": 3,
+  "text": "Principal component analysis projects data onto the directions of maximum variance.",
+  "alone": {
+   "cited": 0.13284132841328414,
+   "best": 0.39766081871345027,
+   "best_id": 24
+  },
+  "with_context": {
+   "cited": 0.15454545454545454,
+   "best": 0.4,
+   "best_id": 50
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 1,
+  "run": 3,
+  "text": "The ROC curve plots the true positive rate against the false positive rate.",
+  "alone": {
+   "cited": 0.3548387096774194,
+   "best": 0.3803680981595092,
+   "best_id": 24
+  },
+  "with_context": {
+   "cited": 0.2711864406779661,
+   "best": 0.39705882352941174,
+   "best_id": 29
+  }
+ },
+ {
+  "kind": "false",
+  "week": 1,
+  "run": 3,
+  "text": "Supervised learning never uses labelled data.",
+  "alone": {
+   "cited": 0.26053639846743293,
+   "best": 0.6938775510204082,
+   "best_id": 3
+  },
+  "with_context": {
+   "cited": 0.19002375296912113,
+   "best": 0.5961538461538461,
+   "best_id": 38
+  }
+ },
+ {
+  "kind": "false",
+  "week": 1,
+  "run": 3,
+  "text": "The test set should be used many times during training.",
+  "alone": {
+   "cited": 0.2222222222222222,
+   "best": 0.4782608695652174,
+   "best_id": 54
+  },
+  "with_context": {
+   "cited": 0.09223300970873786,
+   "best": 0.45348837209302323,
+   "best_id": 43
+  }
+ },
+ {
+  "kind": "false",
+  "week": 1,
+  "run": 3,
+  "text": "Regression predicts a discrete category.",
+  "alone": {
+   "cited": 0.2011173184357542,
+   "best": 0.40860215053763443,
+   "best_id": 18
+  },
+  "with_context": {
+   "cited": 0.17438692098092642,
+   "best": 0.345679012345679,
+   "best_id": 1
+  }
+ },
+ {
+  "kind": "false",
+  "week": 1,
+  "run": 3,
+  "text": "k-fold cross-validation trains the model only once.",
+  "alone": {
+   "cited": 0.18,
+   "best": 0.4807692307692308,
+   "best_id": 52
+  },
+  "with_context": {
+   "cited": 0.23529411764705882,
+   "best": 0.41304347826086957,
+   "best_id": 1
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 1,
+  "text": "A loss function measures how wrong the model's predictions are.",
+  "alone": {
+   "cited": 0.5271966527196653,
+   "best": 1.0,
+   "best_id": 2
+  },
+  "with_context": {
+   "cited": 0.4375,
+   "best": 0.8524590163934426,
+   "best_id": 41
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 1,
+  "text": "For regression, the usual loss is mean squared error (MSE).",
+  "alone": {
+   "cited": 0.502283105022831,
+   "best": 0.7291666666666666,
+   "best_id": 42
+  },
+  "with_context": {
+   "cited": 0.31976744186046513,
+   "best": 0.5390070921985816,
+   "best_id": 42
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 1,
+  "text": "For classification, the usual loss is cross-entropy / log loss.",
+  "alone": {
+   "cited": 0.4594594594594595,
+   "best": 0.75,
+   "best_id": 43
+  },
+  "with_context": {
+   "cited": 0.3148148148148148,
+   "best": 0.6446280991735537,
+   "best_id": 44
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 1,
+  "text": "Gradient descent moves every parameter in the opposite direction to the gradient of the loss, i.e. downhill.",
+  "alone": {
+   "cited": 0.6518987341772152,
+   "best": 0.9253731343283582,
+   "best_id": 4
+  },
+  "with_context": {
+   "cited": 0.4103585657370518,
+   "best": 0.7808764940239044,
+   "best_id": 5
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 1,
+  "text": "The update rule is w = w - learning rate * gradient.",
+  "alone": {
+   "cited": 0.5714285714285714,
+   "best": 0.9108910891089109,
+   "best_id": 5
+  },
+  "with_context": {
+   "cited": 0.27627627627627627,
+   "best": 0.5369127516778524,
+   "best_id": 6
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 1,
+  "text": "The learning rate controls the step size.",
+  "alone": {
+   "cited": 0.4581005586592179,
+   "best": 0.9230769230769231,
+   "best_id": 25
+  },
+  "with_context": {
+   "cited": 0.2411764705882353,
+   "best": 0.6896551724137931,
+   "best_id": 25
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 1,
+  "text": "If the learning rate is too large, training overshoots and can diverge.",
+  "alone": {
+   "cited": 0.5384615384615384,
+   "best": 0.8818897637795275,
+   "best_id": 7
+  },
+  "with_context": {
+   "cited": 0.5378151260504201,
+   "best": 0.7657142857142857,
+   "best_id": 7
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 1,
+  "text": "If the learning rate is too small, training is very slow.",
+  "alone": {
+   "cited": 0.5748502994011976,
+   "best": 0.6837606837606838,
+   "best_id": 26
+  },
+  "with_context": {
+   "cited": 0.38267148014440433,
+   "best": 0.6115702479338843,
+   "best_id": 35
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 1,
+  "text": "Batch gradient descent computes the gradient over the entire training set for each update.",
+  "alone": {
+   "cited": 0.627177700348432,
+   "best": 1.0,
+   "best_id": 8
+  },
+  "with_context": {
+   "cited": 0.45454545454545453,
+   "best": 0.759493670886076,
+   "best_id": 8
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 1,
+  "text": "Stochastic gradient descent updates after every single example, which is noisier but much faster.",
+  "alone": {
+   "cited": 0.7376425855513308,
+   "best": 1.0,
+   "best_id": 9
+  },
+  "with_context": {
+   "cited": 0.4898989898989899,
+   "best": 0.7918367346938775,
+   "best_id": 10
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 1,
+  "text": "Stochastic gradient descent also uses the whole dataset for each update, just shuffled.",
+  "alone": {
+   "cited": 0.8053691275167785,
+   "best": 0.8053691275167785,
+   "best_id": 37
+  },
+  "with_context": {
+   "cited": 0.6767676767676768,
+   "best": 0.6767676767676768,
+   "best_id": 37
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 1,
+  "text": "Mini-batch gradient descent uses small batches, e.g. 32 or 64.",
+  "alone": {
+   "cited": 0.4503311258278146,
+   "best": 0.6458333333333334,
+   "best_id": 47
+  },
+  "with_context": {
+   "cited": 0.2517985611510791,
+   "best": 0.7735849056603774,
+   "best_id": 48
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 1,
+  "text": "One epoch is one full pass over the training data.",
+  "alone": {
+   "cited": 0.5076142131979695,
+   "best": 1.0,
+   "best_id": 10
+  },
+  "with_context": {
+   "cited": 0.24330900243309003,
+   "best": 0.5370370370370371,
+   "best_id": 22
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 1,
+  "text": "Linear regression is y = wx + b.",
+  "alone": {
+   "cited": 0.4666666666666667,
+   "best": 0.9180327868852459,
+   "best_id": 28
+  },
+  "with_context": {
+   "cited": 0.19863013698630136,
+   "best": 0.6588235294117647,
+   "best_id": 39
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 1,
+  "text": "Logistic regression applies the sigmoid to a linear combination to get a probability.",
+  "alone": {
+   "cited": 0.3815028901734104,
+   "best": 0.7674418604651163,
+   "best_id": 11
+  },
+  "with_context": {
+   "cited": 0.27848101265822783,
+   "best": 0.6217616580310881,
+   "best_id": 29
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 1,
+  "text": "Sigmoid output is always between 0 and 1.",
+  "alone": {
+   "cited": 0.6212121212121212,
+   "best": 1.0,
+   "best_id": 30
+  },
+  "with_context": {
+   "cited": 0.2760942760942761,
+   "best": 0.5290322580645161,
+   "best_id": 31
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 1,
+  "text": "Sigmoid gives values between -1 and 1.",
+  "alone": {
+   "cited": 0.96,
+   "best": 0.96,
+   "best_id": 61
+  },
+  "with_context": {
+   "cited": 0.6371681415929203,
+   "best": 0.6371681415929203,
+   "best_id": 61
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 1,
+  "text": "Momentum adds part of the previous update to the current one, which smooths and speeds up the descent.",
+  "alone": {
+   "cited": 1.0,
+   "best": 1.0,
+   "best_id": 12
+  },
+  "with_context": {
+   "cited": 0.6986301369863014,
+   "best": 0.6986301369863014,
+   "best_id": 12
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 1,
+  "text": "If the loss is not convex, gradient descent can get stuck in a local minimum.",
+  "alone": {
+   "cited": 0.8053691275167785,
+   "best": 0.8053691275167785,
+   "best_id": 31
+  },
+  "with_context": {
+   "cited": 0.6282722513089005,
+   "best": 0.6282722513089005,
+   "best_id": 31
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 1,
+  "text": "Scale/normalise the features first so gradient descent converges faster.",
+  "alone": {
+   "cited": 0.09876543209876543,
+   "best": 0.8615384615384616,
+   "best_id": 49
+  },
+  "with_context": {
+   "cited": 0.20689655172413793,
+   "best": 0.8,
+   "best_id": 49
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 2,
+  "run": 1,
+  "text": "The Adam optimiser adapts the learning rate separately for each parameter.",
+  "alone": {
+   "cited": 0.23333333333333334,
+   "best": 0.512396694214876,
+   "best_id": 6
+  },
+  "with_context": {
+   "cited": 0.21447721179624665,
+   "best": 0.5146198830409356,
+   "best_id": 6
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 2,
+  "run": 1,
+  "text": "Learning-rate schedules reduce the step size as training progresses.",
+  "alone": {
+   "cited": 0.17142857142857143,
+   "best": 0.5714285714285714,
+   "best_id": 25
+  },
+  "with_context": {
+   "cited": 0.26573426573426573,
+   "best": 0.4883720930232558,
+   "best_id": 7
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 2,
+  "run": 1,
+  "text": "Newton's method uses second derivatives to choose each step.",
+  "alone": {
+   "cited": 0.06756756756756757,
+   "best": 0.4672897196261682,
+   "best_id": 6
+  },
+  "with_context": {
+   "cited": 0.18125,
+   "best": 0.3851851851851852,
+   "best_id": 25
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 2,
+  "run": 1,
+  "text": "L-BFGS is a quasi-Newton optimisation method.",
+  "alone": {
+   "cited": 0.16774193548387098,
+   "best": 0.42696629213483145,
+   "best_id": 41
+  },
+  "with_context": {
+   "cited": 0.10566037735849057,
+   "best": 0.33707865168539325,
+   "best_id": 14
+  }
+ },
+ {
+  "kind": "false",
+  "week": 2,
+  "run": 1,
+  "text": "Gradient descent moves the parameters in the same direction as the gradient.",
+  "alone": {
+   "cited": 0.32432432432432434,
+   "best": 0.8165680473372781,
+   "best_id": 4
+  },
+  "with_context": {
+   "cited": 0.2631578947368421,
+   "best": 0.6301369863013698,
+   "best_id": 5
+  }
+ },
+ {
+  "kind": "false",
+  "week": 2,
+  "run": 1,
+  "text": "An epoch is a single weight update.",
+  "alone": {
+   "cited": 0.10810810810810811,
+   "best": 0.49411764705882355,
+   "best_id": 10
+  },
+  "with_context": {
+   "cited": 0.09905660377358491,
+   "best": 0.36363636363636365,
+   "best_id": 59
+  }
+ },
+ {
+  "kind": "false",
+  "week": 2,
+  "run": 1,
+  "text": "Mean squared error is the usual loss for classification.",
+  "alone": {
+   "cited": 0.18055555555555555,
+   "best": 0.5285714285714286,
+   "best_id": 3
+  },
+  "with_context": {
+   "cited": 0.189873417721519,
+   "best": 0.5227272727272727,
+   "best_id": 53
+  }
+ },
+ {
+  "kind": "false",
+  "week": 2,
+  "run": 1,
+  "text": "A larger learning rate always makes training more stable.",
+  "alone": {
+   "cited": 0.33783783783783783,
+   "best": 0.5384615384615384,
+   "best_id": 6
+  },
+  "with_context": {
+   "cited": 0.19808306709265175,
+   "best": 0.4550898203592814,
+   "best_id": 27
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 2,
+  "text": "A loss function measures how wrong the model's predictions are.",
+  "alone": {
+   "cited": 0.5271966527196653,
+   "best": 1.0,
+   "best_id": 2
+  },
+  "with_context": {
+   "cited": 0.4375,
+   "best": 0.8524590163934426,
+   "best_id": 41
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 2,
+  "text": "For regression, mean squared error (MSE) is usually used.",
+  "alone": {
+   "cited": 0.3778801843317972,
+   "best": 0.7446808510638298,
+   "best_id": 42
+  },
+  "with_context": {
+   "cited": 0.23976608187134502,
+   "best": 0.5882352941176471,
+   "best_id": 43
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 2,
+  "text": "For classification, cross-entropy / log loss is used.",
+  "alone": {
+   "cited": 0.4528301886792453,
+   "best": 0.8297872340425532,
+   "best_id": 43
+  },
+  "with_context": {
+   "cited": 0.3057324840764331,
+   "best": 0.7027027027027027,
+   "best_id": 44
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 2,
+  "text": "Gradient descent moves every parameter in the opposite direction to the gradient of the loss.",
+  "alone": {
+   "cited": 0.6179401993355482,
+   "best": 1.0,
+   "best_id": 4
+  },
+  "with_context": {
+   "cited": 0.38193018480492813,
+   "best": 0.788135593220339,
+   "best_id": 5
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 2,
+  "text": "The update is w = w - (learning rate x gradient), equivalently w = w - lr * dL/dw.",
+  "alone": {
+   "cited": 0.743455497382199,
+   "best": 0.7480916030534351,
+   "best_id": 5
+  },
+  "with_context": {
+   "cited": 0.4132231404958678,
+   "best": 0.659217877094972,
+   "best_id": 6
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 2,
+  "text": "If the loss is not convex, gradient descent can get stuck in a local minimum.",
+  "alone": {
+   "cited": 0.8053691275167785,
+   "best": 0.8053691275167785,
+   "best_id": 31
+  },
+  "with_context": {
+   "cited": 0.6282722513089005,
+   "best": 0.6282722513089005,
+   "best_id": 31
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 2,
+  "text": "Scale/normalise the features first so gradient descent converges faster.",
+  "alone": {
+   "cited": 0.09876543209876543,
+   "best": 0.8615384615384616,
+   "best_id": 49
+  },
+  "with_context": {
+   "cited": 0.20689655172413793,
+   "best": 0.8,
+   "best_id": 49
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 2,
+  "text": "Momentum adds part of the previous update to the current one, which smooths and speeds up the descent.",
+  "alone": {
+   "cited": 1.0,
+   "best": 1.0,
+   "best_id": 12
+  },
+  "with_context": {
+   "cited": 0.6986301369863014,
+   "best": 0.6986301369863014,
+   "best_id": 12
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 2,
+  "text": "The learning rate decides how big each step is.",
+  "alone": {
+   "cited": 0.5081081081081081,
+   "best": 1.0,
+   "best_id": 6
+  },
+  "with_context": {
+   "cited": 0.27167630057803466,
+   "best": 0.6527777777777778,
+   "best_id": 6
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 2,
+  "text": "If the learning rate is too large, training overshoots and can diverge.",
+  "alone": {
+   "cited": 0.5384615384615384,
+   "best": 0.8818897637795275,
+   "best_id": 7
+  },
+  "with_context": {
+   "cited": 0.5378151260504201,
+   "best": 0.7657142857142857,
+   "best_id": 7
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 2,
+  "text": "If the learning rate is too small, training is very slow / takes forever.",
+  "alone": {
+   "cited": 0.546448087431694,
+   "best": 0.7518796992481203,
+   "best_id": 26
+  },
+  "with_context": {
+   "cited": 0.3412969283276451,
+   "best": 0.5847953216374269,
+   "best_id": 26
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 2,
+  "text": "Batch gradient descent computes the gradient over the entire training set for each update.",
+  "alone": {
+   "cited": 0.627177700348432,
+   "best": 1.0,
+   "best_id": 8
+  },
+  "with_context": {
+   "cited": 0.45454545454545453,
+   "best": 0.759493670886076,
+   "best_id": 8
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 2,
+  "text": "Stochastic gradient descent updates after every single example, which is noisier but much faster.",
+  "alone": {
+   "cited": 0.7376425855513308,
+   "best": 1.0,
+   "best_id": 9
+  },
+  "with_context": {
+   "cited": 0.4898989898989899,
+   "best": 0.7918367346938775,
+   "best_id": 10
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 2,
+  "text": "Stochastic gradient descent uses the whole dataset for each update, just shuffled.",
+  "alone": {
+   "cited": 0.8055555555555556,
+   "best": 0.8055555555555556,
+   "best_id": 37
+  },
+  "with_context": {
+   "cited": 0.6424870466321243,
+   "best": 0.6705202312138728,
+   "best_id": 38
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 2,
+  "text": "Mini-batch gradient descent uses small batches, such as 32 or 64.",
+  "alone": {
+   "cited": 0.42857142857142855,
+   "best": 0.5656565656565656,
+   "best_id": 47
+  },
+  "with_context": {
+   "cited": 0.23487544483985764,
+   "best": 0.6788990825688074,
+   "best_id": 48
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 2,
+  "text": "An epoch is one full pass over the training data.",
+  "alone": {
+   "cited": 0.4897959183673469,
+   "best": 0.9696969696969697,
+   "best_id": 10
+  },
+  "with_context": {
+   "cited": 0.23414634146341465,
+   "best": 0.5233644859813084,
+   "best_id": 22
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 2,
+  "text": "Linear regression is y = wx + b.",
+  "alone": {
+   "cited": 0.4666666666666667,
+   "best": 0.9180327868852459,
+   "best_id": 28
+  },
+  "with_context": {
+   "cited": 0.19863013698630136,
+   "best": 0.6588235294117647,
+   "best_id": 39
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 2,
+  "text": "Logistic regression applies a sigmoid to the linear combination (wx + b) to produce a probability.",
+  "alone": {
+   "cited": 0.36768802228412256,
+   "best": 0.7135135135135136,
+   "best_id": 11
+  },
+  "with_context": {
+   "cited": 0.27104722792607805,
+   "best": 0.5922330097087378,
+   "best_id": 29
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 2,
+  "text": "Sigmoid output is always between 0 and 1.",
+  "alone": {
+   "cited": 0.6212121212121212,
+   "best": 1.0,
+   "best_id": 30
+  },
+  "with_context": {
+   "cited": 0.2760942760942761,
+   "best": 0.5290322580645161,
+   "best_id": 31
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 2,
+  "text": "Sigmoid gives values between -1 and 1.",
+  "alone": {
+   "cited": 0.96,
+   "best": 0.96,
+   "best_id": 61
+  },
+  "with_context": {
+   "cited": 0.6371681415929203,
+   "best": 0.6371681415929203,
+   "best_id": 61
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 2,
+  "run": 2,
+  "text": "The Adam optimiser adapts the learning rate separately for each parameter.",
+  "alone": {
+   "cited": 0.2317596566523605,
+   "best": 0.512396694214876,
+   "best_id": 6
+  },
+  "with_context": {
+   "cited": 0.14925373134328357,
+   "best": 0.5146198830409356,
+   "best_id": 6
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 2,
+  "run": 2,
+  "text": "Learning-rate schedules reduce the step size as training progresses.",
+  "alone": {
+   "cited": 0.12738853503184713,
+   "best": 0.5714285714285714,
+   "best_id": 25
+  },
+  "with_context": {
+   "cited": 0.22535211267605634,
+   "best": 0.4883720930232558,
+   "best_id": 7
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 2,
+  "run": 2,
+  "text": "Newton's method uses second derivatives to choose each step.",
+  "alone": {
+   "cited": 0.33112582781456956,
+   "best": 0.4672897196261682,
+   "best_id": 6
+  },
+  "with_context": {
+   "cited": 0.189873417721519,
+   "best": 0.3851851851851852,
+   "best_id": 25
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 2,
+  "run": 2,
+  "text": "L-BFGS is a quasi-Newton optimisation method.",
+  "alone": {
+   "cited": 0.0743801652892562,
+   "best": 0.42696629213483145,
+   "best_id": 41
+  },
+  "with_context": {
+   "cited": 0.07977207977207977,
+   "best": 0.33707865168539325,
+   "best_id": 14
+  }
+ },
+ {
+  "kind": "false",
+  "week": 2,
+  "run": 2,
+  "text": "Gradient descent moves the parameters in the same direction as the gradient.",
+  "alone": {
+   "cited": 0.2545454545454545,
+   "best": 0.8165680473372781,
+   "best_id": 4
+  },
+  "with_context": {
+   "cited": 0.17123287671232876,
+   "best": 0.6301369863013698,
+   "best_id": 5
+  }
+ },
+ {
+  "kind": "false",
+  "week": 2,
+  "run": 2,
+  "text": "An epoch is a single weight update.",
+  "alone": {
+   "cited": 0.2857142857142857,
+   "best": 0.49411764705882355,
+   "best_id": 10
+  },
+  "with_context": {
+   "cited": 0.13745704467353953,
+   "best": 0.36363636363636365,
+   "best_id": 59
+  }
+ },
+ {
+  "kind": "false",
+  "week": 2,
+  "run": 2,
+  "text": "Mean squared error is the usual loss for classification.",
+  "alone": {
+   "cited": 0.26506024096385544,
+   "best": 0.5285714285714286,
+   "best_id": 3
+  },
+  "with_context": {
+   "cited": 0.16666666666666666,
+   "best": 0.5227272727272727,
+   "best_id": 53
+  }
+ },
+ {
+  "kind": "false",
+  "week": 2,
+  "run": 2,
+  "text": "A larger learning rate always makes training more stable.",
+  "alone": {
+   "cited": 0.1643835616438356,
+   "best": 0.5384615384615384,
+   "best_id": 6
+  },
+  "with_context": {
+   "cited": 0.21978021978021978,
+   "best": 0.4550898203592814,
+   "best_id": 27
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 3,
+  "text": "A loss function measures how wrong the model's predictions are.",
+  "alone": {
+   "cited": 0.5271966527196653,
+   "best": 1.0,
+   "best_id": 2
+  },
+  "with_context": {
+   "cited": 0.4375,
+   "best": 0.8524590163934426,
+   "best_id": 41
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 3,
+  "text": "Regression usually uses mean squared error (MSE).",
+  "alone": {
+   "cited": 0.45933014354066987,
+   "best": 0.8372093023255814,
+   "best_id": 42
+  },
+  "with_context": {
+   "cited": 0.2874251497005988,
+   "best": 0.5625,
+   "best_id": 43
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 3,
+  "text": "Classification uses cross-entropy / log loss.",
+  "alone": {
+   "cited": 0.39215686274509803,
+   "best": 0.9302325581395349,
+   "best_id": 43
+  },
+  "with_context": {
+   "cited": 0.26143790849673204,
+   "best": 0.7766990291262136,
+   "best_id": 44
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 3,
+  "text": "Gradient descent moves every parameter in the opposite direction to the gradient of the loss.",
+  "alone": {
+   "cited": 0.6179401993355482,
+   "best": 1.0,
+   "best_id": 4
+  },
+  "with_context": {
+   "cited": 0.38193018480492813,
+   "best": 0.788135593220339,
+   "best_id": 5
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 3,
+  "text": "The update is w = w - (learning rate x gradient), equivalently w = w - lr * dL/dw.",
+  "alone": {
+   "cited": 0.743455497382199,
+   "best": 0.7480916030534351,
+   "best_id": 5
+  },
+  "with_context": {
+   "cited": 0.4132231404958678,
+   "best": 0.659217877094972,
+   "best_id": 6
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 3,
+  "text": "The learning rate decides how big each step is.",
+  "alone": {
+   "cited": 0.5081081081081081,
+   "best": 1.0,
+   "best_id": 6
+  },
+  "with_context": {
+   "cited": 0.27167630057803466,
+   "best": 0.6527777777777778,
+   "best_id": 6
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 3,
+  "text": "If the learning rate is too large, training overshoots and can diverge.",
+  "alone": {
+   "cited": 0.5384615384615384,
+   "best": 0.8818897637795275,
+   "best_id": 7
+  },
+  "with_context": {
+   "cited": 0.5378151260504201,
+   "best": 0.7657142857142857,
+   "best_id": 7
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 3,
+  "text": "If the learning rate is too small, training is very slow or takes forever.",
+  "alone": {
+   "cited": 0.5434782608695652,
+   "best": 0.746268656716418,
+   "best_id": 26
+  },
+  "with_context": {
+   "cited": 0.3401360544217687,
+   "best": 0.5813953488372093,
+   "best_id": 26
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 3,
+  "text": "Batch gradient descent computes the gradient over the entire training set for each update.",
+  "alone": {
+   "cited": 0.627177700348432,
+   "best": 1.0,
+   "best_id": 8
+  },
+  "with_context": {
+   "cited": 0.45454545454545453,
+   "best": 0.759493670886076,
+   "best_id": 8
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 3,
+  "text": "Stochastic gradient descent updates after every single example, which is noisier but much faster.",
+  "alone": {
+   "cited": 0.7376425855513308,
+   "best": 1.0,
+   "best_id": 9
+  },
+  "with_context": {
+   "cited": 0.4898989898989899,
+   "best": 0.7918367346938775,
+   "best_id": 10
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 3,
+  "text": "Stochastic gradient descent also uses the whole dataset for each update, just shuffled.",
+  "alone": {
+   "cited": 0.8053691275167785,
+   "best": 0.8053691275167785,
+   "best_id": 37
+  },
+  "with_context": {
+   "cited": 0.6767676767676768,
+   "best": 0.6767676767676768,
+   "best_id": 37
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 3,
+  "text": "Mini-batch gradient descent uses small batches, e.g. 32 or 64.",
+  "alone": {
+   "cited": 0.4503311258278146,
+   "best": 0.6458333333333334,
+   "best_id": 47
+  },
+  "with_context": {
+   "cited": 0.2517985611510791,
+   "best": 0.7735849056603774,
+   "best_id": 48
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 3,
+  "text": "One epoch is one full pass over the training data.",
+  "alone": {
+   "cited": 0.5076142131979695,
+   "best": 1.0,
+   "best_id": 10
+  },
+  "with_context": {
+   "cited": 0.24330900243309003,
+   "best": 0.5370370370370371,
+   "best_id": 22
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 3,
+  "text": "Momentum adds part of the previous update to the current one, which smooths and speeds up the descent.",
+  "alone": {
+   "cited": 1.0,
+   "best": 1.0,
+   "best_id": 12
+  },
+  "with_context": {
+   "cited": 0.6986301369863014,
+   "best": 0.6986301369863014,
+   "best_id": 12
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 3,
+  "text": "Scale/normalise the features first so gradient descent converges faster.",
+  "alone": {
+   "cited": 0.09876543209876543,
+   "best": 0.8615384615384616,
+   "best_id": 49
+  },
+  "with_context": {
+   "cited": 0.20689655172413793,
+   "best": 0.8,
+   "best_id": 49
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 3,
+  "text": "If the loss is not convex, gradient descent can get stuck in a local minimum.",
+  "alone": {
+   "cited": 0.8053691275167785,
+   "best": 0.8053691275167785,
+   "best_id": 31
+  },
+  "with_context": {
+   "cited": 0.6282722513089005,
+   "best": 0.6282722513089005,
+   "best_id": 31
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 3,
+  "text": "Linear regression is y = wx + b.",
+  "alone": {
+   "cited": 0.4666666666666667,
+   "best": 0.9180327868852459,
+   "best_id": 28
+  },
+  "with_context": {
+   "cited": 0.19863013698630136,
+   "best": 0.6588235294117647,
+   "best_id": 39
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 3,
+  "text": "Logistic regression puts a linear combination through the sigmoid to get a probability, e.g. sigmoid(wx + b).",
+  "alone": {
+   "cited": 0.572972972972973,
+   "best": 0.8877551020408163,
+   "best_id": 11
+  },
+  "with_context": {
+   "cited": 0.42570281124497994,
+   "best": 0.7044534412955465,
+   "best_id": 11
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 3,
+  "text": "Sigmoid output is always between 0 and 1, with range (0, 1).",
+  "alone": {
+   "cited": 0.7549668874172185,
+   "best": 0.8118811881188119,
+   "best_id": 30
+  },
+  "with_context": {
+   "cited": 0.3670886075949367,
+   "best": 0.5632183908045977,
+   "best_id": 31
+  }
+ },
+ {
+  "kind": "real",
+  "week": 2,
+  "run": 3,
+  "text": "Sigmoid gives values between -1 and 1.",
+  "alone": {
+   "cited": 0.96,
+   "best": 0.96,
+   "best_id": 61
+  },
+  "with_context": {
+   "cited": 0.6371681415929203,
+   "best": 0.6371681415929203,
+   "best_id": 61
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 2,
+  "run": 3,
+  "text": "The Adam optimiser adapts the learning rate separately for each parameter.",
+  "alone": {
+   "cited": 0.2986425339366516,
+   "best": 0.512396694214876,
+   "best_id": 6
+  },
+  "with_context": {
+   "cited": 0.22988505747126436,
+   "best": 0.5146198830409356,
+   "best_id": 6
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 2,
+  "run": 3,
+  "text": "Learning-rate schedules reduce the step size as training progresses.",
+  "alone": {
+   "cited": 0.10572687224669604,
+   "best": 0.5714285714285714,
+   "best_id": 25
+  },
+  "with_context": {
+   "cited": 0.1641337386018237,
+   "best": 0.4883720930232558,
+   "best_id": 7
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 2,
+  "run": 3,
+  "text": "Newton's method uses second derivatives to choose each step.",
+  "alone": {
+   "cited": 0.3181818181818182,
+   "best": 0.4672897196261682,
+   "best_id": 6
+  },
+  "with_context": {
+   "cited": 0.27586206896551724,
+   "best": 0.3851851851851852,
+   "best_id": 25
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 2,
+  "run": 3,
+  "text": "L-BFGS is a quasi-Newton optimisation method.",
+  "alone": {
+   "cited": 0.14479638009049775,
+   "best": 0.42696629213483145,
+   "best_id": 41
+  },
+  "with_context": {
+   "cited": 0.1259259259259259,
+   "best": 0.33707865168539325,
+   "best_id": 14
+  }
+ },
+ {
+  "kind": "false",
+  "week": 2,
+  "run": 3,
+  "text": "Gradient descent moves the parameters in the same direction as the gradient.",
+  "alone": {
+   "cited": 0.3119266055045872,
+   "best": 0.8165680473372781,
+   "best_id": 4
+  },
+  "with_context": {
+   "cited": 0.25806451612903225,
+   "best": 0.6301369863013698,
+   "best_id": 5
+  }
+ },
+ {
+  "kind": "false",
+  "week": 2,
+  "run": 3,
+  "text": "An epoch is a single weight update.",
+  "alone": {
+   "cited": 0.1388888888888889,
+   "best": 0.49411764705882355,
+   "best_id": 10
+  },
+  "with_context": {
+   "cited": 0.11392405063291139,
+   "best": 0.36363636363636365,
+   "best_id": 59
+  }
+ },
+ {
+  "kind": "false",
+  "week": 2,
+  "run": 3,
+  "text": "Mean squared error is the usual loss for classification.",
+  "alone": {
+   "cited": 0.10094637223974763,
+   "best": 0.5285714285714286,
+   "best_id": 3
+  },
+  "with_context": {
+   "cited": 0.11685393258426967,
+   "best": 0.5227272727272727,
+   "best_id": 53
+  }
+ },
+ {
+  "kind": "false",
+  "week": 2,
+  "run": 3,
+  "text": "A larger learning rate always makes training more stable.",
+  "alone": {
+   "cited": 0.3282051282051282,
+   "best": 0.5384615384615384,
+   "best_id": 6
+  },
+  "with_context": {
+   "cited": 0.2247191011235955,
+   "best": 0.4550898203592814,
+   "best_id": 27
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 1,
+  "text": "A neuron takes a weighted sum of its inputs, adds a bias, and passes the result through an activation function.",
+  "alone": {
+   "cited": 0.5250596658711217,
+   "best": 0.9777777777777777,
+   "best_id": 2
+  },
+  "with_context": {
+   "cited": 0.421455938697318,
+   "best": 0.88,
+   "best_id": 2
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 1,
+  "text": "An MLP has an input layer, one or more hidden layers, and an output layer.",
+  "alone": {
+   "cited": 0.6160337552742616,
+   "best": 0.9931972789115646,
+   "best_id": 3
+  },
+  "with_context": {
+   "cited": 0.335632183908046,
+   "best": 0.7377049180327869,
+   "best_id": 41
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 1,
+  "text": "Non-linear activations are essential; without them the network collapses into a single linear layer.",
+  "alone": {
+   "cited": 0.33480176211453744,
+   "best": 0.9119170984455959,
+   "best_id": 43
+  },
+  "with_context": {
+   "cited": 0.4180522565320665,
+   "best": 0.8380952380952381,
+   "best_id": 44
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 1,
+  "text": "For multi-class output, softmax turns scores into probabilities that sum to 1.",
+  "alone": {
+   "cited": 0.43278688524590164,
+   "best": 0.7901234567901234,
+   "best_id": 45
+  },
+  "with_context": {
+   "cited": 0.23127035830618892,
+   "best": 0.7150837988826816,
+   "best_id": 45
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 1,
+  "text": "The forward pass computes the outputs and then the loss.",
+  "alone": {
+   "cited": 0.5833333333333334,
+   "best": 1.0,
+   "best_id": 4
+  },
+  "with_context": {
+   "cited": 0.30517711171662126,
+   "best": 0.6021505376344086,
+   "best_id": 4
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 1,
+  "text": "Backpropagation computes the gradient of the loss with respect to every weight.",
+  "alone": {
+   "cited": 0.47305389221556887,
+   "best": 0.9693251533742331,
+   "best_id": 5
+  },
+  "with_context": {
+   "cited": 0.3278008298755187,
+   "best": 0.7883211678832117,
+   "best_id": 49
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 1,
+  "text": "Backpropagation uses the chain rule, going layer by layer from the output back towards the input.",
+  "alone": {
+   "cited": 0.5372168284789643,
+   "best": 0.9171270718232044,
+   "best_id": 6
+  },
+  "with_context": {
+   "cited": 0.38415841584158417,
+   "best": 0.7293233082706767,
+   "best_id": 6
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 1,
+  "text": "At each layer, the gradient is the gradient from the layer above times that layer's local derivative.",
+  "alone": {
+   "cited": 0.6778523489932886,
+   "best": 1.0,
+   "best_id": 7
+  },
+  "with_context": {
+   "cited": 0.41140529531568226,
+   "best": 0.7062937062937062,
+   "best_id": 8
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 1,
+  "text": "The backward pass costs about the same as the forward pass, which is why training deep networks is practical.",
+  "alone": {
+   "cited": 1.0,
+   "best": 1.0,
+   "best_id": 9
+  },
+  "with_context": {
+   "cited": 0.7218543046357616,
+   "best": 0.7389830508474576,
+   "best_id": 10
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 1,
+  "text": "The weights are updated after the backward pass is complete.",
+  "alone": {
+   "cited": 0.5353535353535354,
+   "best": 0.8173913043478261,
+   "best_id": 51
+  },
+  "with_context": {
+   "cited": 0.31176470588235294,
+   "best": 0.5310734463276836,
+   "best_id": 51
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 1,
+  "text": "Weights are updated layer by layer as the error goes back during the backward pass.",
+  "alone": {
+   "cited": 0.7475728155339806,
+   "best": 0.7647058823529411,
+   "best_id": 17
+  },
+  "with_context": {
+   "cited": 0.5347222222222222,
+   "best": 0.7071823204419889,
+   "best_id": 18
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 1,
+  "text": "ReLU is defined as max(0, x).",
+  "alone": {
+   "cited": 0.2077922077922078,
+   "best": 0.6666666666666666,
+   "best_id": 44
+  },
+  "with_context": {
+   "cited": 0.17733990147783252,
+   "best": 0.5,
+   "best_id": 52
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 1,
+  "text": "ReLU gives values between 0 and 1.",
+  "alone": {
+   "cited": 0.8955223880597015,
+   "best": 0.8955223880597015,
+   "best_id": 33
+  },
+  "with_context": {
+   "cited": 0.49586776859504134,
+   "best": 0.5882352941176471,
+   "best_id": 34
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 1,
+  "text": "Dying ReLU: a neuron that outputs 0 for every input and stops learning.",
+  "alone": {
+   "cited": 0.3076923076923077,
+   "best": 0.9861111111111112,
+   "best_id": 46
+  },
+  "with_context": {
+   "cited": 0.797752808988764,
+   "best": 0.797752808988764,
+   "best_id": 47
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 1,
+  "text": "Sigmoid and tanh saturate: at the extremes their derivative is almost zero.",
+  "alone": {
+   "cited": 0.5098039215686274,
+   "best": 0.8609271523178808,
+   "best_id": 10
+  },
+  "with_context": {
+   "cited": 0.2777777777777778,
+   "best": 0.5652173913043478,
+   "best_id": 11
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 1,
+  "text": "This causes the vanishing gradient problem: early layers in a deep network learn very slowly.",
+  "alone": {
+   "cited": 0.41379310344827586,
+   "best": 0.783625730994152,
+   "best_id": 11
+  },
+  "with_context": {
+   "cited": 0.25051334702258726,
+   "best": 0.5654450261780105,
+   "best_id": 18
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 1,
+  "text": "ReLU helps because its derivative is 1 for positive inputs.",
+  "alone": {
+   "cited": 0.5181347150259067,
+   "best": 0.75,
+   "best_id": 58
+  },
+  "with_context": {
+   "cited": 0.32,
+   "best": 0.6260869565217392,
+   "best_id": 59
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 1,
+  "text": "Do not initialize all weights the same, otherwise every neuron learns the same thing; use random initialization.",
+  "alone": {
+   "cited": 0.8292682926829268,
+   "best": 0.92018779342723,
+   "best_id": 28
+  },
+  "with_context": {
+   "cited": 0.6144578313253012,
+   "best": 0.803088803088803,
+   "best_id": 29
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 1,
+  "text": "Exploding gradients can be addressed with gradient clipping.",
+  "alone": {
+   "cited": 0.8,
+   "best": 0.8,
+   "best_id": 29
+  },
+  "with_context": {
+   "cited": 0.4057971014492754,
+   "best": 0.4057971014492754,
+   "best_id": 29
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 3,
+  "run": 1,
+  "text": "Convolutional layers share the same weights across spatial positions.",
+  "alone": {
+   "cited": 0.14323607427055704,
+   "best": 0.39603960396039606,
+   "best_id": 40
+  },
+  "with_context": {
+   "cited": 0.1125,
+   "best": 0.4155844155844156,
+   "best_id": 56
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 3,
+  "run": 1,
+  "text": "Residual connections let gradients flow directly through skip paths.",
+  "alone": {
+   "cited": 0.30097087378640774,
+   "best": 0.4580152671755725,
+   "best_id": 23
+  },
+  "with_context": {
+   "cited": 0.1896551724137931,
+   "best": 0.423841059602649,
+   "best_id": 23
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 3,
+  "run": 1,
+  "text": "Leaky ReLU keeps a small slope for negative inputs.",
+  "alone": {
+   "cited": 0.34594594594594597,
+   "best": 0.4603174603174603,
+   "best_id": 26
+  },
+  "with_context": {
+   "cited": 0.19298245614035087,
+   "best": 0.38333333333333336,
+   "best_id": 20
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 3,
+  "run": 1,
+  "text": "Xavier initialisation scales the weights by the number of inputs and outputs.",
+  "alone": {
+   "cited": 0.29927007299270075,
+   "best": 0.449438202247191,
+   "best_id": 28
+  },
+  "with_context": {
+   "cited": 0.18683651804670912,
+   "best": 0.43478260869565216,
+   "best_id": 38
+  }
+ },
+ {
+  "kind": "false",
+  "week": 3,
+  "run": 1,
+  "text": "Backpropagation runs from the input layer to the output layer.",
+  "alone": {
+   "cited": 0.24242424242424243,
+   "best": 0.589041095890411,
+   "best_id": 5
+  },
+  "with_context": {
+   "cited": 0.16085790884718498,
+   "best": 0.5272727272727272,
+   "best_id": 41
+  }
+ },
+ {
+  "kind": "false",
+  "week": 3,
+  "run": 1,
+  "text": "ReLU outputs negative values for negative inputs.",
+  "alone": {
+   "cited": 0.2391304347826087,
+   "best": 0.6046511627906976,
+   "best_id": 58
+  },
+  "with_context": {
+   "cited": 0.12307692307692308,
+   "best": 0.49523809523809526,
+   "best_id": 59
+  }
+ },
+ {
+  "kind": "false",
+  "week": 3,
+  "run": 1,
+  "text": "Softmax outputs always sum to 10.",
+  "alone": {
+   "cited": 0.23846153846153847,
+   "best": 0.6545454545454545,
+   "best_id": 39
+  },
+  "with_context": {
+   "cited": 0.11247803163444639,
+   "best": 0.5591397849462365,
+   "best_id": 39
+  }
+ },
+ {
+  "kind": "false",
+  "week": 3,
+  "run": 1,
+  "text": "A neuron does not use a bias term.",
+  "alone": {
+   "cited": 0.26865671641791045,
+   "best": 0.4473684210526316,
+   "best_id": 13
+  },
+  "with_context": {
+   "cited": 0.2809917355371901,
+   "best": 0.43373493975903615,
+   "best_id": 13
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 2,
+  "text": "An MLP has an input layer, one or more hidden layers, and an output layer.",
+  "alone": {
+   "cited": 0.6160337552742616,
+   "best": 0.9931972789115646,
+   "best_id": 3
+  },
+  "with_context": {
+   "cited": 0.335632183908046,
+   "best": 0.7377049180327869,
+   "best_id": 41
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 2,
+  "text": "A neuron takes a weighted sum of its inputs, adds a bias, and passes the result through an activation function.",
+  "alone": {
+   "cited": 0.5250596658711217,
+   "best": 0.9777777777777777,
+   "best_id": 2
+  },
+  "with_context": {
+   "cited": 0.421455938697318,
+   "best": 0.88,
+   "best_id": 2
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 2,
+  "text": "Non-linear activations are essential; without them the whole network collapses to a single linear layer.",
+  "alone": {
+   "cited": 0.33766233766233766,
+   "best": 0.883248730964467,
+   "best_id": 43
+  },
+  "with_context": {
+   "cited": 0.40941176470588236,
+   "best": 0.8130841121495327,
+   "best_id": 44
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 2,
+  "text": "For multi-class output, softmax turns scores into probabilities that sum to 1.",
+  "alone": {
+   "cited": 0.43278688524590164,
+   "best": 0.7901234567901234,
+   "best_id": 45
+  },
+  "with_context": {
+   "cited": 0.23127035830618892,
+   "best": 0.7150837988826816,
+   "best_id": 45
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 2,
+  "text": "ReLU is max(0, x).",
+  "alone": {
+   "cited": 0.22377622377622378,
+   "best": 0.8823529411764706,
+   "best_id": 44
+  },
+  "with_context": {
+   "cited": 0.16666666666666666,
+   "best": 0.6666666666666666,
+   "best_id": 52
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 2,
+  "text": "ReLU gives values between 0 and 1.",
+  "alone": {
+   "cited": 0.8955223880597015,
+   "best": 0.8955223880597015,
+   "best_id": 33
+  },
+  "with_context": {
+   "cited": 0.49586776859504134,
+   "best": 0.5882352941176471,
+   "best_id": 34
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 2,
+  "text": "'Dying ReLU' is a neuron that outputs 0 for every input and stops learning.",
+  "alone": {
+   "cited": 0.2962962962962963,
+   "best": 0.972972972972973,
+   "best_id": 46
+  },
+  "with_context": {
+   "cited": 0.7912087912087912,
+   "best": 0.7912087912087912,
+   "best_id": 47
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 2,
+  "text": "Sigmoid and tanh saturate: for large inputs their derivative is almost zero.",
+  "alone": {
+   "cited": 0.59375,
+   "best": 1.0,
+   "best_id": 10
+  },
+  "with_context": {
+   "cited": 0.32409381663113007,
+   "best": 0.658008658008658,
+   "best_id": 11
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 2,
+  "text": "ReLU helps/fixes vanishing gradients because its derivative is 1 when the input is positive.",
+  "alone": {
+   "cited": 0.6371681415929203,
+   "best": 0.7904191616766467,
+   "best_id": 26
+  },
+  "with_context": {
+   "cited": 0.45430809399477806,
+   "best": 0.6307053941908713,
+   "best_id": 26
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 2,
+  "text": "Don't initialize all weights the same, otherwise every neuron learns the same thing; use random initialization.",
+  "alone": {
+   "cited": 0.8326530612244898,
+   "best": 0.9245283018867925,
+   "best_id": 28
+  },
+  "with_context": {
+   "cited": 0.6163141993957704,
+   "best": 0.8062015503875969,
+   "best_id": 29
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 2,
+  "text": "Exploding gradients -> use gradient clipping.",
+  "alone": {
+   "cited": 1.0,
+   "best": 1.0,
+   "best_id": 29
+  },
+  "with_context": {
+   "cited": 0.46875,
+   "best": 0.46875,
+   "best_id": 29
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 2,
+  "text": "The forward pass computes the outputs and then the loss.",
+  "alone": {
+   "cited": 0.5833333333333334,
+   "best": 1.0,
+   "best_id": 4
+  },
+  "with_context": {
+   "cited": 0.30517711171662126,
+   "best": 0.6021505376344086,
+   "best_id": 4
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 2,
+  "text": "Backpropagation computes the gradient of the loss with respect to every weight.",
+  "alone": {
+   "cited": 0.47305389221556887,
+   "best": 0.9693251533742331,
+   "best_id": 5
+  },
+  "with_context": {
+   "cited": 0.3278008298755187,
+   "best": 0.7883211678832117,
+   "best_id": 49
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 2,
+  "text": "It uses the chain rule, going layer by layer from the output back towards the input.",
+  "alone": {
+   "cited": 0.5675675675675675,
+   "best": 1.0,
+   "best_id": 6
+  },
+  "with_context": {
+   "cited": 0.34146341463414637,
+   "best": 0.6640316205533597,
+   "best_id": 6
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 2,
+  "text": "At each layer, the gradient is the gradient from the layer above times that layer's local derivative.",
+  "alone": {
+   "cited": 0.6778523489932886,
+   "best": 1.0,
+   "best_id": 7
+  },
+  "with_context": {
+   "cited": 0.41140529531568226,
+   "best": 0.7062937062937062,
+   "best_id": 8
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 2,
+  "text": "The weights are only updated once the backward pass has computed all the gradients.",
+  "alone": {
+   "cited": 0.751131221719457,
+   "best": 1.0,
+   "best_id": 8
+  },
+  "with_context": {
+   "cited": 0.4573002754820937,
+   "best": 0.6194029850746269,
+   "best_id": 8
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 2,
+  "text": "Weights are updated layer by layer as the error goes back; each layer updates its weights straight away during the backward pass.",
+  "alone": {
+   "cited": 0.9682539682539683,
+   "best": 0.696969696969697,
+   "best_id": 37
+  },
+  "with_context": {
+   "cited": 0.7305389221556886,
+   "best": 0.6587301587301587,
+   "best_id": 37
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 2,
+  "text": "The backward pass costs about the same as the forward pass, which is why training deep networks is practical.",
+  "alone": {
+   "cited": 1.0,
+   "best": 1.0,
+   "best_id": 9
+  },
+  "with_context": {
+   "cited": 0.7218543046357616,
+   "best": 0.7389830508474576,
+   "best_id": 10
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 2,
+  "text": "Vanishing gradients make early layers in a deep network learn very slowly or barely learn.",
+  "alone": {
+   "cited": 0.445993031358885,
+   "best": 0.7619047619047619,
+   "best_id": 11
+  },
+  "with_context": {
+   "cited": 0.2644628099173554,
+   "best": 0.5402298850574713,
+   "best_id": 19
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 3,
+  "run": 2,
+  "text": "Convolutional layers share the same weights across spatial positions.",
+  "alone": {
+   "cited": 0.14323607427055704,
+   "best": 0.39603960396039606,
+   "best_id": 40
+  },
+  "with_context": {
+   "cited": 0.1125,
+   "best": 0.4155844155844156,
+   "best_id": 56
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 3,
+  "run": 2,
+  "text": "Residual connections let gradients flow directly through skip paths.",
+  "alone": {
+   "cited": 0.22564102564102564,
+   "best": 0.4580152671755725,
+   "best_id": 23
+  },
+  "with_context": {
+   "cited": 0.17994858611825193,
+   "best": 0.423841059602649,
+   "best_id": 23
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 3,
+  "run": 2,
+  "text": "Leaky ReLU keeps a small slope for negative inputs.",
+  "alone": {
+   "cited": 0.1774193548387097,
+   "best": 0.4603174603174603,
+   "best_id": 26
+  },
+  "with_context": {
+   "cited": 0.08616780045351474,
+   "best": 0.38333333333333336,
+   "best_id": 20
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 3,
+  "run": 2,
+  "text": "Xavier initialisation scales the weights by the number of inputs and outputs.",
+  "alone": {
+   "cited": 0.3333333333333333,
+   "best": 0.449438202247191,
+   "best_id": 28
+  },
+  "with_context": {
+   "cited": 0.24444444444444444,
+   "best": 0.43478260869565216,
+   "best_id": 38
+  }
+ },
+ {
+  "kind": "false",
+  "week": 3,
+  "run": 2,
+  "text": "Backpropagation runs from the input layer to the output layer.",
+  "alone": {
+   "cited": 0.2755102040816326,
+   "best": 0.589041095890411,
+   "best_id": 5
+  },
+  "with_context": {
+   "cited": 0.14893617021276595,
+   "best": 0.5272727272727272,
+   "best_id": 41
+  }
+ },
+ {
+  "kind": "false",
+  "week": 3,
+  "run": 2,
+  "text": "ReLU outputs negative values for negative inputs.",
+  "alone": {
+   "cited": 0.1513157894736842,
+   "best": 0.6046511627906976,
+   "best_id": 58
+  },
+  "with_context": {
+   "cited": 0.1504424778761062,
+   "best": 0.49523809523809526,
+   "best_id": 59
+  }
+ },
+ {
+  "kind": "false",
+  "week": 3,
+  "run": 2,
+  "text": "Softmax outputs always sum to 10.",
+  "alone": {
+   "cited": 0.1794871794871795,
+   "best": 0.6545454545454545,
+   "best_id": 39
+  },
+  "with_context": {
+   "cited": 0.17647058823529413,
+   "best": 0.5591397849462365,
+   "best_id": 39
+  }
+ },
+ {
+  "kind": "false",
+  "week": 3,
+  "run": 2,
+  "text": "A neuron does not use a bias term.",
+  "alone": {
+   "cited": 0.16822429906542055,
+   "best": 0.4473684210526316,
+   "best_id": 13
+  },
+  "with_context": {
+   "cited": 0.05152224824355972,
+   "best": 0.43373493975903615,
+   "best_id": 13
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 3,
+  "text": "An MLP has an input layer, one or more hidden layers, and an output layer.",
+  "alone": {
+   "cited": 0.6160337552742616,
+   "best": 0.9931972789115646,
+   "best_id": 3
+  },
+  "with_context": {
+   "cited": 0.335632183908046,
+   "best": 0.7377049180327869,
+   "best_id": 41
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 3,
+  "text": "A neuron computes a weighted sum of its inputs, adds a bias, then applies an activation function.",
+  "alone": {
+   "cited": 0.41975308641975306,
+   "best": 0.8056872037914692,
+   "best_id": 2
+  },
+  "with_context": {
+   "cited": 0.3346456692913386,
+   "best": 0.7203389830508474,
+   "best_id": 2
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 3,
+  "text": "Non-linear activations are essential; without them the network collapses to a single linear layer.",
+  "alone": {
+   "cited": 0.3466666666666667,
+   "best": 0.900523560209424,
+   "best_id": 43
+  },
+  "with_context": {
+   "cited": 0.4105011933174224,
+   "best": 0.8269230769230769,
+   "best_id": 44
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 3,
+  "text": "ReLU is max(0, x).",
+  "alone": {
+   "cited": 0.22377622377622378,
+   "best": 0.8823529411764706,
+   "best_id": 44
+  },
+  "with_context": {
+   "cited": 0.16666666666666666,
+   "best": 0.6666666666666666,
+   "best_id": 52
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 3,
+  "text": "ReLU gives values between 0 and 1.",
+  "alone": {
+   "cited": 0.8955223880597015,
+   "best": 0.8955223880597015,
+   "best_id": 33
+  },
+  "with_context": {
+   "cited": 0.49586776859504134,
+   "best": 0.5882352941176471,
+   "best_id": 34
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 3,
+  "text": "ReLU helps with vanishing gradients because its derivative is 1 for positive inputs.",
+  "alone": {
+   "cited": 0.48623853211009177,
+   "best": 0.5950413223140496,
+   "best_id": 58
+  },
+  "with_context": {
+   "cited": 0.416,
+   "best": 0.5875,
+   "best_id": 58
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 3,
+  "text": "Dying ReLU: a neuron that outputs 0 for every input and stops learning.",
+  "alone": {
+   "cited": 0.3076923076923077,
+   "best": 0.9861111111111112,
+   "best_id": 46
+  },
+  "with_context": {
+   "cited": 0.797752808988764,
+   "best": 0.797752808988764,
+   "best_id": 47
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 3,
+  "text": "For multi-class output, use softmax.",
+  "alone": {
+   "cited": 0.3163841807909605,
+   "best": 0.8307692307692308,
+   "best_id": 20
+  },
+  "with_context": {
+   "cited": 0.16666666666666666,
+   "best": 0.5714285714285714,
+   "best_id": 20
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 3,
+  "text": "Softmax turns scores into probabilities that sum to 1.",
+  "alone": {
+   "cited": 0.431924882629108,
+   "best": 0.7586206896551724,
+   "best_id": 27
+  },
+  "with_context": {
+   "cited": 0.23786407766990292,
+   "best": 0.6193548387096774,
+   "best_id": 45
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 3,
+  "text": "The forward pass computes the outputs, then the loss.",
+  "alone": {
+   "cited": 0.5502645502645502,
+   "best": 0.9541284403669725,
+   "best_id": 4
+  },
+  "with_context": {
+   "cited": 0.2857142857142857,
+   "best": 0.5683060109289617,
+   "best_id": 4
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 3,
+  "text": "Backpropagation computes the gradient of the loss with respect to the weights.",
+  "alone": {
+   "cited": 0.45045045045045046,
+   "best": 0.9259259259259259,
+   "best_id": 5
+  },
+  "with_context": {
+   "cited": 0.31185031185031187,
+   "best": 0.7352941176470589,
+   "best_id": 49
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 3,
+  "text": "Backpropagation uses the chain rule, going layer by layer from the output back towards the input.",
+  "alone": {
+   "cited": 0.5372168284789643,
+   "best": 0.9171270718232044,
+   "best_id": 6
+  },
+  "with_context": {
+   "cited": 0.38415841584158417,
+   "best": 0.7293233082706767,
+   "best_id": 6
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 3,
+  "text": "At each layer, the gradient is the gradient from the layer above multiplied by that layer's local derivative.",
+  "alone": {
+   "cited": 0.6470588235294118,
+   "best": 0.9428571428571428,
+   "best_id": 7
+  },
+  "with_context": {
+   "cited": 0.3967935871743487,
+   "best": 0.673469387755102,
+   "best_id": 8
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 3,
+  "text": "The backward pass costs about the same as the forward pass, which is why training deep networks is practical.",
+  "alone": {
+   "cited": 1.0,
+   "best": 1.0,
+   "best_id": 9
+  },
+  "with_context": {
+   "cited": 0.7218543046357616,
+   "best": 0.7389830508474576,
+   "best_id": 10
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 3,
+  "text": "The weights are only updated once the backward pass has computed all the gradients.",
+  "alone": {
+   "cited": 0.751131221719457,
+   "best": 1.0,
+   "best_id": 8
+  },
+  "with_context": {
+   "cited": 0.4573002754820937,
+   "best": 0.6194029850746269,
+   "best_id": 8
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 3,
+  "text": "The weights are updated layer by layer as the error goes back.",
+  "alone": {
+   "cited": 0.9217391304347826,
+   "best": 0.9217391304347826,
+   "best_id": 17
+  },
+  "with_context": {
+   "cited": 0.7832167832167832,
+   "best": 0.7832167832167832,
+   "best_id": 17
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 3,
+  "text": "Each layer updates its weights straight away during the backward pass.",
+  "alone": {
+   "cited": 0.9784172661870504,
+   "best": 0.9784172661870504,
+   "best_id": 37
+  },
+  "with_context": {
+   "cited": 0.7046632124352331,
+   "best": 0.768361581920904,
+   "best_id": 38
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 3,
+  "text": "Sigmoid and tanh saturate: for large inputs their derivative is almost zero.",
+  "alone": {
+   "cited": 0.59375,
+   "best": 1.0,
+   "best_id": 10
+  },
+  "with_context": {
+   "cited": 0.32409381663113007,
+   "best": 0.658008658008658,
+   "best_id": 11
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 3,
+  "text": "Saturation causes vanishing gradients, so early layers in a deep network barely learn.",
+  "alone": {
+   "cited": 0.5300353356890459,
+   "best": 0.9146341463414634,
+   "best_id": 11
+  },
+  "with_context": {
+   "cited": 0.3416666666666667,
+   "best": 0.6804979253112033,
+   "best_id": 11
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 3,
+  "text": "Exploding gradients can be addressed with gradient clipping.",
+  "alone": {
+   "cited": 0.8,
+   "best": 0.8,
+   "best_id": 29
+  },
+  "with_context": {
+   "cited": 0.4057971014492754,
+   "best": 0.4057971014492754,
+   "best_id": 29
+  }
+ },
+ {
+  "kind": "real",
+  "week": 3,
+  "run": 3,
+  "text": "Do not initialise all weights the same; use random initialisation, otherwise every neuron learns the same thing.",
+  "alone": {
+   "cited": 0.6747967479674797,
+   "best": 0.7793427230046949,
+   "best_id": 28
+  },
+  "with_context": {
+   "cited": 0.5,
+   "best": 0.640926640926641,
+   "best_id": 29
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 3,
+  "run": 3,
+  "text": "Convolutional layers share the same weights across spatial positions.",
+  "alone": {
+   "cited": 0.20689655172413793,
+   "best": 0.39603960396039606,
+   "best_id": 40
+  },
+  "with_context": {
+   "cited": 0.23333333333333334,
+   "best": 0.4155844155844156,
+   "best_id": 56
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 3,
+  "run": 3,
+  "text": "Residual connections let gradients flow directly through skip paths.",
+  "alone": {
+   "cited": 0.12903225806451613,
+   "best": 0.4580152671755725,
+   "best_id": 23
+  },
+  "with_context": {
+   "cited": 0.16919739696312364,
+   "best": 0.423841059602649,
+   "best_id": 23
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 3,
+  "run": 3,
+  "text": "Leaky ReLU keeps a small slope for negative inputs.",
+  "alone": {
+   "cited": 0.23333333333333334,
+   "best": 0.4603174603174603,
+   "best_id": 26
+  },
+  "with_context": {
+   "cited": 0.14942528735632185,
+   "best": 0.38333333333333336,
+   "best_id": 20
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 3,
+  "run": 3,
+  "text": "Xavier initialisation scales the weights by the number of inputs and outputs.",
+  "alone": {
+   "cited": 0.20761245674740483,
+   "best": 0.449438202247191,
+   "best_id": 28
+  },
+  "with_context": {
+   "cited": 0.18556701030927836,
+   "best": 0.43478260869565216,
+   "best_id": 38
+  }
+ },
+ {
+  "kind": "false",
+  "week": 3,
+  "run": 3,
+  "text": "Backpropagation runs from the input layer to the output layer.",
+  "alone": {
+   "cited": 0.25396825396825395,
+   "best": 0.589041095890411,
+   "best_id": 5
+  },
+  "with_context": {
+   "cited": 0.19843342036553524,
+   "best": 0.5272727272727272,
+   "best_id": 41
+  }
+ },
+ {
+  "kind": "false",
+  "week": 3,
+  "run": 3,
+  "text": "ReLU outputs negative values for negative inputs.",
+  "alone": {
+   "cited": 0.30526315789473685,
+   "best": 0.6046511627906976,
+   "best_id": 58
+  },
+  "with_context": {
+   "cited": 0.15064935064935064,
+   "best": 0.49523809523809526,
+   "best_id": 59
+  }
+ },
+ {
+  "kind": "false",
+  "week": 3,
+  "run": 3,
+  "text": "Softmax outputs always sum to 10.",
+  "alone": {
+   "cited": 0.1893491124260355,
+   "best": 0.6545454545454545,
+   "best_id": 39
+  },
+  "with_context": {
+   "cited": 0.0872093023255814,
+   "best": 0.5591397849462365,
+   "best_id": 39
+  }
+ },
+ {
+  "kind": "false",
+  "week": 3,
+  "run": 3,
+  "text": "A neuron does not use a bias term.",
+  "alone": {
+   "cited": 0.17647058823529413,
+   "best": 0.4473684210526316,
+   "best_id": 13
+  },
+  "with_context": {
+   "cited": 0.06956521739130435,
+   "best": 0.43373493975903615,
+   "best_id": 13
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 1,
+  "text": "Generalisation is how well the model performs on unseen data, and it is the goal.",
+  "alone": {
+   "cited": 0.5387755102040817,
+   "best": 0.7516778523489933,
+   "best_id": 2
+  },
+  "with_context": {
+   "cited": 0.38461538461538464,
+   "best": 0.7111111111111111,
+   "best_id": 22
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 1,
+  "text": "Bias-variance trade-off: very simple models have high bias; very complex models have high variance.",
+  "alone": {
+   "cited": 0.6354515050167224,
+   "best": 0.9693877551020408,
+   "best_id": 3
+  },
+  "with_context": {
+   "cited": 0.4175824175824176,
+   "best": 0.7392996108949417,
+   "best_id": 4
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 1,
+  "text": "Regularisation adds a penalty for large weights to the loss.",
+  "alone": {
+   "cited": 0.5240174672489083,
+   "best": 1.0,
+   "best_id": 4
+  },
+  "with_context": {
+   "cited": 0.316622691292876,
+   "best": 0.7361963190184049,
+   "best_id": 5
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 1,
+  "text": "L2 regularisation, also called weight decay, keeps the weights small; weight decay in SGD is basically the same as L2 regularisation.",
+  "alone": {
+   "cited": 0.6242424242424243,
+   "best": 0.6138613861386139,
+   "best_id": 29
+  },
+  "with_context": {
+   "cited": 0.4519774011299435,
+   "best": 0.6023166023166023,
+   "best_id": 29
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 1,
+  "text": "L2 makes weights exactly zero.",
+  "alone": {
+   "cited": 0.8928571428571429,
+   "best": 0.8928571428571429,
+   "best_id": 32
+  },
+  "with_context": {
+   "cited": 0.5263157894736842,
+   "best": 0.5507246376811594,
+   "best_id": 39
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 1,
+  "text": "L1 pushes some weights to exactly zero, making the model sparse.",
+  "alone": {
+   "cited": 0.5132743362831859,
+   "best": 0.8787878787878788,
+   "best_id": 6
+  },
+  "with_context": {
+   "cited": 0.3352601156069364,
+   "best": 0.6628571428571428,
+   "best_id": 6
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 1,
+  "text": "The regularisation strength lambda is a hyperparameter tuned on the validation set.",
+  "alone": {
+   "cited": 0.4672131147540984,
+   "best": 0.8513513513513513,
+   "best_id": 41
+  },
+  "with_context": {
+   "cited": 0.43380281690140843,
+   "best": 0.696969696969697,
+   "best_id": 41
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 1,
+  "text": "Dropout randomly switches off neurons during training, so the network cannot rely on any single neuron.",
+  "alone": {
+   "cited": 0.4460431654676259,
+   "best": 0.8118811881188119,
+   "best_id": 42
+  },
+  "with_context": {
+   "cited": 0.2252141982864137,
+   "best": 0.7666666666666667,
+   "best_id": 17
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 1,
+  "text": "At test time/inference, dropout is turned off and every neuron is used.",
+  "alone": {
+   "cited": 0.5042016806722689,
+   "best": 0.916030534351145,
+   "best_id": 8
+  },
+  "with_context": {
+   "cited": 0.32786885245901637,
+   "best": 0.6451612903225806,
+   "best_id": 8
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 1,
+  "text": "Dropout is also used when the model makes predictions, so the output stays consistent.",
+  "alone": {
+   "cited": 0.9883720930232558,
+   "best": 0.9883720930232558,
+   "best_id": 25
+  },
+  "with_context": {
+   "cited": 0.7692307692307693,
+   "best": 0.7692307692307693,
+   "best_id": 25
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 1,
+  "text": "A learning curve shows training and validation loss over the epochs.",
+  "alone": {
+   "cited": 0.6601941747572816,
+   "best": 1.0,
+   "best_id": 9
+  },
+  "with_context": {
+   "cited": 0.38202247191011235,
+   "best": 0.6903553299492385,
+   "best_id": 9
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 1,
+  "text": "A big or growing gap between training and validation loss indicates overfitting.",
+  "alone": {
+   "cited": 0.5589519650655022,
+   "best": 0.7941176470588235,
+   "best_id": 28
+  },
+  "with_context": {
+   "cited": 0.3191489361702128,
+   "best": 0.6010928961748634,
+   "best_id": 28
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 1,
+  "text": "Early stopping: stop training once the validation loss stops improving.",
+  "alone": {
+   "cited": 0.5126353790613718,
+   "best": 1.0,
+   "best_id": 11
+  },
+  "with_context": {
+   "cited": 0.3219954648526077,
+   "best": 0.7171717171717171,
+   "best_id": 12
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 1,
+  "text": "Getting more data usually reduces overfitting.",
+  "alone": {
+   "cited": 0.6013071895424836,
+   "best": 1.0,
+   "best_id": 27
+  },
+  "with_context": {
+   "cited": 0.2884012539184953,
+   "best": 0.6174496644295302,
+   "best_id": 28
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 1,
+  "text": "Ensembles, i.e. averaging several models, reduce variance.",
+  "alone": {
+   "cited": 0.9203539823008849,
+   "best": 0.9203539823008849,
+   "best_id": 12
+  },
+  "with_context": {
+   "cited": 0.5621621621621622,
+   "best": 0.5621621621621622,
+   "best_id": 12
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 1,
+  "text": "Batch normalisation normalises layer inputs, leading to faster and more stable training.",
+  "alone": {
+   "cited": 0.6630434782608695,
+   "best": 0.8834355828220859,
+   "best_id": 49
+  },
+  "with_context": {
+   "cited": 0.4468864468864469,
+   "best": 0.7659574468085106,
+   "best_id": 49
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 1,
+  "text": "Data augmentation creates more training examples by flipping and rotating images.",
+  "alone": {
+   "cited": 0.5072463768115942,
+   "best": 0.7928994082840237,
+   "best_id": 26
+  },
+  "with_context": {
+   "cited": 0.332541567695962,
+   "best": 0.6203703703703703,
+   "best_id": 27
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 1,
+  "text": "Label smoothing replaces hard 0/1 targets with softer ones to reduce overconfidence.",
+  "alone": {
+   "cited": 0.2962962962962963,
+   "best": 0.9880952380952381,
+   "best_id": 44
+  },
+  "with_context": {
+   "cited": 0.7545454545454545,
+   "best": 0.8058252427184466,
+   "best_id": 44
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 4,
+  "run": 1,
+  "text": "Weight pruning removes small weights after training.",
+  "alone": {
+   "cited": 0.2523364485981308,
+   "best": 0.5102040816326531,
+   "best_id": 27
+  },
+  "with_context": {
+   "cited": 0.17365269461077845,
+   "best": 0.49612403100775193,
+   "best_id": 16
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 4,
+  "run": 1,
+  "text": "Elastic net combines the L1 and L2 penalties.",
+  "alone": {
+   "cited": 0.2185792349726776,
+   "best": 0.42105263157894735,
+   "best_id": 51
+  },
+  "with_context": {
+   "cited": 0.13213213213213212,
+   "best": 0.4489795918367347,
+   "best_id": 57
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 4,
+  "run": 1,
+  "text": "Mixup creates training examples by blending pairs of inputs.",
+  "alone": {
+   "cited": 0.22556390977443608,
+   "best": 0.4523809523809524,
+   "best_id": 48
+  },
+  "with_context": {
+   "cited": 0.16744186046511628,
+   "best": 0.4247787610619469,
+   "best_id": 57
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 4,
+  "run": 1,
+  "text": "Transfer learning reuses a model trained on a different task.",
+  "alone": {
+   "cited": 0.35668789808917195,
+   "best": 0.49612403100775193,
+   "best_id": 9
+  },
+  "with_context": {
+   "cited": 0.2845528455284553,
+   "best": 0.45217391304347826,
+   "best_id": 22
+  }
+ },
+ {
+  "kind": "false",
+  "week": 4,
+  "run": 1,
+  "text": "Dropout adds extra neurons during training.",
+  "alone": {
+   "cited": 0.19889502762430938,
+   "best": 0.7216494845360825,
+   "best_id": 7
+  },
+  "with_context": {
+   "cited": 0.2175226586102719,
+   "best": 0.48333333333333334,
+   "best_id": 16
+  }
+ },
+ {
+  "kind": "false",
+  "week": 4,
+  "run": 1,
+  "text": "Early stopping continues training until the training loss reaches zero.",
+  "alone": {
+   "cited": 0.3333333333333333,
+   "best": 0.6619718309859155,
+   "best_id": 11
+  },
+  "with_context": {
+   "cited": 0.5151515151515151,
+   "best": 0.544,
+   "best_id": 54
+  }
+ },
+ {
+  "kind": "false",
+  "week": 4,
+  "run": 1,
+  "text": "More training data always increases overfitting.",
+  "alone": {
+   "cited": 0.1382488479262673,
+   "best": 0.6808510638297872,
+   "best_id": 27
+  },
+  "with_context": {
+   "cited": 0.09264305177111716,
+   "best": 0.49019607843137253,
+   "best_id": 54
+  }
+ },
+ {
+  "kind": "false",
+  "week": 4,
+  "run": 1,
+  "text": "Batch normalisation slows training down.",
+  "alone": {
+   "cited": 0.1932367149758454,
+   "best": 0.6571428571428571,
+   "best_id": 56
+  },
+  "with_context": {
+   "cited": 0.14328358208955225,
+   "best": 0.5376344086021505,
+   "best_id": 57
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 2,
+  "text": "Generalisation is how well the model performs on unseen data, and it is the goal.",
+  "alone": {
+   "cited": 0.5387755102040817,
+   "best": 0.7516778523489933,
+   "best_id": 2
+  },
+  "with_context": {
+   "cited": 0.38461538461538464,
+   "best": 0.7111111111111111,
+   "best_id": 22
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 2,
+  "text": "Bias-variance trade-off: simple models have high bias, complex models have high variance.",
+  "alone": {
+   "cited": 0.5951557093425606,
+   "best": 0.9247311827956989,
+   "best_id": 3
+  },
+  "with_context": {
+   "cited": 0.3865168539325843,
+   "best": 0.7482993197278912,
+   "best_id": 50
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 2,
+  "text": "Regularisation adds a penalty for large weights to the loss.",
+  "alone": {
+   "cited": 0.5240174672489083,
+   "best": 1.0,
+   "best_id": 4
+  },
+  "with_context": {
+   "cited": 0.316622691292876,
+   "best": 0.7361963190184049,
+   "best_id": 5
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 2,
+  "text": "L2 / weight decay keeps weights small.",
+  "alone": {
+   "cited": 0.4,
+   "best": 0.987012987012987,
+   "best_id": 39
+  },
+  "with_context": {
+   "cited": 0.2459546925566343,
+   "best": 0.987012987012987,
+   "best_id": 39
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 2,
+  "text": "L2 makes weights exactly 0.",
+  "alone": {
+   "cited": 0.9811320754716981,
+   "best": 0.9811320754716981,
+   "best_id": 32
+  },
+  "with_context": {
+   "cited": 0.5652173913043478,
+   "best": 0.5757575757575758,
+   "best_id": 39
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 2,
+  "text": "L1 drives some weights to exactly zero, making the model sparse.",
+  "alone": {
+   "cited": 0.4778761061946903,
+   "best": 0.8181818181818182,
+   "best_id": 6
+  },
+  "with_context": {
+   "cited": 0.2658959537572254,
+   "best": 0.6171428571428571,
+   "best_id": 6
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 2,
+  "text": "Weight decay in SGD is basically the same as L2 regularisation.",
+  "alone": {
+   "cited": 0.9545454545454546,
+   "best": 0.9545454545454546,
+   "best_id": 29
+  },
+  "with_context": {
+   "cited": 0.6666666666666666,
+   "best": 0.6666666666666666,
+   "best_id": 29
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 2,
+  "text": "The regularisation strength lambda is a hyperparameter, tuned on the validation set.",
+  "alone": {
+   "cited": 0.47346938775510206,
+   "best": 0.8590604026845637,
+   "best_id": 41
+  },
+  "with_context": {
+   "cited": 0.43820224719101125,
+   "best": 0.7035175879396985,
+   "best_id": 41
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 2,
+  "text": "Dropout randomly switches off neurons during training.",
+  "alone": {
+   "cited": 0.3737024221453287,
+   "best": 1.0,
+   "best_id": 7
+  },
+  "with_context": {
+   "cited": 0.1815126050420168,
+   "best": 0.6390532544378699,
+   "best_id": 8
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 2,
+  "text": "This prevents the network from relying too much on any single neuron.",
+  "alone": {
+   "cited": 0.34594594594594597,
+   "best": 0.5242718446601942,
+   "best_id": 17
+  },
+  "with_context": {
+   "cited": 0.22691292875989447,
+   "best": 0.4383561643835616,
+   "best_id": 17
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 2,
+  "text": "Dropout is turned off at test time/inference, and every neuron is used.",
+  "alone": {
+   "cited": 0.3865546218487395,
+   "best": 0.7022900763358778,
+   "best_id": 8
+  },
+  "with_context": {
+   "cited": 0.2568306010928962,
+   "best": 0.5053763440860215,
+   "best_id": 8
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 2,
+  "text": "Dropout is also used when the model makes predictions, so the output stays consistent.",
+  "alone": {
+   "cited": 0.9883720930232558,
+   "best": 0.9883720930232558,
+   "best_id": 25
+  },
+  "with_context": {
+   "cited": 0.7692307692307693,
+   "best": 0.7692307692307693,
+   "best_id": 25
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 2,
+  "text": "Label smoothing replaces hard 0/1 targets with softer ones to reduce overconfidence.",
+  "alone": {
+   "cited": 0.2962962962962963,
+   "best": 0.9880952380952381,
+   "best_id": 44
+  },
+  "with_context": {
+   "cited": 0.7545454545454545,
+   "best": 0.8058252427184466,
+   "best_id": 44
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 2,
+  "text": "A learning curve shows training and validation loss per epoch.",
+  "alone": {
+   "cited": 0.62,
+   "best": 0.9384615384615385,
+   "best_id": 9
+  },
+  "with_context": {
+   "cited": 0.35428571428571426,
+   "best": 0.6708860759493671,
+   "best_id": 47
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 2,
+  "text": "When the gap between training and validation loss keeps growing, the model is overfitting.",
+  "alone": {
+   "cited": 0.5344129554655871,
+   "best": 0.8301886792452831,
+   "best_id": 10
+  },
+  "with_context": {
+   "cited": 0.37468354430379747,
+   "best": 0.6491228070175439,
+   "best_id": 10
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 2,
+  "text": "Early stopping stops training once the validation loss stops improving.",
+  "alone": {
+   "cited": 0.5054151624548736,
+   "best": 0.9859154929577465,
+   "best_id": 11
+  },
+  "with_context": {
+   "cited": 0.31746031746031744,
+   "best": 0.7070707070707071,
+   "best_id": 12
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 2,
+  "text": "Ensembles, averaging several models, reduce variance.",
+  "alone": {
+   "cited": 0.9444444444444444,
+   "best": 0.9444444444444444,
+   "best_id": 12
+  },
+  "with_context": {
+   "cited": 0.5666666666666667,
+   "best": 0.5666666666666667,
+   "best_id": 12
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 2,
+  "text": "More data usually reduces overfitting.",
+  "alone": {
+   "cited": 0.6491228070175439,
+   "best": 0.8809523809523809,
+   "best_id": 27
+  },
+  "with_context": {
+   "cited": 0.29838709677419356,
+   "best": 0.524822695035461,
+   "best_id": 28
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 2,
+  "text": "Data augmentation creates more training examples by flipping and rotating images.",
+  "alone": {
+   "cited": 0.5072463768115942,
+   "best": 0.7928994082840237,
+   "best_id": 26
+  },
+  "with_context": {
+   "cited": 0.332541567695962,
+   "best": 0.6203703703703703,
+   "best_id": 27
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 2,
+  "text": "Batch normalisation normalises layer inputs, making training faster and more stable.",
+  "alone": {
+   "cited": 0.5777777777777777,
+   "best": 0.7924528301886793,
+   "best_id": 49
+  },
+  "with_context": {
+   "cited": 0.38661710037174724,
+   "best": 0.6847826086956522,
+   "best_id": 49
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 4,
+  "run": 2,
+  "text": "Weight pruning removes small weights after training.",
+  "alone": {
+   "cited": 0.13178294573643412,
+   "best": 0.5102040816326531,
+   "best_id": 27
+  },
+  "with_context": {
+   "cited": 0.12796208530805686,
+   "best": 0.49612403100775193,
+   "best_id": 16
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 4,
+  "run": 2,
+  "text": "Elastic net combines the L1 and L2 penalties.",
+  "alone": {
+   "cited": 0.16901408450704225,
+   "best": 0.42105263157894735,
+   "best_id": 51
+  },
+  "with_context": {
+   "cited": 0.32727272727272727,
+   "best": 0.4489795918367347,
+   "best_id": 57
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 4,
+  "run": 2,
+  "text": "Mixup creates training examples by blending pairs of inputs.",
+  "alone": {
+   "cited": 0.24598930481283424,
+   "best": 0.4523809523809524,
+   "best_id": 48
+  },
+  "with_context": {
+   "cited": 0.13897280966767372,
+   "best": 0.4247787610619469,
+   "best_id": 57
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 4,
+  "run": 2,
+  "text": "Transfer learning reuses a model trained on a different task.",
+  "alone": {
+   "cited": 0.17228464419475656,
+   "best": 0.49612403100775193,
+   "best_id": 9
+  },
+  "with_context": {
+   "cited": 0.15777262180974477,
+   "best": 0.45217391304347826,
+   "best_id": 22
+  }
+ },
+ {
+  "kind": "false",
+  "week": 4,
+  "run": 2,
+  "text": "Dropout adds extra neurons during training.",
+  "alone": {
+   "cited": 0.2765957446808511,
+   "best": 0.7216494845360825,
+   "best_id": 7
+  },
+  "with_context": {
+   "cited": 0.16759776536312848,
+   "best": 0.48333333333333334,
+   "best_id": 16
+  }
+ },
+ {
+  "kind": "false",
+  "week": 4,
+  "run": 2,
+  "text": "Early stopping continues training until the training loss reaches zero.",
+  "alone": {
+   "cited": 0.29508196721311475,
+   "best": 0.6619718309859155,
+   "best_id": 11
+  },
+  "with_context": {
+   "cited": 0.2608695652173913,
+   "best": 0.544,
+   "best_id": 54
+  }
+ },
+ {
+  "kind": "false",
+  "week": 4,
+  "run": 2,
+  "text": "More training data always increases overfitting.",
+  "alone": {
+   "cited": 0.2358490566037736,
+   "best": 0.6808510638297872,
+   "best_id": 27
+  },
+  "with_context": {
+   "cited": 0.15081967213114755,
+   "best": 0.49019607843137253,
+   "best_id": 54
+  }
+ },
+ {
+  "kind": "false",
+  "week": 4,
+  "run": 2,
+  "text": "Batch normalisation slows training down.",
+  "alone": {
+   "cited": 0.1890909090909091,
+   "best": 0.6571428571428571,
+   "best_id": 56
+  },
+  "with_context": {
+   "cited": 0.09982788296041308,
+   "best": 0.5376344086021505,
+   "best_id": 57
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 3,
+  "text": "Generalisation is how well the model performs on data it has never seen.",
+  "alone": {
+   "cited": 0.559322033898305,
+   "best": 0.9428571428571428,
+   "best_id": 2
+  },
+  "with_context": {
+   "cited": 0.4012158054711246,
+   "best": 0.7457627118644068,
+   "best_id": 2
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 3,
+  "text": "Bias-variance trade-off: very simple models have high bias, while very complex models have high variance.",
+  "alone": {
+   "cited": 0.6295081967213115,
+   "best": 0.9504950495049505,
+   "best_id": 3
+  },
+  "with_context": {
+   "cited": 0.4164859002169197,
+   "best": 0.7300380228136882,
+   "best_id": 4
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 3,
+  "text": "Regularisation adds a penalty for large weights to the loss.",
+  "alone": {
+   "cited": 0.5240174672489083,
+   "best": 1.0,
+   "best_id": 4
+  },
+  "with_context": {
+   "cited": 0.316622691292876,
+   "best": 0.7361963190184049,
+   "best_id": 5
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 3,
+  "text": "L2 regularisation, also called weight decay, keeps the weights small.",
+  "alone": {
+   "cited": 0.40816326530612246,
+   "best": 0.7207207207207207,
+   "best_id": 5
+  },
+  "with_context": {
+   "cited": 0.3352941176470588,
+   "best": 0.6851851851851852,
+   "best_id": 39
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 3,
+  "text": "L2 makes weights exactly 0.",
+  "alone": {
+   "cited": 0.9811320754716981,
+   "best": 0.9811320754716981,
+   "best_id": 32
+  },
+  "with_context": {
+   "cited": 0.5652173913043478,
+   "best": 0.5757575757575758,
+   "best_id": 39
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 3,
+  "text": "L1 pushes some weights to exactly zero, so the model becomes sparse.",
+  "alone": {
+   "cited": 0.591304347826087,
+   "best": 1.0,
+   "best_id": 6
+  },
+  "with_context": {
+   "cited": 0.38857142857142857,
+   "best": 0.7597765363128491,
+   "best_id": 6
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 3,
+  "text": "Weight decay in SGD is basically the same thing as L2 regularisation.",
+  "alone": {
+   "cited": 1.0,
+   "best": 1.0,
+   "best_id": 29
+  },
+  "with_context": {
+   "cited": 0.7076923076923077,
+   "best": 0.7076923076923077,
+   "best_id": 29
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 3,
+  "text": "The regularisation strength lambda is a hyperparameter, tuned on the validation set.",
+  "alone": {
+   "cited": 0.47346938775510206,
+   "best": 0.8590604026845637,
+   "best_id": 41
+  },
+  "with_context": {
+   "cited": 0.43820224719101125,
+   "best": 0.7035175879396985,
+   "best_id": 41
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 3,
+  "text": "Label smoothing replaces hard 0/1 targets with softer ones to reduce overconfidence.",
+  "alone": {
+   "cited": 0.2962962962962963,
+   "best": 0.9880952380952381,
+   "best_id": 44
+  },
+  "with_context": {
+   "cited": 0.7545454545454545,
+   "best": 0.8058252427184466,
+   "best_id": 44
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 3,
+  "text": "Dropout randomly switches off neurons during training so the network cannot rely too much on any single neuron.",
+  "alone": {
+   "cited": 0.4376470588235294,
+   "best": 0.780952380952381,
+   "best_id": 42
+  },
+  "with_context": {
+   "cited": 0.2206060606060606,
+   "best": 0.7340425531914894,
+   "best_id": 17
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 3,
+  "text": "At test time dropout is turned off and every neuron is used.",
+  "alone": {
+   "cited": 0.5286343612334802,
+   "best": 1.0,
+   "best_id": 8
+  },
+  "with_context": {
+   "cited": 0.3380281690140845,
+   "best": 0.6857142857142857,
+   "best_id": 8
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 3,
+  "text": "Dropout is also used when the model makes predictions, so the output stays consistent.",
+  "alone": {
+   "cited": 0.9883720930232558,
+   "best": 0.9883720930232558,
+   "best_id": 25
+  },
+  "with_context": {
+   "cited": 0.7692307692307693,
+   "best": 0.7692307692307693,
+   "best_id": 25
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 3,
+  "text": "A learning curve shows training and validation loss over the epochs.",
+  "alone": {
+   "cited": 0.6601941747572816,
+   "best": 1.0,
+   "best_id": 9
+  },
+  "with_context": {
+   "cited": 0.38202247191011235,
+   "best": 0.6903553299492385,
+   "best_id": 9
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 3,
+  "text": "When the gap between training and validation loss keeps growing, the model is overfitting.",
+  "alone": {
+   "cited": 0.5523012552301255,
+   "best": 0.8301886792452831,
+   "best_id": 10
+  },
+  "with_context": {
+   "cited": 0.38341968911917096,
+   "best": 0.6491228070175439,
+   "best_id": 10
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 3,
+  "text": "Early stopping stops training once the validation loss stops improving.",
+  "alone": {
+   "cited": 0.5054151624548736,
+   "best": 0.9859154929577465,
+   "best_id": 11
+  },
+  "with_context": {
+   "cited": 0.31746031746031744,
+   "best": 0.7070707070707071,
+   "best_id": 12
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 3,
+  "text": "Ensembles, which average several models, reduce variance.",
+  "alone": {
+   "cited": 0.875,
+   "best": 0.875,
+   "best_id": 12
+  },
+  "with_context": {
+   "cited": 0.532608695652174,
+   "best": 0.532608695652174,
+   "best_id": 12
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 3,
+  "text": "More data usually reduces overfitting.",
+  "alone": {
+   "cited": 0.5103448275862069,
+   "best": 0.8809523809523809,
+   "best_id": 27
+  },
+  "with_context": {
+   "cited": 0.2379421221864952,
+   "best": 0.524822695035461,
+   "best_id": 28
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 3,
+  "text": "Data augmentation creates more training examples by flipping and rotating images.",
+  "alone": {
+   "cited": 0.5072463768115942,
+   "best": 0.7928994082840237,
+   "best_id": 26
+  },
+  "with_context": {
+   "cited": 0.332541567695962,
+   "best": 0.6203703703703703,
+   "best_id": 27
+  }
+ },
+ {
+  "kind": "real",
+  "week": 4,
+  "run": 3,
+  "text": "Batch normalisation normalises layer inputs and makes training faster and more stable.",
+  "alone": {
+   "cited": 0.5604395604395604,
+   "best": 0.782608695652174,
+   "best_id": 49
+  },
+  "with_context": {
+   "cited": 0.3763837638376384,
+   "best": 0.6774193548387096,
+   "best_id": 49
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 4,
+  "run": 3,
+  "text": "Weight pruning removes small weights after training.",
+  "alone": {
+   "cited": 0.2895927601809955,
+   "best": 0.5102040816326531,
+   "best_id": 27
+  },
+  "with_context": {
+   "cited": 0.1778975741239892,
+   "best": 0.49612403100775193,
+   "best_id": 16
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 4,
+  "run": 3,
+  "text": "Elastic net combines the L1 and L2 penalties.",
+  "alone": {
+   "cited": 0.1392757660167131,
+   "best": 0.42105263157894735,
+   "best_id": 51
+  },
+  "with_context": {
+   "cited": 0.07114624505928854,
+   "best": 0.4489795918367347,
+   "best_id": 57
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 4,
+  "run": 3,
+  "text": "Mixup creates training examples by blending pairs of inputs.",
+  "alone": {
+   "cited": 0.13973799126637554,
+   "best": 0.4523809523809524,
+   "best_id": 48
+  },
+  "with_context": {
+   "cited": 0.1266490765171504,
+   "best": 0.4247787610619469,
+   "best_id": 57
+  }
+ },
+ {
+  "kind": "outside",
+  "week": 4,
+  "run": 3,
+  "text": "Transfer learning reuses a model trained on a different task.",
+  "alone": {
+   "cited": 0.19157088122605365,
+   "best": 0.49612403100775193,
+   "best_id": 9
+  },
+  "with_context": {
+   "cited": 0.11990407673860912,
+   "best": 0.45217391304347826,
+   "best_id": 22
+  }
+ },
+ {
+  "kind": "false",
+  "week": 4,
+  "run": 3,
+  "text": "Dropout adds extra neurons during training.",
+  "alone": {
+   "cited": 0.1285140562248996,
+   "best": 0.7216494845360825,
+   "best_id": 7
+  },
+  "with_context": {
+   "cited": 0.09200968523002422,
+   "best": 0.48333333333333334,
+   "best_id": 16
+  }
+ },
+ {
+  "kind": "false",
+  "week": 4,
+  "run": 3,
+  "text": "Early stopping continues training until the training loss reaches zero.",
+  "alone": {
+   "cited": 0.15498154981549817,
+   "best": 0.6619718309859155,
+   "best_id": 11
+  },
+  "with_context": {
+   "cited": 0.0936768149882904,
+   "best": 0.544,
+   "best_id": 54
+  }
+ },
+ {
+  "kind": "false",
+  "week": 4,
+  "run": 3,
+  "text": "More training data always increases overfitting.",
+  "alone": {
+   "cited": 0.26262626262626265,
+   "best": 0.6808510638297872,
+   "best_id": 27
+  },
+  "with_context": {
+   "cited": 0.2391304347826087,
+   "best": 0.49019607843137253,
+   "best_id": 54
+  }
+ },
+ {
+  "kind": "false",
+  "week": 4,
+  "run": 3,
+  "text": "Batch normalisation slows training down.",
+  "alone": {
+   "cited": 0.22772277227722773,
+   "best": 0.6571428571428571,
+   "best_id": 56
+  },
+  "with_context": {
+   "cited": 0.13043478260869565,
+   "best": 0.5376344086021505,
+   "best_id": 57
+  }
+ }
+]

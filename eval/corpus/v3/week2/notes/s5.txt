@@ -1,0 +1,14 @@
+1. Address formats
+   - IPv6: 128 bits, hexadecimal.
+   - Network part + host part.
+   - Subnet mask marks the network bits.
+   - CIDR: /n = number of network bits.
+2. Subnets
+   - /24: 256 addresses, 254 usable.
+   - First = network address; last = broadcast address.
+   - Borrow one more bit: subnets double, hosts per subnet halve.
+   - Private ranges: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.
+3. Services
+   - DHCP steps: Discover, Offer, Request, Acknowledge (DORA).
+   - ARP: known IP -> MAC address.
+   (see tut sheet Q4-Q6)

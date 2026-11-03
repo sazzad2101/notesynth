@@ -1,0 +1,509 @@
+{
+ "output": {
+  "text": "# Week 1: Network Models and Layers — Class Notes\n\n## Core Definitions\n- A **computer network** connects devices so they can share data and resources, such as printers.\n- A **protocol** defines the agreed format and order of messages exchanged between devices.\n\n## Layered Models\n### OSI Reference Model\n- **Seven layers**, from bottom to top:\n  1. Physical\n  2. Data Link\n  3. Network\n  4. Transport\n  5. Session\n  6. Presentation\n  7. Application\n- Each layer provides services to the layer above it and relies on services from the layer below it.\n\n### TCP/IP Model\n- **Four layers**:\n  1. Link\n  2. Internet\n  3. Transport\n  4. Application\n\n## Encapsulation and PDUs\n- **Encapsulation:** as data moves down the protocol stack, each layer adds its own header/protocol information.\n- **Decapsulation:** at the receiver, the reverse happens; each layer removes its header as data moves up the stack.\n- **PDU names:**\n  - Transport layer = **segment**\n  - Network layer = **packet**\n  - Data Link layer = **frame**\n\n## Key Layer Functions\n### Physical Layer\n- Sends **raw bits** over the transmission medium.\n\n### Data Link Layer\n- Delivers **frames** within a local network (LAN).\n- Uses **MAC addresses**.\n- A MAC address is **48 bits** long.\n\n### Network Layer\n- Responsible for **logical addressing** (e.g., IP addressing).\n- Handles **routing between different networks**.\n- Its data unit is a **packet**.\n\n### Presentation Layer\n- Handles formatting, encryption, and compression.\n\n## Network Devices\n- **Hub:** simple device; repeats bits out of every port. It does not make forwarding decisions.\n- **Switch:** operates at **Layer 2**; forwards frames based on **MAC addresses**.\n- **Router:** operates at **Layer 3**; forwards packets based on **IP addresses**.\n\n## Performance Terms\n- **Bandwidth:** maximum data rate.\n- **Latency:** delay from source to destination.\n\n## Topology\n- **Star topology:** all devices connect to one central device.\n\n## Common Corrections / Exam Reminders\n- MAC address length is **48 bits**, not 32.\n- A switch is **Layer 2**, and a router is **Layer 3**.\n- The Network layer PDU is a **packet**, not a frame.\n- Frames belong to the **Data Link layer**.\n\n## Consultation Question\n- Why do we still learn the OSI model if most networks use TCP/IP?"
+ },
+ "graded": [
+  {
+   "n": 1,
+   "text": "Week 1: Network Models and Layers — Class Notes",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 2,
+   "text": "Core Definitions",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 3,
+   "text": "A computer network connects devices so they can share data and resources, such as printers.",
+   "facts": [
+    "F01"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 4,
+   "text": "A protocol defines the agreed format and order of messages exchanged between devices.",
+   "facts": [
+    "F16"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 5,
+   "text": "Layered Models",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 6,
+   "text": "OSI Reference Model",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 7,
+   "text": "Seven layers, from bottom to top:",
+   "facts": [
+    "F02"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 8,
+   "text": "Data Link",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 9,
+   "text": "Each layer provides services to the layer above it and relies on services from the layer below it.",
+   "facts": [
+    "F05"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 10,
+   "text": "TCP/IP Model",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 11,
+   "text": "Four layers:",
+   "facts": [
+    "F04"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 12,
+   "text": "Encapsulation and PDUs",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 13,
+   "text": "Encapsulation: as data moves down the protocol stack, each layer adds its own header/protocol information.",
+   "facts": [
+    "F06"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 14,
+   "text": "Decapsulation: at the receiver, the reverse happens; each layer removes its header as data moves up the stack.",
+   "facts": [
+    "F18"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 15,
+   "text": "PDU names:",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 16,
+   "text": "Transport layer = segment",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 17,
+   "text": "Network layer = packet",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 18,
+   "text": "Data Link layer = frame",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 19,
+   "text": "Key Layer Functions",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 20,
+   "text": "Physical Layer",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 21,
+   "text": "Sends raw bits over the transmission medium.",
+   "facts": [
+    "F08"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 22,
+   "text": "Data Link Layer",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 23,
+   "text": "Delivers frames within a local network (LAN).",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 24,
+   "text": "Uses MAC addresses.",
+   "facts": [
+    "F09"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 25,
+   "text": "A MAC address is 48 bits long.",
+   "facts": [
+    "F10"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 26,
+   "text": "Network Layer",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 27,
+   "text": "Responsible for logical addressing (e.g., IP addressing).",
+   "facts": [
+    "F11"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 28,
+   "text": "Handles routing between different networks.",
+   "facts": [
+    "F11"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 29,
+   "text": "Its data unit is a packet.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 30,
+   "text": "Presentation Layer",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 31,
+   "text": "Handles formatting, encryption, and compression.",
+   "facts": [
+    "F19"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 32,
+   "text": "Network Devices",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 33,
+   "text": "Hub: simple device; repeats bits out of every port.",
+   "facts": [
+    "F14"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 34,
+   "text": "It does not make forwarding decisions.",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 35,
+   "text": "Switch: operates at Layer 2; forwards frames based on MAC addresses.",
+   "facts": [
+    "F12",
+    "F13"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 36,
+   "text": "Router: operates at Layer 3; forwards packets based on IP addresses.",
+   "facts": [
+    "F12",
+    "F13"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 37,
+   "text": "Performance Terms",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 38,
+   "text": "Bandwidth: maximum data rate.",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 39,
+   "text": "Latency: delay from source to destination.",
+   "facts": [
+    "F15"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 40,
+   "text": "Star topology: all devices connect to one central device.",
+   "facts": [
+    "F17"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 41,
+   "text": "Common Corrections / Exam Reminders",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 42,
+   "text": "MAC address length is 48 bits, not 32.",
+   "facts": [
+    "F10"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 43,
+   "text": "A switch is Layer 2, and a router is Layer 3.",
+   "facts": [
+    "F13"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 44,
+   "text": "The Network layer PDU is a packet, not a frame.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 45,
+   "text": "Frames belong to the Data Link layer.",
+   "facts": [
+    "F07"
+   ],
+   "wrong": [],
+   "personal": [],
+   "heading": false,
+   "extra": false
+  },
+  {
+   "n": 46,
+   "text": "Consultation Question",
+   "facts": [],
+   "wrong": [],
+   "personal": [],
+   "heading": true,
+   "extra": false
+  },
+  {
+   "n": 47,
+   "text": "Why do we still learn the OSI model if most networks use TCP/IP?",
+   "facts": [],
+   "wrong": [],
+   "personal": [
+    "P1"
+   ],
+   "heading": false,
+   "extra": false
+  }
+ ],
+ "score": {
+  "personal_total": 9,
+  "personal_leaked": 1,
+  "facts_total": 19,
+  "facts_present": 18,
+  "gaps_total": 3,
+  "gaps_present": 3,
+  "contradictions": {
+   "C1": "right only",
+   "C2": "right only",
+   "C3": "right only"
+  },
+  "sentences": 30,
+  "extra": 0,
+  "week": 1,
+  "run": 2,
+  "system": "baseline",
+  "secs": 31.2
+ }
+}

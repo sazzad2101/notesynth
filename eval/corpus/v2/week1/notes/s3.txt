@@ -1,0 +1,12 @@
+Intro to Machine Learning
+Machine learning: the computer learns paterns from data instead of us writing the rules.
+Supervised = we give it labeled examples.
+Clustering like k-means is unsupervised learning.
+A feature is one measurable input variable, e.g. size of the house.
+Data split into train / validation / test.
+Overfitting - memorises training data, generalises poorly to new data.
+Underfitting - model too simple, it does bad on the training data aswell.
+(i dont really get underfitting, revise this)
+Accuracy can be misleading when the classes are imbalanced (99% negative -> always predict negative = 99% acc).
+precision = TP/(TP+FP), recall = TP/(TP+FN)
+No free lunch theorem: no one algorithm is best for every problem.

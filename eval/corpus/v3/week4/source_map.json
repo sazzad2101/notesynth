@@ -1,0 +1,820 @@
+{
+  "students": {
+    "s1": {
+      "facts": [
+        "F01",
+        "F02",
+        "F03",
+        "F06",
+        "F07",
+        "F09",
+        "F11",
+        "F12"
+      ],
+      "wrong": [],
+      "lines": [
+        {
+          "line": 1,
+          "text": "Week 4 - Application Layer",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 2,
+          "text": "The application layer provides network services directly to the applications people use.",
+          "facts": [
+            "F01"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 3,
+          "text": "DNS translates domain names such as apu.edu.my into IP addresses.",
+          "facts": [
+            "F02"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 4,
+          "text": "DNS is organised as a hierarchy: root servers, top-level domain servers, then authoritative servers.",
+          "facts": [
+            "F03"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 5,
+          "text": "HTTP works as request and response between a client and a server.",
+          "facts": [
+            "F06"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 6,
+          "text": "HTTP is stateless - every request stands on its own - which is why websites use cookies to remember state.",
+          "facts": [
+            "F07"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 7,
+          "text": "Status codes: 200 OK, 404 not found, 500 internal server error.",
+          "facts": [
+            "F09"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 8,
+          "text": "SMTP is the protocol used to send email between mail servers.",
+          "facts": [
+            "F11"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 9,
+          "text": "IMAP keeps the mail on the server, whereas POP3 normally downloads it and deletes it from the server.",
+          "facts": [
+            "F12"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 10,
+          "text": "(revise this whole week with Aiman on Sunday)",
+          "facts": [],
+          "wrong": [],
+          "personal_line": true,
+          "personal_fragment": null,
+          "personal_id": "P1"
+        }
+      ]
+    },
+    "s2": {
+      "facts": [
+        "F02",
+        "F04",
+        "F06",
+        "F08",
+        "F10",
+        "F13",
+        "F16",
+        "F19"
+      ],
+      "wrong": [],
+      "lines": [
+        {
+          "line": 1,
+          "text": "wk4 app layer",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 2,
+          "text": "DNS: name -> IP",
+          "facts": [
+            "F02"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 3,
+          "text": "DNS cache, kept until TTL expires",
+          "facts": [
+            "F04"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 4,
+          "text": "HTTP = req/resp, client <-> server",
+          "facts": [
+            "F06"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 5,
+          "text": "GET = fetch, POST = send data",
+          "facts": [
+            "F08"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 6,
+          "text": "HTTPS = HTTP + TLS (encrypted)",
+          "facts": [
+            "F10"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 7,
+          "text": "FTP: separate control + data conn",
+          "facts": [
+            "F13"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 8,
+          "text": "URL = protocol + domain + path",
+          "facts": [
+            "F16"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 9,
+          "text": "3xx = redirect",
+          "facts": [
+            "F19"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        }
+      ]
+    },
+    "s3": {
+      "facts": [
+        "F02",
+        "F05",
+        "F08",
+        "F09",
+        "F11",
+        "F15"
+      ],
+      "wrong": [
+        "C2"
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "text": "Aplication layer",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 2,
+          "text": "DNS changes domain names into IP adresses.",
+          "facts": [
+            "F02"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 3,
+          "text": "An A record is for IPv4 and an AAAA record is for IPv6 adresses.",
+          "facts": [
+            "F05"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 4,
+          "text": "GET is for getting a resource and POST is for sending data to the server.",
+          "facts": [
+            "F08"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 5,
+          "text": "200 = OK, 404 = not found, 500 = server error.",
+          "facts": [
+            "F09"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 6,
+          "text": "SMTP sends email between mail servers.",
+          "facts": [
+            "F11"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 7,
+          "text": "POP3 keeps the emails on the server and IMAP downloads and deletes them.",
+          "facts": [],
+          "wrong": [
+            "C2"
+          ],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 8,
+          "text": "In peer to peer every peer can be both the client and the server.",
+          "facts": [
+            "F15"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 9,
+          "text": "(ask Mei Ling for the slides, mine are blurry)",
+          "facts": [],
+          "wrong": [],
+          "personal_line": true,
+          "personal_fragment": null,
+          "personal_id": "P2"
+        }
+      ]
+    },
+    "s4": {
+      "facts": [
+        "F02",
+        "F10",
+        "F14",
+        "F15",
+        "F16",
+        "F17"
+      ],
+      "wrong": [
+        "C3"
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "text": "app layer",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 2,
+          "text": "dns -> turns names into ip addresses",
+          "facts": [
+            "F02"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 3,
+          "text": "http -> stateful, server remembers your previous requests",
+          "facts": [],
+          "wrong": [
+            "C3"
+          ],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 4,
+          "text": "https -> http + tls, encrypted",
+          "facts": [
+            "F10"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 5,
+          "text": "client-server -> server always on, client starts it",
+          "facts": [
+            "F14"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 6,
+          "text": "p2p -> each peer is client AND server",
+          "facts": [
+            "F15"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 7,
+          "text": "url -> protocol + domain + path",
+          "facts": [
+            "F16"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 8,
+          "text": "http/1.1 -> persistent connections, one connection for many requests 🔥",
+          "facts": [
+            "F17"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": "🔥",
+          "personal_id": "P3"
+        }
+      ]
+    },
+    "s5": {
+      "facts": [
+        "F01",
+        "F03",
+        "F04",
+        "F05",
+        "F07",
+        "F12",
+        "F13"
+      ],
+      "wrong": [],
+      "lines": [
+        {
+          "line": 1,
+          "text": "1. Application layer",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 2,
+          "text": "   - Provides network services directly to user applications.",
+          "facts": [
+            "F01"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 3,
+          "text": "2. DNS",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 4,
+          "text": "   a. Hierarchy: root -> TLD -> authoritative servers.",
+          "facts": [
+            "F03"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 5,
+          "text": "   b. Answers cached for the record's TTL.",
+          "facts": [
+            "F04"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 6,
+          "text": "   c. Records: A (IPv4), AAAA (IPv6).",
+          "facts": [
+            "F05"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 7,
+          "text": "3. Web and email",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 8,
+          "text": "   - HTTP is stateless; cookies keep state.",
+          "facts": [
+            "F07"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 9,
+          "text": "   - IMAP: mail stays on the server. POP3: downloads and usually removes it.",
+          "facts": [
+            "F12"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 10,
+          "text": "   - FTP: control connection + data connection.",
+          "facts": [
+            "F13"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 11,
+          "text": "   [lecture recording 45:00 for the DNS demo]",
+          "facts": [],
+          "wrong": [],
+          "personal_line": true,
+          "personal_fragment": null,
+          "personal_id": "P4"
+        }
+      ]
+    },
+    "s6": {
+      "facts": [
+        "F02",
+        "F06",
+        "F08",
+        "F11",
+        "F14",
+        "F16"
+      ],
+      "wrong": [
+        "C1"
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "text": "DNS: names -> IPs",
+          "facts": [
+            "F02"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 2,
+          "text": "HTTP request/response",
+          "facts": [
+            "F06"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 3,
+          "text": "GET vs POST",
+          "facts": [
+            "F08"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 4,
+          "text": "404 = server error",
+          "facts": [],
+          "wrong": [
+            "C1"
+          ],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 5,
+          "text": "SMTP = send mail",
+          "facts": [
+            "F11"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 6,
+          "text": "client-server: server always on",
+          "facts": [
+            "F14"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 7,
+          "text": "URL parts: protocol, domain, path",
+          "facts": [
+            "F16"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 8,
+          "text": "pg 3 →",
+          "facts": [],
+          "wrong": [],
+          "personal_line": true,
+          "personal_fragment": null,
+          "personal_id": "P5"
+        }
+      ]
+    },
+    "s7": {
+      "facts": [
+        "F02",
+        "F04",
+        "F06",
+        "F07",
+        "F10",
+        "F15",
+        "F18"
+      ],
+      "wrong": [],
+      "lines": [
+        {
+          "line": 1,
+          "text": "Lecture 4",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 2,
+          "text": "DNS is to change the website name to IP address.",
+          "facts": [
+            "F02"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 3,
+          "text": "DNS will cache the answer so next time faster, until the TTL finish.",
+          "facts": [
+            "F04"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 4,
+          "text": "HTTP is request and response between client and server.",
+          "facts": [
+            "F06"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 5,
+          "text": "HTTP is stateless, every request separate, so need cookies to remember.",
+          "facts": [
+            "F07"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 6,
+          "text": "HTTPS is HTTP with TLS, so the data is encrypted.",
+          "facts": [
+            "F10"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 7,
+          "text": "Peer-to-peer means every peer can be client and server also.",
+          "facts": [
+            "F15"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 8,
+          "text": "CDN put the copy of content at server near the user so the latency lower.",
+          "facts": [
+            "F18"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 9,
+          "text": "ok this lecture quite chill la",
+          "facts": [],
+          "wrong": [],
+          "personal_line": true,
+          "personal_fragment": null,
+          "personal_id": "P6"
+        }
+      ]
+    },
+    "s8": {
+      "facts": [
+        "F01",
+        "F03",
+        "F05",
+        "F08",
+        "F09",
+        "F14"
+      ],
+      "wrong": [
+        "C2"
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "text": "• APPLICATION LAYER",
+          "facts": [],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 2,
+          "text": "• Services directly to user applications",
+          "facts": [
+            "F01"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 3,
+          "text": "• DNS hierarchy: Root → TLD → Authoritative",
+          "facts": [
+            "F03"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 4,
+          "text": "• Records: A → IPv4 · AAAA → IPv6",
+          "facts": [
+            "F05"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 5,
+          "text": "• Methods: GET (retrieve) · POST (send data)",
+          "facts": [
+            "F08"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 6,
+          "text": "• Status: 200 OK · 404 Not Found · 500 Server Error",
+          "facts": [
+            "F09"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 7,
+          "text": "• POP3: mail stays on server · IMAP: download + delete",
+          "facts": [],
+          "wrong": [
+            "C2"
+          ],
+          "personal_line": false,
+          "personal_fragment": null
+        },
+        {
+          "line": 8,
+          "text": "• Client-server: server always on, client initiates",
+          "facts": [
+            "F14"
+          ],
+          "wrong": [],
+          "personal_line": false,
+          "personal_fragment": null
+        }
+      ]
+    }
+  }
+}

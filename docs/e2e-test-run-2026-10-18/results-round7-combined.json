@@ -1,0 +1,1274 @@
+[
+ {
+  "area": "Accounts",
+  "name": "wrong password is refused with a message",
+  "ok": true,
+  "detail": "\u2190 Back to home\n\nNoteSynth\n\nOne complete set of class notes, built from everyone's\n\nSign in\n\nCreate account\n\nUniversity email\n\nPassword\n\nvisibility\n\nSign in\n\nWrong email or password.\n\nSign in with a pa"
+ },
+ {
+  "area": "Accounts",
+  "name": "unregistered university is refused (and queued for the admin)",
+  "ok": true,
+  "detail": "acters)\n\nvisibility\n\nCreate account\n\nUse your university email. This university isn't on NoteSynth yet - we've noted the request, and the administrator will review it.\n\nEvery account starts as a student account. We'll email you a link to confirm your address.\n\nTeaching here?\n\nRequest lecturer access"
+ },
+ {
+  "area": "Accounts",
+  "name": "university detected from the email",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Accounts",
+  "name": "new student lands on My classes",
+  "ok": true,
+  "detail": "Confirm your email. We sent a link to newstu@mail.apu.edu.my. It lets you reset your password if you ever forget it.\n\nSend again\n\nTesting on this computer - no email server is connected yet, so the em"
+ },
+ {
+  "area": "Accounts",
+  "name": "joining with a code shows Waiting for approval",
+  "ok": true,
+  "detail": "Confirm your email. We sent a link to newstu@mail.apu.edu.my. It lets you reset your password if you ever forget it.\n\nSend again\n\nTesting on this computer - no email server is connected yet, so the email was saved in data/outbox. Its confirmation link: open it here\nMy classes\n\nAsia Pacific Universit"
+ },
+ {
+  "area": "Accounts",
+  "name": "QR link asks to sign in to join",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Accounts",
+  "name": "QR link sends the join request after sign-up",
+  "ok": true,
+  "detail": "[{'id': 1, 'code': 'CT043-3-2', 'name': 'Computer Networks', 'term': 'October 2026 - January 2027', 'status': 'active', 'university': 'Asia Pacific University', 'your_role': 'pending', 'weeks': [{'id': 1, 'n': 1, 'title': 'Network Models and Layers'}, {'id': 2, 'n': 2, 'title': 'IP Addressing and Su"
+ },
+ {
+  "area": "Accounts",
+  "name": "lecturer request shows the waiting page",
+  "ok": true,
+  "detail": "Confirm your email. We sent a link to newlec@apu.edu.my. It lets you reset your password if you ever forget it.\n\nSend again\n\nTesting on this computer - no email server is connected yet, so the email w"
+ },
+ {
+  "area": "Class rep",
+  "name": "rep sidebar: My classes, Personal notes, Search, Study aids, Live questions, Manage classes",
+  "ok": true,
+  "detail": "NoteSynth\nclass\n\nMy classes\n\nsticky_note_2\n\nPersonal notes\n\nsearch\n\nSearch\n\nmenu_book\n\nStudy aids\n\nsensors\n\nLive questions\n\ngroup\n\nManage classes\n\ndark_mode\n\nDark mode\n\nsettings\n\nSettings\n\nshield_person\n\nProfile & security\n\nlogout\n\nSign out\n\nS\nSazzad\nClass rep \u00b7 Asia Pacific University"
+ },
+ {
+  "area": "Class rep",
+  "name": "rep's class list shows what's waiting",
+  "ok": true,
+  "detail": "Class representative\n\nManage classes\n\nClasses where you're the class rep\n\nComputer Networks \u00b7 CT043-3-2 \u00b7 3 waiting\n\nManage"
+ },
+ {
+  "area": "Class rep",
+  "name": "New code makes a new join code",
+  "ok": true,
+  "detail": "ZM-5Z7D -> ZC-TJYM"
+ },
+ {
+  "area": "Class rep",
+  "name": "rep renames a week",
+  "ok": true,
+  "detail": "[{'id': 1, 'n': 1, 'title': 'Network Models and Layers'}, {'id': 2, 'n': 2, 'title': 'IP Addressing and Subnetting'}, {'id': 3, 'n': 3, 'title': 'Transport Layer: TCP and UDP'}, {'id': 4, 'n': 4, 'title': 'Application Layer (renamed)'}, {'id': 5, 'n': 5, 'title': 'Network Security'}]"
+ },
+ {
+  "area": "Class rep",
+  "name": "rep adds a week",
+  "ok": true,
+  "detail": "[{'id': 1, 'n': 1, 'title': 'Network Models and Layers'}, {'id': 2, 'n': 2, 'title': 'IP Addressing and Subnetting'}, {'id': 3, 'n': 3, 'title': 'Transport Layer: TCP and UDP'}, {'id': 4, 'n': 4, 'title': 'Application Layer (renamed)'}, {'id': 5, 'n': 5, 'title': 'Network Security'}]"
+ },
+ {
+  "area": "Class rep",
+  "name": "waiting list shows the new students",
+  "ok": true,
+  "detail": "\u2190 Classes\n\nComputer Networks\n\nCT043-3-2 \u00b7 appointed by your lecturer\n\nJoin code ZC-TJYM \u00b7 expires 3 November\n\nShow full screen\n\nNew code\n\nWeeks\n\nWaiting to join (3)\n\nFlagged (0)\n\nravi.k@student.taylors.edu.my Other university \u00b7 Taylor's University\n\nApprove\n\nDecline\n\nnewstu@mail.apu.edu.my\n\nApprove\n\n"
+ },
+ {
+  "area": "Class rep",
+  "name": "outsider request is marked Other university",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Class rep",
+  "name": "approved student is now in the class",
+  "ok": true,
+  "detail": "[{'id': 1, 'code': 'CT043-3-2', 'name': 'Computer Networks', 'term': 'October 2026 - January 2027', 'status': 'active', 'university': 'Asia Pacific University', 'your_role': 'active', 'weeks': [{'id': 1, 'n': 1, 'title': 'Network Models and Layers'}, {'id': 2, 'n': 2, 'title': 'IP Addressing and Sub"
+ },
+ {
+  "area": "Notebook",
+  "name": "My classes card shows weeks / taking part / your notes",
+  "ok": true,
+  "detail": "Confirm your email. We sent a link to newstu@mail.apu.edu.my. It lets you reset your password if you ever forget it.\n\nSend again\n\nMy classes\n\nAsia Pacific University\n\nJoin a class\n\nJoin\n\nActive (1)\n\nArchived (0)\n\nCT043-3-2\nComputer Networks\n\nArchive\n\nOpen\n\nWeeks so far\n\n4\n\nTaking part\n\n80%\n\nYour not"
+ },
+ {
+  "area": "Notebook",
+  "name": "class page has Personal | Synthesised | Tasks | Questions",
+  "ok": true,
+  "detail": "Confirm your email. We sent a link to newstu@mail.apu.edu.my. It lets you reset your password if you ever forget it.\n\nSend again\n\n\u2190 My classes\n\nComputer Networks\n\nCT043-3-2 \u00b7 Asia Pacific University\n\nPersonal\n\nSynthesised\n\nTasks\n\nQuestions\n\nQoL\n\nWeek 1\n\nWeek 2\n\nWeek 3\n\nWeek 4\n\nWeek 5\n\nWeek 1 \u00b7 Netwo"
+ },
+ {
+  "area": "Notebook",
+  "name": "typing on the page saves by itself (no Edit/Save buttons)",
+  "ok": true,
+  "detail": "# Week 1 summary\nThe OSI model has **seven layers** and TCP/IP has four.\n- Encapsulation adds headers\n- Physical layer sends raw bits\nSome *italic* text\nI was late today, the lecturer seemed annoyed"
+ },
+ {
+  "area": "Notebook",
+  "name": "bold, italic, heading and list are saved as formatting",
+  "ok": true,
+  "detail": "# Week 1 summary\nThe OSI model has **seven layers** and TCP/IP has four.\n- Encapsulation adds headers\n- Physical layer sends raw bits\nSome *italic* text\nI was late today, the lecturer seemed annoyed"
+ },
+ {
+  "area": "Notebook",
+  "name": "Enter on an empty list item ends the list",
+  "ok": true,
+  "detail": "# Week 1 summary\nThe OSI model has **seven layers** and TCP/IP has four.\n- Encapsulation adds headers\n- Physical layer sends raw bits\nSome *italic* text\nI was late today, the lecturer seemed annoyed"
+ },
+ {
+  "area": "Notebook",
+  "name": "right-click on selected text offers Don't share this",
+  "ok": true,
+  "detail": "Don't share this\nBold\nItalic\nYour classmates never see private text."
+ },
+ {
+  "area": "Notebook",
+  "name": "Don't share keeps exactly that text private",
+  "ok": true,
+  "detail": "['I was late today, the lecturer seemed annoyed']"
+ },
+ {
+  "area": "Notebook",
+  "name": "right-click on private text offers Share this again",
+  "ok": true,
+  "detail": "Share this again\nDon't share this\nBold\nItalic\nYour classmates never see private text."
+ },
+ {
+  "area": "Notebook",
+  "name": "Share this again makes it shared",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "area": "Notebook",
+  "name": "after reload: bold, italic, heading, list and private shown",
+  "ok": true,
+  "detail": "<div class=\"h1\">Week 1 summary</div><div>The OSI model has <b>seven layers</b> and TCP/IP has four.</div><div class=\"li\">Encapsulation adds headers</div><div class=\"li\">Physical layer sends raw bits</div><div>Some <i>italic</i> text</div><div><span class=\"pv\">I was late today, the lecturer seemed an"
+ },
+ {
+  "area": "Notebook",
+  "name": "each week has its own page",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Notebook",
+  "name": "Word file text appears in the page straight away",
+  "ok": true,
+  "detail": "Subnetting: a /26 has 62 usable hosts.\n\n\n(from lecture.docx)\nTransport layer\nUDP is connectionless.\n\n"
+ },
+ {
+  "area": "Notebook",
+  "name": "typing after an upload doesn't lose the uploaded text",
+  "ok": true,
+  "detail": "Subnetting: a /26 has 62 usable hosts.\n\n*(from lecture.docx)*\n## Transport layer\nUDP is connectionless.\n\nTyped after the upload."
+ },
+ {
+  "area": "Notebook",
+  "name": "photo is shown on the page",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Notebook",
+  "name": "photo text was read (OCR stand-in)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Notebook",
+  "name": "photo text can be corrected",
+  "ok": true,
+  "detail": "{'id': 2, 'kind': 'image', 'filename': 'page.png', 'size': 1320, 'text': 'Corrected: TCP three-way handshake SYN SYN-ACK ACK', 'shared': True, 'status': 'done', 'error': '', 'created_at': '2026-10-20T02:01:20.010464'}"
+ },
+ {
+  "area": "Notebook",
+  "name": "photo can be kept out of the class notes",
+  "ok": true,
+  "detail": "{'id': 2, 'kind': 'image', 'filename': 'page.png', 'size': 1320, 'text': 'Corrected: TCP three-way handshake SYN SYN-ACK ACK', 'shared': False, 'status': 'done', 'error': '', 'created_at': '2026-10-20T02:01:20.010464'}"
+ },
+ {
+  "area": "Notebook",
+  "name": "photo can be removed",
+  "ok": true,
+  "detail": "[{'id': 1, 'kind': 'docx', 'filename': 'lecture.docx', 'size': 391, 'text': '## Transport layer\\nUDP is connectionless.', 'shared': True, 'status': 'done', 'error': '', 'created_at': '2026-10-20T02:01:08.723532'}]"
+ },
+ {
+  "area": "Notebook",
+  "name": "page style is saved for this student and class",
+  "ok": true,
+  "detail": "{'style': 'ruled'}"
+ },
+ {
+  "area": "Notebook",
+  "name": "page style reaches the notebook page",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Notebook",
+  "name": "class notes include this student's shared line",
+  "ok": true,
+  "detail": "['Week 1 - Network Models', 'A computer network connects devices so that they can share data and resources.', 'A protocol defines the format and the order of the messages that devices exchange.', 'The OSI reference model has seven layers.', 'From the bottom up they are: physical, data link, network,"
+ },
+ {
+  "area": "Notebook",
+  "name": "private text never reaches the class notes",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Notebook",
+  "name": "\u24d8 explains the marks",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Notebook",
+  "name": "Update when nothing changed says already up to date",
+  "ok": true,
+  "detail": "Already up to date - no new notes since the last update."
+ },
+ {
+  "area": "Notebook",
+  "name": "right-click on class notes offers Flag this as \u2026",
+  "ok": true,
+  "detail": "Flag this as\u2026\nWrong page\nJoke or spam\nNot from this class\nCan't be read\nFor things that aren't real notes. If a point is wrong, that's a disagreement - don't flag it."
+ },
+ {
+  "area": "Notebook",
+  "name": "the flag reaches the class rep",
+  "ok": true,
+  "detail": "[{'key': 1, 'week': 1, 'week_title': 'Network Models and Layers', 'text': 'Physical layer sends raw bits', 'students': 1, 'reasons': ['joke or spam'], 'since': '2026-10-20T02:01:52.558691'}]"
+ },
+ {
+  "area": "Lecturer",
+  "name": "sidebar: Class dashboard, Student questions, Manage classes",
+  "ok": true,
+  "detail": "NoteSynth\nbar_chart\n\nClass dashboard\n\nforum\n\nStudent questions\n\nsensors\n\nLive questions\n\ngroup\n\nManage classes\n\ndark_mode\n\nDark mode\n\nsettings\n\nSettings\n\nshield_person\n\nProfile & security\n\nlogout\n\nSign out\n\nM\nDr. Maythem (demo)\nLecturer \u00b7 Asia Pacific University"
+ },
+ {
+  "area": "Lecturer",
+  "name": "dashboard shows class cards with students / taking part / disagreements",
+  "ok": true,
+  "detail": "Class dashboard\n\nChoose a class to see participation and where students disagree\n\nA colleague is waiting for lecturer approval\n\nDr. New Lecturer \u00b7 newlec@apu.edu.my\nSchool of Computing \u00b7 apu.edu.my/staff/new\n\nApprove\n\nDecline\n\nYou can approve colleagues at Asia Pacific University because you're a ve"
+ },
+ {
+  "area": "Lecturer",
+  "name": "colleague waiting for approval appears",
+  "ok": true,
+  "detail": "Class dashboard\n\nChoose a class to see participation and where students disagree\n\nA colleague is waiting for lecturer approval\n\nDr. New Lecturer \u00b7 newlec@apu.edu.my\nSchool of Computing \u00b7 apu.edu.my/staff/new\n\nApprove\n\nDecline\n\nYou can approve colleagues at Asia Pacific University because you're a ve"
+ },
+ {
+  "area": "Lecturer",
+  "name": "outsider line on the class card",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Lecturer",
+  "name": "approving a colleague makes them a lecturer",
+  "ok": true,
+  "detail": "{'id': 15, 'email': 'newlec@apu.edu.my', 'name': 'Dr. New Lecturer', 'role': 'lecturer', 'lecturer_status': 'approved', 'institution': 'Asia Pacific University', 'email_verified': False, 'has_avatar': False, 'avatar_v': 0}"
+ },
+ {
+  "area": "Lecturer",
+  "name": "class dashboard: taking part, weeks with notes, disagreements",
+  "ok": true,
+  "detail": "\u2190 All classes\n\nComputer Networks\n\nCT043-3-2 \u00b7 10 students enrolled \u00b7 week 4\n\nTaking part\n\n80%\n\n-10 points since week 1\n\nWeeks with notes\n\n4 of 5\n\nDisagreements\n\n1\n\nacross 1 week\n\nTaking part, week by week\nW1\nW2\nW3\nW4\nW5\n0\n20\n40\n60\n80\n100\n% of the class\n\nPoints in the class notes\n\nwritten by several "
+ },
+ {
+  "area": "Lecturer",
+  "name": "class dashboard never shows names or emails",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Lecturer",
+  "name": "questions page: waiting / topics flagged / asked this week",
+  "ok": true,
+  "detail": "Student questions\n\nChoose a class\n\nCT043-3-2\nComputer Networks\n\nOpen\n\nWaiting for you\n\n0\n\nTopics flagged\n\n0\n\nAsked this week\n\n7"
+ },
+ {
+  "area": "Lecturer",
+  "name": "topics needing attention appear (3+ students)",
+  "ok": true,
+  "detail": "\u2190 All classes\n\nComputer Networks\n\nCT043-3-2 \u00b7 week 4\n\nTopics needing attention\n\nAsked anonymously (0)\n\nBuilt from the 8 questions students asked the study assistant. A topic appears only when at least 3 different students asked about it. Example questions are reworded and carry no names.\n\nNeeds atte"
+ },
+ {
+  "area": "Lecturer",
+  "name": "topic with fewer than 3 students is hidden",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Lecturer",
+  "name": "example questions are shown reworded",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Lecturer",
+  "name": "Mark as retaught removes the topic",
+  "ok": true,
+  "detail": "\u2190 All classes\n\nComputer Networks\n\nCT043-3-2 \u00b7 week 4\n\nTopics needing attention\n\nAsked anonymously (0)\n\nBuilt from the 4 questions students asked the study assistant. A topic appears only when at least 3 different students asked about it. Example questions are reworded and carry no names.\n\nNeeds atte"
+ },
+ {
+  "area": "Lecturer",
+  "name": "lecturer creates a class with its weeks",
+  "ok": true,
+  "detail": "{'id': 2, 'code': 'TEST-101', 'name': 'Test Class', 'term': 'Oct 2026', 'status': 'active', 'university': 'Asia Pacific University', 'your_role': 'lecturer', 'weeks': [{'id': 6, 'n': 1, 'title': ''}, {'id': 7, 'n': 2, 'title': ''}, {'id': 8, 'n': 3, 'title': ''}], 'join_code': 'ZA-56Y5', 'allow_othe"
+ },
+ {
+  "area": "Lecturer",
+  "name": "End class makes it ended (read-only)",
+  "ok": true,
+  "detail": "ended"
+ },
+ {
+  "area": "Lecturer",
+  "name": "ended class moves to Archived",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Lecturer",
+  "name": "class page tabs: Members and access, Weeks, Classwork",
+  "ok": true,
+  "detail": "\u2190 All classes\n\nComputer Networks\n\nCT043-3-2 \u00b7 October 2026 - January 2027\n\nMembers and access\n\nWeeks\n\nClasswork\n\nQoL\n\nJoin code\n\nZC-TJYM\n\nExpires 3 November\n\nShow full screen\n\nNew code\n\nClass reps (1 of 3)\n\nSazzad\n\nNot rep\n\nAdd\n\nUp to 3, so someone can cover if a rep is away. Reps set up weeks, appr"
+ },
+ {
+  "area": "Lecturer",
+  "name": "flagged notes waiting are shown as a count",
+  "ok": true,
+  "detail": "\u2190 All classes\n\nComputer Networks\n\nCT043-3-2 \u00b7 October 2026 - January 2027\n\nMembers and access\n\nWeeks\n\nClasswork\n\nQoL\n\nJoin code\n\nZC-TJYM\n\nExpires 3 November\n\nShow full screen\n\nNew code\n\nClass reps (1 of 3)\n\nSazzad\n\nNot rep\n\nAdd\n\nUp to 3, so someone can cover if a rep is away. Reps set up weeks, appr"
+ },
+ {
+  "area": "Lecturer",
+  "name": "lecturer makes a new join code",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Lecturer",
+  "name": "Show full screen page shows the code and a QR",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Lecturer",
+  "name": "lecturer removes an outsider (and blocks them)",
+  "ok": true,
+  "detail": "[{'user_id': 11, 'name': 'Jason Tan', 'email': 'jason.tan@siswa.um.edu.my', 'status': 'removed', 'university': 'Universiti Malaya', 'outsider': True, 'requested_at': '2026-10-20T01:58:33.186604', 'decided_at': '2026-10-20T01:58:33.189903', 'decided_by': 'Dr. Maythem (demo)', 'is_rep': False, 'remove"
+ },
+ {
+  "area": "Lecturer",
+  "name": "removed student loses access to the class notes",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Lecturer",
+  "name": "blocked student can't rejoin",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Lecturer",
+  "name": "lecturer can unblock",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Lecturer",
+  "name": "lecturer switches off other universities",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Lecturer",
+  "name": "switching off declines waiting outsiders",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "area": "Lecturer",
+  "name": "lecturer saves week instructions",
+  "ok": true,
+  "detail": "Read chapter 2 before Thursday."
+ },
+ {
+  "area": "Lecturer",
+  "name": "lecturer posts a task with a due date",
+  "ok": true,
+  "detail": "[{'id': 1, 'week_id': 1, 'week': 1, 'kind': 'assignment', 'kind_label': 'Assignment', 'title': 'Subnetting worksheet', 'details': 'Questions 1-6.', 'due_on': '2026-10-20', 'created_at': '2026-10-20T02:03:19.211926', 'new': False}]"
+ },
+ {
+  "area": "Student",
+  "name": "Tasks tab shows how many are new",
+  "ok": true,
+  "detail": "['Personal', 'Synthesised', 'Tasks \u00b7 1 new', 'Questions', 'QoL']"
+ },
+ {
+  "area": "Student",
+  "name": "student sees the week's instructions and the task",
+  "ok": true,
+  "detail": "\u2190 My classes\n\nComputer Networks\n\nCT043-3-2 \u00b7 Asia Pacific University\n\nPersonal\n\nSynthesised\n\nTasks \u00b7 1 new\n\nQuestions\n\nQoL\n\nWeek 1\n\nWeek 2\n\nWeek 3\n\nWeek 4\n\nWeek 5\n\n1 new since you last looked\n\nMark as read\n\nWeek 1 \u00b7 Network Models and Layers\n\nRead chapter 2 before Thursday.\n\nSubnetting worksheet New"
+ },
+ {
+  "area": "Student",
+  "name": "Mark as read clears the new count",
+  "ok": true,
+  "detail": "['Personal', 'Synthesised', 'Tasks', 'Questions', 'QoL']"
+ },
+ {
+  "area": "Student",
+  "name": "question is reworded and shown before sending (editable)",
+  "ok": true,
+  "detail": "['Why does TCP need three messages to open a connection?']"
+ },
+ {
+  "area": "Student",
+  "name": "sent question shows as waiting, with what you wrote",
+  "ok": true,
+  "detail": "\u2190 My classes\n\nComputer Networks\n\nCT043-3-2 \u00b7 Asia Pacific University\n\nPersonal\n\nSynthesised\n\nTasks\n\nQuestions\n\nQoL\n\nAsk your lecturer anonymously\n\nYour lecturer never sees who asked. Answers come back here.\n\nYour question\n\nReword my question so my writing style can't be recognised\n\nPreview\n\nYour que"
+ },
+ {
+  "area": "Student",
+  "name": "lecturer inbox shows the reworded question, no name",
+  "ok": true,
+  "detail": "\u2190 All classes\n\nComputer Networks\n\nCT043-3-2 \u00b7 week 4\n\nTopics needing attention\n\nAsked anonymously (2)\n\nQuestions sent to you directly. You never see who asked. Reply to that student only, or answer for the whole class so everyone sees it.\n\n20 October\n\nthis is a rude spam question\n\nSend to\n\nThis stud"
+ },
+ {
+  "area": "Student",
+  "name": "reported question disappears from the inbox",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Student",
+  "name": "asker sees the answer",
+  "ok": true,
+  "detail": "\u2190 My classes\n\nComputer Networks\n\nCT043-3-2 \u00b7 Asia Pacific University\n\nPersonal\n\nSynthesised\n\nTasks\n\nQuestions\n\nQoL\n\nAsk your lecturer anonymously\n\nYour lecturer never sees who asked. Answers come back here.\n\nYour question\n\nReword my question so my writing style can't be recognised\n\nPreview\n\nYour que"
+ },
+ {
+  "area": "Student",
+  "name": "reported question shows as removed to its asker",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Student",
+  "name": "whole-class answer reaches other students",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Student",
+  "name": "\u22ef Stop sharing marks the page Not shared",
+  "ok": true,
+  "detail": "not_shared"
+ },
+ {
+  "area": "Student",
+  "name": "the page says it isn't shared",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Student",
+  "name": "Share again shares it",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Student",
+  "name": "Delete erases the page (after confirming)",
+  "ok": true,
+  "detail": "[1]"
+ },
+ {
+  "area": "Student",
+  "name": "search finds class notes and my pages",
+  "ok": true,
+  "detail": "Confirm your email. We sent a link to newstu@mail.apu.edu.my. It lets you reset your password if you ever forget it.\n\nSend again\n\nSearch\n\n4 results across 1 class\n\nCT043-3-2 \u203a Week 1Class notes\nNotes\nThe OSI reference model has seven layers.\n\nOpen\n\nCT043-3-2 \u203a Week 1Class notes\nNotes\nOSI: seven laye"
+ },
+ {
+  "area": "Student",
+  "name": "search filter: my class pages only",
+  "ok": true,
+  "detail": "Confirm your email. We sent a link to newstu@mail.apu.edu.my. It lets you reset your password if you ever forget it.\n\nSend again\n\nSearch\n\n1 result across 1 class\n\nCT043-3-2 \u203a Week 1My page \u00b7 20 October\nNetwork Models and Layers\nThe OSI model has seven layers and TCP/IP has four.\n\nOpen"
+ },
+ {
+  "area": "Student",
+  "name": "key points shown, without student counts",
+  "ok": true,
+  "detail": "Confirm your email. We sent a link to newstu@mail.apu.edu.my. It lets you reset your password if you ever forget it.\n\nSend again\n\nStudy aids\n\nBuilt from your class's checked notes - nothing from outside the class.\n\nClass\n\nWeeks\n\nKey points\n\nFlashcards\n\nSummary\n\nAsk\n\nWeek 1 \u00b7 Network Models and Layer"
+ },
+ {
+  "area": "Student",
+  "name": "flashcards are made",
+  "ok": true,
+  "detail": "Confirm your email. We sent a link to newstu@mail.apu.edu.my. It lets you reset your password if you ever forget it.\n\nSend again\n\nStudy aids\n\nBuilt from your class's checked notes - nothing from outside the class.\n\nClass\n\nWeeks\n\nKey points\n\nFlashcards\n\nSummary\n\nAsk\n\nCARD 1 OF 15 \u00b7 Week 1\nWhat about "
+ },
+ {
+  "area": "Student",
+  "name": "Show answer reveals the answer",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Student",
+  "name": "Next goes to the next card",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Student",
+  "name": "summary is written (checked against the key points)",
+  "ok": true,
+  "detail": "Confirm your email. We sent a link to newstu@mail.apu.edu.my. It lets you reset your password if you ever forget it.\n\nSend again\n\nStudy aids\n\nBuilt from your class's checked notes - nothing from outside the class.\n\nClass\n\nWeeks\n\nKey points\n\nFlashcards\n\nSummary\n\nAsk\n\nWeek 1 \u00b7 Network Models and Layer"
+ },
+ {
+  "area": "Student",
+  "name": "Ask answers from the class notes and names the week",
+  "ok": true,
+  "detail": "on\n\nHow many layers does the OSI model have?\n\nmenu_book\n\nThe OSI reference model has seven layers.\n\nOSI = 7 layers\n\nosi \u2192 7 layers\n\nOSI: seven layers.\n\nLower layers\n\nLecturer say OSI got 7 layers.\n\nThe OSI model has seven layers and TCP/IP has four.\n\nIPv6 does not have broadcast at all; multicast is"
+ },
+ {
+  "area": "Student",
+  "name": "Ask says when the notes don't cover it",
+  "ok": true,
+  "detail": "ltiplexing - many apps on one computer share the network using diffrent ports.\n\nmultiplexing \u2192 diff ports so many apps share the network\n\nFrom the class notes of Week 1 Week 2 Week 3\n\nperson\n\nExplain BGP route selection\n\nmenu_book\n\nThe class notes don't cover this yet.\n\nAsk your lecturer anonymously"
+ },
+ {
+  "area": "Student",
+  "name": "from Ask, the question goes to the lecturer anonymously",
+  "ok": true,
+  "detail": "[{'id': 3, 'original': 'Explain BGP route selection', 'shown_text': 'Why does TCP need three messages to open a connection?', 'reworded': True, 'flagged': False, 'status': 'waiting', 'at': '2026-10-20T02:06:08.817347', 'replies': []}]"
+ },
+ {
+  "area": "Student",
+  "name": "rep's list shows flagged count",
+  "ok": true,
+  "detail": "Class representative\n\nManage classes\n\nClasses where you're the class rep\n\nComputer Networks \u00b7 CT043-3-2 \u00b7 1 flagged\n\nManage"
+ },
+ {
+  "area": "Student",
+  "name": "rep sees the flagged statement with reason and count, no names",
+  "ok": true,
+  "detail": "\u2190 Classes\n\nComputer Networks\n\nCT043-3-2 \u00b7 appointed by your lecturer\n\nJoin code MU-4243 \u00b7 expires 3 November\n\nShow full screen\n\nNew code\n\nWeeks\n\nWaiting to join (0)\n\nFlagged (1)\n\nWeek 1 \u00b7 Network Models and Layers \u00b7 flagged by 1 student as \"joke or spam\"\n\nPhysical layer sends raw bits\n\nRemoving it r"
+ },
+ {
+  "area": "Student",
+  "name": "removed statement leaves the class notes after the rebuild",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Student",
+  "name": "the writer still has it on their own page",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Admin",
+  "name": "sidebar: Lecturer approvals, Universities, Usage",
+  "ok": true,
+  "detail": "NoteSynth\nverified_user\n\nLecturer approvals\n\naccount_balance\n\nUniversities\n\nmonitoring\n\nUsage\n\ndark_mode\n\nDark mode\n\nsettings\n\nSettings\n\nshield_person\n\nProfile & security\n\nlogout\n\nSign out\n\nNA\nNoteSynth admin (demo)\nSystem administrator \u00b7 all universities"
+ },
+ {
+  "area": "Admin",
+  "name": "waiting requests show department / profile and who else can approve",
+  "ok": true,
+  "detail": "Lecturer approvals\n\nRequests for lecturer access, across all universities\n\nWaiting (1)\n\nApproved (2)\n\nDeclined (0)\n\nDr. Lim Wei Keat (demo)\nlim.wk@apu.edu.my \u00b7 Asia Pacific University 2 lecturers can also approve\n\nNo staff profile link given. \u00b7 Requested 20 October\n\nApprove\n\nDecline\n\nOnce a universi"
+ },
+ {
+  "area": "Admin",
+  "name": "decline with a reason",
+  "ok": true,
+  "detail": "{'id': 3, 'name': 'Dr. Lim Wei Keat (demo)', 'email': 'lim.wk@apu.edu.my', 'university': 'Asia Pacific University', 'department': '', 'profile_url': '', 'teaches': '', 'requested_at': '2026-10-20T01:58:30.781365', 'decided_at': '2026-10-20T02:06:45.624088', 'decided_by': 'Administrator', 'reason': '"
+ },
+ {
+  "area": "Admin",
+  "name": "Reconsider puts the request back to waiting",
+  "ok": true,
+  "detail": "['Dr. Lim Wei Keat (demo)']"
+ },
+ {
+  "area": "Admin",
+  "name": "approved list shows who approved whom",
+  "ok": true,
+  "detail": "Lecturer approvals\n\nRequests for lecturer access, across all universities\n\nWaiting (1)\n\nApproved (2)\n\nDeclined (0)\n\nDr. New Lecturer \u00b7 Asia Pacific University\nApproved by Dr. Maythem (demo) \u00b7 20 October\n\nWithdraw access\n\nDr. Maythem (demo) \u00b7 Asia Pacific University\nApproved by the administrator\n\nWit"
+ },
+ {
+  "area": "Admin",
+  "name": "Withdraw access removes lecturer status",
+  "ok": true,
+  "detail": "{'id': 15, 'email': 'newlec@apu.edu.my', 'name': 'Dr. New Lecturer', 'role': 'lecturer', 'lecturer_status': 'declined', 'institution': 'Asia Pacific University', 'email_verified': False, 'has_avatar': False, 'avatar_v': 0}"
+ },
+ {
+  "area": "Admin",
+  "name": "unknown sign-up domain waits for review",
+  "ok": true,
+  "detail": "Universities\n\nWhich email addresses can sign up, and which university each belongs to\n\nUnknown email domain: newuni.edu.my Needs review\n1 sign-up attempt \u00b7 last 20 October\n\nUniversity name\n\nEmail domain\n\nAdd university\n\nReject\n\nRegistered\n\nAsia Pacific University \u00b7 apu.edu.my\n3 lecturers \u00b7 9 student"
+ },
+ {
+  "area": "Admin",
+  "name": "add the queued domain as a university",
+  "ok": true,
+  "detail": "['apu.edu.my', 'newuni.edu.my', 'taylors.edu.my', 'um.edu.my']"
+ },
+ {
+  "area": "Admin",
+  "name": "people from the new university can now sign up",
+  "ok": true,
+  "detail": "{\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxNiIsInR5cCI6ImFjY2VzcyIsImV4cCI6MTc5MzA2NjgyMywiaWF0IjoxNzkyNDYyMDIzLjYwNDc5Nn0.o7CA8iqFwwhCCUZo178dkbXxGppQs9X0yQBVFHgZORY\",\"user\":{\"id\":16,"
+ },
+ {
+  "area": "Admin",
+  "name": "university without a lecturer is marked",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Admin",
+  "name": "edit a university",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Admin",
+  "name": "usage page shows counts and spend",
+  "ok": true,
+  "detail": "Usage\n\nStudents\n\n12\n\nLecturers\n\n1\n\nClasses\n\n2\n\nClass memberships\n\n9\n\nNotebook pages\n\n33\n\nClass-notes builds\n\n11\n\nFailed builds\n\n0\n\nAsk questions\n\n10\n\nModel spend on class-notes builds (estimate)\n\n$0.0262"
+ },
+ {
+  "area": "Account & settings",
+  "name": "Settings has app font, notes font, theme colour",
+  "ok": true,
+  "detail": "Settings\nApp font\n\nFor NoteSynth's own words: menus, tabs, buttons, headings. Your notes keep the notes font.\n\nCormorant Garamond \u00b7 elegant serif\n\nQuintessential \u00b7 calligraphic\n\nSpectral \u00b7 quiet serif\n\nAtkinson Hyperlegible \u00b7 very clear\n\nOriginal \u00b7 Streamlit's Source Sans\n\nComputer Networks \u00b7 Person"
+ },
+ {
+  "area": "Account & settings",
+  "name": "font and colour choices are saved",
+  "ok": true,
+  "detail": "{'app_font': 'spectral', 'note_font': 'literata', 'accent': 'sky', 'dark': False, 'preset': 'new'}"
+ },
+ {
+  "area": "Account & settings",
+  "name": "the chosen look is applied",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Account & settings",
+  "name": "Back to the default look resets fonts and colour",
+  "ok": true,
+  "detail": "{'app_font': 'cormorant', 'note_font': 'atkinson', 'accent': 'graphite', 'dark': False, 'preset': 'new'}"
+ },
+ {
+  "area": "Account & settings",
+  "name": "Dark mode switches to pure black",
+  "ok": true,
+  "detail": "True rgb(0, 0, 0)"
+ },
+ {
+  "area": "Account & settings",
+  "name": "Dark mode switches back",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Account & settings",
+  "name": "sidebar rows (incl. Dark mode) are aligned",
+  "ok": true,
+  "detail": "[41, 41, 41, 41, 41, 41, 41, 41, 41]"
+ },
+ {
+  "area": "Account & settings",
+  "name": "Archive moves the class to Archived",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Account & settings",
+  "name": "Unarchive brings it back",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Account & settings",
+  "name": "2FA turns on and shows 8 recovery codes",
+  "ok": true,
+  "detail": "Profile & security\n\nAN\n\nArjun Nair\narjun@mail.apu.edu.my Email confirmed\nAsia Pacific University \u00b7 student\n\nkeyboard_arrow_right\n\nAdd a profile picture\n\nPassword\nkeyboard_arrow_right\n\nChange password\n\nForgot it? Sign out and use Forgot password? on the sign-in page.\n\nTwo-step verification\n\nTwo-step "
+ },
+ {
+  "area": "Account & settings",
+  "name": "password sign-in now asks for the app code",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Account & settings",
+  "name": "a wrong code is refused",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Account & settings",
+  "name": "a recovery code signs you in",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Account & settings",
+  "name": "2FA can be turned off",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Account & settings",
+  "name": "add a passkey (Chrome virtual authenticator)",
+  "ok": true,
+  "detail": "Add a passkey\n\nUse Touch ID, your phone, or a security key to sign in to NoteSynth without a password. Only a public key is stored on NoteSynth - nothing secret.\n\nName for this passkey  Create passkey"
+ },
+ {
+  "area": "Account & settings",
+  "name": "sign in with the passkey (no password)",
+  "ok": true,
+  "detail": "http://localhost:8501/"
+ },
+ {
+  "area": "Account & settings",
+  "name": "lecturer adds a week",
+  "ok": true,
+  "detail": "5 -> 6"
+ },
+ {
+  "area": "Account & settings",
+  "name": "removed student's class is in Archived, marked Removed",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Account & settings",
+  "name": "removed student sees their own notes, read-only",
+  "ok": true,
+  "detail": "\u2190 My classes\n\nComputer Networks\n\nCT043-3-2 \u00b7 Asia Pacific University\n\nYou were removed from this class by the lecturer on 20 October. Your own notes are kept below.\n\nWeek 1\n\nWeek 2\n\nWeek 3\n\nWeek 4\n\nWeek 5\n\nWeek 6\n\nWeek 1 \u00b7 Network Models and Layers\n\n\u2699\n\nexpand_more\n\n\u22ef\n\nexpand_more\n\nRead-only: you can"
+ },
+ {
+  "area": "Account & settings",
+  "name": "removed student's page can't be edited",
+  "ok": true,
+  "detail": "None"
+ },
+ {
+  "area": "Account & settings",
+  "name": "Sign out returns to the home page",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Home & email",
+  "name": "signed-out visitors see the home page",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Home & email",
+  "name": "home page explains the features",
+  "ok": true,
+  "detail": "NoteSynth\nHow it works\nFeatures\nPrivacy\nFor lecturers\nSign in\nCreate account\nCOLLABORATIVE NOTE-TAKING, CHECKED\nOne complete set of class notes, built from everyone's.\n\nEveryone writes their own notes"
+ },
+ {
+  "area": "Home & email",
+  "name": "home page has Sign in and Create account",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Home & email",
+  "name": "Sign in opens the sign-in form",
+  "ok": true,
+  "detail": "\u2190 Back to home\n\nNoteSynth\n\nOne complete set of class notes, built from everyone's\n\nSign in\n\nCreate account\n\nUniversity email\n\nPassword\n\nvisibility\n\nSign in\n\nSign in with a passkey\n\nForgot password?"
+ },
+ {
+  "area": "Home & email",
+  "name": "Back to home returns to the home page",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Home & email",
+  "name": "Create account opens with the sign-up form chosen",
+  "ok": true,
+  "detail": "\u2190 Back to home\n\nNoteSynth\n\nOne complete set of class notes, built from everyone's\n\nSign in\n\nCreate account\n\nUniversity email\n\nFull name\n\nPassword (8+ characters)\n\nvisibility\n\nCreate account\n\nEvery acc"
+ },
+ {
+  "area": "Home & email",
+  "name": "clicking the open tab again keeps it open",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Home & email",
+  "name": "Request lecturer access link opens that form",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Home & email",
+  "name": "after sign-up: signed in, asked to confirm the email",
+  "ok": true,
+  "detail": "Confirm your email. We sent a link to farah@mail.apu.edu.my. It lets you reset your password if you ever forget it.\n\nSend again\n\nTesting on this computer - no email server is connected yet, so the email was saved in data/outbox. Its confirmation link: open it here\nMy classes\n\nAsia Pacific University"
+ },
+ {
+  "area": "Home & email",
+  "name": "testing link shown while there's no email server",
+  "ok": true,
+  "detail": "http://localhost:8501/?verify=_PnXVNC4jpOJ1wawlldsJV5yJSAby6aUudt8-R6wGaE"
+ },
+ {
+  "area": "Home & email",
+  "name": "the confirmation email is saved in the outbox",
+  "ok": true,
+  "detail": "['/tmp/claude-0/-home-claude/404025e6-42e9-5b04-9ac8-8e77f4b90374/scratchpad/outbox/20261019-122608-farah-mail-apu-edu-my-confirm-your-email-for-notesyn.eml', '/tmp/claude-0/-home-claude/404025e6-42e9-5b04-9ac8-8e77f4b90374/scratchpad/outbox/20261019-124039-farah-mail-apu-edu-my-confirm-your-email-f"
+ },
+ {
+  "area": "Home & email",
+  "name": "the email has the link and the HTML version",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Home & email",
+  "name": "following the link confirms the email",
+  "ok": true,
+  "detail": "Your email is confirmed.\n\nMy classes\n\nAsia Pacific University\n\nJoin a class\n\nJoin\n\nActive (0)\n\nArchived (0)\n\nNo classes yet. Ask your lecturer or class rep for the join code.\n\nArchiving only hides a class from your list. When a lecturer ends a class, it becomes read-only and is kept for one year."
+ },
+ {
+  "area": "Home & email",
+  "name": "the link is removed from the address bar",
+  "ok": true,
+  "detail": "http://localhost:8501/"
+ },
+ {
+  "area": "Home & email",
+  "name": "a used confirmation link says so",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Home & email",
+  "name": "profile shows Email confirmed",
+  "ok": true,
+  "detail": "Profile & security\n\nFL\n\nFarah Lim\nfarah@mail.apu.edu.my Email confirmed\nAsia Pacific University \u00b7 student\n\nkeyboard_arrow_right\n\nAdd a profile picture\n\nPassword\nkeyboard_arrow_right\n\nChange password\n\nForgot it? Sign out and use Forgot password? on the sign-in page.\n\nTwo-step verification\n\nOff. Add a"
+ },
+ {
+  "area": "Home & email",
+  "name": "uploaded picture shows in the sidebar",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Home & email",
+  "name": "uploaded picture shows on the profile",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Home & email",
+  "name": "stored as a 256x256 square",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Home & email",
+  "name": "picture still there after refresh",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Home & email",
+  "name": "Remove picture goes back to initials",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Home & email",
+  "name": "wrong current password is refused",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Home & email",
+  "name": "password changed, still signed in here",
+  "ok": true,
+  "detail": "Password changed. You've been signed out on your other devices.\n\nProfile & security\n\nFL\n\nFarah Lim\nfarah@mail.apu.edu.my Email confirmed\nAsia Pacific University \u00b7 student\n\nkeyboard_arrow_right\n\nAdd a profile picture\n\nPassword\nkeyboard_arrow_right\n\nChange password\n\nForgot it? Sign out and use Forgot "
+ },
+ {
+  "area": "Home & email",
+  "name": "the old sign-in stops working elsewhere",
+  "ok": true,
+  "detail": "{\"detail\":\"Please sign in again.\"}"
+ },
+ {
+  "area": "Home & email",
+  "name": "refresh after changing password keeps you signed in",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Home & email",
+  "name": "sign out shows the home page",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Home & email",
+  "name": "unknown email gets the same reply (no account leak)",
+  "ok": true,
+  "detail": "\u2190 Back to sign in\n\nForgot your password?\n\nEnter the email you signed up with. We'll send a link to choose a new password. It works for 1 hour, once.\n\nIf there's a NoteSynth account for nobody@mail.apu.edu.my, we've sent it a link. Check your inbox (and spam folder).\n\nSend another link"
+ },
+ {
+  "area": "Home & email",
+  "name": "reset link sent",
+  "ok": true,
+  "detail": "http://localhost:8501/?reset=wjbS_UFr1iuzwRVlJkN-mWiLDNgykII1-P7aApEbopI"
+ },
+ {
+  "area": "Home & email",
+  "name": "reset page shows which account",
+  "ok": true,
+  "detail": "Choose a new password\n\nFor farah@mail.apu.edu.my. Setting it signs this account out on every other device.\n\nNew password (8+ characters)\n\nvisibility\n\nType it again\n\nvisibility\n\nSave new password"
+ },
+ {
+  "area": "Home & email",
+  "name": "different passwords are caught",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Home & email",
+  "name": "after reset: back to sign in with a message",
+  "ok": true,
+  "detail": "\u2190 Back to home\n\nNoteSynth\n\nOne complete set of class notes, built from everyone's\n\nPassword changed. Sign in with your new password.\n\nSign in\n\nCreate account\n\nUniversity email\n\nPassword\n\nvisibility\n\nSign in\n\nSign in with a passkey\n\nForgot password?"
+ },
+ {
+  "area": "Home & email",
+  "name": "old password no longer works",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Home & email",
+  "name": "new password signs in",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Home & email",
+  "name": "a reset link works only once",
+  "ok": true,
+  "detail": "Choose a new password\n\nThis link has expired or was already used. Ask for a new one.\n\nAsk for a new link\n\n\u2190 Back to home"
+ },
+ {
+  "area": "Home & email",
+  "name": "home page fits a phone screen",
+  "ok": true,
+  "detail": "390"
+ },
+ {
+  "area": "Round 5",
+  "name": "sidebar: Personal notes and Live questions, no My notes",
+  "ok": true,
+  "detail": "NoteSynth\nclass\n\nMy classes\n\nsticky_note_2\n\nPersonal notes\n\nsearch\n\nSearch\n\nmenu_book\n\nStudy aids\n\nsensors\n\nLive questions\n\ngroup\n\nManage classes\n\ndark_mode\n\nDark mode\n\nsettings\n\nSettings\n\nshield_pers"
+ },
+ {
+  "area": "Round 5",
+  "name": "study aids show no student counts",
+  "ok": true,
+  "detail": "Study aids\n\nBuilt from your class's checked notes - nothing from outside the class.\n\nClass\n\nWeeks\n\nKey points\n\nFlashcards\n\nSummary\n\nAsk\n\nWeek 1 \u00b7 Network Models and Layers\n1. Week 1 - Network Models\n2. A computer network connects devices so that they can share data and resources.\n3. A protocol defin"
+ },
+ {
+  "area": "Round 5",
+  "name": "personal note saved with its title",
+  "ok": true,
+  "detail": "[{'id': 1, 'title': 'Groceries', 'pinned': False, 'preview': 'Bananas and oat milk', 'created_at': '2026-10-20T02:11:40.090755', 'updated_at': '2026-10-20T02:11:44.909649'}]"
+ },
+ {
+  "area": "Round 5",
+  "name": "personal note's right-click has no Don't share",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Round 5",
+  "name": "personal notes are not searched",
+  "ok": true,
+  "detail": "{\"terms\":[\"bananas\"],\"count\":0,\"classes\":0,\"results\":[]}"
+ },
+ {
+  "area": "Round 5",
+  "name": "note listed as a card",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Round 5",
+  "name": "class page \u22ef menu: stop sharing and delete",
+  "ok": true,
+  "detail": "Stop sharing this page\n\nTo keep back only part of it, select the text and right-click: Don't share this.\n\nDelete this page"
+ },
+ {
+  "area": "Round 5",
+  "name": "dashboard shows 3 charts",
+  "ok": true,
+  "detail": "3"
+ },
+ {
+  "area": "Round 5",
+  "name": "manage shows reps out of 3",
+  "ok": true,
+  "detail": "\u2190 All classes\n\nComputer Networks\n\nCT043-3-2 \u00b7 October 2026 - January 2027\n\nMembers and access\n\nWeeks\n\nClasswork\n\nQoL\n\nJoin code\n\nMU-4243\n\nExpires 3 November\n\nShow full screen\n\nNew code\n\nClass reps (1 of 3)\n\nSazzad\n\nNot rep\n\nAdd\n\nUp to 3, so someone can cover if a rep is away. Reps set up weeks, appr"
+ },
+ {
+  "area": "Round 5",
+  "name": "lecturer adds a second rep",
+  "ok": true,
+  "detail": "\u2190 All classes\n\nComputer Networks\n\nCT043-3-2 \u00b7 October 2026 - January 2027\n\nMembers and access\n\nWeeks\n\nClasswork\n\nQoL\n\nJoin code\n\nMU-4243\n\nExpires 3 November\n\nShow full screen\n\nNew code\n\nClass reps (2 of 3)\n\nDaniel Wong\n\nNot rep\n\nSazzad\n\nNot rep\n\nAdd\n\nUp to 3, so someone can cover if a rep is away. R"
+ },
+ {
+  "area": "Round 5",
+  "name": "the second rep gets Manage classes",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Round 5",
+  "name": "lecturer starts live questions",
+  "ok": true,
+  "detail": "\u2190 All classes\n\nComputer Networks\n\nCT043-3-2 \u00b7 Live questions\n\n\u25cf Live \u00a0ends by itself in 2 h 59 min\n\nProjector\n\nEnd\n\nPulse check - ask the room \"Got it? / Lost?\" and see the answer in seconds.\n\nAsk now\n\n0 questions\n\nNo questions yet.\n\nUpdated 02:12:29 \u00b7 refreshes every few seconds."
+ },
+ {
+  "area": "Round 5",
+  "name": "lecturer has no question box",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Round 5",
+  "name": "class page shows the Live now banner",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Round 5",
+  "name": "sidebar says 1 live",
+  "ok": true,
+  "detail": "NoteSynth\nclass\n\nMy classes\n\nsticky_note_2\n\nPersonal notes\n\nsearch\n\nSearch\n\nmenu_book\n\nStudy aids\n\npodcasts\n\nLive questions \u00b7 1 live\n\ngroup\n\nManage classes\n\ndark_mode\n\nDark mode\n\nsettings\n\nSettings\n\nshield_person\n\nProfile & security\n\nlogout\n\nSign out\n\nS\nSazzad\nClass rep \u00b7 Asia Pacific University"
+ },
+ {
+  "area": "Round 5",
+  "name": "student sends a live question",
+  "ok": true,
+  "detail": "\u2190 All classes\n\nComputer Networks\n\nCT043-3-2 \u00b7 Live questions\n\n\u25cf Live \u00a0ends by itself in 2 h 59 min\n\nEnd\n\nReword it so my writing style can't give me away (takes a few seconds)\n\nSend\n\nAnonymous - nobody sees who asked. One question every 30 seconds.\n\nmonitor_heart No pulse check right now.\n\n1 questio"
+ },
+ {
+  "area": "Round 5",
+  "name": "classmate says me too",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Round 5",
+  "name": "lecturer sees both, most me-too first",
+  "ok": true,
+  "detail": "\u2190 All classes\n\nComputer Networks\n\nCT043-3-2 \u00b7 Live questions\n\n\u25cf Live \u00a0ends by itself in 2 h 59 min\n\nProjector\n\nEnd\n\nPulse check - ask the room \"Got it? / Lost?\" and see the answer in seconds.\n\nAsk now\n\n2 questions \u00b7 most \"me too\" first\nWhy does TCP need three messages?\n1\nme too\n\nMark answered\n\nHide\n"
+ },
+ {
+  "area": "Round 5",
+  "name": "lecturer never sees who asked",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Round 5",
+  "name": "restricted question disappears",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Round 5",
+  "name": "restricted student is told",
+  "ok": true,
+  "detail": "\u2190 All classes\n\nComputer Networks\n\nCT043-3-2 \u00b7 Live questions\n\nYour lecturer has paused your live questions for the rest of this session.\n\nmonitor_heart No pulse check right now.\n\n1 question\nWhy does TCP need three messages?\n\nMe too \u00b7 1\n\nUpdated 02:13:26 \u00b7 refreshes every few seconds."
+ },
+ {
+  "area": "Round 5",
+  "name": "projector page shows the questions",
+  "ok": true,
+  "detail": "\u26f6 Full screen\nCT043-3-2 \u00b7 Computer Networks\nLive\n1\nME TOO\nWhy does TCP need three messages?"
+ },
+ {
+  "area": "Round 5",
+  "name": "class rep ends the session",
+  "ok": true,
+  "detail": "\u2190 All classes\n\nComputer Networks\n\nCT043-3-2 \u00b7 Live questions\n\nStart live questions for this lecture. They turn off by themselves after 3 hours.\n\nStart\n\nsensors_off\n\nLive questions are off in this class. Start them when the lecture begins."
+ },
+ {
+  "area": "Round 5",
+  "name": "questions deleted, counts kept",
+  "ok": true,
+  "detail": "[{'started_at': '2026-10-20T02:12:28.512045', 'questions': 2, 'students': 2, 'me_too': 1}]"
+ },
+ {
+  "area": "Round 5",
+  "name": "restriction listed by question, not student",
+  "ok": true,
+  "detail": "ding attention\n\nAsked anonymously (1)\n\nQuestions sent to you directly. You never see who asked. Reply to that student only, or answer for the whole class so everyone sees it.\n\n20 October\n\nWhy does TCP need three messages to open a connection?\n\nSend to\n\nThis student only\n\nThe whole class\n\nSend answer"
+ },
+ {
+  "area": "Round 5",
+  "name": "restricted student can't ask for a week",
+  "ok": true,
+  "detail": "{\"detail\":\"Your lecturer has paused your questions in this class until 27 October.\"}"
+ },
+ {
+  "area": "Hidden questions",
+  "name": "lecturer sees it hidden, the clean one normally",
+  "ok": true,
+  "detail": "\u2190 All classes\n\nComputer Networks\n\nCT043-3-2 \u00b7 Live questions\n\n\u25cf Live \u00a0ends by itself in 2 h 59 min\n\nProjector\n\nEnd\n\nPulse check - ask the room \"Got it? / Lost?\" and see the answer in seconds.\n\nAsk now\n\n2 questions \u00b7 most \"me too\" first\n\nvisibility_off Hidden \u00b7 may contain inappropriate words\n\nvisibi"
+ },
+ {
+  "area": "Hidden questions",
+  "name": "an eye icon (not a text button) to show it",
+  "ok": true,
+  "detail": "visibility"
+ },
+ {
+  "area": "Hidden questions",
+  "name": "clicking the eye asks first",
+  "ok": true,
+  "detail": "Show this question?\n\nThis question may contain inappropriate words. It was hidden automatically. Do you want to see it?\n\nShow it\n\nCancel"
+ },
+ {
+  "area": "Hidden questions",
+  "name": "Cancel keeps it hidden",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Hidden questions",
+  "name": "Show it reveals it (and it stays shown)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "Hidden questions",
+  "name": "another student also sees it hidden",
+  "ok": true,
+  "detail": "\u2190 All classes\n\nComputer Networks\n\nCT043-3-2 \u00b7 Live questions\n\n\u25cf Live \u00a0ends by itself in 2 h 59 min\n\nEnd\n\nReword it so my writing style can't give me away (takes a few seconds)\n\nSend\n\nAnonymous - nobody sees who asked. One question every 30 seconds.\n\nmonitor_heart No pulse check right now.\n\n2 questio"
+ },
+ {
+  "area": "Hidden questions",
+  "name": "the asker sees their own words, with a note",
+  "ok": true,
+  "detail": "\u2190 All classes\n\nComputer Networks\n\nCT043-3-2 \u00b7 Live questions\n\n\u25cf Live \u00a0ends by itself in 2 h 59 min\n\nEnd\n\nReword it so my writing style can't give me away (takes a few seconds)\n\nSend\n\nAnonymous - nobody sees who asked. One question every 30 seconds.\n\nmonitor_heart No pulse check right now.\n\n2 questio"
+ },
+ {
+  "area": "Hidden questions",
+  "name": "projector keeps it hidden",
+  "ok": true,
+  "detail": "\u26f6 Full screen\nCT043-3-2 \u00b7 Computer Networks\nLive\n0\nME TOO\nHidden \u00b7 may contain inappropriate words\n0\nME TOO\nWhat does /26 mean?"
+ },
+ {
+  "area": "Hidden questions",
+  "name": "lecturer inbox hides the flagged question",
+  "ok": true,
+  "detail": "\u2190 All classes\n\nComputer Networks\n\nCT043-3-2 \u00b7 week 4\n\nTopics needing attention\n\nAsked anonymously (2)\n\nQuestions sent to you directly. You never see who asked. Reply to that student only, or answer for the whole class so everyone sees it.\n\n20 October\n\nvisibility_off Hidden \u00b7 may contain inappropriat"
+ },
+ {
+  "area": "QoL & pulse",
+  "name": "Manage classes has a QoL tab with the schedule",
+  "ok": true,
+  "detail": "\u2190 All classes\n\nComputer Networks\n\nCT043-3-2 \u00b7 October 2026 - January 2027\n\nMembers and access\n\nWeeks\n\nClasswork\n\nQoL\n\nList a few sub-topics for each week. Students mark each one \"Got it\" or \"Still have issues\" - anonymously - and can change their answer later. You see the counts on the class dashboa"
+ },
+ {
+  "area": "QoL & pulse",
+  "name": "lecturer adds sub-topics to week 1",
+  "ok": true,
+  "detail": "[{'id': 1, 'text': 'OSI layers and what each does', 'got': 0, 'issue': 0}, {'id': 2, 'text': 'Encapsulation', 'got': 0, 'issue': 0}, {'id': 3, 'text': 'MAC vs IP addresses', 'got': 0, 'issue': 0}]"
+ },
+ {
+  "area": "QoL & pulse",
+  "name": "student sees nothing before the week opens",
+  "ok": true,
+  "detail": "\u2190 My classes\n\nComputer Networks\n\nCT043-3-2 \u00b7 Asia Pacific University\n\nPersonal\n\nSynthesised\n\nTasks\n\nQuestions\n\nQoL\n\nQuality of learning: for each topic your lecturer lists, say whether you got it or still have issues. It's anonymous - your lecturer only sees how many chose each. Change your answer a"
+ },
+ {
+  "area": "QoL & pulse",
+  "name": "after Open now the student sees week 1's topics",
+  "ok": true,
+  "detail": "\u2190 My classes\n\nComputer Networks\n\nCT043-3-2 \u00b7 Asia Pacific University\n\nPersonal\n\nSynthesised\n\nTasks\n\nQuestions\n\nQoL\n\nQuality of learning: for each topic your lecturer lists, say whether you got it or still have issues. It's anonymous - your lecturer only sees how many chose each. Change your answer a"
+ },
+ {
+  "area": "QoL & pulse",
+  "name": "marks counted anonymously (and a changed mark counts once)",
+  "ok": true,
+  "detail": "[(1, 0), (1, 0), (0, 2)]"
+ },
+ {
+  "area": "QoL & pulse",
+  "name": "dashboard shows Quality of learning with the worst topic",
+  "ok": true,
+  "detail": "Quality of learning\n\nWeek\n\ngot it \u00a0 still have issues \u00a0 not answered \u00b7 out of 8 students\n\n0\n1\n2\n3\n4\n5\n6\n7\n8\nstudents\nOSI layers and what each does\nEncapsulation\nMAC vs IP addresses\n\nMost \"still have issues\": MAC vs IP addresses (2)\n\nAnonymous: you see how many chose each answer, never who. Students "
+ },
+ {
+  "area": "QoL & pulse",
+  "name": "dashboard now has 4 charts",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "QoL & pulse",
+  "name": "student sees the pulse check",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "QoL & pulse",
+  "name": "lecturer sees the live split",
+  "ok": true,
+  "detail": "\u2190 All classes\n\nComputer Networks\n\nCT043-3-2 \u00b7 Live questions\n\n\u25cf Live \u00a0ends by itself in 2 h 59 min\n\nProjector\n\nEnd\n\nPulse check: Did you get that?\n\nClose\n\n2 got it \u00b7 0 lost\n1 question\nWhy does TCP need three messages?\n0\nme too\n\nMark answered\n\nHide\n\nRestrict\n\nexpand_more\n\nUpdated 02:23:33 \u00b7 refreshes"
+ },
+ {
+  "area": "QoL & pulse",
+  "name": "answered question shows to students with Got it / Still unsure",
+  "ok": true,
+  "detail": "\u2190 All classes\n\nComputer Networks\n\nCT043-3-2 \u00b7 Live questions\n\n\u25cf Live \u00a0ends by itself in 2 h 59 min\n\nEnd\n\nReword it so my writing style can't give me away (takes a few seconds)\n\nSend\n\nAnonymous - nobody sees who asked. One question every 30 seconds.\n\nPulse check from your lecturer: Did you get that?\n"
+ },
+ {
+  "area": "QoL & pulse",
+  "name": "lecturer sees how the answer landed",
+  "ok": true,
+  "detail": "\u2190 All classes\n\nComputer Networks\n\nCT043-3-2 \u00b7 Live questions\n\n\u25cf Live \u00a0ends by itself in 2 h 59 min\n\nProjector\n\nEnd\n\nPulse check: Did you get that?\n\nClose\n\n2 got it \u00b7 0 lost\n1 question\nWhy does TCP need three messages?\n\n\u2713 Answered\n\n0\nme too\n\nAfter your answer: 0 got it \u00b7 1 still unsure\n\nNot answered\n"
+ },
+ {
+  "area": "QoL & pulse",
+  "name": "projector shows the pulse and the answered mark",
+  "ok": true,
+  "detail": "\u26f6 Full screen\nCT043-3-2 \u00b7 Computer Networks\nLive\nDid you get that?\n2 got it \u00b7 0 lost\n0\nME TOO\nWhy does TCP need three messages? \u2713 answered"
+ }
+]

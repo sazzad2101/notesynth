@@ -1,0 +1,11 @@
+GD - wk2
+loss fn = how wrong predictions are
+GD: step opposite to gradient
+TODO: redo tut Q3
+w <- w - lr * grad
+lr = step size
+lr too big -> overshoot / diverge
+lr too small -> v slow
+SGD: 1 sample per update, noisy but fast
+mini-batch: batches of 32/64
+epoch = 1 full pass thru data

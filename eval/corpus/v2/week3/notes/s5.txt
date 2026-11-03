@@ -1,0 +1,12 @@
+1. Structure
+   - MLP: input layer, hidden layer(s), output layer.
+   - Neuron: weighted sum + bias, then activation function.
+   - Non-linear activations are essential; without them the layers collapse into one linear layer.
+   - ReLU: max(0, x).
+   - Output for multi-class: softmax, which turns scores into probabilities summing to 1.
+   - 'Dying ReLU': a neuron that outputs 0 for every input and stops learning.
+2. Training
+   - Forward pass: outputs, then loss. [REF: slide 7]
+   - Backpropagation: gradient of the loss w.r.t. every weight.
+   - Gradient at a layer = gradient from above x local derivative.
+   - Update the weights after the backward pass is complete.
