@@ -1039,3 +1039,10 @@ Tests: 300 pass (new test_captcha.py). Browser: 392/392 incl. new s24_captcha.py
   its two files and its line in PROVIDERS. Yandex caveat recorded in captcha_yandex.py: without an active Yandex Cloud
   billing account it goes into restricted mode and lets everyone through. Tests: 304 pass; s24_captcha passes with
   both providers (stand-ins).
+
+## 8 Nov 2026 - folder tidy-up
+Things no longer needed to run NoteSynth moved into `Archive/` (nothing deleted): the spikes (`Archive/research/spikes`),
+the evaluation corpora and Experiments 1-5 + final evaluation (`Archive/research/eval`), their launchers and the old
+design switcher (`Archive/launchers`), the first e2e run and the v1 schema (`Archive/old`). Old database backups moved to
+`data/backups/`. The app, tests, scripts, data, docs and the launchers in use stay in the main folder, so START, SHARE,
+the server and GitHub are unaffected. See Archive/README.md.

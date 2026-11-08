@@ -1,6 +1,9 @@
 # Where I left off
 
-**Last updated: 6 November 2026**
+**Last updated: 8 November 2026**
+
+8 Nov: folder tidied - old spikes, experiments and their launchers are in `Archive/` (see Archive/README.md); old DB
+backups in `data/backups/`. Everything needed to run, test and deploy stays where it was.
 
 LATEST (6 Nov, latest): app38 - Cloudflare Turnstile "I'm not a robot" check (sign-up, lecturer request, Forgot
 password; login after 3 wrong passwords). Off until CAPTCHA_* keys are in the server's .env. RESEARCH-LOG 6 Nov.
