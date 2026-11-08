@@ -88,7 +88,12 @@ def gather_units(db, week: Week, cls: Class, split) -> tuple[dict, dict]:
     for n in db.scalars(select(Note).where(Note.week_id == week.id).order_by(Note.author_id)):
         if n.author_id not in active:
             continue
-        page = plain(shared_text(n))
+        page = shared_text(n)
+        if n.shared is not False:                 # 6 Nov: a photo in the page counts where it sits
+            from .uploads import PHOTO_LINE, photo_texts
+            texts = photo_texts(db, n)
+            page = PHOTO_LINE.sub(lambda m: texts.get(int(m.group(1)), ""), page)
+        page = plain(page)
         photos = plain(shared_photo_text(db, week.id, n.author_id)) if n.shared is not False else ""
         removed = set(json.loads(n.moderated or "[]"))      # statements the class rep removed after flags
         for line_no, raw in enumerate((page + ("\n" + photos if photos else "")).splitlines(), 1):

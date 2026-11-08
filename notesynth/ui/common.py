@@ -139,10 +139,25 @@ mark.ns-hl{background:rgba(250,204,21,.38);color:inherit;padding:0 1px;border-ra
 
 
 def _client_ip():
-    """Where the person is (for the server's limits on sign-in tries). Through the share link, Cloudflare says;
-    on this computer, Streamlit does."""
+    """Where the person is (sign-in limits, and the "where this came from" part of account emails). Through
+    Cloudflare, Cloudflare says. Behind a web server on the same machine (nginx on the real server), its
+    X-Real-IP / X-Forwarded-For says - trusted only when the connection itself comes from this machine.
+    Otherwise Streamlit sees the visitor directly."""
     try:
-        return st.context.headers.get("Cf-Connecting-Ip") or getattr(st.context, "ip_address", None) or ""
+        h = st.context.headers
+        peer = getattr(st.context, "ip_address", None) or ""
+        if h.get("Cf-Connecting-Ip"):
+            return h["Cf-Connecting-Ip"]
+        if peer in ("127.0.0.1", "::1", "") and (h.get("X-Real-Ip") or h.get("X-Forwarded-For")):
+            return (h.get("X-Real-Ip") or h.get("X-Forwarded-For").split(",")[0]).strip()
+        return peer
+    except Exception:
+        return ""
+
+
+def _client_ua():
+    try:
+        return (st.context.headers.get("User-Agent") or "")[:500]
     except Exception:
         return ""
 
@@ -152,6 +167,9 @@ def api(method, path, timeout=30, raw=False, **kw):
     ip = _client_ip()
     if ip:
         headers["X-NS-Client-IP"] = ip
+    ua = _client_ua()
+    if ua:
+        headers["X-NS-Client-UA"] = ua
     try:
         r = httpx.request(method, API_URL + path, headers=headers, timeout=timeout, **kw)
     except httpx.HTTPError:

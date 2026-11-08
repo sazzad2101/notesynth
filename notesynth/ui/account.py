@@ -7,8 +7,9 @@ every role reaches from the bottom of the sidebar - Settings (fonts, theme colou
 import streamlit as st
 
 from notesynth import design as DS
-from notesynth.config import PUBLIC_API_URL, REQUIRE_EMAIL_VERIFICATION
+from notesynth.config import PUBLIC_API_URL
 from notesynth.ui import look
+from notesynth.ui.captcha import failed as captcha_failed, robot_check, used as captcha_used
 from notesynth.ui.common import api, avatar_html, call, date, esc, mode, my_prefs, new_design, view_tabs
 
 def signed_in(res):
@@ -39,7 +40,8 @@ def brand():
 
 
 def to_home():
-    for k in ("auth_view", "mfa_ticket", "unverified_email", "forgot_sent", "reset_token", "check_email"):
+    for k in ("auth_view", "mfa_ticket", "unverified_email", "forgot_sent", "reset_token", "check_email", "code_msg",
+              "manual_form", "login_captcha"):
         st.session_state.pop(k, None)
     st.session_state.page = None
     st.rerun()
@@ -64,6 +66,17 @@ def show_dev_link(res, what):
                     f"<a href='{esc(res['dev_link'])}' target='_self'>open it here</a></div>", unsafe_allow_html=True)
 
 
+def email_codes_on() -> bool:
+    """6 Nov: whether sign-up needs the emailed code - the server decides (/health), so the app and the API
+    can never disagree (one reading per browser session)."""
+    if "_email_codes" not in st.session_state:
+        try:
+            st.session_state["_email_codes"] = bool(api("GET", "/health").get("email_codes"))
+        except Exception:
+            return False
+    return st.session_state["_email_codes"]
+
+
 def flash():
     f = st.session_state.pop("flash", None)
     if f:
@@ -71,15 +84,18 @@ def flash():
 
 
 def after_signup(res, email):
-    """Sign-up worked. On the deployed site (email confirmation required) the account waits for the link;
-    locally it signs straight in and a banner asks to confirm the address later."""
+    """Sign-up worked. On the real server (email codes on) it stops at "enter the code we emailed you";
+    otherwise it signs straight in."""
     if res.get("verify_required"):
-        st.session_state.check_email = {"email": res.get("email", email), "dev_link": res.get("dev_link")}
-        st.session_state.auth_view = "checkemail"
-        st.rerun()
-    if res.get("dev_link"):
-        st.session_state.verify_dev_link = res["dev_link"]
+        go_to_code_page(res, email)
     signed_in(res)
+
+
+def go_to_code_page(res, email):
+    st.session_state.check_email = {"email": res.get("email", email), "dev_code": res.get("dev_code"),
+                                    "error": res.get("error"), "ticket": res.get("ticket", "")}
+    st.session_state.auth_view = "checkemail"
+    st.rerun()
 
 
 def sign_in_page():
@@ -109,29 +125,34 @@ def sign_in_page():
         return
     tab = view_tabs({"signin": "Sign in", "signup": "Create account"}, "auth")
     if tab == "signin":
+        cap = None
+        if st.session_state.get("login_captcha"):            # 6 Nov: after a few wrong passwords
+            st.caption("A few wrong passwords were typed for this account. Please confirm you're not a robot, then "
+                       "sign in again.")
+            cap = robot_check("login")
         with st.form("login"):
             email = st.text_input("University email")
             pw = st.text_input("Password", type="password")
             if st.form_submit_button("Sign in", type="primary", use_container_width=True):
                 try:
-                    res = api("POST", "/auth/login", json={"email": email, "password": pw})
+                    res = api("POST", "/auth/login", json={"email": email, "password": pw, "captcha": cap or ""})
                 except RuntimeError as e:
                     res = None
-                    st.error(str(e))
-                    if "confirm your email" in str(e).lower():
-                        st.session_state.unverified_email = email.strip()
+                    if "not a robot" in str(e) and not st.session_state.get("login_captcha"):
+                        st.session_state.login_captcha = True
+                        st.rerun()
+                    if cap is not None:
+                        captcha_failed("login", cap, str(e))
+                    else:
+                        st.error(str(e))
+                if res and cap is not None:
+                    captcha_used("login")
+                if res and res.get("verify_required"):        # 6 Nov: email not confirmed yet -> the code page
+                    go_to_code_page(res, email.strip())
                 if res and res.get("mfa_required"):
                     st.session_state.mfa_ticket = res["ticket"]; st.rerun()
                 elif res:
                     signed_in(res)
-        if st.session_state.get("unverified_email"):
-            ue = st.session_state.unverified_email
-            st.caption(f"Didn't get the confirmation email for {ue}? Check your spam folder, or:")
-            if st.button("Send the confirmation link again", key="resend"):
-                r = call("POST", "/auth/resend-verification", json={"email": ue})
-                if r:
-                    st.success(f"If {ue} has an unconfirmed account, a new link is on its way.")
-                    show_dev_link(r, "confirmation")
         a, b = st.columns(2)
         a.markdown(f"<a href='{PUBLIC_API_URL}/passkey/login' target='_self'>Sign in with a passkey</a>",
                    unsafe_allow_html=True)
@@ -143,12 +164,19 @@ def sign_in_page():
         university_chip(email)
         name = st.text_input("Full name", key="su_name")
         pw = st.text_input("Password (8+ characters)", type="password", key="su_pw")
+        cap = robot_check("signup")
         if st.button("Create account", type="primary", use_container_width=True, key="su_go"):
-            res = call("POST", "/auth/signup", json={"email": email, "name": name, "password": pw, "role": "student"})
+            try:
+                res = api("POST", "/auth/signup", json={"email": email, "name": name, "password": pw, "role": "student",
+                                                        "captcha": cap or ""})
+            except RuntimeError as e:
+                res = None
+                captcha_failed("signup", cap, str(e))
             if res:
+                captcha_used("signup")
                 after_signup(res, email)
         st.caption("Every account starts as a student account."
-                   + (" We'll email you a link to confirm your address." if REQUIRE_EMAIL_VERIFICATION else ""))
+                   + (" We'll email you a 6-digit code to confirm your address." if email_codes_on() else ""))
         st.divider()
         a, b = st.columns([2, 1.2], vertical_alignment="center")
         a.caption("Teaching here?")
@@ -171,13 +199,18 @@ def forgot_page():
         if st.button("Send another link", key="fp-again"):
             st.session_state.pop("forgot_sent", None); st.rerun()
         return
-    with st.form("forgot"):
-        email = st.text_input("University email")
-        if st.form_submit_button("Send reset link", type="primary", use_container_width=True) and email.strip():
-            r = call("POST", "/auth/forgot", json={"email": email.strip()})
-            if r:
-                st.session_state.forgot_sent = {"email": email.strip(), **r}
-                st.rerun()
+    email = st.text_input("University email", key="fp_email")
+    cap = robot_check("forgot")                            # 6 Nov: "I'm not a robot" (when the check is on)
+    if st.button("Send reset link", type="primary", use_container_width=True, key="fp_go") and email.strip():
+        try:
+            r = api("POST", "/auth/forgot", json={"email": email.strip(), "captcha": cap or ""})
+        except RuntimeError as e:
+            r = None
+            captcha_failed("forgot", cap, str(e))
+        if r:
+            captcha_used("forgot")
+            st.session_state.forgot_sent = {"email": email.strip(), **r}
+            st.rerun()
 
 
 def reset_page():
@@ -211,23 +244,106 @@ def reset_page():
 
 
 def check_email_page():
+    """6 Nov: "Enter the code we emailed you" - after sign-up, or after signing in to an unconfirmed account.
+    "I haven't received my code" sends it again; after two of those, "Request manual verification" appears
+    (student ID number + photo of the card, checked by the administrator)."""
     ce = st.session_state.get("check_email") or {}
+    email = ce.get("email", "")
     back_home_button("ce-home")
+    if st.session_state.get("manual_form"):
+        manual_request_form(ce)
+        return
     st.markdown("# Check your email")
-    st.markdown(f"We sent a confirmation link to **{esc(ce.get('email', 'your address'))}**. Open it to finish "
-                "creating your account - the link works for 3 days.")
-    st.caption("Nothing there? Check the spam folder, or send it again.")
-    show_dev_link(ce, "confirmation")
+    st.markdown(f"We sent a 6-digit code to **{esc(email or 'your address')}**. Type it below to finish creating "
+                "your account. It works for 15 minutes.")
+    stat = {}
+    if ce.get("ticket"):
+        try:
+            stat = api("POST", "/auth/verification-status", json={"ticket": ce["ticket"]})
+        except RuntimeError:
+            stat = {}
+    if stat.get("manual_status") == "pending":
+        st.info("Your **manual verification request** is with the administrator. Once it's approved you can sign "
+                "in with your email and password. (If the code arrives first, you can still type it here.)",
+                icon=":material/hourglass_top:")
+    elif stat.get("manual_status") == "declined":
+        st.warning("The administrator couldn't confirm your account from the student ID you sent"
+                   + (f": {esc(stat.get('manual_note'))}" if stat.get("manual_note") else ".")
+                   + " You can send a new request below.")
+    if ce.get("error"):
+        st.warning(ce["error"])
+    if ce.get("dev_code"):
+        st.markdown(f"<div class='ns-devlink'><b>Testing on this computer</b> - no email server is connected, so the "
+                    f"email was saved in <code>data/outbox</code>. The code is <b>{esc(ce['dev_code'])}</b>.</div>",
+                    unsafe_allow_html=True)
+    msg = st.session_state.pop("code_msg", None)
+    if msg:
+        getattr(st, msg[0])(msg[1])
+    with st.form("email-code", clear_on_submit=True):
+        code = st.text_input("6-digit code", max_chars=7, placeholder="123456")
+        if st.form_submit_button("Confirm", type="primary", use_container_width=True):
+            try:
+                res = api("POST", "/auth/verify-code", json={"email": email, "code": code})
+            except RuntimeError as e:
+                st.session_state.code_msg = ("error", str(e))
+                st.rerun()
+            st.session_state.pop("check_email", None)
+            if res.get("mfa_required"):
+                st.session_state.auth_view = None
+                st.session_state.mfa_ticket = res["ticket"]; st.rerun()
+            st.session_state.pop("auth_view", None)
+            st.session_state.flash = ("success", "Your email is confirmed. Welcome to NoteSynth!")
+            signed_in(res)
+    st.caption("Nothing there? Check the spam or junk folder first - university mail sometimes puts it there.")
     a, b = st.columns(2)
-    if a.button("Send the link again", key="ce-again", use_container_width=True):
-        r = call("POST", "/auth/resend-verification", json={"email": ce.get("email", "")})
-        if r:
-            st.session_state.check_email = {**ce, "dev_link": r.get("dev_link")}
-            st.toast("Sent again")
-            st.rerun()
-    if b.button("I've confirmed it - sign in", key="ce-signin", type="primary", use_container_width=True):
-        st.session_state["vt-auth"] = "signin"
+    if a.button("I haven't received my code", key="ce-again", use_container_width=True):
+        try:
+            r = api("POST", "/auth/resend-code", json={"email": email})
+            st.session_state.check_email = {**ce, "dev_code": r.get("dev_code"), "error": None}
+            st.session_state.code_msg = ("success", "We've sent a new code. Use the newest email - older codes stop "
+                                         "working.")
+        except RuntimeError as e:
+            st.session_state.code_msg = ("error", str(e))
+        st.rerun()
+    if b.button("Use a different email", key="ce-other", use_container_width=True):
+        st.session_state.pop("check_email", None)
+        st.session_state["vt-auth"] = "signup"
         open_view("signin")
+    if stat.get("manual_available") and stat.get("manual_status") != "pending":
+        st.divider()
+        st.markdown("**Still no code?** Some university email systems block messages from new senders. You can ask "
+                    "the NoteSynth administrator to confirm your account by checking your student ID instead.")
+        if st.button("Request manual verification", key="ce-manual", type="primary", icon=":material/badge:"):
+            st.session_state.manual_form = True; st.rerun()
+
+
+def manual_request_form(ce):
+    st.markdown("# Request manual verification")
+    st.markdown(f"For **{esc(ce.get('email', ''))}**. The administrator checks that your student ID matches this "
+                "account, then confirms it - you'll be able to sign in with your email and password.")
+    st.caption("Only the NoteSynth administrator sees the photo, and it's deleted once your account is confirmed.")
+    with st.form("manual-verify"):
+        num = st.text_input("Student ID number", placeholder="e.g. TP012345", max_chars=40)
+        photo = st.file_uploader("Photo of your student ID card", type=["jpg", "jpeg", "png", "webp"])
+        a, b = st.columns(2)
+        go_ = a.form_submit_button("Send request", type="primary", use_container_width=True)
+        back = b.form_submit_button("Back", use_container_width=True)
+    if back:
+        st.session_state.pop("manual_form", None); st.rerun()
+    if go_:
+        if not num.strip() or photo is None:
+            st.error("Type your student ID number and add a photo of the card.")
+            return
+        try:
+            api("POST", "/auth/manual-verification", data={"ticket": ce.get("ticket", ""), "student_number": num},
+                files={"photo": (photo.name, photo.getvalue(), photo.type or "image/jpeg")})
+        except RuntimeError as e:
+            st.error(str(e))
+            return
+        st.session_state.pop("manual_form", None)
+        st.session_state.code_msg = ("success", "Request sent. The administrator will check your student ID - you can "
+                                     "sign in once it's approved (we'll also email you).")
+        st.rerun()
 
 
 def handle_verify_link(tok):
@@ -255,22 +371,35 @@ def handle_verify_link(tok):
 
 
 def unverified_banner(user):
-    """Signed in but the email address isn't confirmed yet.
-    5 Nov: switched off with email confirmation (REQUIRE_EMAIL_VERIFICATION) - while it's off (testing, sharing with
-    friends, no mail server) nobody is asked to confirm anything. Setting it to true on the real server brings this,
-    the "Email confirmed" tag and the sign-in check back together."""
-    if not REQUIRE_EMAIL_VERIFICATION or user.get("email_verified", True):
+    """Signed in but the email address isn't confirmed yet - only accounts signed in before codes were switched on
+    (6 Nov: new accounts can't get in without the code). Confirm right here with a code; nothing else changes.
+    Shown only while email codes are on (the real server)."""
+    if not email_codes_on() or user.get("email_verified", True):
         return
     with st.container(border=True, key="unverified"):
         a, b = st.columns([3.2, 1], vertical_alignment="center")
-        a.markdown(f"**Confirm your email.** We sent a link to {esc(user['email'])}. "
-                   "It lets you reset your password if you ever forget it.")
-        if b.button("Send again", key="uv-send", use_container_width=True):
+        sent = st.session_state.get("uv_sent")
+        a.markdown("**Confirm your email.** " + (f"We sent a 6-digit code to {esc(user['email'])}." if sent else
+                   f"We'll send a 6-digit code to {esc(user['email'])}. It lets you reset your password if you "
+                   "ever forget it."))
+        if b.button("Send a new code" if sent else "Send me a code", key="uv-send", use_container_width=True):
             r = call("POST", "/me/verification")
             if r:
-                st.session_state.verify_dev_link = r.get("dev_link")
-                st.toast("Sent - check your inbox")
-        show_dev_link({"dev_link": st.session_state.get("verify_dev_link")}, "confirmation")
+                st.session_state.uv_sent = r.get("dev_code") or True
+                st.rerun()
+        if sent:
+            if isinstance(sent, str):
+                st.caption(f"Testing on this computer - the code is {sent}.")
+            with st.form("uv-code", clear_on_submit=True):
+                c1, c2 = st.columns([3, 1], vertical_alignment="bottom")
+                code = c1.text_input("6-digit code", max_chars=7)
+                if c2.form_submit_button("Confirm", type="primary", use_container_width=True):
+                    res = call("POST", "/auth/verify-code", json={"email": user["email"], "code": code})
+                    if res:
+                        st.session_state.pop("uv_sent", None)
+                        st.session_state.user = {**user, "email_verified": True}
+                        st.session_state.flash = ("success", "Your email is confirmed.")
+                        st.rerun()
 
 
 def request_lecturer_page():
@@ -292,14 +421,21 @@ def request_lecturer_page():
                            max_upload_size=8)
     st.caption("Only the people who check your request see it: the administrator and verified lecturers at your "
                "university. It's deleted once you're approved.")
+    cap = robot_check("lecturer")
     if st.button("Send request", type="primary", use_container_width=True, key="lr_go"):
         if sid is None:
             st.error("Add a photo of your staff ID card - it's needed to check your request.")
         else:
-            res = call("POST", "/auth/signup/lecturer",
-                       data={"email": email, "name": name, "password": pw, "department": dept, "profile_url": prof,
-                             "teaches": teaches},
-                       files={"staff_id": (sid.name, sid.getvalue(), sid.type or "image/jpeg")})
+            try:
+                res = api("POST", "/auth/signup/lecturer",
+                          data={"email": email, "name": name, "password": pw, "department": dept, "profile_url": prof,
+                                "teaches": teaches, "captcha": cap or ""},
+                          files={"staff_id": (sid.name, sid.getvalue(), sid.type or "image/jpeg")})
+            except RuntimeError as e:
+                res = None
+                captcha_failed("lecturer", cap, str(e))
+            if res:
+                captcha_used("lecturer")
             if res:
                 st.session_state.page = None
                 after_signup(res, email)
@@ -351,7 +487,7 @@ def profile_page(user):
     with st.container(border=True, key="profile-card"):
         a, b = st.columns([1, 3.4], vertical_alignment="center")
         a.markdown(avatar_html(user, 96), unsafe_allow_html=True)
-        verified = "" if not REQUIRE_EMAIL_VERIFICATION else (
+        verified = "" if not email_codes_on() else (
             "<span class='ns-tag'>Email confirmed</span>" if user.get("email_verified", True)
             else "<span class='ns-tag warn'>Email not confirmed yet</span>")
         b.markdown(f"**{esc(user['name'])}**  \n{esc(user['email'])} {verified}  \n"

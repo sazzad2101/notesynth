@@ -33,26 +33,106 @@ def H(tok):
     return {"Authorization": f"Bearer {tok}"}
 
 
-def test_signup_sends_a_confirmation_link_and_the_link_confirms(c, db):
-    r = signup(c).json()
-    assert r["user"]["email_verified"] is False and "dev_link" not in r
-    assert "Confirm your email" in mailer.SENT[-1][1]
-    tok = link_token("verify")
-    v = c.post("/auth/verify", json={"token": tok}).json()
-    assert v["verified"] and v["user"]["email_verified"] is True
-    assert c.post("/auth/verify", json={"token": tok}).status_code == 400          # works once
+def sent_code():
+    to, subject, text = mailer.SENT[-1]
+    return re.search(r"\b(\d{6})\b", subject).group(1)
 
 
-def test_required_confirmation_blocks_sign_in_until_confirmed(c, monkeypatch):
+@pytest.fixture
+def codes_on(monkeypatch):
+    """The real server: sign-up needs the 6-digit code from the email (6 Nov)."""
     monkeypatch.setattr(API, "REQUIRE_EMAIL_VERIFICATION", True)
     monkeypatch.setattr(config, "REQUIRE_EMAIL_VERIFICATION", True)
+
+
+def test_without_codes_sign_up_opens_straight_away_and_sends_nothing(c):
+    n = len(mailer.SENT)
     r = signup(c).json()
+    assert r["token"] and not r.get("verify_required")
+    assert len(mailer.SENT) == n
+    assert c.get("/health").json()["email_codes"] is False
+
+
+def test_sign_up_stops_at_the_code_and_the_right_code_signs_in(c, codes_on):
+    assert c.get("/health").json()["email_codes"] is True
+    r = signup(c).json()
+    assert r.get("verify_required") and "token" not in r and "dev_code" not in r
+    to, subject, text = mailer.SENT[-1]
+    assert to == "a@mail.apu.edu.my" and "is your NoteSynth code" in subject and sent_code() in text
+    v = c.post("/auth/verify-code", json={"email": "a@mail.apu.edu.my", "code": sent_code()}).json()
+    assert v["verified"] and v["token"] and v["user"]["email_verified"] is True
+    assert c.post("/auth/login", json={"email": "a@mail.apu.edu.my", "password": "password123"}).json()["token"]
+
+
+def test_a_code_works_once_and_a_wrong_one_is_refused(c, db, codes_on):
+    signup(c)
+    good = sent_code()
+    bad = "000000" if good != "000000" else "111111"
+    r = c.post("/auth/verify-code", json={"email": "a@mail.apu.edu.my", "code": bad})
+    assert r.status_code == 400 and "isn't right" in r.text
+    assert c.post("/auth/verify-code", json={"email": "a@mail.apu.edu.my", "code": f" {good[:3]} {good[3:]} "}).status_code == 200
+    from notesynth.db import EmailToken as T
+    assert all(t.used_at for t in db.query(T).filter(T.purpose == "code"))
+
+
+def test_five_wrong_codes_cancel_it(c, codes_on):
+    signup(c)
+    good = sent_code()
+    wrong = [f"{(int(good) + k) % 10 ** 6:06d}" for k in range(1, 6)]
+    for w in wrong:
+        r = c.post("/auth/verify-code", json={"email": "a@mail.apu.edu.my", "code": w})
+    assert "no longer works" in r.text
+    assert c.post("/auth/verify-code", json={"email": "a@mail.apu.edu.my", "code": good}).status_code == 400
+    c.post("/auth/resend-code", json={"email": "a@mail.apu.edu.my"})            # a new code starts afresh
+    assert c.post("/auth/verify-code", json={"email": "a@mail.apu.edu.my", "code": sent_code()}).status_code == 200
+
+
+def test_expired_and_replaced_codes_stop_working(c, db, codes_on):
+    signup(c)
+    first = sent_code()
+    c.post("/auth/resend-code", json={"email": "a@mail.apu.edu.my"})
+    second = sent_code()
+    if first != second:
+        assert c.post("/auth/verify-code", json={"email": "a@mail.apu.edu.my", "code": first}).status_code == 400
+    from datetime import timedelta
+    from notesynth.db import EmailToken as T, now
+    for t in db.query(T).filter(T.purpose == "code"):
+        t.expires_at = now() - timedelta(minutes=1)
+    db.commit()
+    r = c.post("/auth/verify-code", json={"email": "a@mail.apu.edu.my", "code": second})
+    assert r.status_code == 400 and "expired" in r.text
+
+
+def test_signing_in_unconfirmed_goes_to_the_code_page(c, codes_on):
+    signup(c)
+    n = len(mailer.SENT)
+    r = c.post("/auth/login", json={"email": "a@mail.apu.edu.my", "password": "password123"}).json()
     assert r.get("verify_required") and "token" not in r
-    bad = c.post("/auth/login", json={"email": "a@mail.apu.edu.my", "password": "password123"})
-    assert bad.status_code == 403 and "Confirm your email" in bad.text
-    assert c.post("/auth/resend-verification", json={"email": "a@mail.apu.edu.my"}).json()["sent"]
-    c.post("/auth/verify", json={"token": link_token("verify")})
-    assert c.post("/auth/login", json={"email": "a@mail.apu.edu.my", "password": "password123"}).status_code == 200
+    assert len(mailer.SENT) == n                       # the code from sign-up is still valid: no second email
+    bad = c.post("/auth/login", json={"email": "a@mail.apu.edu.my", "password": "nope"})
+    assert bad.status_code == 403                      # a wrong password never reaches the code page
+
+
+def test_codes_for_unknown_or_confirmed_addresses_give_nothing_away(c, codes_on):
+    assert c.post("/auth/resend-code", json={"email": "nobody@mail.apu.edu.my"}).json() == {"sent": True}
+    r = c.post("/auth/verify-code", json={"email": "nobody@mail.apu.edu.my", "code": "123456"})
+    assert r.status_code == 400
+
+
+def test_the_code_is_only_shown_in_local_test_mode(c, codes_on, monkeypatch):
+    monkeypatch.setattr(config, "DEV_SHOW_EMAIL_LINKS", True)
+    r = signup(c).json()
+    assert r["dev_code"] == sent_code()
+
+
+def test_old_confirmation_links_still_work(c, db):
+    from notesynth.db import User
+    signup(c)
+    u = db.query(User).filter(User.email == "a@mail.apu.edu.my").one()
+    from notesynth.services import accountmail as AM
+    AM.send_verification(db, u)
+    v = c.post("/auth/verify", json={"token": link_token("verify")}).json()
+    assert v["verified"] and v["user"]["email_verified"] is True
 
 
 def test_forgot_password_end_to_end_and_old_sign_ins_stop_working(c, db):

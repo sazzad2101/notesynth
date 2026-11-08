@@ -119,12 +119,13 @@ def signup(db, email: str, name: str, password: str, role: str = "student",
     return u
 
 
-def login(db, email: str, password: str) -> User:
+def login(db, email: str, password: str, allow_unverified: bool = False) -> User:
+    """allow_unverified (6 Nov): the API itself sends an unconfirmed account to the "enter your code" page."""
     from ..config import REQUIRE_EMAIL_VERIFICATION
     u = db.scalar(select(User).where(User.email == email.strip().lower()))
     if not u or not check_password(password, u.password_hash):
         raise NotAllowed("Wrong email or password.")
-    if REQUIRE_EMAIL_VERIFICATION and not u.email_verified:
+    if REQUIRE_EMAIL_VERIFICATION and not u.email_verified and not allow_unverified:
         raise NotAllowed("Confirm your email first: open the link we sent you. (You can ask for a new link.)")
     return u
 
@@ -149,6 +150,27 @@ def user_from_mfa_ticket(db, ticket: str) -> User:
         uid = int(d["sub"])
     except (jwt.PyJWTError, KeyError, ValueError):
         raise NotAllowed("That took too long - please sign in again.")
+    u = db.get(User, uid)
+    if not u:
+        raise NotFound("Account not found.")
+    return u
+
+
+def make_verify_ticket(user: User) -> str:
+    """6 Nov: given with "enter the code we emailed you" (after sign-up, or a correct password). Proves who is on that
+    page, for the manual-verification request only - NOT a login. Valid 2 hours."""
+    exp = datetime.now(timezone.utc) + timedelta(hours=2)
+    return jwt.encode({"sub": str(user.id), "typ": "verify", "exp": exp}, JWT_SECRET, algorithm="HS256")
+
+
+def user_from_verify_ticket(db, ticket: str) -> User:
+    try:
+        d = jwt.decode(ticket or "", JWT_SECRET, algorithms=["HS256"])
+        if d.get("typ") != "verify":
+            raise ValueError
+        uid = int(d["sub"])
+    except (jwt.PyJWTError, KeyError, ValueError):
+        raise NotAllowed("That page was open too long - please sign in again.")
     u = db.get(User, uid)
     if not u:
         raise NotFound("Account not found.")

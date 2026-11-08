@@ -64,7 +64,9 @@ def search(db, user: User, q: str, class_id: int | None = None, scope: str = "al
                                         "score": s})
             if scope in ("all", "mine"):
                 n = db.scalar(select(Note).where(Note.week_id == w.id, Note.author_id == user.id))
-                texts = [(n.raw_text, n.updated_at)] if n and n.raw_text.strip() else []
+                from .uploads import strip_photo_lines
+                page = strip_photo_lines(n.raw_text) if n else ""
+                texts = [(page, n.updated_at)] if page.strip() else []
                 texts += [(u.text, u.created_at) for u in db.scalars(select(Upload).where(
                     Upload.week_id == w.id, Upload.author_id == user.id, Upload.text != ""))]
                 for t, at in texts:

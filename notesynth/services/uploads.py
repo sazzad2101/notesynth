@@ -279,6 +279,99 @@ def _note(db, user, week_id) -> Note:
     return n
 
 
+# ------------------------------------------------------------------ photos inside the page (6 Nov)
+# A photo sits in the student's page as its own line, [[photo:<id>]], exactly where it was put. The editor shows
+# the picture there (hover / press-and-hold shows the text read from it); the class notes use that text at that
+# point. Removing the photo from the page removes the photo.
+PHOTO_LINE = re.compile(r"^\[\[photo:(\d+)\]\]$", re.M)
+
+
+def photo_marker(upload_id: int) -> str:
+    return f"[[photo:{upload_id}]]"
+
+
+def photo_ids(text: str) -> list[int]:
+    return [int(x) for x in PHOTO_LINE.findall(text or "")]
+
+
+def strip_photo_lines(text: str) -> str:
+    """The page without its photo lines (for previews and search, which show words, not pictures)."""
+    return re.sub(r"\n{3,}", "\n\n", PHOTO_LINE.sub("", text or ""))
+
+
+def _cut_from_note(note: Note, start: int, end: int):
+    """Delete note.raw_text[start:end] and move the 'Don't share' ranges after it."""
+    import json as _json
+    n = end - start
+    ex = []
+    for a, b in _json.loads(note.excluded or "[]"):
+        if b <= start:
+            ex.append([a, b])
+        elif a >= end:
+            ex.append([a - n, b - n])
+        else:                                            # overlaps the cut: keep what's left of it
+            a2, b2 = min(a, start), max(start, b - n)
+            if b2 > a2:
+                ex.append([a2, b2])
+    note.raw_text = note.raw_text[:start] + note.raw_text[end:]
+    note.excluded = _json.dumps(ex)
+
+
+def _drop_photo_line(note: Note, upload_id: int):
+    t, mk = note.raw_text or "", photo_marker(upload_id)
+    for m in re.finditer(re.escape(mk), t):
+        a, b = m.start(), m.end()
+        if (a == 0 or t[a - 1] == "\n") and (b == len(t) or t[b] == "\n"):
+            if b < len(t):
+                b += 1                                   # the line break after it
+            elif a > 0:
+                a -= 1                                   # it was the last line: the break before it
+            _cut_from_note(note, a, b)
+            return
+
+
+def place_photo(note: Note, upload_id: int):
+    """A new photo goes at the end of the page, on its own line (the editor can then move it to the cursor)."""
+    body = (note.raw_text or "").rstrip()
+    note.raw_text = (body + "\n" if body else "") + photo_marker(upload_id)
+
+
+def adopt_loose_photos(db, note: Note) -> bool:
+    """Photos added before 6 Nov sat under the page: put each one into the page (at the end). True if changed."""
+    if not note or not note.id:
+        return False
+    have = set(photo_ids(note.raw_text))
+    loose = [u for u in db.scalars(select(Upload).where(Upload.week_id == note.week_id, Upload.author_id == note.author_id,
+                                                        Upload.kind == "image").order_by(Upload.created_at))
+             if u.id not in have]
+    for u in loose:
+        place_photo(note, u.id)
+    return bool(loose)
+
+
+def forget_removed_photos(db, user, note: Note, old_text: str):
+    """After a save: photos whose line was in the page before and isn't any more were removed by the student."""
+    gone = set(photo_ids(old_text)) - set(photo_ids(note.raw_text))
+    for uid in gone:
+        u = db.get(Upload, uid)
+        if u and u.author_id == user.id and u.kind == "image" and u.week_id == note.week_id:
+            try:
+                Path(u.path).unlink(missing_ok=True)
+            except OSError:
+                pass
+            db.delete(u)
+
+
+def photo_texts(db, note: Note) -> dict:
+    """id -> text, for this page's photos that are shared and were read (the class notes use them)."""
+    ids = photo_ids(note.raw_text)
+    if not ids:
+        return {}
+    return {u.id: u.text for u in db.scalars(select(Upload).where(Upload.id.in_(ids), Upload.author_id == note.author_id,
+                                                                  Upload.week_id == note.week_id, Upload.kind == "image",
+                                                                  Upload.shared.is_(True), Upload.status == "done"))}
+
+
 def _mine(db, user, upload_id) -> Upload:
     u = db.get(Upload, upload_id)
     if not u or u.author_id != user.id:
@@ -335,7 +428,10 @@ def add(db, user: User, week_id: int, filename: str, data: bytes, only_mine: boo
         append_to_note(db, user, week_id, up.filename, up.text)
     else:
         _note(db, user, week_id).updated_at = now()         # the class notes are now out of date
-    db.add(up); db.commit()
+    db.add(up); db.flush()
+    if kind == "image":                                     # 6 Nov: the photo goes into the page itself
+        place_photo(_note(db, user, week_id), up.id)
+    db.commit()
     return public(up)
 
 
@@ -388,6 +484,8 @@ def remove(db, user: User, upload_id: int) -> None:
         except OSError:
             pass
     note = _note(db, user, u.week_id)
+    if u.kind == "image":
+        _drop_photo_line(note, u.id)
     if u.kind in ("pdf", "docx") and u.text:
         blk = _block(u.filename, u.text)
         if blk in note.raw_text:
@@ -398,7 +496,10 @@ def remove(db, user: User, upload_id: int) -> None:
 
 
 def shared_photo_text(db, week_id: int, author_id: int) -> str:
-    """Text of this author's photos on this page that they share with the class (for the pipeline)."""
+    """Text of this author's shared photos that are NOT in the page (older ones not moved in yet). Photos in the page
+    are read where they sit (synthesis.gather_units)."""
+    note = db.scalar(select(Note).where(Note.week_id == week_id, Note.author_id == author_id))
+    inside = set(photo_ids(note.raw_text)) if note else set()
     ups = db.scalars(select(Upload).where(Upload.week_id == week_id, Upload.author_id == author_id,
                                           Upload.kind == "image", Upload.shared.is_(True), Upload.status == "done"))
-    return "\n".join(u.text for u in ups if u.text.strip())
+    return "\n".join(u.text for u in ups if u.text.strip() and u.id not in inside)

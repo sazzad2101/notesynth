@@ -972,3 +972,70 @@ xss_probe all pass.
   email" banner, no "Email confirmed / not confirmed" tag on the profile, no "we'll email you a link" on sign-up.
   Nothing removed - all of it comes back together with the sign-in check when REQUIRE_EMAIL_VERIFICATION=true is
   set on the real server (with a real domain and mail). Confirmation emails are still written to data/outbox.
+
+## 5 Nov 2026 - HCI test class
+"Human Computer Interaction" (HCI-TEST, 4 weeks) added to data/notesynth.db, with content: week titles and "this week
+covers" notes, 3 tasks, 3 QoL sub-topics per week (weeks 1-2 open), sazzad@ as class rep, and the four simulated
+classmates' notes for every week (16 notes) with one planted wrong fact per week and six personal remarks. Answer key:
+docs/pilot/HCI-ANSWER-KEY.md (kept off GitHub). Written into the database directly (backup first:
+data/notesynth-before-hci.db; only new rows; integrity check ok). ADD-HCI-CLASS.command / scripts/add_hci_class.py do
+the same after a database reset. Join code at creation: 3U-RXDT.
+
+## 6 Nov 2026 - sign-up by emailed code, manual verification, "where this came from" (app35)
+1. Sign-up confirmation is now a 6-DIGIT CODE, not a link. With REQUIRE_EMAIL_VERIFICATION=true (the real server)
+   "Create account" stops at "Check your email - type the 6-digit code". The code works 15 minutes, once; stored only
+   as a keyed hash; a new code cancels the old one; 5 wrong tries cancel it; at most 5 codes an hour. Signing in to an
+   unconfirmed account (right password) opens the same page. Without the setting (the Mac, SHARE) accounts open straight
+   away and no email is sent. The interface asks the API (/health) whether codes are on, so the two can't disagree.
+   Old confirmation links already sent still work. Forgot password was already a one-time link (1 hour) to a separate
+   "Choose a new password" page - unchanged.
+2. Manual verification (university mail sometimes filters the email out): "I haven't received my code" sends it again;
+   after two of those (3 codes) "Request manual verification" appears: student ID number + photo of the card. The
+   administrator approves under Admin -> Email verification (Waiting / Approved / Declined, View student ID, Approve
+   with confirm, Decline with a reason the student sees, Reconsider). Approving confirms the account (and emails the
+   student); the photo is deleted on approval. New table manual_verifications (created automatically); photos in
+   UPLOAD_DIR/student_ids. The code page proves who's asking with a 2-hour "verify" ticket (not a login).
+3. Account emails (code, reset) now say where the request came from: exact time in UTC, IP address, device (browser +
+   OS from the User-Agent), approximate location from the IP (ipapi.co, fallback ipwho.is) and a small map. Email
+   programs don't run JavaScript, so instead of a Leaflet map the server draws a picture from OpenStreetMap tiles (with
+   the "(c) OpenStreetMap contributors" credit) and attaches it, plus a "View on OpenStreetMap" link. If the lookup or
+   map fails the email still goes out without them; NOTESYNTH_GEOIP=off switches them off. On the real server (SMTP)
+   emails are sent in the background so this never slows the page.
+Tests: 285 pass (new test_manual_verification.py, test_requestinfo.py; test_accountmail rewritten for codes). Browser:
+full run 379/379 including the code flow and manual verification end to end (student -> admin -> sign in).
+
+## 6 Nov 2026 - photos inside the page (app36)
+Before: a photo sat under the page, with a separate "Text in this photo" box, a share checkbox and Save - too many
+steps. Now a photo is part of the page: 📷 Photo on the page toolbar (or paste / drag a picture in) puts it where the
+cursor is - under the line you're on - and you keep writing below it. Hover it (phone/tablet: press and hold) to see
+the text read from it; click it (or hold) to correct that text or remove the photo; Backspace next to a photo marks
+it, a second Backspace removes it. The text goes into the class notes automatically, at the spot where the photo
+sits (no button). "Don't share" on the photo's line keeps it out. The ⇪ menu now takes PDF and Word files only.
+How: the photo is a line [[photo:<id>]] in the page text; gather_units swaps in the photo's text there; search and
+previews leave the line out; removing the line removes the photo (only your own). Photos added before this move into
+the page by themselves (at the end) the next time the page opens. Photos are shrunk to at most 2048 px on the device
+before upload.
+Fixed while testing: the hover box first opened on top of the photo, caught the mouse and flickered - now it opens
+below (or above) and lets the mouse through.
+Tests: 293 pass (new test_inline_photos.py). Browser: full run 384/384 (s3 rewritten for photos in the page).
+
+## 6 Nov 2026 - "I'm not a robot" check (Cloudflare Turnstile, app38)
+Chosen over Yandex SmartCaptcha: Yandex's goes into "restricted mode" (passes everyone) once the Yandex billing
+account isn't active - it would quietly stop working when the trial ends or the server moves. Turnstile is free with no
+billing account and works on any domain, so it stays the same whichever cloud hosts NoteSynth.
+Where: always on sign-up, lecturer access requests and Forgot password (they create accounts or send emails); on login
+only after 3 wrong passwords for that account or 10 failed logins from one internet address in 15 minutes. The widget
+(ui/components/captcha) gets a one-time token; the API checks it with Cloudflare (services/captcha.py, siteverify, with
+the visitor's IP). If Cloudflare can't be reached the check fails ("try again") rather than letting everyone in.
+Settings in .env: CAPTCHA_PROVIDER=turnstile, CAPTCHA_SITE_KEY, CAPTCHA_SECRET_KEY - off unless all set (the Mac and
+SHARE stay off). The interface asks the API (/health) for the site key; the secret never leaves the server.
+Fixed while testing: after a used token the widget was reset one screen too late (the tick went to the old one) - it is
+now redrawn straight away, keeping the error message.
+Tests: 300 pass (new test_captcha.py). Browser: 392/392 incl. new s24_captcha.py (Turnstile stand-in, no network).
+- 6 Nov (app39): the robot check now has two interchangeable providers - Cloudflare Turnstile and Yandex
+  SmartCaptcha - chosen with CAPTCHA_PROVIDER=turnstile|yandex|off (same two key settings). Each provider is one server
+  file (services/captcha_turnstile.py, captcha_yandex.py) plus one widget file (ui/components/captcha/turnstile.js,
+  yandex.js); services/captcha.py keeps the shared rules (where it's asked for, fail-closed). Removing Yandex = delete
+  its two files and its line in PROVIDERS. Yandex caveat recorded in captcha_yandex.py: without an active Yandex Cloud
+  billing account it goes into restricted mode and lets everyone through. Tests: 304 pass; s24_captcha passes with
+  both providers (stand-ins).

@@ -33,6 +33,7 @@ RULES = {
     "login-email": (8, 15 * 60),        # wrong passwords for one account
     "login-from": (100, 15 * 60),       # wrong passwords from one place (any account; a campus shares one address)
     "2fa-user": (8, 15 * 60),           # wrong two-step codes for one account
+    "code-email": (5, 15 * 60),         # wrong email-confirmation codes for one address (then the code is cancelled)
     "signup-from": (int(os.getenv("NOTESYNTH_SIGNUPS_PER_HOUR", "60")), 60 * 60),   # new accounts from one place
     "mail-email": (3, 60 * 60),         # "send me a link" emails to one address
     "mail-from": (50, 60 * 60),         # "send me a link" emails from one place
@@ -73,6 +74,17 @@ def take(rule: str, who, message: str = "Too many tries."):
     """check() and count this try."""
     check(rule, who, message)
     note(rule, who)
+
+
+def count(rule: str, who) -> int:
+    """How many tries `who` has used of `rule` right now (6 Nov: login asks for the robot check after a few)."""
+    limit, window = RULES[rule]
+    with _lock:
+        q = _hits.get((rule, str(who).lower()))
+        if not q:
+            return 0
+        _prune(q, window, time.monotonic())
+        return len(q)
 
 
 def forget(rule: str, who):

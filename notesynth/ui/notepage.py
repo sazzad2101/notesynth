@@ -11,9 +11,13 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 _page = components.declare_component("notepage", path=str(Path(__file__).parent / "components" / "notepage"))
-def notepage(mode, *, key, css, text="", excluded=None, points=None, editable=True, placeholder="", saved=""):
+def notepage(mode, *, key, css, text="", excluded=None, points=None, editable=True, placeholder="", saved="",
+             photos=None):
+    """photos (6 Nov): {id: {"src": data-URI preview, "text": text read from it, "status", "shared"}} for the
+    [[photo:id]] lines in the page. When given (a class page), the page also offers the camera button, paste and
+    drag-and-drop to put a photo where the cursor is."""
     return _page(mode=mode, text=text, excluded=excluded or [], points=points, editable=editable, css=css,
-                 placeholder=placeholder, saved=saved, key=key, default=None)
+                 placeholder=placeholder, saved=saved, photos=photos, key=key, default=None)
 
 
 def new_event(key, value):

@@ -20,15 +20,20 @@ STUDENT = {
 - **Formatting:** **B** bold, *I* italic, **H** heading, **•** list - or type `# ` for a heading and `- ` for a list.
 - **Keep something private:** select the text and right-click (on a phone or tablet: tap **Options**), then
   **Don't share this**. Private text stays on your page and never reaches the class notes.
-- **⇪ Add photo or file:** a photo of handwritten notes is read for you. A PDF or Word file goes into your page,
-  where you can edit it - typed text, handwriting (tablet notes, scans) or both. For lecture slides you wrote on,
-  tick **keep only what I wrote** to leave the printed slide text out.
+- **📷 Photo** (on the page): puts a photo of your handwritten notes where your cursor is - you can also paste or
+  drag one in - and you keep writing below it. **Hover** it (on a phone or tablet: **press and hold**) to see the
+  text NoteSynth read from it; that text goes into the class notes by itself. **Click** it (or hold) to correct a
+  misread word or remove the photo. Backspace next to a photo marks it; a second Backspace removes it.
+- **⇪ Add a PDF or Word file:** its text goes into your page, where you can edit it - typed text, handwriting
+  (tablet notes, scans) or both. For lecture slides you wrote on, tick **keep only what I wrote** to leave the
+  printed slide text out.
 - **Long files (6 pages or more):** you first choose which pages go to which week or topic (NoteSynth suggests
   ranges from headings like "Lecture 3"); only those pages are read. **Files on this page** lets you remove one.
 - **⚙** changes the paper (plain, ruled, squared and more). **⋯** stops sharing the whole page, or deletes it.
 - Personal remarks ("so tired today") are left out of the class notes automatically.""",
 
     ("class", "synth"): """**Synthesised** - the class notes for the week, combined from everyone's shared notes
+- That includes the text read from photos on everyone's pages, and from PDF and Word files they added.
 - Every sentence was checked against what students wrote. Nothing is added from outside, and names are never shown.
 - **Yellow:** classmates' notes disagree here. Both versions are shown; NoteSynth doesn't pick a side.
 - **Dotted underline:** only one student wrote this down.
@@ -59,7 +64,8 @@ STUDENT = {
 
     "search": """**Search** - one box across your classes
 - **Class notes:** what everyone in a class can read.
-- **My class pages:** your own pages, including the lines you keep private (only you see those).
+- **My class pages:** your own pages, including the lines you keep private (only you see those) and the text read
+  from your photos and files.
 - **Questions:** your own anonymous questions, and answers your lecturer gave the whole class.
 - Personal notes are searched in Personal notes. Choose a class and what to look in with the two boxes.""",
 
@@ -68,13 +74,15 @@ STUDENT = {
   disagrees on are listed separately with both versions - check your slides or ask your lecturer.
 - **Flashcards:** question first, answer on click. Every answer is checked against the notes.
 - **Summary:** a short summary; each sentence is checked against the notes.
-- Choose one week or all weeks. Got a question? Ask **NoteGenie** in the sidebar.""",
+- Choose one week or all weeks. Got a question? Ask **NoteGenie** in the sidebar.
+- There's a daily limit on AI use per account; it starts again the next day.""",
 
     "genie": """**NoteGenie** - answers questions from your class's checked notes only, and says which weeks it used
 - **New chat** starts a conversation; follow-up questions remember the last few turns.
 - Ask about a week ("What are the main ideas of Week 2?") or anything across the class.
 - If the notes don't cover it, NoteGenie says so - then **Ask your lecturer anonymously**.
-- Only you can see your chats. Rename or delete them from the chat's menu.""",
+- Only you can see your chats. Rename or delete them from the chat's menu.
+- There's a daily limit on AI use per account (it keeps NoteSynth's costs safe); it starts again the next day.""",
 
     "live": """**Live questions** - ask during a lecture without putting your hand up
 - Questions are anonymous. Classmates can press **Me too** on a question they also want answered.
@@ -141,6 +149,14 @@ ADMIN = {
 - Once a university has one verified lecturer, that lecturer can approve colleagues at the same university.
 - **Declined** keeps the reason; **Reconsider** puts a request back under Waiting. **Withdraw access** removes lecturer
   status.""",
+    "verify": """**Email verification**
+- Students whose 6-digit confirmation code never arrived (some university mail systems block it). They see
+  **Request manual verification** after pressing "I haven't received my code" twice.
+- Each request shows the name, email, university and the student ID number they typed. **View student ID** opens the
+  photo of their card - check that it matches.
+- **Approve** (asks you to confirm) confirms the account: they can sign in straight away, and the photo is deleted.
+  **Decline** can give a reason the student sees; they can send a new request. **Reconsider** puts a declined
+  request back under Waiting.""",
     "universities": """**Universities**
 - New students from universities in the world list are put in their university automatically; it appears here the
   first time someone signs up from it.
@@ -159,7 +175,9 @@ COMMON = {
     "profile": """**Profile & security**
 - **Profile picture:** only you see it.
 - **Password:** change it here. **Two-step verification:** add an authenticator app code when signing in, and keep
-  the recovery codes somewhere safe. **Passkeys:** sign in with Touch ID, your phone or a security key.""",
+  the recovery codes somewhere safe. **Passkeys:** sign in with Touch ID, your phone or a security key.
+- **Confirm your email** (only if that box appears): press **Send me a code** and type the 6-digit code from the
+  email. Forgot your password? Use **Forgot password?** on the sign-in page: we email a one-time link (1 hour).""",
     "waiting": """**Lecturer access** - your request is waiting for the administrator or a verified lecturer at your
 university. Add or change your staff ID photo here while you wait.""",
 }

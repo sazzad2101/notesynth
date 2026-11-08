@@ -12,6 +12,11 @@
                        Saves by itself a moment after you stop typing, and when you click away.
                        Stored as Markdown (**bold**, *italic*, # heading, - item) plus the private character
                        ranges, exactly as the API already expects.
+                       6 Nov: PHOTOS live inside the page, on their own line ([[photo:<id>]] in the text). The camera
+                       button, pasting a picture or dropping one puts it where the cursor is; you write on below it.
+                       Hover a photo (press and hold on a phone) to see the text read from it; click it (or hold)
+                       to correct that text or remove the photo. Backspace next to a photo marks it, a second
+                       Backspace removes it.
   mode "private"      - the same page for the Personal notes app (not in any class): nothing is ever shared,
                        so the right-click menu has only Bold / Italic.
   mode "synthesised" - the class notes, read-only. Select text and RIGHT-CLICK: "Flag this as ..." flags the
@@ -62,6 +67,25 @@ html,body{margin:0;padding:0;background:var(--ns-bg,transparent);font-family:var
   -webkit-user-select:none;user-select:none;touch-action:manipulation}
 .menu .it{min-height:20px}
 @media (pointer:coarse){.menu .it{padding:11px 12px}}
+.page .ph{margin:6px 0;display:block;width:fit-content;max-width:100%;cursor:zoom-in;border-radius:8px;position:relative;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;outline:none}
+.page .ph img{display:block;max-width:min(100%,560px);max-height:520px;border-radius:8px;border:1px solid var(--ns-line,#ddd)}
+.page .ph .phc{font-size:12px;color:var(--ns-muted,#888);line-height:18px;margin-top:2px}
+.page .ph.armed img,.page .ph.armed .phx{outline:3px solid var(--ns-accent,#2f6690);outline-offset:2px}
+.page .ph.pending img{opacity:.55}
+.page .ph .phx{padding:16px 18px;border:1px dashed var(--ns-line,#ccc);border-radius:8px;color:var(--ns-muted,#888);font-size:13px}
+.pop{position:fixed;z-index:11;display:none;max-width:min(440px,calc(100vw - 16px));background:var(--ns-surface,#fff);
+  color:var(--ns-fg,#222);border:1px solid var(--ns-line,#ddd);border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.2);
+  padding:10px 12px;font-size:14px;line-height:1.45}
+.pop .pt1{font-size:12px;color:var(--ns-muted,#888);margin-bottom:4px}
+.pop .ptx{white-space:pre-wrap;max-height:240px;overflow:auto}
+.pop textarea{width:100%;min-height:140px;font:inherit;font-size:14px;border:1px solid var(--ns-line,#ddd);border-radius:6px;
+  padding:6px 8px;background:var(--ns-bg,#fff);color:var(--ns-fg,#222);resize:vertical}
+.pop .row{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.pop button{font:inherit;font-size:13px;border-radius:6px;border:1px solid var(--ns-line,#ddd);background:var(--ns-surface,#fff);
+  color:var(--ns-fg,#222);padding:5px 10px;cursor:pointer}
+.pop button.pri{background:var(--ns-fg,#222);color:var(--ns-surface,#fff);border-color:var(--ns-fg,#222)}
+.pop button.dng{margin-left:auto}
 .toast{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);background:var(--ns-fg,#222);color:var(--ns-surface,#fff);
   font-size:13px;padding:7px 12px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:.92}
@@ -71,6 +95,8 @@ html,body{margin:0;padding:0;background:var(--ns-bg,transparent);font-family:var
 <body>
 <div class="wrap" id="wrap"></div>
 <div class="menu" id="menu"></div>
+<div class="pop" id="pop"></div>
+<input type="file" id="photofile" accept="image/*" style="display:none">
 <button class="tbtn" id="tbtn" type="button">Options</button>
 <div class="toast" id="toast"></div>
 <script>
@@ -95,6 +121,8 @@ html,body{margin:0;padding:0;background:var(--ns-bg,transparent);font-family:var
 
   function onRender(a) {
     if (a.css !== S.css) { document.getElementById("theme").textContent = a.css || ""; S.css = a.css; }
+    PH.map = a.photos || {};                                    // photo previews + their text (kept up to date)
+    PH.on = a.photos !== null && a.photos !== undefined;
     var key = JSON.stringify([a.mode, a.points || null, a.editable]);
     if (a.mode === "personal" || a.mode === "private") {
       if (!S.inited) { buildPersonal(a); S.inited = true; }       // never reset the page while someone types
@@ -114,6 +142,8 @@ html,body{margin:0;padding:0;background:var(--ns-bg,transparent);font-family:var
     (ranges || []).forEach(function (r) { for (var i = r[0]; i < Math.min(r[1], text.length); i++) priv[i] = 1; });
     var out = [], pos = 0;
     text.split("\n").forEach(function (line) {
+      var pm = line.match(PHOTO_RX);
+      if (pm) { out.push(photoBlock(pm[1])); pos += line.length + 1; return; }
       var kind = "", start = 0;
       for (var k = 0; k < LINE_KIND.length; k++) {
         var m = line.match(LINE_KIND[k][0]);
@@ -166,6 +196,10 @@ html,body{margin:0;padding:0;background:var(--ns-bg,transparent);font-family:var
     normalise(page);
     var lines = [], ranges = [], pos = 0;
     Array.prototype.forEach.call(page.children, function (div, idx) {
+      if (div.classList && div.classList.contains("ph")) {          // a photo: its line in the text
+        var mk = "[[photo:" + div.getAttribute("data-photo") + "]]";
+        lines.push(mk); pos += mk.length + 1; return;
+      }
       var cls = div.className || "", prefix = /\bh1\b/.test(cls) ? "# " : /\bh2\b/.test(cls) ? "## " :
                 /\bh3\b/.test(cls) ? "### " : /\bli\b/.test(cls) ? "- " : "";
       var s = prefix, b = false, it = false, pStart = -1, base = pos;
@@ -232,6 +266,208 @@ html,body{margin:0;padding:0;background:var(--ns-bg,transparent);font-family:var
     return node && node.parentNode === page ? node : null;
   }
 
+  // ================================================================ photos inside the page (6 Nov)
+  var PHOTO_RX = /^\[\[photo:(\d+|new-[a-z0-9]+)\]\]$/;
+  var PH = {map: {}, on: false, busy: false, pinned: null, holdTimer: null};
+  var pop = document.getElementById("pop"), photoFile = document.getElementById("photofile");
+
+  function photoBlock(id) {
+    var p = PH.map[id], inner;
+    if (p && p.src) inner = '<img src="' + p.src + '" alt="Photo" draggable="false">';
+    else if (p) inner = '<div class="phx">Photo (preview not available)</div>';
+    else inner = '<div class="phx">This photo was removed</div>';
+    var cap = !p ? "" : p.status === "failed" ? "Couldn't be read - " + (TOUCH ? "hold" : "click") + " to type its text"
+            : (TOUCH ? "Hold to see the text in this photo" : "Hover to see the text in this photo");
+    return '<div class="ph" contenteditable="false" data-photo="' + esc(String(id)) + '">' + inner +
+           (cap ? '<div class="phc">' + esc(cap) + "</div>" : "") + "</div>";
+  }
+
+  function photoText(id) { var p = PH.map[id]; return p ? (p.text || "") : ""; }
+
+  // below the photo, or above it when there's no room - never on top of it (it would catch the mouse)
+  function placePop(block, pinned) {
+    pop.style.display = "block";
+    pop.style.pointerEvents = pinned ? "auto" : "none";        // the hover pop-up lets the mouse pass through
+    var b = (block.querySelector("img,.phx") || block).getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+    var x = Math.min(Math.max(6, b.left), window.innerWidth - w - 6);
+    var y = b.bottom + 6;
+    if (y + h > window.innerHeight - 6) y = b.top - h - 6 >= 6 ? b.top - h - 6 : Math.max(6, window.innerHeight - h - 6);
+    pop.style.left = x + "px"; pop.style.top = y + "px";
+  }
+
+  function showPhotoText(block) {                                   // hover: read-only
+    if (PH.pinned) return;
+    var id = block.getAttribute("data-photo"), t = photoText(id), p = PH.map[id];
+    if (!p) return;
+    pop.innerHTML = '<div class="pt1">Text in this photo' + (p.shared === false ? " (not shared)" : " · used in the class notes") +
+      '</div><div class="ptx">' + (t ? esc(t) : '<i>No text was found in this photo.</i>') + "</div>";
+    placePop(block);
+  }
+
+  function pinPhoto(block) {                                        // click / hold: correct the text, or remove
+    var id = block.getAttribute("data-photo"), p = PH.map[id];
+    if (!p) return;
+    PH.pinned = block;
+    var canEdit = P.editable && /^\d+$/.test(id);
+    pop.innerHTML = '<div class="pt1">Text in this photo' + (canEdit ? " - correct it if a word was misread" : "") + "</div>" +
+      (canEdit ? '<textarea id="ptext"></textarea>' : '<div class="ptx">' + esc(photoText(id) || "No text was found in this photo.") + "</div>") +
+      '<div class="row">' + (canEdit ? '<button class="pri" id="psave">Save text</button>' : "") +
+      '<button id="pclose">Close</button>' + (canEdit ? '<button class="dng" id="prm">Remove photo</button>' : "") + "</div>";
+    if (canEdit) document.getElementById("ptext").value = photoText(id);
+    placePop(block, true);
+    var close = function () { unpin(); };
+    document.getElementById("pclose").onclick = close;
+    if (canEdit) {
+      document.getElementById("psave").onclick = function () {
+        var t = document.getElementById("ptext").value;
+        PH.map[id] = Object.assign({}, PH.map[id], {text: t});
+        S.seq += 1;
+        setValue({event: "photo_text", id: +id, text: t, n: S.seq + "-" + Date.now()});
+        unpin(); toast("Saved - the class notes will use the corrected text");
+      };
+      document.getElementById("prm").onclick = function () {
+        unpin(); block.remove(); ensureTail(); changed(); save(); toast("Photo removed");
+      };
+    }
+  }
+
+  function unpin() { PH.pinned = null; pop.style.display = "none"; }
+
+  // an empty line always follows a photo at the end, so you can write on below it
+  function ensureTail() {
+    if (!P.page) return;
+    var last = P.page.lastElementChild;
+    if (!last || (last.classList && last.classList.contains("ph"))) {
+      var d = document.createElement("div"); d.innerHTML = "<br>"; P.page.appendChild(d);
+    }
+  }
+
+  function wirePhotos() {
+    P.page.addEventListener("mouseover", function (e) {
+      var b = e.target.closest && e.target.closest(".ph");
+      if (b && !TOUCH) showPhotoText(b);
+    });
+    P.page.addEventListener("mouseout", function (e) {
+      var b = e.target.closest && e.target.closest(".ph");
+      if (b && !PH.pinned && !(e.relatedTarget && b.contains(e.relatedTarget))) pop.style.display = "none";
+    });
+    P.page.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest(".ph");
+      if (b && !TOUCH) { e.preventDefault(); pinPhoto(b); }
+    });
+    P.page.addEventListener("touchstart", function (e) {
+      var b = e.target.closest && e.target.closest(".ph");
+      if (!b) return;
+      clearTimeout(PH.holdTimer);
+      PH.holdTimer = setTimeout(function () { pinPhoto(b); }, 450);           // press and hold
+    }, {passive: true});
+    ["touchend", "touchmove", "touchcancel"].forEach(function (ev) {
+      P.page.addEventListener(ev, function () { clearTimeout(PH.holdTimer); }, {passive: true});
+    });
+    P.page.addEventListener("contextmenu", function (e) {               // a long press on Android, or right-click
+      var b = e.target.closest && e.target.closest(".ph");
+      if (b) { e.preventDefault(); e.stopImmediatePropagation(); pinPhoto(b); }
+    }, true);
+    document.addEventListener("mousedown", function (e) { if (PH.pinned && !pop.contains(e.target) && !(e.target.closest && e.target.closest(".ph"))) unpin(); });
+    document.addEventListener("touchstart", function (e) { if (PH.pinned && !pop.contains(e.target) && !(e.target.closest && e.target.closest(".ph"))) unpin(); }, {passive: true});
+    if (!P.editable || !PH.on) return;
+    photoFile.addEventListener("change", function () {
+      var f = photoFile.files && photoFile.files[0];
+      photoFile.value = "";
+      if (f) addPhoto(f);
+    });
+    P.page.addEventListener("dragover", function (e) { if (hasImage(e.dataTransfer)) e.preventDefault(); });
+    P.page.addEventListener("drop", function (e) {
+      var f = firstImage(e.dataTransfer);
+      if (!f) return;
+      e.preventDefault();
+      var r = document.caretRangeFromPoint ? document.caretRangeFromPoint(e.clientX, e.clientY) : null;
+      if (r) { var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+      addPhoto(f);
+    });
+  }
+
+  function hasImage(dt) { return !!(dt && Array.prototype.some.call(dt.items || [], function (i) { return i.kind === "file" && /^image\//.test(i.type); })); }
+  function firstImage(dt) {
+    if (!dt) return null;
+    var fs = Array.prototype.filter.call(dt.files || [], function (f) { return /^image\//.test(f.type); });
+    return fs[0] || null;
+  }
+
+  // shrink on the phone/computer first (at most 2048 px, like the reader expects), then send it to the app
+  function addPhoto(file) {
+    if (PH.busy) { toast("One moment - still reading the last photo"); return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var k = Math.min(1, 2048 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        insertPending(c.toDataURL("image/jpeg", 0.9), file.name || "photo.jpg");
+      };
+      img.onerror = function () { toast("That file doesn't look like a picture"); };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function insertPending(dataUrl, name) {
+    var id = "new-" + Math.random().toString(36).slice(2, 10);
+    PH.map[id] = {src: dataUrl, text: "", status: "reading", shared: true};
+    var tmp = document.createElement("div"); tmp.innerHTML = photoBlock(id);
+    var block = tmp.firstChild;
+    block.classList.add("pending");
+    block.querySelector(".phc").textContent = "Reading the photo…";
+    var line = currentLine();
+    if (!line || !P.page.contains(line)) { normalise(P.page); line = null; }
+    if (line && !line.textContent.trim() && !line.classList.contains("ph")) {
+      P.page.insertBefore(block, line);                      // an empty line: the photo goes there, you keep writing below
+    } else if (line) {
+      P.page.insertBefore(block, line.nextSibling);          // after the line you're on
+      var after = document.createElement("div"); after.innerHTML = "<br>";
+      P.page.insertBefore(after, block.nextSibling);
+    } else {
+      P.page.appendChild(block);
+    }
+    ensureTail();
+    var next = block.nextElementSibling;
+    if (next) setCaret(next, 0);
+    markEmpty();
+    clearTimeout(S.timer);
+    var v = fromPage(P.page);
+    PH.busy = true; S.dirty = false;                         // the app saves the page together with the photo
+    S.seq += 1;
+    setValue({event: "photo", data: dataUrl.split(",")[1], name: name.replace(/\.[^.]+$/, "") + ".jpg", type: "image/jpeg",
+              placeholder: "[[photo:" + id + "]]", text: v.text, excluded: v.excluded, n: S.seq + "-" + Date.now()});
+    P.status.textContent = "Reading the photo…";
+  }
+
+  // Backspace just after a photo (or Delete just before one) marks it first; pressing again removes it
+  function photoKeys(e) {
+    if (e.key !== "Backspace" && e.key !== "Delete") return false;
+    var sel = window.getSelection();
+    if (!sel.rangeCount || !sel.isCollapsed) return false;
+    var line = currentLine();
+    if (!line) return false;
+    var off = caretOffset(line), len = line.textContent.length;
+    var nb = e.key === "Backspace" ? (off === 0 ? line.previousElementSibling : null)
+                                   : (off >= len ? line.nextElementSibling : null);
+    if (!nb || !nb.classList.contains("ph")) {
+      P.page.querySelectorAll(".ph.armed").forEach(function (x) { x.classList.remove("armed"); });
+      return false;
+    }
+    e.preventDefault();
+    if (nb.classList.contains("armed")) {
+      nb.remove();
+      if (e.key === "Backspace" && !line.textContent.trim() && line.previousElementSibling && line !== P.page.lastElementChild) line.remove();
+      ensureTail(); changed(); toast("Photo removed");
+    } else {
+      nb.classList.add("armed"); toast("Press " + e.key + " again to remove the photo");
+    }
+    return true;
+  }
+
   // ================================================================ personal page
   var P = {page: null, status: null, editable: true, priv: false};
 
@@ -243,6 +479,7 @@ html,body{margin:0;padding:0;background:var(--ns-bg,transparent);font-family:var
       '<button data-cmd="italic" title="Italic (Cmd/Ctrl+I)"><i>I</i></button>' +
       '<button data-cmd="h1" title="Heading">H</button>' +
       '<button data-cmd="li" title="List item">&bull;</button>' +
+      (PH.on ? '<button data-cmd="photo" title="Add a photo here (or paste / drop one)">&#128247; Photo</button>' : "") +
       '<span class="hint">' + (P.priv ? "Only you can see this page" : TOUCH ? "Select text, then tap Options to keep it private"
                                                  : "Select text and right-click to keep it private") +
       '</span></div>' : "") +
@@ -252,17 +489,22 @@ html,body{margin:0;padding:0;background:var(--ns-bg,transparent);font-family:var
     P.page.setAttribute("data-ph", a.placeholder || "Start writing…");
     P.page.innerHTML = toHtml(a.text || "", a.excluded || []);
     if (P.editable) P.page.setAttribute("contenteditable", "true");
+    if (P.editable) ensureTail();
+    wirePhotos();
     markEmpty();
     if (a.saved) P.status.textContent = a.saved;
     P.page.addEventListener("input", function () { shortcuts(); markEmpty(); changed(); setHeight(); });
     P.page.addEventListener("blur", function () { if (S.dirty) save(); });
     P.page.addEventListener("paste", function (e) {
+      var img = PH.on && firstImage(e.clipboardData);
+      if (img) { e.preventDefault(); addPhoto(img); return; }          // a pasted picture goes in as a photo
       e.preventDefault();
       var t = (e.clipboardData || window.clipboardData).getData("text/plain");
       document.execCommand("insertText", false, t);
     });
     P.page.addEventListener("keydown", function (e) {
       if ((e.metaKey || e.ctrlKey) && (e.key === "s" || e.key === "S")) { e.preventDefault(); save(); }
+      if (photoKeys(e)) return;
       if (e.key === "Enter" && !e.shiftKey) onEnter(e);
       // bold / italic handled here (not left to the browser) so every browser behaves the same
       if ((e.metaKey || e.ctrlKey) && !e.altKey && (e.key === "b" || e.key === "B" || e.key === "i" || e.key === "I")) {
@@ -278,7 +520,7 @@ html,body{margin:0;padding:0;background:var(--ns-bg,transparent);font-family:var
     });
   }
 
-  function markEmpty() { P.page.classList.toggle("empty", !P.page.textContent.trim()); }
+  function markEmpty() { P.page.classList.toggle("empty", !P.page.textContent.trim() && !P.page.querySelector(".ph")); }
 
   function changed() {
     S.dirty = true;
@@ -289,7 +531,7 @@ html,body{margin:0;padding:0;background:var(--ns-bg,transparent);font-family:var
 
   function save() {
     clearTimeout(S.timer);
-    if (!P.editable) return;
+    if (!P.editable || PH.busy) return;              // a photo is being read: the app saves the page with it
     var v = fromPage(P.page);
     S.dirty = false;
     S.seq += 1;
@@ -371,6 +613,7 @@ html,body{margin:0;padding:0;background:var(--ns-bg,transparent);font-family:var
   }
 
   function tool(cmd) {
+    if (cmd === "photo") { photoFile.click(); return; }
     P.page.focus();
     if (cmd === "bold" || cmd === "italic") document.execCommand(cmd);
     else {

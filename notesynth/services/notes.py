@@ -32,6 +32,9 @@ def get_note(db, user: User, week_id: int) -> dict:
     if not m or m.status not in ("active", "removed"):
         raise NotAllowed("Only the student who wrote a note can read it.")
     n = db.scalar(select(Note).where(Note.week_id == w.id, Note.author_id == user.id))
+    from .uploads import adopt_loose_photos
+    if n and adopt_loose_photos(db, n):          # 6 Nov: older photos move into the page (at the end)
+        db.commit()
     return {"week_id": w.id, "week": w.n, "title": w.title, "text": n.raw_text if n else "",
             "id": n.id if n else None, "shared": bool(n.shared) if n else True,
             "excluded": json.loads(n.excluded) if n else [], "updated_at": n.updated_at.isoformat() if n else None,
@@ -57,7 +60,10 @@ def save_note(db, user: User, week_id: int, text: str, excluded: list | None = N
     if not n:
         n = Note(week_id=w.id, author_id=user.id)
         db.add(n)
+    old = n.raw_text or ""
     n.raw_text, n.excluded, n.updated_at = text, json.dumps(sorted(ex)), now()
+    from .uploads import forget_removed_photos
+    forget_removed_photos(db, user, n, old)      # 6 Nov: a photo taken out of the page is removed
     db.commit()
     return get_note(db, user, week_id)
 
@@ -98,9 +104,14 @@ def my_notes(db, user: User) -> list[dict]:
         out.append({"id": n.id, "week_id": w.id, "week": w.n, "week_title": w.title, "class_id": cls.id,
                     "class_code": cls.code, "class_name": cls.name, "source": source or "empty",
                     "updated_at": n.updated_at.isoformat(), "status": status, "private_parts": len(ex), "removed_by_rep": len(json.loads(n.moderated or "[]")),
-                    "preview": " ".join(n.raw_text.split())[:160],
+                    "preview": " ".join(_strip_photos(n.raw_text).split())[:160],
                     "can_edit": m.status == "active" and cls.status == "active"})
     return out
+
+
+def _strip_photos(text):
+    from .uploads import strip_photo_lines
+    return strip_photo_lines(text)
 
 
 def _own_note(db, user, note_id):

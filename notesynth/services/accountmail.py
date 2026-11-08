@@ -1,7 +1,10 @@
 """
-Email links for accounts: confirm your email address, and forgot password.
+Account emails: confirm your email address (a 6-digit code, 6 Nov), and forgot password (a link).
 
-  Confirm  - sent at sign-up (link valid 3 days). Following it marks the address confirmed. With
+  Code     - 6 Nov 2026: with REQUIRE_EMAIL_VERIFICATION on (the real server), sign-up stops at "Enter the code we
+             emailed you". The code has 6 digits, works for 15 minutes, once; 5 wrong tries cancel it (ask for a new
+             one). Signing in to an unconfirmed account sends a fresh code and opens the same page.
+  Confirm  - (the older link, kept so links already sent still work) valid 3 days. Following it marks the address confirmed. With
              REQUIRE_EMAIL_VERIFICATION on (the deployed site), an unconfirmed account can't sign in yet and can ask
              for the link again. Locally it is off, so the demo works without an email server.
   Reset    - "Forgot password?" sends a link (valid 1 hour, works once). The reply is the same whether or not the
@@ -11,7 +14,9 @@ Only a SHA-256 hash of each token is stored. At most 3 emails of each kind per a
 """
 import hashlib
 import secrets
-from datetime import timedelta
+import sys
+import threading
+from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import func, select
 
@@ -22,6 +27,36 @@ from .mailer import send
 
 HOURS = {"verify": 72, "reset": 1}
 PER_HOUR = 3
+CODE_MINUTES = 15
+CODES_PER_HOUR = 5
+CODE_TRIES = 5          # wrong tries before the code stops working
+
+
+def origin(ip: str = "", user_agent: str = "") -> dict:
+    """6 Nov: who asked for this email - the API passes it in; the time is taken now, at the request."""
+    return {"ip": ip or "", "ua": user_agent or "", "when": datetime.now(timezone.utc)}
+
+
+def _deliver(to, subject, body, button="", link="", code="", ctx=None):
+    """Send, with "Where this request came from" (time in UTC, IP, device, approximate location and map) when ctx
+    is given. On the real server (SMTP) it's sent in the background, so looking up the location and drawing the map
+    never slows the page down; otherwise (outbox, tests) right away."""
+    def job():
+        info = None
+        if ctx is not None:
+            from .requestinfo import describe
+            info = describe(ctx.get("ip", ""), ctx.get("ua", ""), ctx.get("when"))
+        try:
+            send(to, subject, body, button, link, code=code, origin=info)
+        except Exception as e:                        # background: nobody to tell but the server log
+            print(f"NoteSynth: email to {to} failed: {type(e).__name__}: {e}", file=sys.stderr)
+            if not background:
+                raise
+    background = config.MAIL_MODE == "smtp"
+    if background:
+        threading.Thread(target=job, daemon=True).start()
+    else:
+        job()
 
 
 def _hash(tok):
@@ -98,18 +133,102 @@ def verify(db, tok: str) -> User:
     return u
 
 
+# ---------------------------------------------------------------- confirm the email address with a code (6 Nov)
+def _code_key(user_id: int, code: str) -> str:
+    """First 48 characters of the stored value: a keyed hash of (account, code). The last 16 are random, so the
+    same code sent twice never clashes in the database."""
+    return hashlib.sha256(f"{user_id}:{code}:{config.JWT_SECRET}".encode()).hexdigest()[:48]
+
+
+def _open_codes(db, user: User):
+    return list(db.scalars(select(EmailToken).where(EmailToken.user_id == user.id, EmailToken.purpose == "code",
+                                                    EmailToken.used_at.is_(None))))
+
+
+def has_live_code(db, user: User) -> bool:
+    return any(_naive(r.expires_at) > _naive(now()) for r in _open_codes(db, user))
+
+
+def send_code(db, user: User, ctx: dict | None = None) -> dict:
+    """Email a new 6-digit code (older unused codes stop working). ctx: origin() of the request."""
+    if user.email_verified:
+        return {"sent": False, "already": True}
+    since = now() - timedelta(hours=1)
+    recent = db.scalar(select(func.count()).select_from(EmailToken).where(
+        EmailToken.user_id == user.id, EmailToken.purpose == "code", EmailToken.created_at >= since))
+    if recent >= CODES_PER_HOUR:
+        raise Invalid("We've sent a few codes already. Check your inbox (and spam), or try again in an hour.")
+    for r in _open_codes(db, user):
+        r.used_at = now()
+    code = f"{secrets.randbelow(10 ** 6):06d}"
+    db.add(EmailToken(user_id=user.id, purpose="code", token_hash=_code_key(user.id, code) + secrets.token_hex(8),
+                      expires_at=now() + timedelta(minutes=CODE_MINUTES)))
+    db.commit()
+    _deliver(user.email, f"{code} is your NoteSynth code",
+             f"Hi {user.display_name},\n\nYour NoteSynth confirmation code is {code}.\n\nType it on the sign-up page "
+             f"to finish creating your account. It works for {CODE_MINUTES} minutes, once. If you didn't sign up for "
+             "NoteSynth, you can ignore this email.", code=code, ctx=ctx)
+    out = {"sent": True}
+    if config.DEV_SHOW_EMAIL_LINKS:              # testing on this computer without an email server
+        out["dev_code"] = code
+    return out
+
+
+def resend_code(db, email: str, ctx: dict | None = None) -> dict:
+    """The same answer whether or not the address has an unconfirmed account."""
+    u = db.scalar(select(User).where(User.email == (email or "").strip().lower()))
+    if u and not u.email_verified:
+        try:
+            r = send_code(db, u, ctx)
+            return {"sent": True, **({"dev_code": r["dev_code"]} if "dev_code" in r else {})}
+        except Invalid as e:
+            if "few codes" in str(e):
+                raise
+    return {"sent": True}
+
+
+def verify_code(db, email: str, code: str) -> User:
+    from . import limits as LIM
+    email = (email or "").strip().lower()
+    code = "".join(ch for ch in (code or "") if ch.isdigit())
+    LIM.check("code-email", email, "Too many wrong codes.")
+    u = db.scalar(select(User).where(User.email == email))
+    if u and u.email_verified:
+        return u
+    rows = [r for r in (_open_codes(db, u) if u else []) if _naive(r.expires_at) > _naive(now())]
+    hit = next((r for r in rows if len(code) == 6 and r.token_hash.startswith(_code_key(u.id, code))), None)
+    if not hit:
+        LIM.note("code-email", email)
+        try:
+            LIM.check("code-email", email)
+        except LIM.TooMany:                      # 5 wrong tries: this code is finished (a new code starts afresh)
+            for r in rows:
+                r.used_at = now()
+            db.commit()
+            LIM.forget("code-email", email)
+            raise Invalid("Too many wrong tries - that code no longer works. Press \"Send a new code\".")
+        if not rows:
+            raise Invalid("That code has expired. Press \"Send a new code\".")
+        raise Invalid("That code isn't right. Check the newest email from NoteSynth.")
+    hit.used_at = now()
+    u.email_verified = True
+    db.commit()
+    LIM.forget("code-email", email)
+    return u
+
+
 # ---------------------------------------------------------------- forgot password
-def request_reset(db, email: str) -> dict:
+def request_reset(db, email: str, ctx: dict | None = None) -> dict:
     u = db.scalar(select(User).where(User.email == (email or "").strip().lower()))
     link = None
     if u:
         tok = _issue(db, u, "reset")
         if tok:
             link = _link("reset", tok)
-            send(u.email, "Reset your NoteSynth password",
-                 f"Hi {u.display_name},\n\nSomeone (hopefully you) asked to reset your NoteSynth password. The link "
-                 "works for 1 hour, once. If you didn't ask, ignore this email - your password stays the same.",
-                 "Choose a new password", link)
+            _deliver(u.email, "Reset your NoteSynth password",
+                     f"Hi {u.display_name},\n\nSomeone (hopefully you) asked to reset your NoteSynth password. The "
+                     "link works for 1 hour, once. If you didn't ask, ignore this email - your password stays the same.",
+                     "Choose a new password", link, ctx=ctx)
     return _result(link)                                     # the same reply whether or not the account exists
 
 

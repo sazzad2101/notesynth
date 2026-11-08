@@ -7,9 +7,93 @@ import streamlit as st
 from notesynth.ui.common import api, approve_lecturer_button, approve_lecturer_confirm, call, date, esc, pl, sidebar, staff_id_view, view_tabs
 
 ITEMS = [("Lecturer approvals", "approvals", ":material/verified_user:"),
+         ("Email verification", "verify", ":material/mark_email_read:"),
          ("Universities", "universities", ":material/account_balance:"),
          ("Usage", "usage", ":material/monitoring:"),
          ("Bug reports", "bugs", ":material/bug_report:")]
+
+
+def verification_page():
+    """6 Nov: students whose confirmation code never arrived (often blocked by university mail) send their student ID
+    number and a photo of the card. Approving confirms the account, like typing the code."""
+    st.markdown("# Email verification")
+    st.caption("Students whose confirmation code never arrived. Check that the student ID matches the name, email and "
+               "university, then approve.")
+    v = call("GET", "/admin/manual-verifications")
+    if v is None:
+        return
+    sel = view_tabs({"wait": f"Waiting ({len(v['pending'])})", "ok": f"Approved ({len(v['approved'])})",
+                     "no": f"Declined ({len(v['declined'])})"}, "manualv")
+    if sel == "wait":
+        if not v["pending"]:
+            st.caption("Nobody is waiting.")
+        for r in v["pending"]:
+            with st.container(border=True):
+                st.markdown(f"**{esc(r['name'])}**<br><span class='ns-cap'>{esc(r['email'])}"
+                            + (f" · {esc(r['university'])}" if r["university"] else " · <i>university not recognised</i>")
+                            + "</span>", unsafe_allow_html=True)
+                st.markdown(f"<span class='ns-cap'>Student ID number: <b>{esc(r['student_number'])}</b> · Requested "
+                            f"{date(r['requested_at'])}</span>", unsafe_allow_html=True)
+                _photo(r)
+                k = f"mv-{r['id']}"
+                if st.session_state.get(k + "-decline"):
+                    reason = st.text_input("Reason (optional - the student sees it)", key=k + "-reason",
+                                           placeholder="e.g. The photo is blurry / the name doesn't match")
+                    a, b, _ = st.columns([1, 1, 3])
+                    if a.button("Decline", type="primary", key=k + "-dyes", use_container_width=True):
+                        call("POST", f"/admin/manual-verifications/{r['id']}", json={"approve": False, "note": reason},
+                             ok="Declined")
+                        st.session_state.pop(k + "-decline", None); st.rerun()
+                    if b.button("Cancel", key=k + "-dno", use_container_width=True):
+                        st.session_state.pop(k + "-decline", None); st.rerun()
+                elif st.session_state.get(k + "-approve"):
+                    st.markdown(f"Confirm **{esc(r['name'])}**'s account? They'll be able to sign in straight away.")
+                    a, b, _ = st.columns([1.2, 1, 2.8])
+                    if a.button("Yes, approve", type="primary", key=k + "-ayes", use_container_width=True):
+                        call("POST", f"/admin/manual-verifications/{r['id']}", json={"approve": True},
+                             ok="Approved - the account is confirmed")
+                        st.session_state.pop(k + "-approve", None); st.rerun()
+                    if b.button("Cancel", key=k + "-ano", use_container_width=True):
+                        st.session_state.pop(k + "-approve", None); st.rerun()
+                else:
+                    a, b, _ = st.columns([1, 1, 3])
+                    if a.button("Approve", type="primary", key=k + "-ok", use_container_width=True):
+                        st.session_state[k + "-approve"] = True; st.rerun()
+                    if b.button("Decline", key=k + "-no", use_container_width=True):
+                        st.session_state[k + "-decline"] = True; st.rerun()
+    if sel == "ok":
+        if not v["approved"]:
+            st.caption("No manual approvals yet.")
+        for r in v["approved"]:
+            st.markdown(f"**{esc(r['name'])}** · {esc(r['email'])}<br><span class='ns-cap'>Student ID "
+                        f"{esc(r['student_number'])} · approved by {esc(r['decided_by'] or 'the administrator')}"
+                        f"{' · ' + date(r['decided_at']) if r['decided_at'] else ''}</span>", unsafe_allow_html=True)
+        st.caption("The ID photo is deleted once a request is approved.")
+    if sel == "no":
+        if not v["declined"]:
+            st.caption("Nothing declined.")
+        for r in v["declined"]:
+            a, b = st.columns([5, 1.4], vertical_alignment="center")
+            a.markdown(f"**{esc(r['name'])}** · {esc(r['email'])}<br><span class='ns-cap'>"
+                       f"{esc(r['note'] or 'No reason given')}{' · ' + date(r['decided_at']) if r['decided_at'] else ''}"
+                       "</span>", unsafe_allow_html=True)
+            if b.button("Reconsider", key=f"mvrc-{r['id']}", use_container_width=True):
+                call("POST", f"/admin/manual-verifications/{r['id']}/reconsider", ok="Back under Waiting"); st.rerun()
+
+
+def _photo(r):
+    k = f"mv-show-{r['id']}"
+    if not r.get("has_photo"):
+        st.caption("No photo.")
+        return
+    shown = st.session_state.get(k)
+    if st.button("Hide student ID" if shown else "View student ID", icon=":material/badge:", key=k + "-btn"):
+        st.session_state[k] = not shown; st.rerun()
+    if shown:
+        try:
+            st.image(api("GET", f"/admin/manual-verifications/{r['id']}/photo", raw=True), width=420)
+        except RuntimeError as e:
+            st.caption(str(e))
 
 
 def approvals_page():
@@ -230,10 +314,15 @@ def bugs_page():
 
 def admin_home(user):
     new = (call("GET", "/admin/bugs/new-count") or {}).get("new", 0)
-    items = [(f"Bug reports · {new}" if (it[1] == "bugs" and new) else it[0], *it[1:]) for it in ITEMS]
+    waiting = (call("GET", "/admin/manual-verifications/count") or {}).get("pending", 0)
+    items = [(f"Bug reports · {new}" if (it[1] == "bugs" and new) else
+              f"Email verification · {waiting}" if (it[1] == "verify" and waiting) else it[0], *it[1:]) for it in ITEMS]
     page = sidebar(user, items, "System administrator · all universities")
     if page == "bugs":
         bugs_page()
+        return
+    if page == "verify":
+        verification_page()
         return
     if page == "universities":
         universities_page()

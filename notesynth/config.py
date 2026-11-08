@@ -74,6 +74,13 @@ SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "")
 SMTP_SECURITY = os.getenv("SMTP_SECURITY", "starttls")        # starttls (port 587) | ssl (port 465) | none
 # When true, a new account can't sign in until its email address is confirmed (turn on when email is set up).
 REQUIRE_EMAIL_VERIFICATION = os.getenv("REQUIRE_EMAIL_VERIFICATION", "false").lower() in ("1", "true", "yes")
+# 6 Nov: "I'm not a robot" check on sign-up, lecturer requests, Forgot password, and on login after a few wrong
+# passwords. Off unless all three are set (the Mac and SHARE leave it off). Providers (services/captcha.py):
+#   turnstile - Cloudflare Turnstile, free: dash.cloudflare.com -> Turnstile -> Add widget, copy its two keys here.
+#   yandex    - Yandex SmartCaptcha: Yandex Cloud console -> SmartCaptcha -> create a captcha, copy its two keys.
+CAPTCHA_PROVIDER = os.getenv("CAPTCHA_PROVIDER", "off").strip().lower()          # turnstile | yandex | off
+CAPTCHA_SITE_KEY = os.getenv("CAPTCHA_SITE_KEY", "").strip()
+CAPTCHA_SECRET_KEY = os.getenv("CAPTCHA_SECRET_KEY", "").strip()
 # Local testing only: the app also SHOWS the link from an email (because there is no inbox). Never set this on a
 # server anyone else can reach - anyone could then reset anyone's password.
 DEV_SHOW_EMAIL_LINKS = os.getenv("NOTESYNTH_DEV_EMAIL_LINKS", "").lower() in ("1", "true", "yes")

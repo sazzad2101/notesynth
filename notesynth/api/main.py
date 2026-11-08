@@ -16,7 +16,7 @@ from pydantic import BaseModel, Field
 from .. import db as D
 from ..config import PUBLIC_API_URL, REQUIRE_EMAIL_VERIFICATION, UI_URL
 from ..services import (Invalid, NotAllowed, NotFound, accountmail as AM, admin as ADM, avatars as AV, staffid as SID, imports as IM, ask as A, bugs as BUG, push as PUSH, flags as FL, home as H, search as SR,
-                        studyaids as SA, limits as LIM, auth, classes as C, notes as N, prefs as PF,
+                        studyaids as SA, limits as LIM, manualverify as MV, captcha as CAP, auth, classes as C, notes as N, prefs as PF,
                         questions as Q, dashboard as DB, personalnotes as PN, restrictions as RS, live as LV, qol as QL, security as SEC, synthesis as S, tasks as T, topics as TP, uploads as UP)
 from . import pages
 
@@ -33,6 +33,10 @@ async def lifespan(app):
 _DOCS = os.getenv("NOTESYNTH_API_DOCS") == "1"
 app = FastAPI(title="NoteSynth API", version="0.1", lifespan=lifespan,
               docs_url="/docs" if _DOCS else None, redoc_url=None, openapi_url="/openapi.json" if _DOCS else None)
+
+
+@app.exception_handler(CAP.CaptchaNeeded)
+async def _captcha(_, e): return JSONResponse({"detail": str(e), "captcha_required": True}, status_code=400)
 
 
 @app.exception_handler(LIM.TooMany)
@@ -72,6 +76,19 @@ def source(request: Request) -> str:
     return host
 
 
+def client_ua(request: Request) -> str:
+    """The visitor's browser (User-Agent), for the "where this came from" part of account emails. From this computer
+    it's the NoteSynth interface asking, which passes on the visitor's browser."""
+    host = request.client.host if request.client else "?"
+    if host in ("127.0.0.1", "::1", "localhost", "testclient") and request.headers.get("x-ns-client-ua"):
+        return request.headers["x-ns-client-ua"][:500]
+    return (request.headers.get("user-agent") or "")[:500]
+
+
+def ctx_of(request: Request) -> dict:
+    return AM.origin(source(request), client_ua(request))
+
+
 def me(authorization: str = Header(default=""), db=Depends(get_db)):
     if not authorization.lower().startswith("bearer "):
         raise HTTPException(401, "Please sign in.")
@@ -87,14 +104,21 @@ class SignupIn(BaseModel):
     department: str = ""
     profile_url: str = ""
     teaches: str = ""
+    captcha: str = ""                    # 6 Nov: the "I'm not a robot" token (when the check is on)
 
 
 class EmailIn(BaseModel):
     email: str
+    captcha: str = ""
 
 
 class TokenIn(BaseModel):
     token: str
+
+
+class CodeCheckIn(BaseModel):
+    email: str
+    code: str
 
 
 class ResetIn(BaseModel):
@@ -110,6 +134,7 @@ class PasswordIn(BaseModel):
 class LoginIn(BaseModel):
     email: str
     password: str
+    captcha: str = ""
 
 
 class ClassIn(BaseModel):
@@ -256,38 +281,50 @@ class PasskeyVerifyIn(BaseModel):
 # ------------------------------------------------------------------ auth
 @app.get("/health")
 def health():
-    return {"ok": True}
+    # 6 Nov: the interface asks here whether sign-up needs an email code (so both sides always agree)
+    return {"ok": True, "email_codes": REQUIRE_EMAIL_VERIFICATION, "captcha": CAP.public_settings()}
 
 
 @app.post("/auth/signup")
 def signup(b: SignupIn, request: Request, db=Depends(get_db)):
+    CAP.require(b.captcha, source(request), "to create your account")
     LIM.take("signup-from", source(request), "Lots of new accounts have just been made from here.")
     if b.role == "lecturer":             # 2 Nov: lecturer requests need a staff ID photo - /auth/signup/lecturer
         raise Invalid("Lecturer access needs a photo of your staff ID card: use Request lecturer access.")
     u = auth.signup(db, b.email, b.name, b.password, b.role, b.department, b.profile_url, b.teaches)
-    return _signed_up(db, u)
+    return _signed_up(db, u, ctx_of(request))
 
 
 @app.post("/auth/signup/lecturer")
 async def signup_lecturer(email: str = Form(...), name: str = Form(...), password: str = Form(...),
                           department: str = Form(""), profile_url: str = Form(""), teaches: str = Form(""),
-                          staff_id: UploadFile | None = File(None), request: Request = None, db=Depends(get_db)):
+                          staff_id: UploadFile | None = File(None), captcha: str = Form(""), request: Request = None,
+                          db=Depends(get_db)):
     """Request lecturer access: the form fields plus a photo of the staff ID card (required, 2 Nov)."""
+    CAP.require(captcha, source(request), "to send your request")
     LIM.take("signup-from", source(request), "Lots of new accounts have just been made from here.")
     jpeg = SID.prepare(await staff_id.read() if staff_id else b"")       # checked before the account exists
     u = auth.signup(db, email, name, password, "lecturer", department, profile_url, teaches)
     SID.store(db, u, jpeg)
-    return _signed_up(db, u)
+    return _signed_up(db, u, ctx_of(request))
 
 
-def _signed_up(db, u):
+def _signed_up(db, u, ctx=None):
+    """6 Nov: on the real server (REQUIRE_EMAIL_VERIFICATION) sign-up stops at "enter the 6-digit code we emailed
+    you" - no sign-in until it's typed. Without it (testing, sharing from the Mac) the account opens straight away
+    and no email is sent."""
+    if not REQUIRE_EMAIL_VERIFICATION:
+        return {"token": auth.make_token(u), "user": auth.public_user(u, db)}
+    return {"verify_required": True, "email": u.email, "ticket": auth.make_verify_ticket(u), **_send_code_safely(db, u, ctx)}
+
+
+def _send_code_safely(db, u, ctx=None):
     try:
-        mail = AM.send_verification(db, u)
-    except Exception:                    # the account exists either way; "send the link again" can retry
-        mail = {"sent": False}
-    if REQUIRE_EMAIL_VERIFICATION:       # deployed: no sign-in until the address is confirmed
-        return {"verify_required": True, "email": u.email, **mail}
-    return {"token": auth.make_token(u), "user": auth.public_user(u, db), **mail}
+        return AM.send_code(db, u, ctx)
+    except Invalid as e:
+        return {"sent": False, "error": str(e)}
+    except Exception:                    # the email server failed; "Send a new code" can retry
+        return {"sent": False, "error": "We couldn't send the email just now. Press \"Send a new code\"."}
 
 
 @app.post("/auth/login")
@@ -296,13 +333,19 @@ def login(b: LoginIn, request: Request, db=Depends(get_db)):
     msg = "Too many wrong passwords."
     LIM.check("login-email", email, msg)
     LIM.check("login-from", where, msg)
+    if (LIM.count("login-email", email) >= CAP.LOGIN_AFTER_WRONG or      # 6 Nov: after a few wrong passwords,
+            LIM.count("login-from", where) >= CAP.LOGIN_AFTER_FROM):    # the "I'm not a robot" check first
+        CAP.require(b.captcha, where, "to sign in")
     try:
-        u = auth.login(db, b.email, b.password)
+        u = auth.login(db, b.email, b.password, allow_unverified=True)
     except (NotAllowed, NotFound, Invalid):
         LIM.note("login-email", email)
         LIM.note("login-from", where)
         raise
     LIM.forget("login-email", email)
+    if REQUIRE_EMAIL_VERIFICATION and not u.email_verified:     # 6 Nov: right password, email not confirmed yet
+        mail = {"sent": False} if AM.has_live_code(db, u) else _send_code_safely(db, u, ctx_of(request))
+        return {"verify_required": True, "email": u.email, "ticket": auth.make_verify_ticket(u), **mail}
     if SEC.is_enabled(db, u):                       # step 2 needed: no login token yet
         return {"mfa_required": True, "ticket": auth.make_mfa_ticket(u)}
     return {"token": auth.make_token(u), "user": auth.public_user(u, db)}
@@ -334,22 +377,88 @@ def verify_email(b: TokenIn, db=Depends(get_db)):
     return {"verified": True, "token": auth.make_token(u), "user": auth.public_user(u, db)}
 
 
+@app.post("/auth/verify-code")
+def verify_code(b: CodeCheckIn, request: Request, db=Depends(get_db)):
+    """6 Nov: the 6-digit code from the sign-up email. Right code -> signed in."""
+    LIM.take("login-from", source(request), "Too many tries.")
+    u = AM.verify_code(db, b.email, b.code)
+    if SEC.is_enabled(db, u):
+        return {"verified": True, "mfa_required": True, "ticket": auth.make_mfa_ticket(u)}
+    return {"verified": True, "token": auth.make_token(u), "user": auth.public_user(u, db)}
+
+
+class TicketIn(BaseModel):
+    ticket: str
+
+
+class ManualDecisionIn(BaseModel):
+    approve: bool
+    note: str = ""
+
+
+@app.post("/auth/verification-status")
+def verification_status(b: TicketIn, db=Depends(get_db)):
+    """6 Nov: for the code page - may "Request manual verification" show yet, and was one sent already."""
+    return MV.status(db, auth.user_from_verify_ticket(db, b.ticket))
+
+
+@app.post("/auth/manual-verification")
+async def manual_verification(ticket: str = Form(...), student_number: str = Form(""),
+                              photo: UploadFile | None = File(None), db=Depends(get_db)):
+    """6 Nov: the code never arrived - the student sends their student ID number and a photo of the card."""
+    u = auth.user_from_verify_ticket(db, ticket)
+    return MV.request(db, u, student_number, await photo.read() if photo else b"")
+
+
+@app.get("/admin/manual-verifications")
+def manual_list(u=Depends(me), db=Depends(get_db)):
+    return MV.admin_list(db, u)
+
+
+@app.get("/admin/manual-verifications/count")
+def manual_count(u=Depends(me), db=Depends(get_db)):
+    return {"pending": MV.pending_count(db, u)}
+
+
+@app.get("/admin/manual-verifications/{request_id}/photo")
+def manual_photo(request_id: int, u=Depends(me), db=Depends(get_db)):
+    return Response(MV.photo(db, u, request_id), media_type="image/jpeg", headers={"Cache-Control": "no-store"})
+
+
+@app.post("/admin/manual-verifications/{request_id}")
+def manual_decide(request_id: int, b: ManualDecisionIn, u=Depends(me), db=Depends(get_db)):
+    return MV.decide(db, u, request_id, b.approve, b.note)
+
+
+@app.post("/admin/manual-verifications/{request_id}/reconsider")
+def manual_reconsider(request_id: int, u=Depends(me), db=Depends(get_db)):
+    return MV.reconsider(db, u, request_id)
+
+
+@app.post("/auth/resend-code")
+def resend_code(b: EmailIn, request: Request, db=Depends(get_db)):
+    _mail_limit(b.email, request)
+    return AM.resend_code(db, b.email, ctx_of(request))
+
+
 @app.post("/auth/resend-verification")
 def resend_verification(b: EmailIn, request: Request, db=Depends(get_db)):
+    """The older link email (kept for links already sent). New screens use /auth/resend-code."""
     _mail_limit(b.email, request)
     return AM.resend_verification(db, b.email)
 
 
 @app.post("/me/verification")
-def my_verification(u=Depends(me), db=Depends(get_db)):
+def my_verification(request: Request, u=Depends(me), db=Depends(get_db)):
     LIM.take("mail-email", u.email, "We've just sent you a few emails.")
-    return AM.send_verification(db, u)
+    return AM.send_code(db, u, ctx_of(request))              # 6 Nov: a code, typed into the banner (was a link)
 
 
 @app.post("/auth/forgot")
 def forgot_password(b: EmailIn, request: Request, db=Depends(get_db)):
+    CAP.require(b.captcha, source(request), "to send the reset link")
     _mail_limit(b.email, request)
-    return AM.request_reset(db, b.email)
+    return AM.request_reset(db, b.email, ctx_of(request))
 
 
 def _mail_limit(email, request):

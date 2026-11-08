@@ -592,6 +592,21 @@ class EmailToken(Base):
     used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
+class ManualVerification(Base):
+    """6 Nov: "I haven't received my code" twice -> the student asks the administrator to confirm the account by
+    hand, with their student ID number and a photo of their student ID card (deleted once approved)."""
+    __tablename__ = "manual_verifications"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    student_number: Mapped[str] = mapped_column(String(40))
+    image_path: Mapped[str] = mapped_column(String(500), default="")
+    status: Mapped[str] = mapped_column(String(10), default="pending")          # pending | approved | declined
+    note: Mapped[str] = mapped_column(String(300), default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    decided_by: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+
+
 class Flag(Base):
     """A classmate flagged one statement behind a point in the class notes as unusable (wrong page, joke...).
     note_id lets the system remove it; it is NEVER shown to anyone - the class rep sees only the statement."""

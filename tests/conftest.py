@@ -101,6 +101,8 @@ def _staff_ids_in_tmp(tmp_path, monkeypatch):
     """Staff ID photos made by tests go to a temporary folder, never to data/uploads (2 Nov)."""
     from notesynth.services import staffid
     monkeypatch.setattr(staffid, "UPLOAD_DIR", tmp_path / "uploads")
+    from notesynth.services import manualverify            # 6 Nov: student ID photos for manual verification too
+    monkeypatch.setattr(manualverify, "UPLOAD_DIR", tmp_path / "uploads")
 
 
 @pytest.fixture(autouse=True)
@@ -110,3 +112,14 @@ def _fresh_limits():
     limits.reset()
     yield
     limits.reset()
+
+
+@pytest.fixture(autouse=True)
+def _no_ip_lookups(monkeypatch):
+    """6 Nov: tests never look up IP locations or download map tiles (test_requestinfo uses stand-ins)."""
+    from notesynth.services import requestinfo
+
+    def no_tiles(*a):
+        raise RuntimeError("no network in tests")
+    monkeypatch.setattr(requestinfo, "LOOKUPS", [])
+    monkeypatch.setattr(requestinfo, "FETCH_TILE", no_tiles)

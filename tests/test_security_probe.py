@@ -31,7 +31,9 @@ PUBLIC = {
     ("POST", "/passkey/login/options"), ("POST", "/passkey/login/verify"), ("GET", "/passkey/login"),
     ("POST", "/passkey/register/options"), ("POST", "/passkey/register/verify"), ("GET", "/passkey/setup/{token}"),
     ("GET", "/passkey/register"), ("GET", "/passkey"), ("GET", "/verify/{token}"), ("GET", "/reset/{token}"),
-    ("GET", "/live-screen/{token}"), ("POST", "/auth/resend-verification"),   # the projector page: an empty shell; its data needs the random screen token
+    ("GET", "/live-screen/{token}"),     # the projector page: an empty shell; its data needs the random screen token
+    ("POST", "/auth/resend-verification"),
+    ("POST", "/auth/verify-code"), ("POST", "/auth/resend-code"),   # 6 Nov: the emailed sign-up code
 }
 
 

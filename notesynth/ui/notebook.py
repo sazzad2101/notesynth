@@ -1,7 +1,7 @@
 """
 Inside a class (interface v5): ← My classes, then Personal | Synthesised | Tasks | Questions.
 Personal and Synthesised read like a notebook - one week per page, a small row of week labels, the
-upload arrow and the page-style ⚙ beside the week title. Synthesised keeps only two marks: yellow where
+upload arrow (PDF / Word) and the page-style ⚙ beside the week title; photos sit inside the page (6 Nov). Synthesised keeps only two marks: yellow where
 classmates disagree, a dotted underline where only one student wrote something.
 """
 import re
@@ -49,16 +49,15 @@ def note_markdown(text, excluded):
 
 
 def upload_menu(w):
-    """The small upload icon next to the week title (spec 15 Oct: photo, PDF or Word)."""
-    with icon_popover("⇪", f"up-{w['id']}", help="Add photo or file"):
-        st.markdown("**Add photo or file**")
-        st.caption("A photo of a handwritten page is read for you, and its text is used in the class notes. "
-                   "Text from a PDF or Word file - typed, handwritten or both - goes into your page, where you can "
-                   "edit it. A file of 6 pages or more: you first choose which pages go to which "
-                   f"{uw(None, lower=True)}.")
+    """The small upload icon next to the week title: PDF or Word files (6 Nov: photos go in with 📷 on the page)."""
+    with icon_popover("⇪", f"up-{w['id']}", help="Add a PDF or Word file"):
+        st.markdown("**Add a PDF or Word file**")
+        st.caption("Its text - typed, handwritten or both - goes into your page, where you can edit it. A file of 6 "
+                   f"pages or more: you first choose which pages go to which {uw(None, lower=True)}. "
+                   "For a photo, use 📷 Photo on the page itself.")
         n_up = st.session_state.get(f"upl-n-{w['id']}", 0)
         k = f"upl-{w['id']}-{n_up}"
-        f = st.file_uploader("File", type=["jpg", "jpeg", "png", "webp", "pdf", "docx"], key=k,
+        f = st.file_uploader("File", type=["pdf", "docx"], key=k,
                              label_visibility="collapsed", max_upload_size=100)
         only = False
         if f is not None and f.name.lower().endswith(".pdf"):
@@ -86,8 +85,61 @@ def upload_menu(w):
                 st.rerun()
 
 
+def photo_previews(uploads) -> dict:
+    """6 Nov: the photos shown inside the page - a small JPEG of each (made once per session), with its text."""
+    import base64
+    import io as _io
+    out = {}
+    for u in uploads:
+        if u["kind"] != "image":
+            continue
+        key = f"thumb-{u['id']}"
+        if key not in st.session_state:
+            src = ""
+            try:
+                from PIL import Image, ImageOps
+                im = ImageOps.exif_transpose(Image.open(_io.BytesIO(api("GET", f"/uploads/{u['id']}/file", raw=True))))
+                im = im.convert("RGB")
+                im.thumbnail((1100, 1100))
+                buf = _io.BytesIO(); im.save(buf, "JPEG", quality=78)
+                src = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+            except Exception:
+                pass
+            st.session_state[key] = src
+        out[str(u["id"])] = {"src": st.session_state[key], "text": u["text"] or "", "status": u["status"],
+                             "shared": u["shared"], "name": u["filename"]}
+    return out
+
+
+def _put_photo_in(w, note, ev):
+    """The page sent a photo it wants where the cursor is: read it, then save the page with the photo in place."""
+    import base64
+    try:
+        data = base64.b64decode(ev.get("data") or "")
+    except Exception:
+        data = b""
+    if not data:
+        return
+    with st.spinner("Reading the photo…"):
+        r = call("POST", f"/weeks/{w['id']}/uploads", timeout=180,
+                 files={"file": (ev.get("name") or "photo.jpg", data, ev.get("type") or "image/jpeg")})
+    if not r or r.get("needs_sort"):
+        return
+    ph, real = ev.get("placeholder", ""), f"[[photo:{r['id']}]]"
+    text, ex = ev.get("text") or "", ev.get("excluded") or []
+    if ph and ph in text:
+        at, d = text.index(ph), len(real) - len(ph)
+        text = text.replace(ph, real, 1)
+        ex = [[a + (d if a > at else 0), b + (d if b > at else 0)] for a, b in ex]
+    else:                                                   # no cursor: it stays at the end, as the server put it
+        return
+    call("PUT", f"/weeks/{w['id']}/note", json={"text": text, "excluded": ex})
+    if r.get("status") == "failed":
+        st.toast("The photo was added, but it couldn't be read. Hover it to type its text.")
+
+
 def photo_list(w, uploads, can_edit):
-    photos = [u for u in uploads if u["kind"] == "image"]
+    photos = []                     # 6 Nov: photos live inside the page now (photo_previews); files stay listed here
     files = [u for u in uploads if u["kind"] != "image"]
     for u in photos:
         key = f"img-{u['id']}"
@@ -162,11 +214,18 @@ def personal_tab(cls):
     ev = new_event(k, notepage("personal", key=k, css=frame_css(cls), text=note["text"] or "",
                                excluded=note["excluded"], editable=note["can_edit"],
                                placeholder="Start writing… (Cmd/Ctrl+B bold, Cmd/Ctrl+I italic, # heading, - list)",
-                               saved=f"Last saved {date(note['updated_at'])}" if note["updated_at"] else ""))
+                               saved=f"Last saved {date(note['updated_at'])}" if note["updated_at"] else "",
+                               photos=photo_previews(uploads)))
     if ev and ev.get("event") == "save" and note["can_edit"]:
         if ev["text"] != (note["text"] or "") or ev["excluded"] != note["excluded"]:
             if call("PUT", f"/weeks/{w['id']}/note", json={"text": ev["text"], "excluded": ev["excluded"]}) is not None:
                 st.session_state[last] = [ev["text"], ev["excluded"]]      # our own save: keep the same page
+    elif ev and ev.get("event") == "photo" and note["can_edit"]:          # 6 Nov: a photo put in at the cursor
+        _put_photo_in(w, note, ev)
+        st.rerun()
+    elif ev and ev.get("event") == "photo_text" and note["can_edit"]:     # corrected the text read from a photo
+        if call("PATCH", f"/uploads/{ev['id']}", json={"text": ev.get("text", "")}, ok="Photo text saved"):
+            st.rerun()
     photo_list(w, uploads, note["can_edit"])
 
 

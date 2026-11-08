@@ -1,0 +1,42 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!--
+  NoteSynth "I'm not a robot" check (6 Nov 2026), drawn inside this small frame. The provider is chosen on the server
+  (CAPTCHA_PROVIDER); this page loads that provider's file from this folder - turnstile.js or yandex.js - which draws
+  the widget and reports the one-time token. The token goes back to the app (setComponentValue), which sends it with
+  the form; the server checks it (services/captcha.py). Removing a provider = deleting its .js file here.
+-->
+<style>html,body{margin:0;padding:0;background:transparent;overflow:hidden}
+#w{min-height:65px}
+.err{font:13px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#a33;padding:6px 0}</style>
+</head><body><div id="w"></div><div class="err" id="err" style="display:none"></div>
+<script>
+(function () {
+  function send(type, data) { window.parent.postMessage(Object.assign({isStreamlitMessage: true, type: type}, data || {}), "*"); }
+  var n = 0, started = false;
+  function value(token) { n += 1; send("streamlit:setComponentValue", {value: {token: token || "", n: Date.now() + "-" + n}, dataType: "json"}); }
+  function height() { send("streamlit:setFrameHeight", {height: Math.max(70, document.body.scrollHeight + 4)}); }
+  function showErr() {
+    var el = document.getElementById("err");
+    el.textContent = "The \"I'm not a robot\" check couldn't load. Check your connection and reload the page.";
+    el.style.display = "block"; height();
+  }
+  // what a provider file gets: where to draw, the settings, and how to report a token / a problem
+  window.NS_CAPTCHA = {el: document.getElementById("w"), token: value, error: showErr, height: height, loadScript: function (src) {
+    var s = document.createElement("script"); s.src = src; s.async = true; s.onerror = showErr; document.head.appendChild(s);
+  }};
+  send("streamlit:componentReady", {apiVersion: 1});
+  height();
+  window.addEventListener("message", function (e) {
+    if (!e.data || e.data.type !== "streamlit:render" || started) return;
+    started = true;
+    var a = e.data.args || {};
+    if (!/^[a-z]+$/.test(a.provider || "")) { showErr(); return; }
+    window.NS_CAPTCHA.args = a;
+    var s = document.createElement("script");
+    s.src = a.provider + ".js";                 // this folder: turnstile.js / yandex.js
+    s.onerror = showErr;
+    document.head.appendChild(s);
+  });
+})();
+</script></body></html>

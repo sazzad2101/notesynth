@@ -1,6 +1,16 @@
 # Where I left off
 
-**Last updated: 5 November 2026**
+**Last updated: 6 November 2026**
+
+LATEST (6 Nov, latest): app38 - Cloudflare Turnstile "I'm not a robot" check (sign-up, lecturer request, Forgot
+password; login after 3 wrong passwords). Off until CAPTCHA_* keys are in the server's .env. RESEARCH-LOG 6 Nov.
+
+LATEST (6 Nov, later): app36 - photos sit INSIDE the page (📷 Photo / paste / drag, at the cursor); hover or hold
+shows the text read from it, which goes into the class notes by itself; ⇪ is PDF/Word only. RESEARCH-LOG 6 Nov.
+
+LATEST (6 Nov): app35 - sign-up by 6-digit emailed code (on the server), "Request manual verification" after two
+resends (admin approves under Email verification), and code/reset emails show time (UTC), IP, device, approximate
+location and a map. Needs the server update steps in RESEARCH-LOG 6 Nov / the deployment chat.
 
 LATEST (5 Nov): app33 - security check. Every API route probed (no login, forged tokens, other users) and every typed
 field probed for script injection: no leaks. Fixed: app reachable from the whole Wi-Fi (now this Mac only), password /
