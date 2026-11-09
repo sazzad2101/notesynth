@@ -33,7 +33,9 @@ def test_new_lecturer_is_pending_and_cannot_create_classes(db, world):
 
 def test_login_and_token(db, world):
     u = auth.login(db, "aisyah@mail.apu.edu.my", "password123")
-    assert auth.user_from_token(db, auth.make_token(u)).id == u.id
+    assert auth.user_from_token(db, auth.sign_in(db, u)).id == u.id
+    with pytest.raises(NotAllowed):                       # 10 Nov: a token without a recorded session is refused
+        auth.user_from_token(db, auth.make_token(u))
     with pytest.raises(NotAllowed):
         auth.login(db, "aisyah@mail.apu.edu.my", "wrong-password")
 

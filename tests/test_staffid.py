@@ -62,7 +62,7 @@ def test_waiting_request_can_add_or_change_the_photo(db):
     c, h, admin, vet = _setup(db)
     from notesynth.services import auth
     old = auth.signup(db, "old@apu.edu.my", "Dr Old", PW, "lecturer")             # asked before photos were required
-    tok = {"Authorization": f"Bearer {auth.make_token(old)}"}
+    tok = {"Authorization": f"Bearer {auth.sign_in(db, old)}"}
     assert c.get("/me", headers=tok).json()["has_staff_id"] is False
     r = c.put("/me/staff-id", headers=tok, files={"file": ("id.png", staff_id_png(), "image/png")})
     assert r.status_code == 200 and c.get("/me", headers=tok).json()["has_staff_id"] is True

@@ -251,6 +251,8 @@ def reset_password(db, tok: str, new_password: str) -> User:
                                                      EmailToken.used_at.is_(None))):
         other.used_at = now()
     db.commit()
+    from .sessions import end_all
+    end_all(db, u, "Password reset by email")      # 10 Nov: every device is signed out
     return u
 
 

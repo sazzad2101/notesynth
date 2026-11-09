@@ -1,6 +1,16 @@
 # Where I left off
 
-**Last updated: 8 November 2026**
+**Last updated: 10 November 2026**
+
+LATEST (10 Nov): app42 - Profile & security -> Devices: every signed-in device (Phone/Tablet/Computer, browser, IP,
+place, time zone, last active) with Sign out for any other device; a Failed attempts tab (wrong password, stopped at
+two-step, robot check, passkey...); Sign out really ends the session; "new sign-in" email for a new device. Everyone
+signs in once more after this update. See RESEARCH-LOG 10 Nov.
+
+LATEST (9 Nov): app41 - drawn figures (anatomy diagrams, floor plans, sketches) in students' photos and PDF/Word pages
+are found automatically and shown in the class notes after the point they belong to; doodles left out; "drawn by N
+students"; click to enlarge / flag / switch your own off; Settings switch. Figure test first (42/42 pages right). See
+RESEARCH-LOG 9 Nov. To do: check figure placement and duplicate merging on real students' photos in the pilot.
 
 8 Nov: folder tidied - old spikes, experiments and their launchers are in `Archive/` (see Archive/README.md); old DB
 backups in `data/backups/`. Everything needed to run, test and deploy stays where it was.

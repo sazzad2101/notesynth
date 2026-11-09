@@ -239,13 +239,16 @@ def run(import_id: int) -> None:
         def progress(n):
             f.done = base + n
             s.commit()
+        cur = {}                                    # the reader for the current range (it also finds figures)
         if f.kind == "docx":
             pages = UP.docx_pages(data)
-            read_pic = UP.limit_pictures(lambda b: reader.read(b), MAX_READ)    # 5 Nov: at most MAX_READ pictures in all
+            read_pic = UP.limit_pictures(lambda b: cur["c"].read(b), MAX_READ)  # 5 Nov: at most MAX_READ pictures in all
+        from . import figures as FIG
         for r in plan:
             numbers = list(range(r["from"], r["to"] + 1))
+            catcher = cur["c"] = FIG.Catcher(reader, FIG.subject_of(s, s.get(Week, r["week_id"])))  # 9 Nov: figures
             if f.kind == "pdf":
-                texts = UP.read_pdf_pages(data, numbers, reader, f.only_mine, progress=progress)
+                texts = UP.read_pdf_pages(data, numbers, catcher, f.only_mine, progress=progress)
             else:
                 texts = {}
                 for k, n in enumerate(numbers):
@@ -257,6 +260,8 @@ def run(import_id: int) -> None:
             up = Upload(week_id=r["week_id"], author_id=user.id, kind=f.kind, filename=label[:255], path=f.path,
                         size=f.size, text=text, status="done")
             s.add(up)
+            s.flush()
+            FIG.save(s, up, catcher.found)
             if text:
                 UP.append_to_note(s, user, r["week_id"], label, text)
             base += len(numbers)

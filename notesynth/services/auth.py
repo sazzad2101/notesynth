@@ -130,16 +130,25 @@ def login(db, email: str, password: str, allow_unverified: bool = False) -> User
     return u
 
 
-def make_token(user: User) -> str:
+def make_token(user: User, sid: str = "") -> str:
+    """A sign-in token for one recorded session (sid, services/sessions.py). Use sign_in() to start a session; a
+    token without a valid sid is refused (10 Nov)."""
     exp = datetime.now(timezone.utc) + timedelta(days=TOKEN_DAYS)
-    return jwt.encode({"sub": str(user.id), "typ": "access", "exp": exp, "iat": datetime.now(timezone.utc).timestamp()},
-                      JWT_SECRET, algorithm="HS256")
+    return jwt.encode({"sub": str(user.id), "typ": "access", "exp": exp, "iat": datetime.now(timezone.utc).timestamp(),
+                       "sid": sid}, JWT_SECRET, algorithm="HS256")
 
 
-def make_mfa_ticket(user: User) -> str:
-    """After a correct password when 2FA is on: proves step 1 only, valid 5 minutes, NOT a login."""
+def sign_in(db, user: User, ctx: dict | None = None, method: str = "password") -> str:
+    """10 Nov: record this device as signed in (Profile & security -> Devices) and return its token."""
+    from .sessions import start
+    return start(db, user, ctx, method)
+
+
+def make_mfa_ticket(user: User, attempt: int | None = None) -> str:
+    """After a correct password when 2FA is on: proves step 1 only, valid 5 minutes, NOT a login. attempt (10 Nov):
+    the waiting sign-in row, so a finished two-step removes it from Failed attempts."""
     exp = datetime.now(timezone.utc) + timedelta(minutes=5)
-    return jwt.encode({"sub": str(user.id), "typ": "mfa", "exp": exp}, JWT_SECRET, algorithm="HS256")
+    return jwt.encode({"sub": str(user.id), "typ": "mfa", "exp": exp, "att": attempt}, JWT_SECRET, algorithm="HS256")
 
 
 def user_from_mfa_ticket(db, ticket: str) -> User:
@@ -153,6 +162,7 @@ def user_from_mfa_ticket(db, ticket: str) -> User:
     u = db.get(User, uid)
     if not u:
         raise NotFound("Account not found.")
+    u._att = d.get("att")
     return u
 
 
@@ -177,7 +187,7 @@ def user_from_verify_ticket(db, ticket: str) -> User:
     return u
 
 
-def user_from_token(db, token: str) -> User:
+def user_from_token(db, token: str, ip: str = "") -> User:
     try:
         d = jwt.decode(token, JWT_SECRET, algorithms=["HS256"])
         if d.get("typ") != "access":          # an MFA ticket is not a login
@@ -193,6 +203,9 @@ def user_from_token(db, token: str) -> User:
         ts = (changed if changed.tzinfo else changed.replace(tzinfo=timezone.utc)).timestamp()
         if float(d.get("iat") or 0) < ts - 0.001:
             raise NotAllowed("Please sign in again.")
+    from .sessions import check                # 10 Nov: the device must still be signed in (not signed out remotely)
+    check(db, u, d.get("sid") or "", ip)
+    u._sid = d.get("sid") or ""
     return u
 
 

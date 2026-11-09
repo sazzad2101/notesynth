@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field
 
 from .. import db as D
 from ..config import PUBLIC_API_URL, REQUIRE_EMAIL_VERIFICATION, UI_URL
-from ..services import (Invalid, NotAllowed, NotFound, accountmail as AM, admin as ADM, avatars as AV, staffid as SID, imports as IM, ask as A, bugs as BUG, push as PUSH, flags as FL, home as H, search as SR,
+from ..services import (Invalid, NotAllowed, NotFound, accountmail as AM, figures as FIG, sessions as SS, admin as ADM, avatars as AV, staffid as SID, imports as IM, ask as A, bugs as BUG, push as PUSH, flags as FL, home as H, search as SR,
                         studyaids as SA, limits as LIM, manualverify as MV, captcha as CAP, auth, classes as C, notes as N, prefs as PF,
                         questions as Q, dashboard as DB, personalnotes as PN, restrictions as RS, live as LV, qol as QL, security as SEC, synthesis as S, tasks as T, topics as TP, uploads as UP)
 from . import pages
@@ -71,8 +71,8 @@ def source(request: Request) -> str:
     if cf:
         return cf
     host = request.client.host if request.client else "?"
-    if host in ("127.0.0.1", "::1", "localhost", "testclient"):
-        return request.headers.get("x-ns-client-ip") or host
+    if host in ("127.0.0.1", "::1", "localhost", "testclient"):      # the interface, or the web server in front
+        return request.headers.get("x-ns-client-ip") or request.headers.get("x-real-ip") or host
     return host
 
 
@@ -89,10 +89,19 @@ def ctx_of(request: Request) -> dict:
     return AM.origin(source(request), client_ua(request))
 
 
-def me(authorization: str = Header(default=""), db=Depends(get_db)):
+def sctx(request: Request, tz: str = "") -> dict:
+    """10 Nov: who is signing in, for Profile & security -> Devices: IP, browser, the device's own time zone and its
+    device cookie (the last two are passed on by the interface)."""
+    h = request.headers
+    local = (request.client.host if request.client else "?") in ("127.0.0.1", "::1", "localhost", "testclient")
+    return SS.context(source(request), client_ua(request), tz or (h.get("x-ns-client-tz", "") if local else ""),
+                      h.get("x-ns-device", "") if local else "")
+
+
+def me(request: Request, authorization: str = Header(default=""), db=Depends(get_db)):
     if not authorization.lower().startswith("bearer "):
         raise HTTPException(401, "Please sign in.")
-    return auth.user_from_token(db, authorization.split(" ", 1)[1])
+    return auth.user_from_token(db, authorization.split(" ", 1)[1], source(request))
 
 
 # ------------------------------------------------------------------ bodies
@@ -276,6 +285,7 @@ class PasskeyVerifyIn(BaseModel):
     credential: dict
     code: str = ""
     name: str = ""
+    tz: str = ""                 # 10 Nov: the device's time zone (failed passkey sign-ins show it)
 
 
 # ------------------------------------------------------------------ auth
@@ -292,7 +302,7 @@ def signup(b: SignupIn, request: Request, db=Depends(get_db)):
     if b.role == "lecturer":             # 2 Nov: lecturer requests need a staff ID photo - /auth/signup/lecturer
         raise Invalid("Lecturer access needs a photo of your staff ID card: use Request lecturer access.")
     u = auth.signup(db, b.email, b.name, b.password, b.role, b.department, b.profile_url, b.teaches)
-    return _signed_up(db, u, ctx_of(request))
+    return _signed_up(db, u, ctx_of(request), request)
 
 
 @app.post("/auth/signup/lecturer")
@@ -306,15 +316,15 @@ async def signup_lecturer(email: str = Form(...), name: str = Form(...), passwor
     jpeg = SID.prepare(await staff_id.read() if staff_id else b"")       # checked before the account exists
     u = auth.signup(db, email, name, password, "lecturer", department, profile_url, teaches)
     SID.store(db, u, jpeg)
-    return _signed_up(db, u, ctx_of(request))
+    return _signed_up(db, u, ctx_of(request), request)
 
 
-def _signed_up(db, u, ctx=None):
+def _signed_up(db, u, ctx=None, request=None):
     """6 Nov: on the real server (REQUIRE_EMAIL_VERIFICATION) sign-up stops at "enter the 6-digit code we emailed
     you" - no sign-in until it's typed. Without it (testing, sharing from the Mac) the account opens straight away
     and no email is sent."""
     if not REQUIRE_EMAIL_VERIFICATION:
-        return {"token": auth.make_token(u), "user": auth.public_user(u, db)}
+        return {"token": auth.sign_in(db, u, sctx(request) if request else None, "signup"), "user": auth.public_user(u, db)}
     return {"verify_required": True, "email": u.email, "ticket": auth.make_verify_ticket(u), **_send_code_safely(db, u, ctx)}
 
 
@@ -327,64 +337,126 @@ def _send_code_safely(db, u, ctx=None):
         return {"sent": False, "error": "We couldn't send the email just now. Press \"Send a new code\"."}
 
 
+def _account(db, email):
+    """The account an email belongs to, if any - failed sign-ins are recorded only where there's an account."""
+    from sqlalchemy import select
+    from ..db import User
+    return db.scalar(select(User).where(User.email == (email or "").strip().lower()))
+
+
 @app.post("/auth/login")
 def login(b: LoginIn, request: Request, db=Depends(get_db)):
     where, email = source(request), (b.email or "").strip().lower()
     msg = "Too many wrong passwords."
-    LIM.check("login-email", email, msg)
-    LIM.check("login-from", where, msg)
+    try:
+        LIM.check("login-email", email, msg)
+        LIM.check("login-from", where, msg)
+    except LIM.TooMany:
+        SS.failed(db, _account(db, email), "blocked", sctx(request))      # 10 Nov: shown under Failed attempts
+        raise
     if (LIM.count("login-email", email) >= CAP.LOGIN_AFTER_WRONG or      # 6 Nov: after a few wrong passwords,
             LIM.count("login-from", where) >= CAP.LOGIN_AFTER_FROM):    # the "I'm not a robot" check first
-        CAP.require(b.captcha, where, "to sign in")
+        try:
+            CAP.require(b.captcha, where, "to sign in")
+        except CAP.CaptchaNeeded:
+            if b.captcha:                          # a check was sent and failed (an empty one is just the first ask)
+                SS.failed(db, _account(db, email), "robot", sctx(request))
+            raise
     try:
         u = auth.login(db, b.email, b.password, allow_unverified=True)
     except (NotAllowed, NotFound, Invalid):
         LIM.note("login-email", email)
         LIM.note("login-from", where)
+        SS.failed(db, _account(db, email), "password", sctx(request))
         raise
     LIM.forget("login-email", email)
     if REQUIRE_EMAIL_VERIFICATION and not u.email_verified:     # 6 Nov: right password, email not confirmed yet
         mail = {"sent": False} if AM.has_live_code(db, u) else _send_code_safely(db, u, ctx_of(request))
+        SS.waiting(db, u, "email_stopped", sctx(request))
         return {"verify_required": True, "email": u.email, "ticket": auth.make_verify_ticket(u), **mail}
     if SEC.is_enabled(db, u):                       # step 2 needed: no login token yet
-        return {"mfa_required": True, "ticket": auth.make_mfa_ticket(u)}
-    return {"token": auth.make_token(u), "user": auth.public_user(u, db)}
+        att = SS.waiting(db, u, "2fa_stopped", sctx(request))    # "stopped at two-step" unless the code follows
+        return {"mfa_required": True, "ticket": auth.make_mfa_ticket(u, att)}
+    return {"token": auth.sign_in(db, u, sctx(request), "password"), "user": auth.public_user(u, db)}
 
 
 @app.post("/auth/login/2fa")
-def login_2fa(b: TwoFactorIn, db=Depends(get_db)):
+def login_2fa(b: TwoFactorIn, request: Request, db=Depends(get_db)):
     u = auth.user_from_mfa_ticket(db, b.ticket)
-    LIM.check("2fa-user", u.id, "Too many wrong codes.")
+    try:
+        LIM.check("2fa-user", u.id, "Too many wrong codes.")
+    except LIM.TooMany:
+        SS.failed(db, u, "2fa_blocked", sctx(request))
+        raise
     if not SEC.verify(db, u, b.code):
         LIM.note("2fa-user", u.id)
+        SS.failed(db, u, "2fa_wrong", sctx(request))
         raise NotAllowed("That code doesn't match. Use the newest code in your authenticator app, or a recovery code.")
-    return {"token": auth.make_token(u), "user": auth.public_user(u, db)}
+    SS.passed(db, u, "2fa_stopped", getattr(u, "_att", None))
+    return {"token": auth.sign_in(db, u, sctx(request), "2fa"), "user": auth.public_user(u, db)}
 
 
 @app.post("/auth/exchange")
-def exchange(b: CodeIn, db=Depends(get_db)):
+def exchange(b: CodeIn, request: Request, db=Depends(get_db)):
     """The interface swaps the one-time code from a passkey sign-in for a login token."""
     u = SEC.redeem_code(db, b.code, "login")
-    return {"token": auth.make_token(u), "user": auth.public_user(u, db)}
+    return {"token": auth.sign_in(db, u, sctx(request), "passkey"), "user": auth.public_user(u, db)}
+
+
+@app.post("/auth/logout")
+def logout(u=Depends(me), db=Depends(get_db)):
+    """10 Nov: Sign out ends this device's session on the server too (the token stops working at once)."""
+    SS.end_current(db, u, getattr(u, "_sid", ""))
+    return {"signed_out": True}
+
+
+@app.get("/me/sessions")
+def my_sessions(u=Depends(me), db=Depends(get_db)):
+    """Profile & security -> Devices -> Signed in."""
+    return SS.listing(db, u, getattr(u, "_sid", ""))
+
+
+@app.delete("/me/sessions/{session_id}")
+def end_session(session_id: int, u=Depends(me), db=Depends(get_db)):
+    """Sign a device out (it's thrown back to the sign-in page on its next click)."""
+    return SS.end_one(db, u, session_id, getattr(u, "_sid", ""))
+
+
+@app.post("/me/sessions/end-others")
+def end_other_sessions(u=Depends(me), db=Depends(get_db)):
+    return {"ended": SS.end_others(db, u, getattr(u, "_sid", ""))}
+
+
+@app.get("/me/login-failures")
+def my_login_failures(u=Depends(me), db=Depends(get_db)):
+    """Profile & security -> Devices -> Failed attempts."""
+    return SS.failures(db, u)
 
 
 # ------------------------------------------------------------------ email links: confirm address, reset password
 @app.post("/auth/verify")
-def verify_email(b: TokenIn, db=Depends(get_db)):
+def verify_email(b: TokenIn, request: Request, db=Depends(get_db)):
     u = AM.verify(db, b.token)
     if SEC.is_enabled(db, u):            # two-step accounts still sign in with their code
         return {"verified": True}
-    return {"verified": True, "token": auth.make_token(u), "user": auth.public_user(u, db)}
+    return {"verified": True, "token": auth.sign_in(db, u, sctx(request), "email_link"), "user": auth.public_user(u, db)}
 
 
 @app.post("/auth/verify-code")
 def verify_code(b: CodeCheckIn, request: Request, db=Depends(get_db)):
     """6 Nov: the 6-digit code from the sign-up email. Right code -> signed in."""
     LIM.take("login-from", source(request), "Too many tries.")
-    u = AM.verify_code(db, b.email, b.code)
+    try:
+        u = AM.verify_code(db, b.email, b.code)
+    except (Invalid, NotAllowed, LIM.TooMany):
+        acct = _account(db, b.email)
+        SS.failed(db, acct if acct and not acct.email_verified else None, "email_wrong", sctx(request))
+        raise
+    SS.passed(db, u, "email_stopped")
     if SEC.is_enabled(db, u):
-        return {"verified": True, "mfa_required": True, "ticket": auth.make_mfa_ticket(u)}
-    return {"verified": True, "token": auth.make_token(u), "user": auth.public_user(u, db)}
+        att = SS.waiting(db, u, "2fa_stopped", sctx(request))
+        return {"verified": True, "mfa_required": True, "ticket": auth.make_mfa_ticket(u, att)}
+    return {"verified": True, "token": auth.sign_in(db, u, sctx(request), "email_code"), "user": auth.public_user(u, db)}
 
 
 class TicketIn(BaseModel):
@@ -481,7 +553,8 @@ def reset_password(b: ResetIn, db=Depends(get_db)):
 @app.post("/me/password")
 def change_password(b: PasswordIn, u=Depends(me), db=Depends(get_db)):
     AM.change_password(db, u, b.current, b.new)
-    return {"token": auth.make_token(u), "user": auth.public_user(u, db)}    # this browser stays signed in
+    SS.end_others(db, u, getattr(u, "_sid", ""), "Password changed on another device")   # 10 Nov
+    return {"token": SS.renew(db, u, getattr(u, "_sid", "")), "user": auth.public_user(u, db)}   # this one stays
 
 
 # ------------------------------------------------------------------ profile picture
@@ -1424,9 +1497,17 @@ def passkey_login_options(db=Depends(get_db)):
 
 
 @app.post("/passkey/login/verify")
-def passkey_login_verify(b: PasskeyVerifyIn, db=Depends(get_db)):
+def passkey_login_verify(b: PasskeyVerifyIn, request: Request, db=Depends(get_db)):
     from ..services import passkeys as PK
-    u = PK.authenticate(db, b.challenge_id, b.credential)
+    try:
+        u = PK.authenticate(db, b.challenge_id, b.credential)
+    except (NotAllowed, Invalid):
+        from sqlalchemy import select
+        from ..db import Passkey, User
+        p = db.scalar(select(Passkey).where(Passkey.credential_id == str((b.credential or {}).get("id", ""))))
+        if p:                                    # a registered passkey that didn't check out: shown to its owner
+            SS.failed(db, db.get(User, p.user_id), "passkey", sctx(request, b.tz))
+        raise
     code = SEC.issue_code(db, u, "login", minutes=2)
     return {"redirect": f"{UI_URL}/?login={code}"}
 
@@ -1461,4 +1542,41 @@ def flags_decide(class_id: int, key: int, b: FlagDecisionIn, u=Depends(me), db=D
         s = S.queue(db, week_id, "flagged statement removed")
         if s.status == "queued":
             RUN_BUILD(s.id)
-    return {"removed": bool(week_id), "rebuilding_week": week_id}
+    return {"removed": bool(week_id) or b.remove, "rebuilding_week": week_id}
+
+
+# ------------------------------------------------------------------ figures in the class notes (9 Nov)
+class FigurePatchIn(BaseModel):
+    hidden: bool
+
+
+class FigureSharingIn(BaseModel):
+    share: bool
+
+
+@app.get("/figures/{figure_id}/image")
+def figure_image(figure_id: int, wide: bool = False, u=Depends(me), db=Depends(get_db)):
+    """The cut-out drawing (wide=1: with a little around it). Never the rest of anyone's page."""
+    return Response(FIG.picture(db, u, figure_id, wide), media_type="image/jpeg",
+                    headers={"Cache-Control": "private, max-age=3600"})
+
+
+@app.post("/figures/{figure_id}/flag")
+def figure_flag(figure_id: int, b: FlagIn, u=Depends(me), db=Depends(get_db)):
+    return FIG.flag(db, u, figure_id, b.reason)
+
+
+@app.patch("/figures/{figure_id}")
+def figure_patch(figure_id: int, b: FigurePatchIn, u=Depends(me), db=Depends(get_db)):
+    """The author's "Don't use my drawing" / "Use it again"."""
+    return FIG.set_hidden(db, u, figure_id, b.hidden)
+
+
+@app.get("/me/figure-sharing")
+def figure_sharing(u=Depends(me)):
+    return FIG.sharing(u)
+
+
+@app.put("/me/figure-sharing")
+def figure_sharing_set(b: FigureSharingIn, u=Depends(me), db=Depends(get_db)):
+    return FIG.set_sharing(db, u, b.share)

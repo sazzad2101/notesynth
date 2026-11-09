@@ -11,6 +11,8 @@ Photos, PDFs and Word files added to a student's notebook page (spec amendment 1
   Word   -> same as PDF. A .docx is a zip of XML, read with the standard library (no extra install); pictures
             in it (photos of handwriting, pasted tablet pages) are read too, in place.
   Long files (more than SORT_FROM pages) are first sorted into weeks/topics (services/imports.py).
+  9 Nov: while a photo or a page is read, its drawn figures are found too (services/figures.py) - in parallel, so it
+  takes no longer - and can appear in the class notes.
 
 Only the author can see, read or change their uploads. Files are stored under UPLOAD_DIR with a
 random name; the original filename is kept for display only.
@@ -359,6 +361,8 @@ def forget_removed_photos(db, user, note: Note, old_text: str):
                 Path(u.path).unlink(missing_ok=True)
             except OSError:
                 pass
+            from .figures import forget_upload
+            forget_upload(db, u.id)                      # its figures go too
             db.delete(u)
 
 
@@ -412,15 +416,19 @@ def add(db, user: User, week_id: int, filename: str, data: bytes, only_mine: boo
     path.write_bytes(data)
     up = Upload(week_id=week_id, author_id=user.id, kind=kind, filename=Path(filename).name[:255],
                 path=str(path), size=len(data))
+    from . import figures as FIG
+    reader = None
     try:
         if kind == "image":
             from PIL import Image
             Image.open(io.BytesIO(data)).verify()          # refuse files that only pretend to be images
-            up.text = ocr().read(data).strip()
+        reader = FIG.Catcher(ocr(), FIG.subject_of(db, w))  # 9 Nov: figures are looked for while it's read
+        if kind == "image":
+            up.text = reader.read(data).strip()
         elif kind == "pdf":
-            up.text, _ = pdf_text(data, read_image=ocr(), only_mine=only_mine)
+            up.text, _ = pdf_text(data, read_image=reader, only_mine=only_mine)
         else:
-            up.text = docx_text(data, read_image=lambda b: ocr().read(b))
+            up.text = docx_text(data, read_image=lambda b: reader.read(b))
         up.status = "done"
     except Exception as e:                                  # kept, shown as "couldn't read"
         up.status, up.error = "failed", f"{type(e).__name__}: {e}"[:500]
@@ -429,6 +437,8 @@ def add(db, user: User, week_id: int, filename: str, data: bytes, only_mine: boo
     else:
         _note(db, user, week_id).updated_at = now()         # the class notes are now out of date
     db.add(up); db.flush()
+    if reader is not None and up.status == "done":
+        FIG.save(db, up, reader.found)
     if kind == "image":                                     # 6 Nov: the photo goes into the page itself
         place_photo(_note(db, user, week_id), up.id)
     db.commit()
@@ -492,6 +502,8 @@ def remove(db, user: User, upload_id: int) -> None:
             note.raw_text = note.raw_text.replace(blk, "", 1).rstrip() + ("\n" if note.raw_text.strip() else "")
             note.raw_text = re.sub(r"\n{3,}", "\n\n", note.raw_text)
     note.updated_at = now()
+    from .figures import forget_upload
+    forget_upload(db, u.id)                                 # 9 Nov: its figures go too
     db.delete(u); db.commit()
 
 

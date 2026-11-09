@@ -9,6 +9,7 @@ and the disagreements. Builds are versioned - a rebuild adds version N+1, never 
 
 What students see (week_view): the kept sentences, how many classmates back each one,
 which ones are part of a disagreement, which ones only one student wrote. Never names.
+9 Nov: drawn figures from students' photos and files, after the point each belongs to (services/figures.py).
 Lecturers do not see class notes at all (spec amendment 15 Oct, section 3).
 """
 import json
@@ -89,10 +90,21 @@ def gather_units(db, week: Week, cls: Class, split) -> tuple[dict, dict]:
         if n.author_id not in active:
             continue
         page = shared_text(n)
+        src = []                                  # 9 Nov: which photo each line came from (figures are placed by it)
         if n.shared is not False:                 # 6 Nov: a photo in the page counts where it sits
             from .uploads import PHOTO_LINE, photo_texts
             texts = photo_texts(db, n)
-            page = PHOTO_LINE.sub(lambda m: texts.get(int(m.group(1)), ""), page)
+            lines = []
+            for line in page.split("\n"):
+                m = PHOTO_LINE.fullmatch(line)
+                if m:
+                    got = texts.get(int(m.group(1)), "").split("\n")
+                    lines += got
+                    src += [int(m.group(1))] * len(got)
+                else:
+                    lines.append(line)
+                    src.append(None)
+            page = "\n".join(lines)
         page = plain(page)
         photos = plain(shared_photo_text(db, week.id, n.author_id)) if n.shared is not False else ""
         removed = set(json.loads(n.moderated or "[]"))      # statements the class rep removed after flags
@@ -104,6 +116,8 @@ def gather_units(db, week: Week, cls: Class, split) -> tuple[dict, dict]:
                 if sent in removed:
                     continue
                 units[uid] = {"text": sent, "author": n.author_id, "line": line_no}
+                if line_no <= len(src) and src[line_no - 1]:
+                    units[uid]["photo"] = src[line_no - 1]
                 note_of[uid] = n.id
                 uid += 1
     return units, note_of
@@ -121,6 +135,11 @@ def build(synthesis_id: int) -> None:
             s.status = "running"; db.commit()
             w, cls = _week(db, s.week_id)
             llm, split, probs, sim = engines()
+            try:                                              # 9 Nov: older photos are checked for figures
+                from .figures import backfill
+                backfill(db, w)
+            except Exception:
+                db.rollback()
             units, note_of = gather_units(db, w, cls, split)
             s.n_units = len(units)
             s.n_contributors = len({u["author"] for u in units.values()})
@@ -151,6 +170,8 @@ def build(synthesis_id: int) -> None:
                         db.add(Citation(claim_id=sc.id, unit_id=row_of[uid]))
             for d in res["disagreements"]:
                 db.add(Disagreement(synthesis_id=s.id, unit_a=row_of[d["a"]], unit_b=row_of[d["b"]], nli=d["nli"]))
+            db.flush()
+            _place_figures(db, s, units, sim)
             s.status, s.finished_at = "done", now()
             db.commit()
         except Exception as e:  # recorded, shown as "couldn't build", never crashes the server
@@ -161,6 +182,26 @@ def build(synthesis_id: int) -> None:
                 db.commit()
         finally:
             db.close()
+
+
+def _place_figures(db, s, units, sim):
+    """9 Nov: put the week's figures after the points they belong to (services/figures.py). A problem here never
+    stops the class notes themselves."""
+    from .figures import place
+    try:
+        with db.begin_nested():
+            claims = list(db.scalars(select(SynthesisClaim).where(SynthesisClaim.synthesis_id == s.id,
+                                                                  SynthesisClaim.kept.is_(True))
+                                     .order_by(SynthesisClaim.seq)))
+            uid_of = {cu.id: cu.uid for cu in db.scalars(select(ClaimUnit).where(ClaimUnit.synthesis_id == s.id))}
+            photos = {}
+            for cit in db.scalars(select(Citation).where(Citation.claim_id.in_([c.id for c in claims]))):
+                p = units.get(uid_of.get(cit.unit_id), {}).get("photo")
+                if p:
+                    photos.setdefault(cit.claim_id, set()).add(p)
+            place(db, s, claims, photos, sim)
+    except Exception:
+        pass
 
 
 def build_in_background(synthesis_id: int) -> None:
@@ -179,19 +220,23 @@ def week_view(db, user: User, week_id: int) -> dict:
                      .order_by(Synthesis.version.desc()))
     out = {"week_id": w.id, "week": w.n, "title": w.title, "building": bool(latest and latest.status in ("queued", "running")),
            "last_failed": bool(latest and latest.status == "failed"), "version": None, "updated_at": None,
-           "contributors": 0, "sections": []}
+           "contributors": 0, "sections": [], "other_figures": []}
     if not done:
         return out
     out.update({"version": done.version, "updated_at": done.finished_at.isoformat() if done.finished_at else None,
                 "contributors": done.n_contributors})
+    from .figures import view as figure_view
+    figs, other_figs = figure_view(db, user, done)        # 9 Nov: drawings, after the point they belong to
     sections = []
     for c in db.scalars(select(SynthesisClaim).where(SynthesisClaim.synthesis_id == done.id, SynthesisClaim.kept.is_(True))
                         .order_by(SynthesisClaim.seq)):
         if not sections or sections[-1]["heading"] != c.section:
             sections.append({"heading": c.section, "points": []})
         sections[-1]["points"].append({"id": c.id, "text": c.text, "classmates": c.contributors,
-                                       "disagreement": c.in_disagreement, "only_one": c.contributors == 1})
+                                       "disagreement": c.in_disagreement, "only_one": c.contributors == 1,
+                                       "figures": figs.get(c.id, [])})
     out["sections"] = sections
+    out["other_figures"] = other_figs
     return out
 
 

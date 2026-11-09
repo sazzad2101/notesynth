@@ -37,6 +37,7 @@ RULES = {
     "signup-from": (int(os.getenv("NOTESYNTH_SIGNUPS_PER_HOUR", "60")), 60 * 60),   # new accounts from one place
     "mail-email": (3, 60 * 60),         # "send me a link" emails to one address
     "mail-from": (50, 60 * 60),         # "send me a link" emails from one place
+    "newdevice-user": (5, 24 * 60 * 60),  # 10 Nov: "new sign-in" emails to one account per day
 }
 
 _lock = threading.Lock()

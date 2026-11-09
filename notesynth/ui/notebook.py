@@ -279,6 +279,8 @@ def synthesised_body(w, cls):
                     "the system doesn't pick a side.\n\n"
                     "<span class='ns-one'>Dotted underline</span>: only one student wrote this down.\n\n"
                     "Names are never shown. Personal remarks and lines you keep private are never used.\n\n"
+                    "**Drawings** from classmates' photos and files sit next to the point they belong to (doodles are "
+                    "left out). Click one to see it bigger, see other students' versions, or flag it.\n\n"
                     "Something here isn't a real note (wrong page, a joke)? Select it, right-click (on a phone: tap Options), "
                     "Flag this.",
                     unsafe_allow_html=True)
@@ -293,13 +295,19 @@ def synthesised_body(w, cls):
             st.caption(f"No class notes for this {uw(cls, lower=True)} yet.")
     else:
         k = f"sp-{w['id']}"
-        ev = new_event(k, notepage("synthesised", key=k, css=frame_css(cls), points=v["sections"], editable=True))
+        ev = new_event(k, notepage("synthesised", key=k, css=frame_css(cls), points=with_figure_pictures(v),
+                                   editable=True))
         if ev and ev.get("event") == "flag":
             done = 0
             for pid in ev.get("ids", []):
                 r = call("POST", f"/claims/{pid}/flag", json={"reason": ev.get("reason")})
                 done += bool(r and r["flagged"])
             st.toast("Flagged - your class rep will look at it." if done else "You've already flagged that.")
+        if ev and ev.get("event") == "figure":                # 9 Nov: a drawing was clicked - open it bigger
+            g = next((g for g in _all_groups(v) if g["id"] == ev.get("id")), None)
+            if g:
+                st.session_state["_fig_open"] = g
+                st.rerun()
         st.caption(f"From {v['contributors']} classmates' notes · version {v['version']} · updated {date(v['updated_at'])}"
                    " · select text and right-click to flag something that isn't a real note")
     if not v["building"] and st.button("↻ Update class notes", key=f"rb-{w['id']}",
@@ -316,6 +324,98 @@ def synthesised_body(w, cls):
 def synthesised_tab(cls):
     w = week_pills(cls, "sw")
     synthesised_body(w, cls)
+    if st.session_state.get("_fig_open"):
+        figure_dialog(st.session_state["_fig_open"])
+
+
+# ------------------------------------------------------------------ drawings in the class notes (9 Nov)
+def _all_groups(v):
+    return [g for s in v["sections"] for p in s["points"] for g in p.get("figures", [])] + v.get("other_figures", [])
+
+
+def figure_src(fid, wide=False, side=760) -> str:
+    """A drawing as a data URI for the page (made once per session - a drawing's picture never changes)."""
+    import base64
+    import io as _io
+    key = f"fig-{fid}-{'w' if wide else 's'}"
+    if key not in st.session_state:
+        src = ""
+        try:
+            data = api("GET", f"/figures/{fid}/image" + ("?wide=1" if wide else ""), raw=True)
+            from PIL import Image
+            im = Image.open(_io.BytesIO(data)).convert("RGB")
+            im.thumbnail((side, side))
+            buf = _io.BytesIO(); im.save(buf, "JPEG", quality=80)
+            src = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+        except Exception:
+            pass
+        st.session_state[key] = src
+    return st.session_state[key]
+
+
+def with_figure_pictures(v) -> list:
+    """The sections for the page, each drawing with its picture; drawings that match no point go at the end."""
+    def pic(g):
+        return {**g, "src": figure_src(g["id"])}
+    secs = [{**s, "points": [{**p, "figures": [pic(g) for g in p.get("figures", [])]} for p in s["points"]]}
+            for s in v["sections"]]
+    if v.get("other_figures"):
+        secs.append({"heading": "Other drawings from the class", "points": [],
+                     "figures": [pic(g) for g in v["other_figures"]]})
+    return secs
+
+
+def _close_figure():
+    st.session_state.pop("_fig_open", None)
+
+
+FIGURE_REASONS = {"bad_crop": "Badly cut out", "not_relevant": "Not about this class", "joke": "Joke or spam",
+                  "unreadable": "Can't be made out"}
+
+
+@st.dialog("Drawing from the class notes", width="large", on_dismiss=_close_figure)
+def figure_dialog(g):
+    vs = g["versions"]
+    v = vs[0]
+    if len(vs) > 1:
+        n = g["drawn_by"]
+        st.caption((f"{n} classmates drew this. " if n > 1 else "") +
+                   f"{len(vs)} versions, each from a student's own notes - names are never shown.")
+        names = [f"Version {k + 1}" + (" (yours)" if x["mine"] else "") for k, x in enumerate(vs)]
+        pick = st.radio("Version", names, horizontal=True, label_visibility="collapsed", key=f"figv-{g['id']}")
+        v = vs[names.index(pick)]
+    src = figure_src(v["id"], wide=True, side=1600)
+    if src:
+        st.markdown(f"<img src='{src}' alt='{esc(v['caption'])}' style='display:block;max-width:100%;max-height:62vh;"
+                    f"width:auto;height:auto;margin:0 auto;border-radius:8px;border:1px solid var(--ns-line,#ddd);"
+                    f"background:#fff'>", unsafe_allow_html=True)
+    else:
+        st.caption("This drawing's picture couldn't be loaded.")
+    st.markdown(f"**{esc(v['caption'])}**")
+    st.caption("Shown with a little of the page around it, so labels at the edge aren't cut off. The rest of the "
+               "page is never shown to anyone - it's the writer's own. Names are never shown.")
+    if v["mine"]:
+        if v["hidden"]:
+            st.info("This is your drawing. You switched it off, so classmates don't see it.")
+            if st.button("Use my drawing again", type="primary", key=f"figon-{v['id']}"):
+                if call("PATCH", f"/figures/{v['id']}", json={"hidden": False}, ok="Your drawing is back in the class notes"):
+                    _close_figure(); st.rerun()
+        else:
+            st.caption("This is your drawing. Classmates see it in the class notes.")
+            if st.button("Don't use my drawing", key=f"figoff-{v['id']}",
+                         help="Takes it out of the class notes straight away. It stays on your own page."):
+                if call("PATCH", f"/figures/{v['id']}", json={"hidden": True}, ok="Taken out of the class notes"):
+                    _close_figure(); st.rerun()
+            st.caption("To stop using all your drawings: Settings → Drawings in class notes.")
+    else:
+        a, b = st.columns([3, 1], vertical_alignment="bottom")
+        why = a.selectbox("Something wrong with this drawing?", list(FIGURE_REASONS), index=None,
+                          format_func=FIGURE_REASONS.get, placeholder="Choose why…", key=f"figwhy-{v['id']}")
+        if b.button("Flag it", disabled=not why, key=f"figflag-{v['id']}", use_container_width=True):
+            r = call("POST", f"/figures/{v['id']}/flag", json={"reason": why})
+            if r:
+                st.toast("Flagged - your class rep will look at it." if r["flagged"] else "You've already flagged it.")
+                _close_figure(); st.rerun()
 
 
 def task_card(t):

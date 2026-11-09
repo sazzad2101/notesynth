@@ -146,7 +146,7 @@ async function run() {{
       clientExtensionResults: cred.getClientExtensionResults ? cred.getClientExtensionResults() : {{}},
       response: {{clientDataJSON: b64u.fromBuf(r.clientDataJSON), authenticatorData: b64u.fromBuf(r.authenticatorData),
                  signature: b64u.fromBuf(r.signature), userHandle: r.userHandle ? b64u.fromBuf(r.userHandle) : null}}}};
-    const res = await post('/passkey/login/verify', {{challenge_id: o.challenge_id, credential}});
+    const res = await post('/passkey/login/verify', {{challenge_id: o.challenge_id, credential, tz: (Intl.DateTimeFormat().resolvedOptions().timeZone || '')}});
     say('✓ Signed in. Opening NoteSynth…', 'ok');
     location.href = res.redirect;
   }} catch (e) {{

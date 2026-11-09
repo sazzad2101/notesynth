@@ -21,6 +21,8 @@
                        so the right-click menu has only Bold / Italic.
   mode "synthesised" - the class notes, read-only. Select text and RIGHT-CLICK: "Flag this as ..." flags the
                        point(s) you selected for the class rep to review.
+                       9 Nov: drawings from classmates' notes sit after the point they belong to; clicking one
+                       sends {"event": "figure", "id"} (the app opens it bigger, with flag / switch-off).
   Talks to Streamlit with the standard component messages (componentReady / render / setComponentValue /
   setFrameHeight).
 -->
@@ -86,6 +88,13 @@ html,body{margin:0;padding:0;background:var(--ns-bg,transparent);font-family:var
   color:var(--ns-fg,#222);padding:5px 10px;cursor:pointer}
 .pop button.pri{background:var(--ns-fg,#222);color:var(--ns-surface,#fff);border-color:var(--ns-fg,#222)}
 .pop button.dng{margin-left:auto}
+.fig{margin:8px 0 12px;display:block;width:fit-content;max-width:100%;cursor:zoom-in;-webkit-user-select:none;user-select:none}
+.fig img{display:block;max-width:min(100%,520px);max-height:420px;border-radius:8px;border:1px solid var(--ns-line,#ddd);
+  background:#fff}
+.fig .fc{font-size:12.5px;color:var(--ns-muted,#888);line-height:18px;margin-top:3px;max-width:520px}
+.fig:hover img,.fig:focus img{outline:2px solid var(--ns-accent,#2f6690);outline-offset:2px}
+.fig.off img{opacity:.45;filter:grayscale(1)}
+.fig .nopic{padding:14px 16px;border:1px dashed var(--ns-line,#ccc);border-radius:8px;color:var(--ns-muted,#888);font-size:13px}
 .toast{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);background:var(--ns-fg,#222);color:var(--ns-surface,#fff);
   font-size:13px;padding:7px 12px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:.92}
@@ -117,6 +126,7 @@ html,body{margin:0;padding:0;background:var(--ns-bg,transparent);font-family:var
   var TOUCH = (window.matchMedia && matchMedia("(pointer: coarse)").matches) || ("ontouchstart" in window);
 
   function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function escA(s) { return esc(String(s)).replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }   // inside an attribute
   function toast(msg) { toastEl.textContent = msg; toastEl.classList.add("on"); setTimeout(function () { toastEl.classList.remove("on"); }, 2200); }
 
   function onRender(a) {
@@ -727,6 +737,20 @@ html,body{margin:0;padding:0;background:var(--ns-bg,transparent);font-family:var
                  ["unreadable", "Can't be read"]];
   var SY = {page: null, canFlag: false};
 
+  // 9 Nov: drawings from classmates' photos and files, after the point they belong to. Click one to see it bigger
+  // (with a little of the page around it), other students' versions of it, and to flag it or switch your own off.
+  function figHtml(g) {
+    var meta = [];
+    if (g.drawn_by > 1) meta.push("drawn by " + g.drawn_by + " students");
+    if (g.mine) meta.push(g.hidden ? "your drawing - switched off, only you see it" : "your drawing");
+    var cap = esc(g.caption || "A drawing") + (meta.length ? " · " + esc(meta.join(" · ")) : "");
+    var pic = /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(g.src || "")
+              ? '<img src="' + g.src + '" alt="' + escA(g.caption || "A drawing") + '" loading="lazy">'
+                    : '<div class="nopic">Drawing</div>';
+    return '<div class="fig' + (g.hidden ? " off" : "") + '" data-fig="' + (+g.id) + '" tabindex="0" title="Click to see it bigger">' +
+           pic + '<div class="fc">' + cap + "</div></div>";
+  }
+
   function buildSynth(a) {
     SY.canFlag = !!a.editable;
     var html = "";
@@ -737,12 +761,23 @@ html,body{margin:0;padding:0;background:var(--ns-bg,transparent);font-family:var
         if (p.disagreement) { t = '<span class="dis">' + t + "</span>"; tip.push("Classmates' notes disagree here"); }
         if (p.only_one) { t = '<span class="one">' + t + "</span>"; tip.push("Only one student wrote this"); }
         html += '<div class="pt" data-id="' + p.id + '" title="' + esc(tip.join("; ")) + '">' + t + "</div>";
+        (p.figures || []).forEach(function (g) { html += figHtml(g); });
       });
+      (sec.figures || []).forEach(function (g) { html += figHtml(g); });
     });
     wrap.innerHTML = '<div class="page" id="spage">' + (html || '<div class="pt" style="color:var(--ns-muted)">' +
                      esc(a.placeholder || "No class notes for this week yet.") + "</div>") + "</div>";
     SY.page = document.getElementById("spage");
     SY.page.addEventListener("contextmenu", synthMenu);
+    function openFig(e) {
+      var f = e.target.closest && e.target.closest(".fig[data-fig]");
+      if (!f) return;
+      S.seq += 1;
+      setValue({event: "figure", id: +f.getAttribute("data-fig"), n: S.seq + "-" + Date.now()});
+    }
+    SY.page.addEventListener("click", openFig);
+    SY.page.addEventListener("keydown", function (e) { if (e.key === "Enter") openFig(e); });
+    SY.page.querySelectorAll(".fig img").forEach(function (im) { im.addEventListener("load", setHeight); });
   }
 
   function synthMenu(e) {

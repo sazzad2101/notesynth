@@ -5,7 +5,7 @@ Student screens (interface v5). Sidebar: My classes · Personal notes · Search 
 
 import streamlit as st
 
-from notesynth.ui.common import (call, date, esc, go, highlight, metric_row, pl, remember_units, set_week, sidebar, unit_setting,
+from notesynth.ui.common import (api, call, date, esc, go, highlight, metric_row, pl, remember_units, set_week, sidebar, unit_setting,
                                  uw, view_tabs, week_label)
 from notesynth.ui.notebook import anon_box, class_page
 
@@ -377,13 +377,22 @@ def flagged_tab(cls, flags):
                 why = " / ".join(f'"{r}"' for r in f["reasons"])
                 st.markdown(f"<span class='ns-crumb'>{esc(week_label(f['week'], f['week_title'], cls))} · flagged by "
                             f"{pl(f['students'], 'student')} as {esc(why)}</span>", unsafe_allow_html=True)
-                st.markdown(f"<div class='ns-quote'>{esc(f['text'])}</div>", unsafe_allow_html=True)
-                st.caption(f"Removing it rebuilds {uw(cls)} {f['week']} without it. The writer keeps it on their own page. "
-                           "Nobody is told who wrote it or who flagged it.")
+                if f.get("figure_id"):                   # 9 Nov: a flagged drawing - the rep sees the picture
+                    try:
+                        st.image(api("GET", f"/figures/{f['figure_id']}/image", raw=True), width=420)
+                    except RuntimeError as e:
+                        st.caption(str(e))
+                    st.markdown(f"<div class='ns-cap'>{esc(f['text'])}</div>", unsafe_allow_html=True)
+                    st.caption("Removing it takes the drawing out of the class notes straight away. The student keeps "
+                               "it on their own page. Nobody is told who drew it or who flagged it.")
+                else:
+                    st.markdown(f"<div class='ns-quote'>{esc(f['text'])}</div>", unsafe_allow_html=True)
+                    st.caption(f"Removing it rebuilds {uw(cls)} {f['week']} without it. The writer keeps it on their own "
+                               "page. Nobody is told who wrote it or who flagged it.")
                 a, b, _ = st.columns([1, 1, 3])
                 if a.button("Remove", key=f"fl-rm-{f['key']}", type="primary", use_container_width=True):
                     if call("POST", f"/classes/{cls['id']}/flags/{f['key']}", json={"remove": True},
-                            ok=f"Removed - rebuilding {uw(cls)} {f['week']}"):
+                            ok="Drawing removed" if f.get("figure_id") else f"Removed - rebuilding {uw(cls)} {f['week']}"):
                         st.rerun()
                 if b.button("Keep", key=f"fl-keep-{f['key']}", use_container_width=True):
                     if call("POST", f"/classes/{cls['id']}/flags/{f['key']}", json={"remove": False}, ok="Kept"):

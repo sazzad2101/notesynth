@@ -73,6 +73,21 @@ def device_from_ua(ua: str) -> str:
     return f"{browser} on {os_}" if os_ else browser
 
 
+def device_type(ua: str) -> str:
+    """10 Nov: Phone / Tablet / Computer from the User-Agent (an iPad in desktop mode says it's a Mac, so it shows as a
+    Computer - nothing in the request tells them apart)."""
+    ua = ua or ""
+    if not ua.strip():
+        return "Unknown"
+    if re.search(r"curl|python|httpx|wget|bot|spider", ua, re.I):
+        return "Program"
+    if re.search(r"iPad|Tablet|PlayBook|Silk|Android(?!.*Mobile)", ua):
+        return "Tablet"
+    if re.search(r"iPhone|iPod|Mobile|Android|Windows Phone", ua):
+        return "Phone"
+    return "Computer"
+
+
 def is_public(ip: str) -> bool:
     try:
         a = ipaddress.ip_address((ip or "").strip())
@@ -114,6 +129,26 @@ def locate(ip: str) -> dict | None:
         except Exception:
             continue
     return None
+
+
+_places: dict = {}             # ip -> place text (10 Nov: sign-ins and failed attempts look the same IPs up often)
+
+
+def place_of(ip: str) -> str:
+    """'Kuala Lumpur, Malaysia' for an IP address, or '' (local address, lookups off, or the services can't be reached).
+    Slow (a network lookup) - call it in the background."""
+    ip = (ip or "").strip()
+    if ip in _places:
+        return _places[ip]
+    if ip and not is_public(ip):
+        return "Local network"
+    loc = locate(ip)
+    text = place_text(loc) if loc else ""
+    if loc:
+        if len(_places) > 500:
+            _places.clear()
+        _places[ip] = text
+    return text
 
 
 def place_text(loc: dict) -> str:

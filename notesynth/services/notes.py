@@ -142,7 +142,10 @@ def delete_note(db, user: User, note_id: int) -> int:
     n = _own_note(db, user, note_id)
     week_id = n.week_id
     used = set(db.scalars(select(ClaimUnit.synthesis_id).where(ClaimUnit.note_id == n.id)))
+    from ..db import SynthesisFigure
+    from .figures import forget_upload
     for sid in used:                                   # children first (SQLite may not cascade)
+        db.query(SynthesisFigure).filter(SynthesisFigure.synthesis_id == sid).delete(synchronize_session=False)
         claim_ids = list(db.scalars(select(SynthesisClaim.id).where(SynthesisClaim.synthesis_id == sid)))
         if claim_ids:
             db.query(Citation).filter(Citation.claim_id.in_(claim_ids)).delete(synchronize_session=False)
@@ -155,6 +158,7 @@ def delete_note(db, user: User, note_id: int) -> int:
             Path(u.path).unlink(missing_ok=True)
         except OSError:
             pass
+        forget_upload(db, u.id)                        # 9 Nov: figures found in it
         db.delete(u)
     db.delete(n)
     db.commit()

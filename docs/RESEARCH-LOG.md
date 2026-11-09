@@ -1046,3 +1046,77 @@ the evaluation corpora and Experiments 1-5 + final evaluation (`Archive/research
 design switcher (`Archive/launchers`), the first e2e run and the v1 schema (`Archive/old`). Old database backups moved to
 `data/backups/`. The app, tests, scripts, data, docs and the launchers in use stay in the main folder, so START, SHARE,
 the server and GitHub are unaffected. See Archive/README.md.
+
+## 9 Nov 2026 - figure test: can figures be found and kept automatically?
+Question: should a drawn figure (anatomy diagram, floor plan, geometric sketch) in a student's photo or PDF appear as a
+picture in the class notes, chosen by the system itself (no "pick your figures" button - students would skip it)?
+Test set: 42 openly licensed pages from Wikimedia Commons (FIGURE-TEST-1-DOWNLOAD, licences in
+data/figure-test/manifest.json): 24 with real figures (anatomy, architecture, crystal sketches inside handwriting, a
+tiny diagram in a manuscript margin), 11 text-only or blank, 7 doodle pages deliberately placed in real-looking courses.
+Expected figures marked by hand in scripts/figure_test_truth.json (corrected once after looking at the first run: two
+boxes drawn too small, one small axis sketch missed, tiny crystal symbols in the text marked "either").
+Run (FIGURE-TEST-2-RUN, scripts/figure_test_run.py, deepseek-flash, 84 calls, 126 s): two ways of asking -
+"combined" (the reading call also lists figures) and "figures" (a separate call that only looks for drawings) - and
+three boxes - the model's, snapped to the ink with OpenCV, and both (model's box grown to the snapped one, never shrunk).
+Drawings under 0.5% of the page are treated as inline symbols, not figures.
+Result (scripts/figure_test_score.py, data/figure-test/results/score.md):
+  figures + box&snap: 42/42 pages right, 27/27 figures found, 0 doodles kept, 0 false figures, crop overlap 0.80.
+  combined + box&snap: 37/42 - missed 2 small figures, called a chemical equation and a money table "figures".
+Decision: use a separate figures call (about 1,150 tokens in / 105 out, ~4.5 s, run alongside the reading call so no
+extra wait) and box&snap crops. Known weakness: labels at the far edge of a diagram can be clipped (anatomy-009), so the
+full photo must stay one click away. Limits: one run, 42 pages, mostly old scanned manuscripts rather than phone photos.
+
+## 9 Nov 2026 (app41) - figures in the class notes, built
+Drawn figures in students' photos and PDF/Word pages now appear in the class notes by themselves, next to the point
+they belong to (decision from the figure test above). Nobody picks figures by hand.
+- Finding (services/figures.py, adapters/figures_deepseek.py): while a photo or page is read, a separate DeepSeek call
+  looks only for drawings, in parallel (no extra wait). Kept: drawings the AI judges as course content and that cover at
+  least 0.5% of the page; doodles, decoration and inline symbols are left out. Crops use "box + snap" (the AI's box
+  grown to the ink edges with OpenCV, never shrunk). Two pictures are stored: the cut-out and the cut-out with 10% of
+  the page around it (so labels at the edge are not lost). Photos added before today are checked at the next build
+  (up to 10 per build). NOTESYNTH_FIGURES=off switches finding off.
+- Placing: after a build, each figure goes after the point whose text best matches its caption and labels (MiniLM
+  similarity, +0.25 if the point was built from the same photo); below 0.35 it goes under "Other drawings from the
+  class". The frozen pipeline (pipeline/synthesise.py) is unchanged - placing happens after it, and a problem there
+  never fails a build.
+- Duplicates: very similar captions (>= 0.85) with overlapping labels (>= 50%) are one figure, "drawn by N students",
+  with every version one click away. Kept cautious on purpose: a missed merge shows two drawings; a wrong merge would
+  tuck a different drawing away. Not yet measured with the real similarity model on real drawings - check in the pilot.
+- Privacy: classmates only ever see the cut-out and a little around it, never the rest of a page, never a name. A
+  figure is used only if the page and the photo/file are shared and the author's "Use my drawings in the class notes"
+  (Settings, on by default) is on. The author can click their drawing and choose "Don't use my drawing" (immediate, no
+  rebuild). Lecturers never see class notes, so never figures.
+- Flags: a classmate clicks a drawing -> "Something wrong with this drawing?" (badly cut out, not about this class,
+  joke or spam, can't be made out). It joins the class rep's Flagged list with the picture; Remove takes it out at once.
+- Tests: 16 new unit tests (tests/test_figures.py; 322 pass in all) and browser test s25_figures (17 checks, incl. a
+  crafted caption that must stay plain text). Full browser run: all other suites pass; s25 failed once there (a big
+  photo made the enlarged view taller than the screen) - fixed (the picture now fits the window) and passes.
+
+## 10 Nov 2026 (app42) - Devices: where you're signed in, sign out remotely, failed attempts
+Before this, a sign-in token was valid for 7 days and the server kept no list of them: nobody could see which
+devices were signed in, Sign out only made the browser forget the token, and only a password change cut a stolen
+token off (noted as accepted for the pilot in the 5 Nov security check). Now (services/sessions.py):
+- Every sign-in is a recorded session; the token carries its random id (sid) and every request checks it, so a
+  session ended on the server stops working on that device at its next click. Tokens from before the update have no
+  sid: everyone signs in once more (chosen by Sazzad, 10 Nov - no gaps in the list).
+- Profile & security -> Devices -> Signed in: each device with Phone / Tablet / Computer, browser and system, IP
+  address and approximate place, the device's own time zone (from the browser, e.g. Asia/Kuala_Lumpur (UTC+8)), how it
+  signed in, when, and when it was last active; "This device" marked. Sign out any other device, or all of them.
+  Sessions that ended in the last 30 days are listed too (signed out / signed out from another device / password
+  changed / expired).
+- Devices -> Failed attempts: sign-ins to the account that didn't get through, with where they stopped - wrong
+  password, the "I'm not a robot" check, blocked after too many wrong passwords, wrong two-step code, blocked after
+  too many codes, stopped at two-step verification (right password, no code within the 5-minute ticket - someone has
+  the password), wrong email confirmation code, stopped at email confirmation, passkey not accepted. Each with device
+  type, IP, place and time zone; repeats from the same device within 10 minutes are one row with a count. Nothing is
+  recorded for an email that has no account (nobody could see it).
+- Sign out now ends the session on the server. Changing the password ends every other device (this one stays);
+  a password reset by email ends all of them.
+- "New sign-in to your NoteSynth account" email when the account signs in on a device it hasn't used before (a
+  browser keeps a random NoteSynth device id in a cookie for 400 days), with the time (UTC), IP, device, place and
+  map, and what to do if it wasn't you. Not for the very first sign-in; at most 5 a day per account.
+- Kept 90 days, then deleted. Places are looked up in the background (sign-in never waits).
+Found while testing: writing the device cookie in its own little frame added an element at the top of the page,
+which shifted the page and undid the greyed-out "Send answer" / "Post answer" buttons (s16, s22 failed). It is now
+written in the same frame as the sign-in cookie. Tests: 17 new (tests/test_sessions.py; 339 pass in all); browser test
+s26_devices (10 checks: two browsers, one signs the other out); full browser run 386/386.

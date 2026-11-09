@@ -11,6 +11,8 @@ class rep screen "Flagged").
   Privacy: nobody - not the rep, not the lecturer - is told who wrote the statement or who flagged it.
   The lecturer only sees how many flags are waiting (lecturers never read notes).
   Flagging is not for points students think are WRONG: that is a disagreement, which the class notes show.
+  9 Nov: drawings in the class notes can be flagged too (services/figures.py); they are listed here with the rest,
+  and Remove takes the drawing out of the class notes at once (no rebuild needed).
 """
 import json
 from collections import Counter
@@ -71,12 +73,19 @@ def review_list(db, actor: User, class_id: int) -> list[dict]:
     """Open flags, one row per statement. No author, no flagger - only the statement and the counts."""
     cls = _reviewer(db, actor, class_id)
     out = []
+    from .figures import REASONS as FIG_REASONS, figure_of_flag
+    from ..db import Figure
     for (week_id, _note, text), fs in _groups(db, cls).items():
         w = db.get(Week, week_id)
-        reasons = Counter(REASONS[f.reason] for f in fs)
-        out.append({"key": fs[0].id, "week": w.n, "week_title": w.title, "text": text,
-                    "students": len({f.flagged_by for f in fs}),
-                    "reasons": [r for r, _ in reasons.most_common()], "since": fs[0].created_at.isoformat()})
+        reasons = Counter(REASONS.get(f.reason) or FIG_REASONS.get(f.reason, f.reason) for f in fs)
+        row = {"key": fs[0].id, "week": w.n, "week_title": w.title, "text": text,
+               "students": len({f.flagged_by for f in fs}),
+               "reasons": [r for r, _ in reasons.most_common()], "since": fs[0].created_at.isoformat()}
+        fid = figure_of_flag(text)                     # 9 Nov: a flagged drawing - the rep sees the picture
+        if fid is not None:
+            fig = db.get(Figure, fid)
+            row["figure_id"], row["text"] = fid, (fig.caption if fig else "") or "A drawing"
+        out.append(row)
     return sorted(out, key=lambda r: (-r["students"], r["week"]))
 
 
@@ -90,7 +99,11 @@ def decide(db, actor: User, class_id: int, key: int, remove: bool) -> int | None
     for f in fs:
         f.status, f.decided_by, f.decided_at = ("removed" if remove else "kept"), actor.id, now()
     week_id = None
-    if remove:
+    from .figures import figure_of_flag, remove_after_flags
+    fid = figure_of_flag(first.text)
+    if remove and fid is not None:                     # 9 Nov: a drawing - it just leaves the class notes
+        remove_after_flags(db, fid)
+    elif remove:
         n = db.get(Note, first.note_id)
         if n:
             mod = json.loads(n.moderated or "[]")

@@ -39,6 +39,11 @@ STUDENT = {
 - **Dotted underline:** only one student wrote this down.
 - **Flag** something that isn't a real note (wrong page, a joke): select it, right-click (on a phone: tap
   **Options**), **Flag this**. Your class rep looks at it. A point that's simply wrong is a disagreement - don't flag it.
+- **Drawings:** diagrams and sketches in classmates' photos and files (an anatomy diagram, a floor plan, a graph)
+  appear next to the point they belong to. They're found automatically; doodles are left out. Only the drawing is
+  shown, never the rest of anyone's page. **Drawn by 3 students** means three classmates drew the same thing.
+  **Click a drawing** to see it bigger, look at the other students' versions, or flag it (badly cut out, not about this
+  class). Your own drawing: click it and choose **Don't use my drawing** to take it out.
 - The notes update by themselves; **Update class notes** checks for classmates' latest changes right now.""",
 
     ("class", "tasks"): """**Tasks** - what your lecturer posted for each week (readings, exercises, deadlines).
@@ -96,7 +101,8 @@ STUDENT = {
 - **Waiting to join:** approve or decline classmates who used the code.
 - **Weeks / Topics:** organise the class by weeks or by topics, rename them and add new ones. Student counts are how many classmates wrote notes that week - never who.
 - **Flagged:** points classmates flagged as not real notes. **Remove** rebuilds that week without it (the writer
-  keeps it on their own page); **Keep** leaves it. Nobody is told who wrote or flagged it.""",
+  keeps it on their own page); **Keep** leaves it. Nobody is told who wrote or flagged it.
+  Flagged **drawings** show the picture; **Remove** takes the drawing out of the class notes straight away.""",
 }
 
 LECTURER = {
@@ -171,13 +177,22 @@ COMMON = {
     "settings": """**Settings**
 - **App font**, **Notes font** and **Theme colour** change how NoteSynth looks for you; **Back to the default look**
   undoes them. Dark mode is in the menu under your picture (top-right).
-- **Notifications** (students): be told when live questions start in one of your classes.""",
+- **Notifications** (students): be told when live questions start in one of your classes.
+- **Drawings in class notes** (students): on by default - diagrams in your photos and files can appear in the class
+  notes (only the drawing, never your page or your name). Switch it off to keep all your drawings out.""",
     "profile": """**Profile & security**
 - **Profile picture:** only you see it.
 - **Password:** change it here. **Two-step verification:** add an authenticator app code when signing in, and keep
   the recovery codes somewhere safe. **Passkeys:** sign in with Touch ID, your phone or a security key.
 - **Confirm your email** (only if that box appears): press **Send me a code** and type the 6-digit code from the
-  email. Forgot your password? Use **Forgot password?** on the sign-in page: we email a one-time link (1 hour).""",
+  email. Forgot your password? Use **Forgot password?** on the sign-in page: we email a one-time link (1 hour).
+- **Devices → Signed in:** every device signed in to your account - phone, tablet or computer, browser, IP address
+  and its approximate place, the device's time zone, and when it was last active. **Sign out** any device you don't
+  recognise (it's signed out straight away), or **Sign out all other devices**. Then change your password.
+- **Devices → Failed attempts:** sign-ins to your account that didn't get through in the last 30 days, and where they
+  stopped: wrong password, the robot check, wrong two-step code, stopped at two-step verification (someone had your
+  password), wrong email code, or a passkey that wasn't accepted.
+- When your account is signed in on a **new device**, we email you the time, IP, device and a map.""",
     "waiting": """**Lecturer access** - your request is waiting for the administrator or a verified lecturer at your
 university. Add or change your staff ID photo here while you wait.""",
 }

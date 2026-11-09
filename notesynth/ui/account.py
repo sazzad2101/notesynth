@@ -609,10 +609,127 @@ def profile_page(user):
             r = call("POST", "/me/passkeys/link")
             if r:
                 st.session_state.passkey_url = r["url"]; st.rerun()
+    devices_section()
+
+
+# ------------------------------------------------------------------ Devices (10 Nov)
+_ICON = {"Phone": ":material/smartphone:", "Tablet": ":material/tablet:", "Computer": ":material/computer:",
+         "Program": ":material/terminal:"}
+
+
+def _when(iso):
+    from notesynth.ui.common import stamp
+    return stamp(iso)
+
+
+def _ago(iso):
+    from datetime import datetime, timezone
+    if not iso:
+        return ""
+    t = datetime.fromisoformat(iso)
+    t = t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+    m = int((datetime.now(timezone.utc) - t).total_seconds() // 60)
+    if m < 3:
+        return "active now"
+    if m < 60:
+        return f"active {m} min ago"
+    if m < 48 * 60:
+        return f"active {m // 60} h ago"
+    return f"active {m // 1440} days ago"
+
+
+def _where(r):
+    bits = [f"IP {esc(r['ip'])}" if r.get("ip") else "IP unknown"]
+    if r.get("place"):
+        bits.append(esc(r["place"]))
+    bits.append(f"Time zone {esc(r['time_zone'])}" if r.get("time_zone") else "Time zone unknown")
+    return " · ".join(bits)
+
+
+def devices_section():
+    """Where this account is signed in now (sign any other device out), and the sign-ins that didn't get through."""
+    from notesynth.ui.common import confirm_delete
+    st.markdown("#### Devices")
+    d = call("GET", "/me/sessions")
+    f = call("GET", "/me/login-failures")
+    if d is None or f is None:
+        return
+    st.caption("Times are in your own time zone. IP places are approximate (often the internet provider's city). "
+               "An iPad may show as a Computer.")
+    signed, failed = st.tabs([f"Signed in ({len(d['active'])})", f"Failed attempts ({len(f)})"])
+    with signed:
+        for r in d["active"]:
+            with st.container(border=True, key=f"dev-{r['id']}"):
+                a, b = st.columns([5, 1.4], vertical_alignment="center")
+                tag = " <span class='ns-tag'>This device</span>" if r["current"] else ""
+                a.markdown(f"{_ICON.get(r['device_type'], ':material/devices:')} **{esc(r['device'])}** · "
+                           f"{esc(r['device_type'])}{tag}", unsafe_allow_html=True)
+                a.markdown(f"<span class='ns-cap'>{_where(r)}<br>Signed in {_when(r['signed_in'])} with "
+                           f"{esc(r['method'].lower())} · {_ago(r['last_active'])}</span>", unsafe_allow_html=True)
+                with b:
+                    if not r["current"]:
+                        confirm_delete(f"sess-{r['id']}", lambda i=r["id"]: call(
+                            "DELETE", f"/me/sessions/{i}", ok="Signed out - that device has to sign in again"),
+                            label="Sign out", question="Sign this device out?", yes="Yes, sign out", wide=True)
+        others = [r for r in d["active"] if not r["current"]]
+        if others:
+            confirm_delete("sess-all", lambda: call("POST", "/me/sessions/end-others",
+                                                    ok="All other devices are signed out"),
+                           label="Sign out all other devices", question=f"Sign out {len(others)} other "
+                           f"device{'s' if len(others) != 1 else ''}?", yes="Yes, sign them out")
+        else:
+            st.caption("Only this device is signed in.")
+        st.caption("Don't recognise a device? Sign it out, then change your password above. Signing out takes effect "
+                   "on that device straight away.")
+        if d["ended"]:
+            with st.expander(f"Signed out in the last 30 days ({len(d['ended'])})"):
+                for r in d["ended"]:
+                    st.markdown(f"{_ICON.get(r['device_type'], ':material/devices:')} **{esc(r['device'])}** · "
+                                f"{esc(r['device_type'])}  \n<span class='ns-cap'>{_where(r)}<br>Signed in "
+                                f"{_when(r['signed_in'])} · ended {_when(r['ended'])} - {esc(r['how'].lower())}</span>",
+                                unsafe_allow_html=True)
+    with failed:
+        if not f:
+            st.caption("No failed sign-ins to your account in the last 30 days.")
+        for r in f:
+            with st.container(border=True, key=f"fail-{r['id']}"):
+                times = f" · {r['count']} times" if r["count"] > 1 else ""
+                when = (_when(r["last"]) if r["count"] == 1 or _when(r["first"]) == _when(r["last"])
+                        else f"{_when(r['first'])} to {_when(r['last'])}")
+                st.markdown(f":material/error: **{esc(r['what'])}**{times}  \n"
+                            f"<span class='ns-cap'>{esc(r['device'])} · {esc(r['device_type'])}<br>{_where(r)}<br>"
+                            f"{when}</span>",
+                            unsafe_allow_html=True)
+        if f:
+            st.caption("A wrong password now and then is usually just you. If you see attempts you don't recognise, "
+                       "change your password and turn on two-step verification.")
+
+
+def drawings_box():
+    """9 Nov: whether drawings found in my photos and files may appear in the class notes (on by default)."""
+    if "set-figures" not in st.session_state:
+        r = call("GET", "/me/figure-sharing")
+        st.session_state["set-figures"] = bool(r["share"]) if r else True
+    with st.container(border=True):
+        st.markdown("#### Drawings in class notes")
+        st.caption("Diagrams and sketches in your photos and files (an anatomy diagram, a floor plan, a graph) are "
+                   "found automatically and shown in the class notes next to the point they belong to - only the "
+                   "drawing, never the rest of your page, and never your name. Doodles are left out.")
+        st.toggle("Use my drawings in the class notes", key="set-figures", on_change=_save_figures)
+        st.caption("To take out just one drawing, click it in the class notes and choose Don't use my drawing.")
+
+
+def _save_figures():
+    r = call("PUT", "/me/figure-sharing", json={"share": st.session_state.get("set-figures", True)})
+    if r:
+        st.toast("Your drawings will be used in the class notes" if r["share"] else
+                 "Your drawings won't be used in the class notes")
 
 
 def settings_page(user):
     st.markdown("# Settings")
+    if user.get("role") == "student":
+        drawings_box()
     if not new_design():
         st.info("Font and colour options are switched off: NoteSynth is using its original design. "
                 "(To switch: DESIGN-NEW in the NoteSynth folder.)")

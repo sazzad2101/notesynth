@@ -162,21 +162,65 @@ def _client_ua():
         return ""
 
 
-def api(method, path, timeout=30, raw=False, **kw):
-    headers = {"Authorization": f"Bearer {st.session_state.token}"} if st.session_state.get("token") else {}
+DEVICE_COOKIE = "ns_device"     # 10 Nov: a random id for this browser, so a sign-in from a new device can be told
+
+
+def device_id() -> str:
+    """This browser's device id (made once and kept in a cookie for 400 days). Not a sign-in - only used to tell
+    whether the account was used on this device before ("New sign-in" email)."""
+    if not st.session_state.get("_device_id"):
+        have = ""
+        try:
+            have = st.context.cookies.get(DEVICE_COOKIE) or ""
+        except Exception:
+            pass
+        if re.fullmatch(r"[0-9a-f]{32}", have or ""):
+            st.session_state["_device_id"] = have
+        else:
+            import secrets
+            st.session_state["_device_id"] = secrets.token_hex(16)
+            st.session_state["_device_cookie_set"] = True
+    return st.session_state["_device_id"]
+
+
+def _client_tz() -> str:
+    try:
+        return (st.context.timezone or "")[:64]
+    except Exception:
+        return ""
+
+
+def client_headers() -> dict:
+    """Who is using NoteSynth, passed on to the API: IP, browser, the device's time zone, its device id."""
+    headers = {}
     ip = _client_ip()
     if ip:
         headers["X-NS-Client-IP"] = ip
     ua = _client_ua()
     if ua:
         headers["X-NS-Client-UA"] = ua
+    tz = _client_tz()
+    if tz:
+        headers["X-NS-Client-TZ"] = tz
+    headers["X-NS-Device"] = device_id()
+    return headers
+
+
+def api(method, path, timeout=30, raw=False, **kw):
+    headers = {"Authorization": f"Bearer {st.session_state.token}"} if st.session_state.get("token") else {}
+    headers.update(client_headers())
     try:
         r = httpx.request(method, API_URL + path, headers=headers, timeout=timeout, **kw)
     except httpx.HTTPError:
         st.error("Can't reach the NoteSynth server. Is it running? (START-NOTESYNTH starts it.)")
         st.stop()
     if r.status_code == 401 or (r.status_code == 403 and "sign in again" in r.text.lower()):
-        st.session_state.clear()
+        keep = st.session_state.get("_device_id")
+        st.session_state.clear()                      # signed out (maybe from another device, 10 Nov)
+        if keep:
+            st.session_state["_device_id"] = keep
+        st.session_state["flash"] = ("info", "You've been signed out on this device - your sign-in ended, or it was "
+                                     "signed out from another device. Please sign in again.")
         st.session_state["_cookie_set"] = ""          # the saved sign-in is no longer valid
         st.rerun()
     if r.status_code >= 400:
@@ -307,7 +351,16 @@ def remember(token):
 
 
 def sign_out():
+    if st.session_state.get("token"):             # 10 Nov: end this device's session on the server too
+        try:
+            httpx.post(API_URL + "/auth/logout", headers={"Authorization": f"Bearer {st.session_state.token}",
+                                                          **client_headers()}, timeout=10)
+        except httpx.HTTPError:
+            pass
+    keep = st.session_state.get("_device_id")
     st.session_state.clear()
+    if keep:
+        st.session_state["_device_id"] = keep
     st.query_params.clear()                       # the next person to sign in starts on their home page
     st.session_state["_signed_out"] = True        # don't sign back in from the cookie this session
     st.session_state["_cookie_set"] = ""          # and clear the cookie
@@ -316,16 +369,21 @@ def sign_out():
 
 def cookie_writer():
     """Writes (or clears) the cookie. Runs inside a tiny frame from the app's own address, so it can set it."""
+    import streamlit.components.v1 as components
     if "_cookie_set" not in st.session_state:
         return
-    import streamlit.components.v1 as components
     tok = st.session_state.pop("_cookie_set")
     age = COOKIE_DAYS * 86400 if tok else 0
     # 5 Nov: "Secure" on the share link (https), so the browser never sends the sign-in over plain http
     c = f"{COOKIE}={tok}; path=/; max-age={age}; SameSite=Strict"
+    # 10 Nov: at sign-in, this browser's device id is kept too (400 days) - written in the same little frame, so the
+    # page gets no extra element (an extra one shifted the page and undid the greyed-out answer buttons)
+    d = (f"{DEVICE_COOKIE}={device_id()}; path=/; max-age={400 * 86400}; SameSite=Lax"
+         if tok and st.session_state.pop("_device_cookie_set", False) else "")
+    js = f"document.cookie='{c}'+s;" + (f"document.cookie='{d}'+s;" if d else "")
     components.html(f"<script>var s=(location.protocol==='https:'||window.parent.location.protocol==='https:')?'; Secure':'';"
-                    f"try{{window.parent.document.cookie='{c}'+s;}}catch(e){{document.cookie='{c}'+s;}}</script>",
-                    height=0)
+                    f"try{{var document_=window.parent.document;{js.replace('document.cookie', 'document_.cookie')}}}"
+                    f"catch(e){{{js}}}</script>", height=0)
 
 
 def restore_session():
@@ -336,7 +394,7 @@ def restore_session():
     if not tok:
         return
     try:
-        r = httpx.get(API_URL + "/me", headers={"Authorization": f"Bearer {tok}"}, timeout=15)
+        r = httpx.get(API_URL + "/me", headers={"Authorization": f"Bearer {tok}", **client_headers()}, timeout=15)
     except httpx.HTTPError:
         return
     if r.status_code == 200:

@@ -86,6 +86,7 @@ class User(Base):
     avatar: Mapped[str] = mapped_column(String(300), default="")           # path of the profile picture, if any
     staff_id_image: Mapped[str] = mapped_column(String(300), default="")   # lecturer request proof (2 Nov)
     avatar_v: Mapped[int] = mapped_column(Integer, default=0)              # bumps on change (browser caching)
+    share_figures: Mapped[bool] = mapped_column(Boolean, default=True)     # 9 Nov: my drawings may go in class notes
     __table_args__ = (
         CheckConstraint("role IN ('student','lecturer','admin')", name="ck_user_role"),
         CheckConstraint("lecturer_status IN ('none','pending','approved','declined')", name="ck_lect_status"),
@@ -334,8 +335,89 @@ class Upload(Base):
     shared: Mapped[bool] = mapped_column(Boolean, default=True)    # photo text used in the class notes
     status: Mapped[str] = mapped_column(String(20), default="done")
     error: Mapped[str] = mapped_column(Text, default="")
+    figures_checked: Mapped[bool] = mapped_column(Boolean, default=False)   # 9 Nov: looked at for drawn figures
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
     __table_args__ = (CheckConstraint("kind IN ('image','pdf','docx')", name="ck_upload_kind"),)
+
+
+class LoginSession(Base):
+    """One signed-in browser or device (10 Nov 2026). Every sign-in token carries this row's random sid; a request
+    with a token whose session was ended (signed out, or signed out from another device) is refused. Shown in
+    Profile & security -> Devices."""
+    __tablename__ = "login_sessions"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    sid: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    device_key: Mapped[str] = mapped_column(String(64), default="")      # hash of the browser's device cookie
+    method: Mapped[str] = mapped_column(String(40), default="password")  # password / two-step / passkey / email code
+    ip: Mapped[str] = mapped_column(String(64), default="")              # at sign-in
+    ip_last: Mapped[str] = mapped_column(String(64), default="")         # most recent
+    user_agent: Mapped[str] = mapped_column(String(500), default="")
+    device: Mapped[str] = mapped_column(String(120), default="")         # "Chrome 141 on macOS"
+    device_type: Mapped[str] = mapped_column(String(20), default="")     # Phone / Tablet / Computer
+    time_zone: Mapped[str] = mapped_column(String(64), default="")       # the device's own setting, e.g. Asia/Kuala_Lumpur
+    place: Mapped[str] = mapped_column(String(200), default="")          # approximate, from the IP address
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    last_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    ended_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    end_reason: Mapped[str] = mapped_column(String(80), default="")
+
+
+class LoginFailure(Base):
+    """A sign-in to this account that didn't get through (10 Nov 2026): wrong password, wrong two-step code, stopped
+    at two-step verification, and so on. Repeats of the same thing from the same device within 10 minutes are one row
+    with a count. 'pending' rows are sign-ins waiting at a later step; they count as stopped once that step expires."""
+    __tablename__ = "login_failures"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    stage: Mapped[str] = mapped_column(String(30))
+    count: Mapped[int] = mapped_column(Integer, default=1)
+    pending: Mapped[bool] = mapped_column(Boolean, default=False)
+    ip: Mapped[str] = mapped_column(String(64), default="")
+    user_agent: Mapped[str] = mapped_column(String(500), default="")
+    device: Mapped[str] = mapped_column(String(120), default="")
+    device_type: Mapped[str] = mapped_column(String(20), default="")
+    time_zone: Mapped[str] = mapped_column(String(64), default="")
+    place: Mapped[str] = mapped_column(String(200), default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    last_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class Figure(Base):
+    """A drawn figure found in a student's photo or PDF/Word page (9 Nov 2026): an anatomy diagram, a floor plan,
+    a geometric sketch. Found by the AI (services/figures.py), cut out, and shown in the class notes next to the point
+    it belongs to. Only the cut-out (and a little around it) is ever shown to classmates - never the rest of the page."""
+    __tablename__ = "figures"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    upload_id: Mapped[int] = mapped_column(ForeignKey("uploads.id", ondelete="CASCADE"), index=True)
+    week_id: Mapped[int] = mapped_column(ForeignKey("weeks.id"), index=True)
+    author_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    path: Mapped[str] = mapped_column(String(500))                  # the cut-out (JPEG)
+    wide_path: Mapped[str] = mapped_column(String(500), default="")  # the cut-out with a little around it
+    width: Mapped[int] = mapped_column(Integer, default=0)
+    height: Mapped[int] = mapped_column(Integer, default=0)
+    box: Mapped[str] = mapped_column(String(200), default="[]")      # [left, top, right, bottom], 0-1 of the page
+    kind: Mapped[str] = mapped_column(String(100), default="")
+    caption: Mapped[str] = mapped_column(String(500), default="")
+    labels: Mapped[str] = mapped_column(Text, default="[]")         # JSON list of the words written on it
+    seq: Mapped[int] = mapped_column(Integer, default=0)            # order within the file
+    hidden: Mapped[bool] = mapped_column(Boolean, default=False)    # the author chose "don't use my drawing"
+    removed: Mapped[bool] = mapped_column(Boolean, default=False)   # the class rep removed it after flags
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class SynthesisFigure(Base):
+    """Where a figure goes in one build of the class notes: after a point (claim_id) or, if it matches no point,
+    with the other drawings at the end. Figures showing the same thing share a group (shown once, "drawn by N")."""
+    __tablename__ = "synthesis_figures"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    synthesis_id: Mapped[int] = mapped_column(ForeignKey("syntheses.id", ondelete="CASCADE"), index=True)
+    figure_id: Mapped[int] = mapped_column(ForeignKey("figures.id", ondelete="CASCADE"), index=True)
+    claim_id: Mapped[int | None] = mapped_column(ForeignKey("synthesis_claims.id", ondelete="CASCADE"), nullable=True)
+    group_id: Mapped[int] = mapped_column(Integer)                  # the figure id shown first for the group
+    seq: Mapped[int] = mapped_column(Integer, default=0)
+    score: Mapped[float] = mapped_column(Float, default=0.0)        # how well it matched its point (record only)
 
 
 class FileImport(Base):
@@ -732,7 +814,10 @@ _LATE_COLUMNS = [("user_prefs", "dark", "BOOLEAN NOT NULL DEFAULT FALSE"),
                  ("users", "staff_id_image", "VARCHAR(300) NOT NULL DEFAULT ''"),     # lecturer requests (2 Nov)
                  ("questions", "kind", "VARCHAR(20) NOT NULL DEFAULT 'student'"),       # 3 Nov: disagreement answers
                  ("questions", "ref", "VARCHAR(80) NOT NULL DEFAULT ''"),
-                 ("classes", "unit_kind", "VARCHAR(10) NOT NULL DEFAULT 'week'")]          # 4 Nov: week or topic
+                 ("classes", "unit_kind", "VARCHAR(10) NOT NULL DEFAULT 'week'"),          # 4 Nov: week or topic
+                 # 9 Nov: figures in the class notes. Photos added before are checked for figures at the next build.
+                 ("uploads", "figures_checked", "BOOLEAN NOT NULL DEFAULT FALSE"),
+                 ("users", "share_figures", "BOOLEAN NOT NULL DEFAULT TRUE")]
 
 # one-off data moves that go with a late column (run once, right after the column is added)
 _ON_ADD = {("memberships", "is_rep"):      # the single class rep (classes.rep_id) becomes a rep membership

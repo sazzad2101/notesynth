@@ -123,3 +123,25 @@ def _no_ip_lookups(monkeypatch):
         raise RuntimeError("no network in tests")
     monkeypatch.setattr(requestinfo, "LOOKUPS", [])
     monkeypatch.setattr(requestinfo, "FETCH_TILE", no_tiles)
+
+
+class NoFigures:
+    """9 Nov: the figure finder stand-in - finds nothing (test_figures.py uses its own)."""
+    def find(self, image_bytes, subject=""):
+        return []
+
+
+@pytest.fixture(autouse=True)
+def _no_figure_calls(tmp_path, monkeypatch):
+    """Tests never ask DeepSeek for figures; figure pictures go to a temporary folder."""
+    from notesynth.services import figures
+    monkeypatch.setattr(figures, "DETECTOR", NoFigures())
+    monkeypatch.setattr(figures, "UPLOAD_DIR", tmp_path / "uploads")
+
+
+@pytest.fixture(autouse=True)
+def _quiet_sessions(monkeypatch):
+    """10 Nov: sign-ins never look up IP places or send "new sign-in" emails in tests (test_sessions.py checks them)."""
+    from notesynth.services import sessions
+    monkeypatch.setattr(sessions, "PLACE", lambda ip: "")
+    monkeypatch.setattr(sessions, "NEW_DEVICE_MAIL", lambda user, ctx: None)

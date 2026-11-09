@@ -28,7 +28,7 @@ def admin(db, c):
     u = auth.signup(db, "admin@apu.edu.my", "Admin", "password123")
     u.role, u.email_verified = "admin", True
     db.commit()
-    return {"Authorization": f"Bearer {auth.make_token(u)}"}
+    return {"Authorization": f"Bearer {auth.sign_in(db, u)}"}
 
 
 def start(c):
@@ -118,7 +118,7 @@ def test_only_the_admin_sees_requests_and_photos(c, db, admin):
     other = c.post("/auth/signup", json={"email": "nosy@mail.apu.edu.my", "name": "N", "password": "password123"})
     u = db.query(User).filter(User.email == "nosy@mail.apu.edu.my").one()
     u.email_verified = True; db.commit()
-    h = {"Authorization": f"Bearer {auth.make_token(u)}"}
+    h = {"Authorization": f"Bearer {auth.sign_in(db, u)}"}
     assert c.get("/admin/manual-verifications", headers=h).status_code == 403
     assert c.get(f"/admin/manual-verifications/{rid}/photo", headers=h).status_code == 403
     assert c.post(f"/admin/manual-verifications/{rid}", json={"approve": True}, headers=h).status_code == 403
