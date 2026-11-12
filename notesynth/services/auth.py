@@ -233,4 +233,14 @@ def public_user(u: User, db=None) -> dict:
     return {"id": u.id, "email": u.email, "name": u.display_name, "role": u.role,
             "lecturer_status": u.lecturer_status, "institution": inst.name if inst else None,
             "email_verified": bool(u.email_verified), "has_avatar": bool(u.avatar),
-            "has_staff_id": bool(getattr(u, "staff_id_image", "")), "avatar_v": u.avatar_v or 0}
+            "has_staff_id": bool(getattr(u, "staff_id_image", "")), "avatar_v": u.avatar_v or 0,
+            "deletion_at": _deletion_at(db, u)}
+
+
+def _deletion_at(db, u):
+    """10 Nov: when the account is set to be deleted (the red banner), or None."""
+    if db is None:
+        return None
+    from ..db import AccountDeletion
+    r = db.get(AccountDeletion, u.id)
+    return r.delete_at.isoformat() if r else None

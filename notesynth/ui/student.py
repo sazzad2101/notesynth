@@ -7,12 +7,14 @@ import streamlit as st
 
 from notesynth.ui.common import (api, call, date, esc, go, highlight, metric_row, pl, remember_units, set_week, sidebar, unit_setting,
                                  uw, view_tabs, week_label)
+from notesynth.ui.common import card, group, row
 from notesynth.ui.notebook import anon_box, class_page
 
 ITEMS = [("My classes", "classes", ":material/class:"), ("Personal notes", "notes", ":material/sticky_note_2:"),
          ("Search", "search", ":material/search:"), ("Study aids", "study", ":material/menu_book:"),
          ("NoteGenie", "genie", ":material/auto_awesome:"),        # drawn by genie.genie_nav (chats under it)
-         ("Live questions", "live", ":material/sensors:")]
+         ("Live questions", "live", ":material/sensors:"),
+         ("Download Centre", "downloads", ":material/download:")]          # 11 Nov
 
 
 def open_class(cid, view="personal", week=None):
@@ -43,7 +45,7 @@ def my_classes_page(user, cards):
         if not active:
             st.caption("No classes yet. Ask your lecturer or class rep for the join code.")
         for c in active:
-            with st.container(border=True):
+            with card():
                 head, btns = st.columns([3, 2], vertical_alignment="top")
                 rep = " <span class='ns-tag'>You're class rep</span>" if c["your_role"] == "rep" else ""
                 wait = " <span class='ns-tag warn'>Waiting for approval</span>" if c["your_role"] == "pending" else ""
@@ -68,7 +70,7 @@ def my_classes_page(user, cards):
         if not old:
             st.caption("Nothing archived.")
         for c in old:
-            with st.container(border=True):
+            with card():
                 a, b = st.columns([3, 2], vertical_alignment="center")
                 if c["your_role"] == "removed":
                     why, tag = f"Removed by the lecturer on {date(c.get('removed_at'))} · your own notes are kept", "Removed"
@@ -119,7 +121,7 @@ def search_page(cards):
                 a, b = st.columns([6, 1], vertical_alignment="center")
                 if x["kind"] == "question":
                     tag = ("My question" if x.get("mine") else "Answered for the class") + f" · {date(x.get('at'))}"
-                    a.markdown(f"<span class='ns-crumb'>{esc(x['class_code'])} › Questions</span>"
+                    a.markdown(f"<span class='ns-crumb'>{esc(x['class_code'])} › Ask</span>"
                                f"<span class='ns-tag'>{tag}</span><br><b>Q:</b> {highlight(x['title'], r['terms'])}"
                                + (f"<br><b>A:</b> {highlight(x['text'], r['terms'])}" if x["text"] else
                                   "<br><span class='ns-cap'>Not answered yet</span>"), unsafe_allow_html=True)
@@ -168,8 +170,6 @@ def key_points(cid, qs):
     if not kp["points"] and not kp.get("disputed"):
         st.caption("No key points yet for this selection: they appear once the class notes for a week are ready.")
         return
-    st.caption("Picked from your class's checked notes only - nothing from outside. Each point is checked against "
-               "the notes." if kp.get("condensed") else "Your class's checked notes, as they are.")
     with st.container(key=f"study-kp-{cid}"):
         last = None
         for i, p in enumerate(kp["points"], 1):
@@ -180,7 +180,6 @@ def key_points(cid, qs):
             st.markdown(f"<div class='ns-pt'>{i}. {esc(p['text'])}</div>", unsafe_allow_html=True)
         if kp.get("disputed"):
             st.markdown("<div class='ns-sec'>Your class doesn't agree on these</div>", unsafe_allow_html=True)
-            st.caption("Both versions, as students wrote them. Check your slides or ask your lecturer.")
             for p in kp["disputed"]:
                 st.markdown(f"<div class='ns-pt'><span class='ns-dis'>{esc(p['text'])}</span> "
                             f"<span class='ns-cap'>· {uw(cid)} {p['week']}</span></div>", unsafe_allow_html=True)
@@ -202,7 +201,7 @@ def flashcards(cid, week, qs):
         return
     i = st.session_state.get(k + "-i", 0) % len(cards)
     c = cards[i]
-    with st.container(border=True, key=f"study-fc-{cid}"):
+    with card(key=f"study-fc-{cid}"):
         st.markdown(f"<div style='text-align:center'><span class='ns-cap'>CARD {i + 1} OF {len(cards)} · {uw(cid)} {c['week']}</span>"
                     f"<div style='font-size:1.2rem;font-weight:600;margin:.6rem 0'>{esc(c['q'])}</div></div>",
                     unsafe_allow_html=True)
@@ -288,7 +287,6 @@ def ask_chat(cls):
         if r:
             st.session_state[f"ask-n-{cid}"] = n + 1
             st.rerun()
-    st.caption("Ask always looks across every week of the class. Only you can see your questions and answers.")
 
 
 # ------------------------------------------------------------------ class rep: Manage classes
@@ -300,14 +298,13 @@ def rep_page(cards):
         st.markdown("<span class='ns-crumb'>Class representative</span>", unsafe_allow_html=True)
         st.markdown("# Manage classes")
         st.caption("Classes where you're the class rep")
-        for c in reps:
-            with st.container(border=True):
-                a, b = st.columns([5, 1], vertical_alignment="center")
+        with group("rep-classes"):
+            for c in reps:
                 bits = ([f"{c['pending']} waiting"] if c.get("pending") else []) + \
                        ([f"{c['flagged']} flagged"] if c.get("flagged") else [])
                 waiting = " · ".join(bits) or "nothing waiting"
-                a.markdown(f"**{esc(c['name'])}** · {esc(c['code'])} · {waiting}")
-                if b.button("Manage", key=f"rm-{c['id']}", use_container_width=True):
+                _, right = row(f"repcls-{c['id']}", "book", esc(c["name"]), f"{esc(c['code'])} · {waiting}")
+                if right.button("Manage", key=f"rm-{c['id']}"):
                     st.session_state.rep_class = c["id"]; st.rerun()
         return
     from notesynth.ui.common import here
@@ -368,12 +365,11 @@ def rep_page(cards):
 def flagged_tab(cls, flags):
     """Statements classmates flagged as unusable. The rep never sees who wrote them or who flagged them."""
     if not flags:
-        st.caption("Nothing flagged. Classmates can flag a point in the Synthesised notes that isn't a real note - "
-                   "a photo of the wrong page, a joke, something from another class.")
+        st.caption("Nothing flagged.")
         return
     with st.container(key=f"study-flags-{cls['id']}"):
         for f in flags:
-            with st.container(border=True):
+            with card():
                 why = " / ".join(f'"{r}"' for r in f["reasons"])
                 st.markdown(f"<span class='ns-crumb'>{esc(week_label(f['week'], f['week_title'], cls))} · flagged by "
                             f"{pl(f['students'], 'student')} as {esc(why)}</span>", unsafe_allow_html=True)
@@ -383,12 +379,8 @@ def flagged_tab(cls, flags):
                     except RuntimeError as e:
                         st.caption(str(e))
                     st.markdown(f"<div class='ns-cap'>{esc(f['text'])}</div>", unsafe_allow_html=True)
-                    st.caption("Removing it takes the drawing out of the class notes straight away. The student keeps "
-                               "it on their own page. Nobody is told who drew it or who flagged it.")
                 else:
                     st.markdown(f"<div class='ns-quote'>{esc(f['text'])}</div>", unsafe_allow_html=True)
-                    st.caption(f"Removing it rebuilds {uw(cls)} {f['week']} without it. The writer keeps it on their own "
-                               "page. Nobody is told who wrote it or who flagged it.")
                 a, b, _ = st.columns([1, 1, 3])
                 if a.button("Remove", key=f"fl-rm-{f['key']}", type="primary", use_container_width=True):
                     if call("POST", f"/classes/{cls['id']}/flags/{f['key']}", json={"remove": True},
@@ -442,6 +434,9 @@ def student_home(user):
         live_page(user)
     elif page == "rep" and rep:
         rep_page(cards)
+    elif page == "downloads":
+        from notesynth.ui.downloads import download_centre
+        download_centre(user)
     elif page == "settings":
         from notesynth.ui.account import settings_page
         settings_page(user)

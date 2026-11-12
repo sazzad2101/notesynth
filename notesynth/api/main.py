@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field
 
 from .. import db as D
 from ..config import PUBLIC_API_URL, REQUIRE_EMAIL_VERIFICATION, UI_URL
-from ..services import (Invalid, NotAllowed, NotFound, accountmail as AM, figures as FIG, sessions as SS, admin as ADM, avatars as AV, staffid as SID, imports as IM, ask as A, bugs as BUG, push as PUSH, flags as FL, home as H, search as SR,
+from ..services import (Invalid, NotAllowed, NotFound, downloads as DL, accountmail as AM, accountdeletion as AD, dataexport as DE, figures as FIG, sessions as SS, admin as ADM, avatars as AV, staffid as SID, imports as IM, ask as A, bugs as BUG, push as PUSH, flags as FL, home as H, search as SR,
                         studyaids as SA, limits as LIM, manualverify as MV, captcha as CAP, auth, classes as C, notes as N, prefs as PF,
                         questions as Q, dashboard as DB, personalnotes as PN, restrictions as RS, live as LV, qol as QL, security as SEC, synthesis as S, tasks as T, topics as TP, uploads as UP)
 from . import pages
@@ -23,10 +23,26 @@ from . import pages
 RUN_BUILD = S.build_in_background      # tests swap this for a synchronous build
 
 
+def _rebuild_week(week_id):
+    """Rebuild one week's class notes (after a deleted account's notes left them)."""
+    db = D.SessionLocal()
+    try:
+        s = S.queue(db, week_id, "account deleted")
+        if s.status == "queued":
+            RUN_BUILD(s.id)
+    finally:
+        db.close()
+
+
+AD.REBUILD = _rebuild_week
+
+
 @asynccontextmanager
 async def lifespan(app):
     if D.SessionLocal.kw.get("bind") is None:
         D.init_engine()
+    if os.getenv("NOTESYNTH_DELETIONS", "on").lower() not in ("0", "off", "false", "no"):
+        AD.start_background()                  # 10 Nov: deletion reminders and deletions, checked every 30 minutes
     yield
 
 
@@ -257,6 +273,8 @@ class PrefsIn(BaseModel):
     note_font: str | None = None
     accent: str | None = None
     dark: bool | None = None
+    bg_light: str | None = None           # 10 Nov: background behind the glass (light / dark mode)
+    bg_dark: str | None = None
 
 
 class PageStyleIn(BaseModel):
@@ -425,6 +443,96 @@ def end_session(session_id: int, u=Depends(me), db=Depends(get_db)):
 @app.post("/me/sessions/end-others")
 def end_other_sessions(u=Depends(me), db=Depends(get_db)):
     return {"ended": SS.end_others(db, u, getattr(u, "_sid", ""))}
+
+
+# ------------------------------------------------------------------ deleting the account (10 Nov)
+class DeletionCodeIn(BaseModel):
+    code: str
+
+
+class TransferIn(BaseModel):
+    email: str
+
+
+class TransferAnswerIn(BaseModel):
+    accept: bool
+
+
+@app.get("/me/deletion")
+def deletion_status(u=Depends(me), db=Depends(get_db)):
+    return AD.status(db, u)
+
+
+@app.post("/me/deletion/code")
+def deletion_code(request: Request, u=Depends(me), db=Depends(get_db)):
+    """Step 1: email a one-time code."""
+    return AD.send_code(db, u, ctx_of(request))
+
+
+@app.post("/me/deletion")
+def deletion_confirm(b: DeletionCodeIn, u=Depends(me), db=Depends(get_db)):
+    """Step 2: the code starts the 7 days."""
+    return AD.confirm(db, u, b.code)
+
+
+@app.delete("/me/deletion")
+def deletion_cancel(u=Depends(me), db=Depends(get_db)):
+    return AD.cancel(db, u)
+
+
+@app.post("/classes/{class_id}/transfer")
+def transfer_offer(class_id: int, b: TransferIn, u=Depends(me), db=Depends(get_db)):
+    """Offer the class to another lecturer (they accept or decline)."""
+    return C.offer_transfer(db, u, C.get_class(db, class_id), b.email)
+
+
+@app.delete("/classes/{class_id}/transfer")
+def transfer_cancel(class_id: int, u=Depends(me), db=Depends(get_db)):
+    C.cancel_transfer(db, u, C.get_class(db, class_id))
+    return {"cancelled": True}
+
+
+@app.get("/me/transfer-offers")
+def transfer_offers(u=Depends(me), db=Depends(get_db)):
+    return C.transfer_offers(db, u)
+
+
+@app.post("/transfer-offers/{class_id}")
+def transfer_answer(class_id: int, b: TransferAnswerIn, u=Depends(me), db=Depends(get_db)):
+    return C.answer_transfer(db, u, class_id, b.accept)
+
+
+# ------------------------------------------------------------------ download my data (10 Nov)
+@app.get("/me/data-export")
+def data_export_status(u=Depends(me), db=Depends(get_db)):
+    """Only the status: the download itself is only possible through the link emailed to the account."""
+    return DE.status(db, u)
+
+
+@app.post("/me/data-export")
+def data_export_request(request: Request, u=Depends(me), db=Depends(get_db)):
+    return DE.request(db, u, ctx_of(request))
+
+
+@app.get("/export/{token}", response_class=HTMLResponse)
+def data_export_page(token: str, db=Depends(get_db)):
+    """The page the emailed link opens. Opening it doesn't count (email scanners open links); the button does."""
+    try:
+        info = DE.link_info(db, token)
+    except NotFound as e:
+        return HTMLResponse(pages.export_page(None, str(e), UI_URL), status_code=404)
+    return pages.export_page(info, "", UI_URL)
+
+
+@app.post("/export/{token}")
+def data_export_download(token: str, request: Request, db=Depends(get_db)):
+    LIM.take("mail-from", source(request), "Lots of downloads have just been tried from here.")
+    try:
+        data, name = DE.take(db, token)
+    except (NotFound, Invalid) as e:
+        return HTMLResponse(pages.export_page(None, str(e), UI_URL), status_code=410)
+    return Response(data, media_type="application/zip",
+                    headers={"Content-Disposition": f'attachment; filename="{name}"', "Cache-Control": "no-store"})
 
 
 @app.get("/me/login-failures")
@@ -1252,7 +1360,7 @@ def my_prefs(u=Depends(me), db=Depends(get_db)):
 
 @app.put("/me/prefs")
 def set_my_prefs(b: PrefsIn, u=Depends(me), db=Depends(get_db)):
-    return PF.set_prefs(db, u, b.app_font, b.note_font, b.accent, b.dark)
+    return PF.set_prefs(db, u, b.app_font, b.note_font, b.accent, b.dark, b.bg_light, b.bg_dark)
 
 
 @app.delete("/me/prefs")
@@ -1380,9 +1488,83 @@ def live_view(class_id: int, u=Depends(me), db=Depends(get_db)):
     return LV.view(db, u, class_id)
 
 
+# ------------------------------------------------------------------ Download Centre (11 Nov)
+class NotesDownloadIn(BaseModel):
+    class_ids: list[int] = Field(default_factory=list, max_length=20)
+    parts: list[str] = Field(default_factory=list, max_length=6)
+    weeks: list[int] | None = Field(None, max_length=60)      # None = all weeks / topics
+    format: str = "pdf"
+
+
+class ReportDownloadIn(BaseModel):
+    class_id: int
+    parts: list[str] = Field(default_factory=list, max_length=8)
+    weeks: list[int] | None = Field(None, max_length=60)
+    format: str = "pdf"
+
+
+def _file(data, name, media):
+    from urllib.parse import quote
+    return Response(data, media_type=media, headers={
+        "Content-Disposition": f"attachment; filename=\"{name.encode('ascii', 'replace').decode()}\"; "
+                               f"filename*=UTF-8''{quote(name)}",
+        "X-NS-Filename": quote(name), "Cache-Control": "no-store"})
+
+
+@app.get("/downloads/options")
+def downloads_options(u=Depends(me), db=Depends(get_db)):
+    return DL.options(db, u)
+
+
+@app.post("/downloads/notes")
+def downloads_notes(b: NotesDownloadIn, u=Depends(me), db=Depends(get_db)):
+    return _file(*DL.notes_file(db, u, b.class_ids, b.parts, b.weeks, b.format))
+
+
+@app.post("/downloads/report")
+def downloads_report(b: ReportDownloadIn, u=Depends(me), db=Depends(get_db)):
+    return _file(*DL.report_file(db, u, b.class_id, b.parts, b.weeks, b.format))
+
+
+@app.get("/downloads/report/{class_id}/csv")
+def downloads_report_csv(class_id: int, u=Depends(me), db=Depends(get_db)):
+    return _file(*DL.report_csv(db, u, class_id))
+
+
+class LiveStartIn(BaseModel):
+    week_id: int | None = None          # 11 Nov: the week or topic this lecture is about
+    no_week: bool = False               # ... or none: only the date says when it was
+
+
 @app.post("/classes/{class_id}/live/start")
-def live_start(class_id: int, u=Depends(me), db=Depends(get_db)):
-    return LV.start(db, u, class_id)
+def live_start(class_id: int, b: LiveStartIn | None = None, u=Depends(me), db=Depends(get_db)):
+    b = b or LiveStartIn()
+    return LV.start(db, u, class_id, week_id=b.week_id, no_week=b.no_week)
+
+
+class TypedAnswerIn(BaseModel):
+    text: str = Field("", max_length=4000)
+    important: bool = False             # "Mark as important"
+
+
+@app.put("/live/questions/{question_id}/answer")
+def live_type_answer(question_id: int, b: TypedAnswerIn, u=Depends(me), db=Depends(get_db)):
+    return LV.type_answer(db, u, question_id, b.text, b.important)
+
+
+@app.get("/classes/{class_id}/live/past")
+def live_past(class_id: int, u=Depends(me), db=Depends(get_db)):
+    return LV.past_sessions(db, u, class_id)
+
+
+@app.put("/live/saved/{saved_id}/answer")
+def live_saved_answer(saved_id: int, b: TypedAnswerIn, u=Depends(me), db=Depends(get_db)):
+    return LV.type_saved_answer(db, u, saved_id, b.text, b.important)
+
+
+@app.delete("/live/saved/{saved_id}")
+def live_saved_delete(saved_id: int, u=Depends(me), db=Depends(get_db)):
+    return LV.delete_saved(db, u, saved_id)
 
 
 @app.post("/classes/{class_id}/live/end")

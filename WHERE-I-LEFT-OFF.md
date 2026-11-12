@@ -2,6 +2,26 @@
 
 **Last updated: 10 November 2026**
 
+LATEST (11 Nov): app47 - Download Centre in the sidebar (students: my notes / class notes / Live Q&A / Ask as ONE
+PDF, Word or Markdown file; lecturers: class report + numbers CSV). Live questions: pick the week/topic when starting,
+type answers (important notes), sessions are saved (Past sessions + the class's new Live Q&A tab). "Questions" tab is
+now "Ask". First start after this installs the Word-file library once (needs internet). RESEARCH-LOG 11 Nov (app47).
+
+LATEST (10 Nov, newest): app46 - pages show names only; what each thing does is in the "?" (bottom-right).
+Fixed: Cormorant Garamond not loading, blank Background previews, pop-ups flashing top-left. RESEARCH-LOG (app46).
+
+LATEST (10 Nov, later): app45 - new look: liquid glass (light) / dark liquid glass (dark), a Background choice in
+Settings, NoteSynth's own icons, rows and buttons instead of most cards, a sweeping light on anything loading, and a
+new light-glass home page. Go back any time: double-click SWITCH-DESIGN (2 = the flat look before today); a zip of the
+old interface is in Archive/design-before-liquid-glass-2026-11-10/. See RESEARCH-LOG 10 Nov (app45).
+
+LATEST (10 Nov, latest): app44 - Download my data (Profile & security): a ZIP of everything, sent as an emailed link
+only (7 days, 3 downloads); the app shows just the status. See RESEARCH-LOG 10 Nov (app44).
+
+LATEST (10 Nov, later): app43 - Delete my account (bottom of Profile & security): emailed code -> 7 days with a red
+banner and Cancel -> reminder the day before -> everything erased + a last email. Lecturers can hand a class to a
+colleague (Manage classes); classes not handed over end and stay for students. See RESEARCH-LOG 10 Nov (app43).
+
 LATEST (10 Nov): app42 - Profile & security -> Devices: every signed-in device (Phone/Tablet/Computer, browser, IP,
 place, time zone, last active) with Sign out for any other device; a Failed attempts tab (wrong password, stopped at
 two-step, robot check, passkey...); Sign out really ends the session; "new sign-in" email for a new device. Everyone

@@ -1,8 +1,9 @@
-# NoteSynth look - ONE switch. Easiest: double-click DESIGN-NEW.command or DESIGN-ORIGINAL.command.
+# NoteSynth look - ONE switch. Easiest: double-click DESIGN-GLASS, DESIGN-FLAT or DESIGN-ORIGINAL (.command).
 #
-#   preset = "new"       Graphite design: Quintessential for the app's own text, pure-black dark mode,
-#                        notebook page styles, and each user picks fonts / theme colour in Settings.
-#   preset = "original"  Exactly how NoteSynth looked before the redesign (user choices are ignored).
+#   preset = "glass"     Liquid glass (10 Nov 2026): frosted backgrounds with liquid glass on top, dark liquid
+#                        glass in dark mode; each user picks a background, fonts and theme colour in Settings.
+#   preset = "new"       The flat Graphite design used before liquid glass (same pages, flat colours).
+#   preset = "original"  Exactly how NoteSynth looked before any redesign (user choices are ignored).
 #
 # After changing it, restart NoteSynth (close its window, double-click START-NOTESYNTH).
-preset = "new"
+preset = "glass"

@@ -4,10 +4,13 @@ notebook page style a user can choose. Nothing here imports Streamlit, so the AP
 check choices against the same lists.
 
 THE SWITCH (zero code): design.toml in the project folder
-    preset = "new"        Graphite design (18 Oct 2026): Cormorant Garamond for the app's own text,
-                          pure-black dark mode, notebook page styles, and per-user choices in Settings.
+    preset = "glass"      Liquid glass (10 Nov 2026): frosted backgrounds with Apple-style liquid glass on top
+                          (light), dark liquid glass (dark), each user picks a background in Settings.
+                          Everything from "new" (fonts, theme colours, page styles) still applies.
+    preset = "new"        Graphite design (18 Oct 2026): flat colours, Cormorant Garamond for the app's own
+                          text, pure-black dark mode, notebook page styles, per-user choices in Settings.
     preset = "original"   Exactly how NoteSynth looked before the redesign. User choices are ignored.
-Double-click DESIGN-NEW.command or DESIGN-ORIGINAL.command, then restart NoteSynth.
+Double-click DESIGN-GLASS / DESIGN-FLAT / DESIGN-ORIGINAL (.command), then restart NoteSynth.
 
 To add a font: add one line to APP_FONTS or NOTE_FONTS (label, CSS font stack, Google Fonts name).
 To add a theme colour: add one line to ACCENTS (label, colour on light, colour on dark, light palette).
@@ -22,10 +25,22 @@ DESIGN_FILE = ROOT / "design.toml"
 def preset() -> str:
     """'new' or 'original'. Read every time, so the switch needs no code change."""
     try:
-        p = tomllib.loads(DESIGN_FILE.read_text()).get("preset", "new")
+        p = tomllib.loads(DESIGN_FILE.read_text()).get("preset", "glass")
     except (OSError, tomllib.TOMLDecodeError):
-        p = "new"
-    return p if p in ("new", "original") else "new"
+        p = "glass"
+    return p if p in PRESETS else "glass"
+
+
+PRESETS = ("glass", "new", "original")
+
+
+def styled() -> bool:
+    """True when NoteSynth paints its own look (glass or the flat Graphite design), False for the original."""
+    return preset() in ("glass", "new")
+
+
+def glass() -> bool:
+    return preset() == "glass"
 
 
 # key: (label, CSS font stack, Google Fonts family spec or None)
@@ -76,7 +91,28 @@ PAGE_STYLES = {
     "engineering": "Engineering grid",
 }
 
-DEFAULTS = {"app_font": "cormorant", "note_font": "atkinson", "accent": "graphite", "dark": False}
+# Backgrounds behind the glass (10 Nov; liquid-glass design only). One list for light mode, one for dark;
+# each user picks one of each in Settings. The CSS for every key is in ui/look.py (BACKDROPS).
+BG_LIGHT = {
+    "mist": "Calm mist",
+    "theme": "Your theme colour",
+    "waves": "Soft waves",
+    "grid": "Notebook grid",
+    "paper": "Paper and ink",
+    "aurora": "Pastel aurora",
+    "apple": "Liquid glass",
+}
+BG_DARK = {
+    "glow": "Night glow",
+    "black": "Pure black",
+    "aurora": "Night aurora",
+    "stars": "Starfield",
+    "grid": "Midnight grid",
+    "theme": "Your theme colour",
+}
+
+DEFAULTS = {"app_font": "cormorant", "note_font": "atkinson", "accent": "graphite", "dark": False,
+            "bg_light": "mist", "bg_dark": "glow"}
 DEFAULT_PAGE_STYLE = "plain"
 ORIGINAL_ACCENT = ("#2f6690", "#2f6690")        # the blue of the pre-redesign look
 
@@ -87,4 +123,6 @@ def valid_prefs(p: dict) -> dict:
     return {"app_font": p.get("app_font") if p.get("app_font") in APP_FONTS else DEFAULTS["app_font"],
             "note_font": p.get("note_font") if p.get("note_font") in NOTE_FONTS else DEFAULTS["note_font"],
             "accent": p.get("accent") if p.get("accent") in ACCENTS else DEFAULTS["accent"],
-            "dark": bool(p.get("dark", DEFAULTS["dark"]))}
+            "dark": bool(p.get("dark", DEFAULTS["dark"])),
+            "bg_light": p.get("bg_light") if p.get("bg_light") in BG_LIGHT else DEFAULTS["bg_light"],
+            "bg_dark": p.get("bg_dark") if p.get("bg_dark") in BG_DARK else DEFAULTS["bg_dark"]}

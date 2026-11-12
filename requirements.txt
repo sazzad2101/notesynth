@@ -41,3 +41,6 @@ pytest
 webauthn
 segno
 pywebpush        # push notifications when live questions start (29 Oct)
+
+# --- Download Centre (11 Nov 2026): Word files ---
+python-docx

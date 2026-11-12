@@ -15,14 +15,19 @@ if ! .venv/bin/python -c "import pywebpush" 2>/dev/null; then
   echo "Installing the notifications library (one time, needs internet)..."
   .venv/bin/pip install -q "pywebpush==2.5.0" || { read -n 1 -s -r -p "Install failed. Press any key."; exit 1; }
 fi
+# one-time: the library that writes Word files for the Download Centre (11 Nov)
+if ! .venv/bin/python -c "import docx" 2>/dev/null; then
+  echo "Installing the Word-file library (one time, needs internet)..."
+  .venv/bin/pip install -q "python-docx==1.2.0" || { read -n 1 -s -r -p "Install failed. Press any key."; exit 1; }
+fi
 # a private signing key for logins, made once and kept in .env
 if ! grep -q "^JWT_SECRET=..*" .env 2>/dev/null || grep -q "^JWT_SECRET=change-me" .env; then
   sed -i '' '/^JWT_SECRET=/d' .env 2>/dev/null
   echo "JWT_SECRET=$(.venv/bin/python -c 'import secrets;print(secrets.token_urlsafe(48))')" >> .env
 fi
-# the look: design.toml says "new" or "original"; use the matching Streamlit settings
-PRESET=$(grep -E '^preset *= *"(new|original)"' design.toml 2>/dev/null | sed -E 's/.*"(.*)".*/\1/')
-cp "notesynth/ui/themes/streamlit-${PRESET:-new}.toml" .streamlit/config.toml
+# the look: design.toml says "glass", "new" or "original"; use the matching Streamlit settings
+PRESET=$(grep -E '^preset *= *"(glass|new|original)"' design.toml 2>/dev/null | sed -E 's/.*"(.*)".*/\1/')
+cp "notesynth/ui/themes/streamlit-${PRESET:-glass}.toml" .streamlit/config.toml
 # local runs use the SQLite file in data/ (the web deployment sets DATABASE_URL to PostgreSQL)
 export DATABASE_URL="${NOTESYNTH_DATABASE_URL:-sqlite:///$PWD/data/notesynth.db}"
 if [ ! -f data/notesynth.db ]; then

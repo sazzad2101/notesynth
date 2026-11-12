@@ -17,3 +17,7 @@ it (and its `eval/` or `spikes/` folder) back next to START-NOTESYNTH first. The
 
 Old database backups (before the ERP notes, the HCI class, the rename) are in `data/backups/` - not here, because
 `data/` never goes to GitHub.
+
+**10 Nov 2026:** `design-before-liquid-glass-2026-11-10/ui-and-look.zip` - the whole interface (notesynth/ui, design.py,
+design.toml, launchers) exactly as it was before the liquid glass design (app45). Normally not needed: SWITCH-DESIGN
+-> 2 brings that look back without unzipping anything.

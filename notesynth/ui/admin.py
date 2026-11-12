@@ -5,6 +5,7 @@ The administrator exists for moderation and support: no admin screen shows notes
 import streamlit as st
 
 from notesynth.ui.common import api, approve_lecturer_button, approve_lecturer_confirm, call, date, esc, pl, sidebar, staff_id_view, view_tabs
+from notesynth.ui.common import card
 
 ITEMS = [("Lecturer approvals", "approvals", ":material/verified_user:"),
          ("Email verification", "verify", ":material/mark_email_read:"),
@@ -17,8 +18,6 @@ def verification_page():
     """6 Nov: students whose confirmation code never arrived (often blocked by university mail) send their student ID
     number and a photo of the card. Approving confirms the account, like typing the code."""
     st.markdown("# Email verification")
-    st.caption("Students whose confirmation code never arrived. Check that the student ID matches the name, email and "
-               "university, then approve.")
     v = call("GET", "/admin/manual-verifications")
     if v is None:
         return
@@ -28,7 +27,7 @@ def verification_page():
         if not v["pending"]:
             st.caption("Nobody is waiting.")
         for r in v["pending"]:
-            with st.container(border=True):
+            with card():
                 st.markdown(f"**{esc(r['name'])}**<br><span class='ns-cap'>{esc(r['email'])}"
                             + (f" · {esc(r['university'])}" if r["university"] else " · <i>university not recognised</i>")
                             + "</span>", unsafe_allow_html=True)
@@ -68,7 +67,6 @@ def verification_page():
             st.markdown(f"**{esc(r['name'])}** · {esc(r['email'])}<br><span class='ns-cap'>Student ID "
                         f"{esc(r['student_number'])} · approved by {esc(r['decided_by'] or 'the administrator')}"
                         f"{' · ' + date(r['decided_at']) if r['decided_at'] else ''}</span>", unsafe_allow_html=True)
-        st.caption("The ID photo is deleted once a request is approved.")
     if sel == "no":
         if not v["declined"]:
             st.caption("Nothing declined.")
@@ -98,7 +96,6 @@ def _photo(r):
 
 def approvals_page():
     st.markdown("# Lecturer approvals")
-    st.caption("Requests for lecturer access, across all universities")
     v = call("GET", "/lecturer-requests")
     if v is None:
         return
@@ -108,7 +105,7 @@ def approvals_page():
         if not v["pending"]:
             st.caption("Nobody is waiting.")
         for r in v["pending"]:
-            with st.container(border=True):
+            with card():
                 first = r["colleagues_can_approve"] == 0
                 tag = ("First lecturer at this university" if first
                        else f"{pl(r['colleagues_can_approve'], 'lecturer')} can also approve")
@@ -151,8 +148,6 @@ def approvals_page():
             if b.button("Withdraw access", key=f"wd-{r['id']}", use_container_width=True):
                 call("POST", f"/lecturer-requests/{r['id']}", json={"approve": False, "reason": "Access withdrawn"},
                      ok="Access withdrawn"); st.rerun()
-        st.caption('"Approved by" shows the chain: the administrator approves the first lecturer at a university, '
-                   "who can then approve colleagues.")
     if sel == "no":
         if not v["declined"]:
             st.caption("Nothing declined.")
@@ -164,16 +159,13 @@ def approvals_page():
             if b.button("Reconsider", key=f"rc-{r['id']}", use_container_width=True,
                         help="Puts the request back under Waiting, to decide again."):
                 call("POST", f"/lecturer-requests/{r['id']}/reopen", ok="Back under Waiting"); st.rerun()
-    st.caption("Once a university has one verified lecturer, that lecturer can approve colleagues at the same university. "
-               "Every decision is recorded, and access can be withdrawn later.")
 
 
 def universities_page():
     st.markdown("# Universities")
-    st.caption("Which email addresses can sign up, and which university each belongs to")
     queue = call("GET", "/admin/domain-requests") or []
     for q in queue:
-        with st.container(border=True):
+        with card():
             st.markdown(f"**Unknown email domain: `{esc(q['domain'])}`** <span class='ns-tag warn'>Needs review</span><br>"
                         f"<span class='ns-cap'>{pl(q['attempts'], 'sign-up attempt')} · last {date(q['last_at'])}</span>",
                         unsafe_allow_html=True)
@@ -191,14 +183,12 @@ def universities_page():
                 call("POST", f"/admin/domain-requests/{q['domain']}/reject", ok="Rejected"); st.rerun()
     st.markdown("### Registered")
     world = call("GET", "/admin/world-list") or {}
-    if world.get("count"):
-        st.caption(f"New students from {world['count']:,} universities worldwide are put in their university "
-                   f"automatically: it is added here the first time someone signs up from it (world list of "
-                   f"{date(world.get('fetched') or '')} {(world.get('fetched') or '')[:4]}, Hipo university-domains-list, MIT licence). Domains not in "
-                   "the list come to Needs review above. Joining a class is still up to each student.")
+    if world.get("count"):                         # data and the list's licence credit - not a description, so it stays
+        st.caption(f"World list: {world['count']:,} universities · {date(world.get('fetched') or '')} "
+                   f"{(world.get('fetched') or '')[:4]} · Hipo university-domains-list, MIT licence")
     rows = call("GET", "/admin/universities") or []
     for r in rows:
-        with st.container(border=True):
+        with card():
             a, b = st.columns([5, 1], vertical_alignment="center")
             nolec = " <span class='ns-tag warn'>No lecturer yet</span>" if not r["lecturers"] else ""
             src = ("<span class='ns-tag'>World list</span>" if r.get("source") == "world"
@@ -231,8 +221,6 @@ def universities_page():
             if call("POST", "/admin/universities", json={"name": name, "email_domain": dom, "extra_domains": ex},
                     ok="University added"):
                 st.session_state["uni-n"] = n + 1; st.rerun()
-    st.caption("Each university's classes, notes and searches are kept separate. Nobody at one university can see "
-               "anything from another, unless a lecturer lets students from other universities join a class.")
 
 
 def usage_page():
@@ -271,8 +259,6 @@ def _when(iso):
 
 def bugs_page():
     st.markdown("# Bug reports")
-    st.caption("Sent with the bug button at the bottom-right of every screen. Only you (the system administrator) "
-               "see these.")
     v = call("GET", "/admin/bugs")
     if v is None:
         return
@@ -284,7 +270,7 @@ def bugs_page():
         st.caption({"new": "No new reports.", "seen": "Nothing marked seen.", "fixed": "Nothing marked fixed yet.",
                     "all": "No bug reports yet."}[sel])
     for r in rows:
-        with st.container(border=True, key=f"bug-{r['id']}"):
+        with card(key=f"bug-{r['id']}"):
             tag = {"new": "<span class='ns-tag live'>New</span>", "seen": "<span class='ns-tag'>Seen</span>",
                    "fixed": "<span class='ns-tag ok'>Fixed</span>"}[r["status"]]
             st.markdown(f"<span class='ns-cap'>{esc(_when(r['at']))}</span> {tag}<br><b>{esc(r['where'] or r['page'])}</b>",

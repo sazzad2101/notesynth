@@ -92,6 +92,7 @@ mark.ns-hl{background:rgba(250,204,21,.38);color:inherit;padding:0 1px;border-ra
 .stApp .st-key-ns-me [data-testid="stPopoverButton"] *{opacity:0}
 .stApp .st-key-ns-me [data-testid="stPopoverButton"]:hover{box-shadow:0 0 0 2px var(--ns-accent,#2f6690) !important}
 [data-testid="stPopoverBody"]:has(.st-key-ns-me-menu){min-width:290px}
+[data-testid="stDialog"] [role="dialog"]{max-height:calc(100dvh - 5rem);overflow-y:auto;overscroll-behavior:contain}
 .st-key-ns-me-menu [data-testid="stVerticalBlock"]{gap:.1rem}
 .st-key-ns-me-menu .ns-me-who{border-top:0;margin:0 0 .5rem;padding:0 0 .7rem;border-bottom:1px solid var(--ns-line,#e3e3e3)}
 .st-key-ns-me-menu .ns-me-who span{display:block}
@@ -229,6 +230,8 @@ def api(method, path, timeout=30, raw=False, **kw):
         except ValueError:
             msg = r.text
         raise RuntimeError(msg if isinstance(msg, str) else str(msg))
+    if raw == "response":                 # 11 Nov (downloads): the whole response, for its file name
+        return r
     return r.content if raw else r.json()
 
 
@@ -280,13 +283,51 @@ def my_prefs():
 
 
 def apply_look():
+    """The design's own CSS (colours, glass, fonts) plus the layout pieces every design shares (rows, icon tiles)."""
     css = look.app_css(my_prefs())
-    if css:
-        st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
+    st.markdown(f"<style>{look.first_imports(look.structure_css(mode() == 'dark') + chr(10) + css)}</style>",
+                unsafe_allow_html=True)
 
 
 def new_design():
-    return DS.preset() == "new"
+    """NoteSynth paints its own look (liquid glass, or the flat Graphite design) - not the original Streamlit one."""
+    return DS.styled()
+
+
+# ------------------------------------------------------------------ cards, lists and rows (10 Nov: fewer cards)
+def card(key=None, parent=None, **kw):
+    """A box with a border - for things that really are one separate item (a question, a note, a figure).
+    Under liquid glass it is a pane of glass. (The hidden mark is how the CSS finds it.)"""
+    c = (parent or st).container(border=True, key=key, **kw)
+    c.markdown("<span class='ns-cardmark'></span>", unsafe_allow_html=True)
+    return c
+
+
+def group(key):
+    """One list of rows (like a phone's Settings): a single pane holding several row(...)s."""
+    return st.container(key=f"nslist-{key}")
+
+
+def row_html(icon, title, caption="", tag="", sub=False):
+    from notesynth.ui import icons
+    cap = f"<span>{caption}</span>" if caption else ""
+    return (f"<div class='ns-row{' ns-row-sub' if sub else ''}'>{icons.tile(icon) if icon else ''}"
+            f"<div class='ns-row-t'><b>{title}{tag}</b>{cap}</div></div>")
+
+
+def row(key, icon, title, caption="", tag="", ratio=(3, 1.4), sub=False):
+    """A row: icon tile, title and a caption on the left; returns (row, right) - put the row's ONE control in `right`
+    (a button, a switch, a drop-down), and anything that opens underneath in `row`. title/caption are HTML: escape
+    user text with esc(). sub=True: a row that belongs to the row above it (no icon, lined up with its text)."""
+    box = st.container(key=f"nsrow-{key}")
+    a, b = box.columns(list(ratio), vertical_alignment="center")
+    a.markdown(row_html(icon, title, caption, tag, sub), unsafe_allow_html=True)
+    return box, b
+
+
+def bar(key, n):
+    """n buttons side by side, each only as wide as its label (wraps on a phone)."""
+    return st.container(key=f"nsbar-{key}").columns(n)
 
 
 def page_style(cls):
@@ -314,7 +355,6 @@ def page_gear(cls, key):
         return
     with icon_popover("⚙", f"gear-{key}-{cls['id']}", help="Notebook page style"):
         st.markdown("**Page style**")
-        st.caption("Only you see this, and only in this class.")
         cur = page_style(cls)
         keys = list(DS.PAGE_STYLES)
         pick = st.radio("Page style", keys, index=keys.index(cur), format_func=lambda k: DS.PAGE_STYLES[k],
@@ -333,7 +373,7 @@ def dark_switch():
         return
     cur = DS.valid_prefs(my_prefs())["dark"]
     with st.container(key="darkbtn-on" if cur else "darkbtn-off"):
-        if st.button("Dark mode", icon=":material/dark_mode:", use_container_width=True, key="dark-switch"):
+        if st.button("Dark mode", use_container_width=True, key="dark-switch"):
             r = call("PUT", "/me/prefs", json={"dark": not cur})
             if r:
                 st.session_state.prefs = r
@@ -516,7 +556,7 @@ PAGE_NAMES = {"classes": "My classes", "class": "My classes", "notes": "Personal
               "study": "Study aids", "genie": "NoteGenie", "live": "Live questions", "rep": "Manage classes", "settings": "Settings",
               "profile": "Profile & security", "dashboard": "Class dashboard", "questions": "Student questions",
               "manage": "Manage classes", "approvals": "Lecturer approvals", "universities": "Universities",
-              "usage": "Usage", "bugs": "Bug reports"}
+              "usage": "Usage", "bugs": "Bug reports", "downloads": "Download Centre"}
 
 
 def here(name):
@@ -709,12 +749,11 @@ def profile_menu(user):
                             f"<span>{esc(who)}</span><span>{esc(user.get('email', ''))}</span></div></div>",
                             unsafe_allow_html=True)
                 dark_switch()
-                if st.button("Settings", icon=":material/settings:", use_container_width=True, key="me-settings"):
+                if st.button("Settings", use_container_width=True, key="me-settings"):
                     go("settings")
-                if st.button("Profile & security", icon=":material/shield_person:", use_container_width=True,
-                             key="me-profile"):
+                if st.button("Profile & security", use_container_width=True, key="me-profile"):
                     go("profile")
-                if st.button("Sign out", icon=":material/logout:", key="signout", use_container_width=True):
+                if st.button("Sign out", key="signout", use_container_width=True):
                     sign_out()
 
 

@@ -258,7 +258,7 @@ def test_design_switch_turns_everything_off(tmp_path, monkeypatch):
     f.write_text('preset = "original"\n')
     assert look.app_css({"app_font": "quintessential"}) == "" and look.page_css("ruled") == ""
     f.write_text("this is not toml [[[")
-    assert DS.preset() == "new"                                                               # broken file: safe default
+    assert DS.preset() == "glass"                                                             # broken file: safe default
 
 
 def test_injected_css_has_no_blank_lines():

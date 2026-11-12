@@ -113,6 +113,9 @@ class Class(Base):
     unit_kind: Mapped[str] = mapped_column(String(10), default="week")
     status: Mapped[str] = mapped_column(String(20), default="active")
     ended_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # 10 Nov: the lecturer offered this class to a colleague (who accepts or declines)
+    transfer_to: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    transfer_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
     __table_args__ = (CheckConstraint("status IN ('active','ended')", name="ck_class_status"),)
 
@@ -308,6 +311,8 @@ class UserPrefs(Base):
     note_font: Mapped[str] = mapped_column(String(40))
     accent: Mapped[str] = mapped_column(String(40))
     dark: Mapped[bool] = mapped_column(Boolean, default=False)      # NoteSynth's own pure-black dark mode
+    bg_light: Mapped[str] = mapped_column(String(40), default="mist")   # 10 Nov: background behind the glass
+    bg_dark: Mapped[str] = mapped_column(String(40), default="glow")
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
 
 
@@ -338,6 +343,33 @@ class Upload(Base):
     figures_checked: Mapped[bool] = mapped_column(Boolean, default=False)   # 9 Nov: looked at for drawn figures
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
     __table_args__ = (CheckConstraint("kind IN ('image','pdf','docx')", name="ck_upload_kind"),)
+
+
+class DataExport(Base):
+    """A copy of everything in an account, as a ZIP (10 Nov 2026). It's never downloaded from the app itself: the
+    link goes to the account's email (a stolen sign-in alone can't take the data), works for 7 days and 3 downloads."""
+    __tablename__ = "data_exports"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    status: Mapped[str] = mapped_column(String(20), default="processing")     # processing / sent / failed / expired
+    token_hash: Mapped[str] = mapped_column(String(64), default="", index=True)
+    path: Mapped[str] = mapped_column(String(500), default="")
+    size: Mapped[int] = mapped_column(Integer, default=0)
+    downloads: Mapped[int] = mapped_column(Integer, default=0)
+    error: Mapped[str] = mapped_column(Text, default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class AccountDeletion(Base):
+    """A confirmed request to delete an account for good (10 Nov 2026). The account keeps working for 7 days and
+    the owner can cancel; a reminder goes out a day before; then everything is erased (services/accountdeletion.py)."""
+    __tablename__ = "account_deletions"
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    requested_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    delete_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    reminded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 class LoginSession(Base):
@@ -514,8 +546,9 @@ class QuestionRestriction(Base):
 
 
 class LiveSession(Base):
-    """Live Questions during a lecture. While it runs, questions are kept; when it ends they are deleted and
-    only the counts stay."""
+    """Live Questions during a lecture. 11 Nov: when it ends, its questions are SAVED (LiveSavedQuestion: the words,
+    the Me-too count, answered in class, the lecturer's typed answer) - never who asked; votes and the asker link
+    are deleted as before. Hidden questions are not saved."""
     __tablename__ = "live_sessions"
     id: Mapped[int] = mapped_column(primary_key=True)
     class_id: Mapped[int] = mapped_column(ForeignKey("classes.id"), index=True)
@@ -527,6 +560,8 @@ class LiveSession(Base):
     n_questions: Mapped[int] = mapped_column(Integer, default=0)
     n_askers: Mapped[int] = mapped_column(Integer, default=0)
     n_votes: Mapped[int] = mapped_column(Integer, default=0)
+    # 11 Nov: the week or topic the lecture was about (picked when starting); None = only the date says when
+    week_id: Mapped[int | None] = mapped_column(ForeignKey("weeks.id"), nullable=True)
 
 
 class LiveQuestion(Base):
@@ -538,7 +573,27 @@ class LiveQuestion(Base):
     hidden: Mapped[bool] = mapped_column(Boolean, default=False)
     flagged: Mapped[bool] = mapped_column(Boolean, default=False)       # may be inappropriate: shown hidden
     answered_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)   # lecturer marked
+    answer_text: Mapped[str] = mapped_column(Text, default="")          # 11 Nov: the lecturer's typed answer
+    important: Mapped[bool] = mapped_column(Boolean, default=False)     # ... ticked "Mark as important"
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class LiveSavedQuestion(Base):
+    """11 Nov: a live question kept after its session ended - anonymous (no asker), with its Me-too count, whether
+    it was answered in class, students' Got it / Still unsure counts, and the lecturer's typed answer (an important
+    note: the lecturer can add or edit it after the lecture too)."""
+    __tablename__ = "live_saved_questions"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    session_id: Mapped[int] = mapped_column(ForeignKey("live_sessions.id"), index=True)
+    text: Mapped[str] = mapped_column(Text)
+    me_too: Mapped[int] = mapped_column(Integer, default=0)
+    answered_in_class: Mapped[bool] = mapped_column(Boolean, default=False)
+    got: Mapped[int] = mapped_column(Integer, default=0)
+    issue: Mapped[int] = mapped_column(Integer, default=0)
+    answer_text: Mapped[str] = mapped_column(Text, default="")
+    important: Mapped[bool] = mapped_column(Boolean, default=False)     # the lecturer ticked "Mark as important"
+    answered_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    asked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
 
 
 class LiveVote(Base):
@@ -565,6 +620,8 @@ class LivePulse(Base):
     prompt: Mapped[str] = mapped_column(String(200), default="")
     opened_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
     closed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    n_got: Mapped[int] = mapped_column(Integer, default=0)      # 11 Nov: kept when the session ends (votes deleted)
+    n_lost: Mapped[int] = mapped_column(Integer, default=0)
 
 
 class LivePulseVote(Base):
@@ -786,7 +843,15 @@ def init_engine(url: str | None = None):
 
 # Columns added after a table first shipped. create_all() makes new TABLES but never alters existing
 # ones, so these are added in place at start-up (existing rows keep their data, new column gets the default).
-_LATE_COLUMNS = [("user_prefs", "dark", "BOOLEAN NOT NULL DEFAULT FALSE"),
+_LATE_COLUMNS = [("live_questions", "answer_text", "TEXT NOT NULL DEFAULT ''"),      # 11 Nov: saved live Q&A
+                 ("live_sessions", "week_id", "INTEGER"),
+                 ("live_questions", "important", "BOOLEAN NOT NULL DEFAULT FALSE"),
+                 ("live_saved_questions", "important", "BOOLEAN NOT NULL DEFAULT FALSE"),
+                 ("live_pulses", "n_got", "INTEGER NOT NULL DEFAULT 0"),
+                 ("live_pulses", "n_lost", "INTEGER NOT NULL DEFAULT 0"),
+                 ("user_prefs", "dark", "BOOLEAN NOT NULL DEFAULT FALSE"),
+                 ("user_prefs", "bg_light", "VARCHAR(40) NOT NULL DEFAULT 'mist'"),
+                 ("user_prefs", "bg_dark", "VARCHAR(40) NOT NULL DEFAULT 'glow'"),
                  ("notes", "shared", "BOOLEAN NOT NULL DEFAULT TRUE"),
                  ("users", "department", "VARCHAR(200) NOT NULL DEFAULT ''"),
                  ("users", "profile_url", "VARCHAR(300) NOT NULL DEFAULT ''"),
@@ -817,7 +882,10 @@ _LATE_COLUMNS = [("user_prefs", "dark", "BOOLEAN NOT NULL DEFAULT FALSE"),
                  ("classes", "unit_kind", "VARCHAR(10) NOT NULL DEFAULT 'week'"),          # 4 Nov: week or topic
                  # 9 Nov: figures in the class notes. Photos added before are checked for figures at the next build.
                  ("uploads", "figures_checked", "BOOLEAN NOT NULL DEFAULT FALSE"),
-                 ("users", "share_figures", "BOOLEAN NOT NULL DEFAULT TRUE")]
+                 ("users", "share_figures", "BOOLEAN NOT NULL DEFAULT TRUE"),
+                 # 10 Nov: handing a class over to another lecturer
+                 ("classes", "transfer_to", "INTEGER"),
+                 ("classes", "transfer_at", "TIMESTAMP")]
 
 # one-off data moves that go with a late column (run once, right after the column is added)
 _ON_ADD = {("memberships", "is_rep"):      # the single class rep (classes.rep_id) becomes a rep membership

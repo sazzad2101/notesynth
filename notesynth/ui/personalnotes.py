@@ -8,6 +8,8 @@ import streamlit as st
 from notesynth import design as DS
 from notesynth.ui import look
 from notesynth.ui.common import call, date, esc, my_prefs, stamp
+from notesynth.ui.common import card
+from notesynth.ui import icons
 from notesynth.ui.notepage import new_event, notepage
 
 
@@ -45,8 +47,8 @@ def note_list():
         return
     cols = st.columns(2)
     for i, n in enumerate(notes):
-        with cols[i % 2].container(border=True, key=f"pn-card-{n['id']}"):
-            pin = "📌 " if n["pinned"] else ""
+        with card(key=f"pn-card-{n['id']}", parent=cols[i % 2]):
+            pin = icons.glyph("pin", "1em") + " " if n["pinned"] else ""
             # 2 Nov: when it was last changed sits top-right as numbers, so it can't be mistaken for the note's text
             st.markdown(f"<div class='pn-head'><b>{pin}{esc(n['title'])}</b>"
                         f"<span class='ns-cap pn-time'>{stamp(n['updated_at'])}</span></div>"

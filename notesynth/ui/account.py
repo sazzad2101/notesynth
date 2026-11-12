@@ -10,7 +10,8 @@ from notesynth import design as DS
 from notesynth.config import PUBLIC_API_URL
 from notesynth.ui import look
 from notesynth.ui.captcha import failed as captcha_failed, robot_check, used as captcha_used
-from notesynth.ui.common import api, avatar_html, call, date, esc, mode, my_prefs, new_design, view_tabs
+from notesynth.ui.common import api, avatar_html, bar, call, date, esc, group, mode, my_prefs, new_design, row, view_tabs
+from notesynth.ui.common import card
 
 def signed_in(res):
     from notesynth.ui.common import remember
@@ -376,7 +377,7 @@ def unverified_banner(user):
     Shown only while email codes are on (the real server)."""
     if not email_codes_on() or user.get("email_verified", True):
         return
-    with st.container(border=True, key="unverified"):
+    with card(key="unverified"):
         a, b = st.columns([3.2, 1], vertical_alignment="center")
         sent = st.session_state.get("uv_sent")
         a.markdown("**Confirm your email.** " + (f"We sent a 6-digit code to {esc(user['email'])}." if sent else
@@ -458,12 +459,10 @@ def pending_lecturer_home(user):
         st.info("Your request for lecturer access is waiting for a verified lecturer at your university, or the "
                 "administrator, to approve it. Once approved, your class dashboard appears here.")
     # 2 Nov: requests need a staff ID photo; older requests (and declined ones) can add or change it here
-    with st.container(border=True):
+    with card():
         has = user.get("has_staff_id")
         st.markdown("**Staff ID photo** " + ("<span class='ns-tag'>Added</span>" if has
                                              else "<span class='ns-tag warn'>Needed</span>"), unsafe_allow_html=True)
-        st.caption("Only the administrator and verified lecturers at your university see it, to check your request. "
-                   "It's deleted once you're approved.")
         n = st.session_state.get("_sid_n", 0)
         up = st.file_uploader("Change the photo" if has else "Add a photo of your staff ID card",
                               type=["jpg", "jpeg", "png", "webp"], key=f"sid-up-{n}", max_upload_size=8)
@@ -483,138 +482,299 @@ def qr_png(text):
 
 
 def profile_page(user):
+    """10 Nov (fewer cards): the picture with one "Add photo" button, then plain rows - each with ONE button.
+    A longer form only opens under its row when its button is pressed."""
     st.markdown("# Profile & security")
-    with st.container(border=True, key="profile-card"):
-        a, b = st.columns([1, 3.4], vertical_alignment="center")
-        a.markdown(avatar_html(user, 96), unsafe_allow_html=True)
+    has = bool(user.get("has_avatar"))
+    with st.container(key="profile-head"):
         verified = "" if not email_codes_on() else (
-            "<span class='ns-tag'>Email confirmed</span>" if user.get("email_verified", True)
-            else "<span class='ns-tag warn'>Email not confirmed yet</span>")
-        b.markdown(f"**{esc(user['name'])}**  \n{esc(user['email'])} {verified}  \n"
-                   f"{esc(user['institution'] or '')} · {user['role']}", unsafe_allow_html=True)
+            " <span class='ns-tag'>Email confirmed</span>" if user.get("email_verified", True)
+            else " <span class='ns-tag warn'>Email not confirmed yet</span>")
+        st.markdown(f"<style>.stApp{{--ns-photo-label:\"{'Change photo' if has else 'Add photo'}\"}}</style>"
+                    f"<div class='ns-me-head'>{avatar_html(user, 92)}<div><b>{esc(user['name'])}</b>"
+                    f"<span>{esc(user['email'])}{verified}<br>{esc(user['institution'] or '')} · {user['role']}</span>"
+                    f"</div></div>", unsafe_allow_html=True)
         n = st.session_state.get("_av_up", 0)
-        with st.expander("Change profile picture" if user.get("has_avatar") else "Add a profile picture"):
-            st.caption("JPG, PNG or WEBP, up to 8 MB. It's cropped to a square. Only you see it, at the top-right "
-                       "and here - other students never see who wrote what.")
-            up = st.file_uploader("Picture", type=["jpg", "jpeg", "png", "webp"], key=f"av-up-{n}",
-                                  label_visibility="collapsed")
-            if up is not None:
-                r = call("PUT", "/me/avatar", files={"file": (up.name, up.getvalue(), up.type or "image/jpeg")},
-                         ok="Profile picture saved")
-                st.session_state._av_up = n + 1          # empty the uploader so it doesn't upload again
-                if r:
-                    st.session_state.user = {**user, **r}
-                    st.rerun()
-            if user.get("has_avatar") and st.button("Remove picture", key="av-rm"):
-                r = call("DELETE", "/me/avatar", ok="Profile picture removed")
-                if r:
-                    st.session_state.user = {**user, **r}
-                    st.rerun()
+        cols = bar("photo", 2 if has else 1)
+        with cols[0].container(key=f"nsphoto-{n}"):
+            up = st.file_uploader("Profile picture", type=["jpg", "jpeg", "png", "webp"], key=f"av-up-{n}",
+                                  label_visibility="collapsed", max_upload_size=8)
+        if up is not None:
+            r = call("PUT", "/me/avatar", files={"file": (up.name, up.getvalue(), up.type or "image/jpeg")},
+                     ok="Profile picture saved")
+            st.session_state._av_up = n + 1          # empty the picker so it doesn't upload again
+            if r:
+                st.session_state.user = {**user, **r}
+                st.rerun()
+        if has and cols[1].button("Remove", key="av-rm"):
+            r = call("DELETE", "/me/avatar", ok="Profile picture removed")
+            if r:
+                st.session_state.user = {**user, **r}
+                st.rerun()
     unverified_banner(user)
     sec = call("GET", "/me/security")
     if sec is None:
         return
+    st.markdown("#### Sign-in & security")
+    with group("security"):
+        _password_row()
+        _twostep_row(sec)
+        _passkey_rows(sec)
+    devices_section()
+    st.markdown("#### Your data")
+    with group("data"):
+        _export_row(user)
+        _delete_row(user)
+    if st.session_state.get("_del_open"):
+        _delete_dialog(user)
 
-    st.markdown("#### Password")
-    with st.container(border=True):
+
+def _password_row():
+    opened = bool(st.session_state.get("_pw_open"))
+    box, right = row("pw", "key", "Password")
+    if right.button("Close" if opened else "Change password", key="pw-close" if opened else "pw-open"):
+        st.session_state["_pw_open"] = not opened
+        st.rerun()
+    if not opened:
+        return
+    with box:
         n = st.session_state.get("_pw_form", 0)
-        with st.expander("Change password"):
-            with st.form(f"chpw-{n}"):
-                cur = st.text_input("Current password", type="password")
-                p1 = st.text_input("New password (8+ characters)", type="password")
-                p2 = st.text_input("New password again", type="password")
-                if st.form_submit_button("Change password", type="primary"):
-                    if p1 != p2:
-                        st.error("The two new passwords are different.")
-                    else:
-                        r = call("POST", "/me/password", json={"current": cur, "new": p1})
-                        if r:
-                            from notesynth.ui.common import remember
-                            st.session_state.token, st.session_state.user = r["token"], r["user"]
-                            remember(r["token"])
-                            st.session_state._pw_form = n + 1
-                            st.session_state.flash = ("success", "Password changed. You've been signed out on "
-                                                      "your other devices.")
-                            st.rerun()
-        flash()
-        st.caption("Forgot it? Sign out and use **Forgot password?** on the sign-in page.")
+        with st.form(f"chpw-{n}", border=False):
+            cur = st.text_input("Current password", type="password")
+            p1 = st.text_input("New password (8+ characters)", type="password")
+            p2 = st.text_input("New password again", type="password")
+            if st.form_submit_button("Save new password", type="primary"):
+                if p1 != p2:
+                    st.error("The two new passwords are different.")
+                else:
+                    r = call("POST", "/me/password", json={"current": cur, "new": p1})
+                    if r:
+                        from notesynth.ui.common import remember
+                        st.session_state.token, st.session_state.user = r["token"], r["user"]
+                        remember(r["token"])
+                        st.session_state._pw_form = n + 1
+                        st.session_state["_pw_open"] = False
+                        st.session_state.flash = ("success", "Password changed. You've been signed out on "
+                                                  "your other devices.")
+                        st.rerun()
 
-    st.markdown("#### Two-step verification")
-    with st.container(border=True):
-        if st.session_state.get("new_recovery_codes"):
+
+def _twostep_row(sec):
+    on = bool(sec["totp_enabled"])
+    codes = st.session_state.get("new_recovery_codes")
+    setup = st.session_state.get("totp_setup")
+    tag = "<span class='ns-tag ok'>On</span>" if on else "<span class='ns-tag'>Off</span>"
+    cap = f"Recovery codes left: {sec['recovery_codes_left']} of 8" if on else ""
+    box, right = row("tfa", "shield", "Two-step verification", cap, tag)
+    if codes:
+        with box:
             st.success("Two-step verification is on.")
             st.markdown("**Save these recovery codes.** Each one works once if you lose your phone. "
                         "They won't be shown again.")
-            codes = st.session_state.new_recovery_codes
             st.code("\n".join(codes), language=None)
-            st.download_button("Download recovery codes", "NoteSynth recovery codes\n\n" + "\n".join(codes) + "\n",
-                               file_name="notesynth-recovery-codes.txt")
-            if st.button("I've saved them"):
+            a, b = bar("tfa-codes", 2)
+            a.download_button("Download recovery codes", "NoteSynth recovery codes\n\n" + "\n".join(codes) + "\n",
+                              file_name="notesynth-recovery-codes.txt", key="rc-dl")
+            if b.button("I've saved them", key="tfa-saved", type="primary"):
                 st.session_state.pop("new_recovery_codes"); st.rerun()
-        elif sec["totp_enabled"]:
-            st.markdown(f"✅ **On** - signing in with a password also asks for the code from your authenticator app. "
-                        f"Recovery codes left: **{sec['recovery_codes_left']}** of 8.")
-            with st.expander("Turn off two-step verification"):
+    elif on:
+        off = bool(st.session_state.get("_tfa_off"))
+        if right.button("Close" if off else "Turn off", key="tfa-close" if off else "tfa-off-open"):
+            st.session_state["_tfa_off"] = not off
+            st.rerun()
+        if off:
+            with box:
                 code = st.text_input("Current code from the app (or a recovery code)", key="tfa_off")
-                if st.button("Turn off", type="primary") and code:
+                if st.button("Turn off two-step verification", type="primary", key="tfa-off-go") and code:
                     if call("POST", "/me/2fa/disable", json={"code": code}, ok="Two-step verification turned off"):
+                        st.session_state.pop("_tfa_off", None)
                         st.rerun()
-        elif st.session_state.get("totp_setup"):
-            t = st.session_state.totp_setup
+    elif setup:
+        if right.button("Cancel", key="tfa-cancel"):
+            st.session_state.pop("totp_setup", None); st.rerun()
+        with box:
             st.markdown("**1.** Open an authenticator app (Google Authenticator, Microsoft Authenticator, "
                         "1Password, Authy…) and scan this code:")
             c1, c2 = st.columns([1, 2])
-            c1.image(qr_png(t["uri"]), width=190)
+            c1.image(qr_png(setup["uri"]), width=190)
             c2.caption("Can't scan? Enter this key in the app instead:")
-            c2.code(" ".join(t["secret"][i:i + 4] for i in range(0, len(t["secret"]), 4)), language=None)
+            c2.code(" ".join(setup["secret"][i:i + 4] for i in range(0, len(setup["secret"]), 4)), language=None)
             st.markdown("**2.** Enter the 6-digit code the app shows:")
             code = st.text_input("Code", max_chars=6, key="tfa_code", label_visibility="collapsed", placeholder="123456")
-            a, b = st.columns([1, 4])
-            if a.button("Turn on", type="primary") and code:
+            if st.button("Turn on", type="primary", key="tfa-on") and code:
                 r = call("POST", "/me/2fa/confirm", json={"code": code})
                 if r:
                     st.session_state.pop("totp_setup", None)
                     st.session_state.new_recovery_codes = r["recovery_codes"]
                     st.rerun()
-            if b.button("Cancel"):
-                st.session_state.pop("totp_setup", None); st.rerun()
-        else:
-            st.markdown("**Off.** Add a second step to signing in with a password: a 6-digit code from an "
-                        "authenticator app on your phone.")
-            if st.button("Set up two-step verification", type="primary"):
-                r = call("POST", "/me/2fa/start")
-                if r:
-                    st.session_state.totp_setup = r; st.rerun()
+    elif right.button("Set up", key="tfa-open"):
+        r = call("POST", "/me/2fa/start")
+        if r:
+            st.session_state.totp_setup = r; st.rerun()
 
-    st.markdown("#### Passkeys")
-    with st.container(border=True):
-        st.caption("Sign in with Touch ID, your phone or a security key - no password. A passkey sign-in is already "
-                   "two-step (your device + your fingerprint or PIN), so it doesn't ask for the app code.")
-        for p in sec["passkeys"]:
-            a, b = st.columns([5, 1])
-            used = f" · last used {date(p['last_used_at'])}" if p["last_used_at"] else " · not used yet"
-            a.markdown(f"**{esc(p['name'])}**  \n<span class='ns-cap'>Added {date(p['created_at'])}{used}</span>",
-                       unsafe_allow_html=True)
-            if b.button("Remove", key=f"pk{p['id']}"):
-                if call("DELETE", f"/me/passkeys/{p['id']}", ok="Passkey removed"):
-                    st.rerun()
-        if not sec["passkeys"]:
-            st.markdown("No passkeys yet.")
-        if st.session_state.get("passkey_url"):
-            st.link_button("Open the passkey page →", st.session_state.passkey_url, type="primary")
+
+def _passkey_rows(sec):
+    box, right = row("pk", "finger", "Passkeys")
+    if st.session_state.get("passkey_url"):
+        if right.button("Refresh", key="pk-refresh"):
+            st.session_state.pop("passkey_url", None); st.rerun()
+        with box:
+            st.link_button("Open the passkey page", st.session_state.passkey_url, type="primary")
             st.caption("It opens in a new tab. When it says the passkey was added, come back here and press Refresh.")
-            if st.button("Refresh"):
-                st.session_state.pop("passkey_url", None); st.rerun()
-        elif st.button("Add a passkey"):
-            r = call("POST", "/me/passkeys/link")
-            if r:
-                st.session_state.passkey_url = r["url"]; st.rerun()
-    devices_section()
+    elif right.button("Add a passkey", key="pk-add"):
+        r = call("POST", "/me/passkeys/link")
+        if r:
+            st.session_state.passkey_url = r["url"]; st.rerun()
+    for p in sec["passkeys"]:
+        used = f" · last used {date(p['last_used_at'])}" if p["last_used_at"] else " · not used yet"
+        _, r2 = row(f"pk-{p['id']}", "", esc(p["name"]), f"Added {date(p['created_at'])}{used}", sub=True)
+        if r2.button("Remove", key=f"pk-rm-{p['id']}"):
+            if call("DELETE", f"/me/passkeys/{p['id']}", ok="Passkey removed"):
+                st.rerun()
+
+
+# ------------------------------------------------------------------ Download my data (10 Nov)
+@st.fragment(run_every=5)
+def _export_row(user):
+    """Status only: the download itself is only possible through the link emailed to you (a stolen sign-in alone
+    can't take your data)."""
+    d = call("GET", "/me/data-export")
+    if d is None:
+        return
+    s = d["status"]
+    if s == "processing":
+        row("export", "download", "Download my data", f"<b class='ns-shimmer'>Preparing your data…</b>", "<span class='ns-tag warn'>Preparing</span>")
+        return
+    if s == "sent":
+        _, right = row("export", "download", "Download my data",
+                       f"<b>Download link sent to {esc(d['email'])}</b> · until {_deletion_when(d['expires_at'])} · "
+                       f"{d['downloads']} of {d['max_downloads']} downloads used", "<span class='ns-tag ok'>Link sent</span>")
+        if right.button("Send a new link", key="exp-again", help="Prepares a fresh copy. The old link stops working."):
+            if call("POST", "/me/data-export", ok="Preparing a new copy - we'll email the link"):
+                st.rerun()
+        return
+    cap = "Your last download link has expired." if s == "expired" else ""
+    box, right = row("export", "download", "Download my data", cap)
+    if s == "failed":
+        box.warning(d.get("error") or "Something went wrong while preparing it. Please ask again.")
+    if right.button("Request my data", key="exp-go"):
+        if call("POST", "/me/data-export", ok="Preparing your data - we'll email the link"):
+            st.rerun()
+
+
+# ------------------------------------------------------------------ Delete my account (10 Nov)
+def _deletion_when(iso):
+    from notesynth.ui.common import stamp
+    from datetime import datetime
+    if not iso:
+        return ""
+    return datetime.fromisoformat(iso).strftime("%-d %B %Y") + f" ({stamp(iso)} your time)"
+
+
+def deletion_banner(user):
+    """On every page while the account is set to be deleted: when, and a button to cancel."""
+    when = user.get("deletion_at")
+    if not when:
+        return
+    with st.container(key="ns-delbanner"):
+        a, b = st.columns([5, 1.6], vertical_alignment="center")
+        a.error(f"**Your account will be deleted on {_deletion_when(when)}.** Everything in it will be erased for "
+                "good. Changed your mind?", icon=":material/delete_forever:")
+        if b.button("Cancel deletion", key="del-cancel-banner", type="primary", use_container_width=True):
+            if call("DELETE", "/me/deletion", ok="Deletion cancelled - your account stays"):
+                st.session_state.pop("_del_sent", None)
+                st.rerun()
+
+
+def _delete_row(user):
+    d = call("GET", "/me/deletion")
+    if d is None:
+        return
+    if d["scheduled"]:
+        _, right = row("del", "trash", "Delete my account",
+                       f"<b>Deleted on {_deletion_when(d['delete_at'])}</b>", "<span class='ns-tag live'>Scheduled</span>")
+        if right.button("Cancel deletion", key="del-cancel", type="primary"):
+            if call("DELETE", "/me/deletion", ok="Deletion cancelled - your account stays"):
+                st.rerun()
+        return
+    if d.get("only_admin"):
+        row("del", "trash", "Delete my account", "You're the only administrator, so this account can't be deleted. "
+            "Make someone else an administrator first.")
+        return
+    _, right = row("del", "trash", "Delete my account")
+    with right.container(key="nsdanger-del"):
+        if st.button("Delete my account", key="del-start"):
+            st.session_state["_del_open"] = True
+            st.rerun()
+
+
+def _close_delete():
+    st.session_state.pop("_del_open", None)
+    st.session_state.pop("_del_sent", None)
+
+
+@st.dialog("Delete your account?", on_dismiss=_close_delete)
+def _delete_dialog(user):
+    """Asks first (what goes, and the classes of a lecturer), then the emailed 6-digit code starts the 7 days."""
+    d = call("GET", "/me/deletion")
+    if d is None or d.get("scheduled") or d.get("only_admin"):
+        _close_delete(); st.rerun()
+    sent = st.session_state.get("_del_sent")
+    if not sent:
+        st.markdown("This deletes your account and everything in it **for good**: your notes, photos, files, drawings, "
+                    "personal notes, NoteGenie chats, questions and sign-in details. Your notes leave your classes' "
+                    "combined notes.")
+        st.markdown("You get **7 days** to change your mind, and a reminder email the day before.")
+        st.caption("Want a copy first? Close this and use **Download my data**. (A download link stops working once "
+                   "the account is deleted.)")
+        if d.get("classes"):
+            lines = []
+            for c in d["classes"]:
+                state = (f"offered to {esc(c['offered_to'])} - waiting for them to accept" if c["offered_to"]
+                         else "not handed over")
+                lines.append(f"- **{esc(c['name'])}** ({esc(c['code'])}): {state}")
+            st.markdown("**Your classes**\n\n" + "\n".join(lines))
+            st.caption("Hand a class to a colleague in Manage classes -> the class -> Hand over. Classes not handed "
+                       "over end on the deletion day and stay read-only for the students for one year, under "
+                       "\"Former lecturer\".")
+        a, b = st.columns(2)
+        if a.button("Keep my account", key="del-keep", use_container_width=True):
+            _close_delete(); st.rerun()
+        with b.container(key="nshot-del-send"):
+            if st.button("Email me a code", key="del-send", type="primary", use_container_width=True):
+                r = call("POST", "/me/deletion/code")
+                if r:
+                    st.session_state["_del_sent"] = r.get("dev_code") or True
+                    st.rerun()
+        return
+    st.markdown(f"We've emailed a 6-digit code to **{esc(user['email'])}**. Type it here to confirm. It works for "
+                "15 minutes.")
+    if isinstance(sent, str):
+        st.caption(f"(Testing on this computer, no email server: the code is {sent}.)")
+    with st.form("del-form", border=False):
+        code = st.text_input("Code from the email", max_chars=6, key="del-code", placeholder="6 digits")
+        a, b = st.columns([1, 1.7])
+        back = a.form_submit_button("Cancel", use_container_width=True)
+        with b.container(key="nshot-del-go"):
+            go = st.form_submit_button("Confirm - delete my account in 7 days", type="primary",
+                                       use_container_width=True)
+    if back:
+        _close_delete(); st.rerun()
+    if go:
+        r = call("POST", "/me/deletion", json={"code": code})
+        if r and r.get("scheduled"):
+            _close_delete()
+            st.toast("Your account will be deleted in 7 days. You can cancel until then.")
+            st.rerun()
+    if st.button("Send a new code", key="del-resend"):
+        r = call("POST", "/me/deletion/code", ok="New code sent")
+        if r:
+            st.session_state["_del_sent"] = r.get("dev_code") or True
+            st.rerun()
 
 
 # ------------------------------------------------------------------ Devices (10 Nov)
-_ICON = {"Phone": ":material/smartphone:", "Tablet": ":material/tablet:", "Computer": ":material/computer:",
-         "Program": ":material/terminal:"}
+_ICON = {"Phone": "phone", "Tablet": "tablet", "Computer": "laptop", "Program": "terminal"}
 
 
 def _when(iso):
@@ -647,30 +807,28 @@ def _where(r):
 
 
 def devices_section():
-    """Where this account is signed in now (sign any other device out), and the sign-ins that didn't get through."""
+    """Where this account is signed in now (sign any other device out), and - on its own tab - the sign-ins that
+    didn't get through. One list per tab; each device or attempt is a row."""
     from notesynth.ui.common import confirm_delete
     st.markdown("#### Devices")
     d = call("GET", "/me/sessions")
     f = call("GET", "/me/login-failures")
     if d is None or f is None:
         return
-    st.caption("Times are in your own time zone. IP places are approximate (often the internet provider's city). "
-               "An iPad may show as a Computer.")
     signed, failed = st.tabs([f"Signed in ({len(d['active'])})", f"Failed attempts ({len(f)})"])
     with signed:
-        for r in d["active"]:
-            with st.container(border=True, key=f"dev-{r['id']}"):
-                a, b = st.columns([5, 1.4], vertical_alignment="center")
-                tag = " <span class='ns-tag'>This device</span>" if r["current"] else ""
-                a.markdown(f"{_ICON.get(r['device_type'], ':material/devices:')} **{esc(r['device'])}** · "
-                           f"{esc(r['device_type'])}{tag}", unsafe_allow_html=True)
-                a.markdown(f"<span class='ns-cap'>{_where(r)}<br>Signed in {_when(r['signed_in'])} with "
-                           f"{esc(r['method'].lower())} · {_ago(r['last_active'])}</span>", unsafe_allow_html=True)
-                with b:
+        with group("devices"):
+            for r in d["active"]:
+                tag = "<span class='ns-tag ok'>This device</span>" if r["current"] else ""
+                _, right = row(f"dev-{r['id']}", _ICON.get(r["device_type"], "devices"),
+                               f"{esc(r['device'])} · {esc(r['device_type'])}",
+                               f"{_where(r)}<br>Signed in {_when(r['signed_in'])} with {esc(r['method'].lower())} · "
+                               f"{_ago(r['last_active'])}", tag)
+                with right:
                     if not r["current"]:
                         confirm_delete(f"sess-{r['id']}", lambda i=r["id"]: call(
                             "DELETE", f"/me/sessions/{i}", ok="Signed out - that device has to sign in again"),
-                            label="Sign out", question="Sign this device out?", yes="Yes, sign out", wide=True)
+                            label="Sign out", question="Sign this device out?", yes="Yes, sign out")
         others = [r for r in d["active"] if not r["current"]]
         if others:
             confirm_delete("sess-all", lambda: call("POST", "/me/sessions/end-others",
@@ -679,46 +837,34 @@ def devices_section():
                            f"device{'s' if len(others) != 1 else ''}?", yes="Yes, sign them out")
         else:
             st.caption("Only this device is signed in.")
-        st.caption("Don't recognise a device? Sign it out, then change your password above. Signing out takes effect "
-                   "on that device straight away.")
         if d["ended"]:
             with st.expander(f"Signed out in the last 30 days ({len(d['ended'])})"):
                 for r in d["ended"]:
-                    st.markdown(f"{_ICON.get(r['device_type'], ':material/devices:')} **{esc(r['device'])}** · "
-                                f"{esc(r['device_type'])}  \n<span class='ns-cap'>{_where(r)}<br>Signed in "
-                                f"{_when(r['signed_in'])} · ended {_when(r['ended'])} - {esc(r['how'].lower())}</span>",
-                                unsafe_allow_html=True)
+                    st.markdown(row_html_(_ICON.get(r["device_type"], "devices"),
+                                          f"{esc(r['device'])} · {esc(r['device_type'])}",
+                                          f"{_where(r)}<br>Signed in {_when(r['signed_in'])} · ended {_when(r['ended'])} - "
+                                          f"{esc(r['how'].lower())}"), unsafe_allow_html=True)
     with failed:
         if not f:
             st.caption("No failed sign-ins to your account in the last 30 days.")
-        for r in f:
-            with st.container(border=True, key=f"fail-{r['id']}"):
-                times = f" · {r['count']} times" if r["count"] > 1 else ""
-                when = (_when(r["last"]) if r["count"] == 1 or _when(r["first"]) == _when(r["last"])
-                        else f"{_when(r['first'])} to {_when(r['last'])}")
-                st.markdown(f":material/error: **{esc(r['what'])}**{times}  \n"
-                            f"<span class='ns-cap'>{esc(r['device'])} · {esc(r['device_type'])}<br>{_where(r)}<br>"
-                            f"{when}</span>",
-                            unsafe_allow_html=True)
-        if f:
-            st.caption("A wrong password now and then is usually just you. If you see attempts you don't recognise, "
-                       "change your password and turn on two-step verification.")
+        else:
+            with group("fails"):
+                for r in f:
+                    times = f" · {r['count']} times" if r["count"] > 1 else ""
+                    when = (_when(r["last"]) if r["count"] == 1 or _when(r["first"]) == _when(r["last"])
+                            else f"{_when(r['first'])} to {_when(r['last'])}")
+                    with st.container(key=f"nsrow-fail-{r['id']}"):
+                        st.markdown(row_html_("alert", f"{esc(r['what'])}{times}",
+                                              f"{esc(r['device'])} · {esc(r['device_type'])}<br>{_where(r)}<br>{when}"),
+                                    unsafe_allow_html=True)
 
 
-def drawings_box():
-    """9 Nov: whether drawings found in my photos and files may appear in the class notes (on by default)."""
-    if "set-figures" not in st.session_state:
-        r = call("GET", "/me/figure-sharing")
-        st.session_state["set-figures"] = bool(r["share"]) if r else True
-    with st.container(border=True):
-        st.markdown("#### Drawings in class notes")
-        st.caption("Diagrams and sketches in your photos and files (an anatomy diagram, a floor plan, a graph) are "
-                   "found automatically and shown in the class notes next to the point they belong to - only the "
-                   "drawing, never the rest of your page, and never your name. Doodles are left out.")
-        st.toggle("Use my drawings in the class notes", key="set-figures", on_change=_save_figures)
-        st.caption("To take out just one drawing, click it in the class notes and choose Don't use my drawing.")
+def row_html_(icon, title, caption):
+    from notesynth.ui.common import row_html
+    return row_html(icon, title, caption)
 
 
+# ------------------------------------------------------------------ Settings
 def _save_figures():
     r = call("PUT", "/me/figure-sharing", json={"share": st.session_state.get("set-figures", True)})
     if r:
@@ -726,86 +872,104 @@ def _save_figures():
                  "Your drawings won't be used in the class notes")
 
 
+def _notes_group(user):
+    """Students: drawings in the class notes (9 Nov) and the live-questions notification (29 Oct)."""
+    if "set-figures" not in st.session_state:
+        r = call("GET", "/me/figure-sharing")
+        st.session_state["set-figures"] = bool(r["share"]) if r else True
+    st.markdown("#### Notes and notifications")
+    with group("notes"):
+        _, right = row("figs", "draw", "Use my drawings in the class notes")
+        right.toggle("Use my drawings in the class notes", key="set-figures", on_change=_save_figures,
+                     label_visibility="collapsed")
+        box, _ = row("push", "bell", "Live question notifications")
+        with box:
+            from notesynth.ui.pushui import push_box
+            push_box("settings")
+
+
 def settings_page(user):
+    """10 Nov (fewer cards): one list, one control per row - colour dots, switches, drop-downs."""
     st.markdown("# Settings")
-    if user.get("role") == "student":
-        drawings_box()
     if not new_design():
+        if user.get("role") == "student":
+            _notes_group(user)
         st.info("Font and colour options are switched off: NoteSynth is using its original design. "
-                "(To switch: DESIGN-NEW in the NoteSynth folder.)")
+                "(To switch: DESIGN-GLASS in the NoteSynth folder.)")
         return
     p = my_prefs()
-    every = [g for _, _, g in list(DS.APP_FONTS.values()) + list(DS.NOTE_FONTS.values()) if g]
-    st.markdown(f"<style>{look._fonts_link(*every)}</style>", unsafe_allow_html=True)
-    # The three choices are saved ONLY when the user clicks one (on_change), and "Back to the default look"
-    # moves the choices on screen too. (Before 21 Oct, a choice still showing the old value after a reset was
-    # saved again on the next click, so the look drifted away from the default.)
-    fields = {"set-app-font": "app_font", "set-note-font": "note_font", "set-accent": "accent"}
+    dark = mode() == "dark"
+    # Choices are saved ONLY when the user changes one (on_change), and "Reset" moves the choices on screen too.
+    fields = {"set-app-font": "app_font", "set-note-font": "note_font", "set-dark": "dark"}
     for k, f in fields.items():
         if st.session_state.get(k) != p[f]:
             st.session_state[k] = p[f]                  # e.g. changed on another device: show what is saved
-
-    with st.container(border=True):
-        st.markdown("#### App font")
-        st.caption("For NoteSynth's own words: menus, tabs, buttons, headings. Your notes keep the notes font.")
-        pick = st.radio("App font", list(DS.APP_FONTS), format_func=lambda k: DS.APP_FONTS[k][0], key="set-app-font",
-                        label_visibility="collapsed", on_change=_save_pref, args=("set-app-font", "app_font"))
-        stack = DS.APP_FONTS[pick][1] or '"Source Sans Pro", "Source Sans 3", sans-serif'
-        st.markdown(f"<style>.stApp .ns-prev-app, .stApp .ns-prev-app *{{font-family:{stack} !important}}</style>"
-                    f"<div class='ns-prev-app' style='font-size:1.5rem;margin:.2rem 0'>Computer Networks · "
-                    f"Personal · Synthesised · Update class notes</div>", unsafe_allow_html=True)
-    with st.container(border=True):
-        st.markdown("#### Notes font")
-        st.caption("For everything you study: your notebook, the class notes, tasks and questions.")
-        pick = st.radio("Notes font", list(DS.NOTE_FONTS), format_func=lambda k: DS.NOTE_FONTS[k][0],
-                        key="set-note-font", label_visibility="collapsed",
-                        on_change=_save_pref, args=("set-note-font", "note_font"))
-        stack = DS.NOTE_FONTS[pick][1] or '"Source Sans Pro", "Source Sans 3", sans-serif'
-        st.markdown(f"<style>.stApp .ns-prev-note, .stApp .ns-prev-note *{{font-family:{stack} !important}}</style>"
-                    f"<div class='ns-prev-note' style='font-size:1.02rem;line-height:1.65;margin:.2rem 0'>"
-                    f"<b>Flow and congestion control</b><br>Flow control protects a slow receiver from a fast sender, "
-                    f"using the receiver's window size. A /24 network has 256 addresses, 254 usable.</div>",
-                    unsafe_allow_html=True)
-    with st.container(border=True):
-        st.markdown("#### Theme colour")
-        st.caption("Buttons, the open tab and the selected week. Light or dark mode is separate (see below).")
+    st.markdown("#### Look")
+    with group("look"):
         keys = list(DS.ACCENTS)
-        dark = mode() == "dark"
-        dots = "".join(f"<span title='{DS.ACCENTS[k][0]}' style='display:inline-block;width:22px;height:22px;"
-                       f"border-radius:50%;margin-right:8px;border:1px solid rgba(128,128,128,.35);"
-                       f"background:{DS.ACCENTS[k][2] if dark else DS.ACCENTS[k][1]}'></span>" for k in keys)
-        st.markdown(dots, unsafe_allow_html=True)
-        st.radio("Theme colour", keys, format_func=lambda k: DS.ACCENTS[k][0], key="set-accent", horizontal=True,
-                 label_visibility="collapsed", on_change=_save_pref, args=("set-accent", "accent"))
-        if dark:
-            st.caption("In dark mode each colour is the same shade, only brighter, so it shows up on black. "
-                       "Grey-ish becomes a light grey.")
-    if user.get("role") == "student":             # 29 Oct: notifications when live questions start
-        with st.container(border=True):
-            st.markdown("#### Notifications")
-            st.caption("A notification on this device when your lecturer starts live questions in one of your classes. "
-                       "Turn it on separately on each device you use.")
-            from notesynth.ui.pushui import push_box
-            push_box("settings")
-    st.caption("Light or dark: use the Dark mode switch in the profile menu (your picture, top-right). Dark mode is pure black.")
-    st.button("Back to the default look", on_click=_reset_look)
+        box, right = row("accent", "palette", "Theme colour")
+        right.markdown(f"<span class='ns-tag'>{DS.ACCENTS[p['accent']][0]}</span>", unsafe_allow_html=True)
+        dots = "".join(f".stApp .st-key-acc-{k} button{{background:{DS.ACCENTS[k][2] if dark else DS.ACCENTS[k][1]} !important}}"
+                       for k in keys)
+        box.markdown(f"<style>{dots}.stApp .st-key-acc-{p['accent']} button{{box-shadow:0 0 0 2px var(--ns-bg,#fff),"
+                     f"0 0 0 4.5px var(--ns-fg,#222) !important}}</style>", unsafe_allow_html=True)
+        with box:
+            for k, col in zip(keys, bar("accents", len(keys))):
+                if col.button(DS.ACCENTS[k][0], key=f"acc-{k}", help=DS.ACCENTS[k][0]):
+                    _save_choice("accent", k)
+                    st.rerun()
+        if DS.glass():
+            cur = p["bg_dark"] if dark else p["bg_light"]
+            names = DS.BG_DARK if dark else DS.BG_LIGHT
+            opened = bool(st.session_state.get("_bg_open"))
+            box, right = row("bg", "image", "Background", names[cur])
+            if right.button("Close" if opened else "Choose", key="bg-close" if opened else "bg-open"):
+                st.session_state["_bg_open"] = not opened
+                st.rerun()
+            if opened:
+                field = "bg_dark" if dark else "bg_light"
+                css = "".join(f".stApp .st-key-bgp-{k} button{{{look.backdrop_swatch(p, k, dark)}}}" for k in names)
+                box.markdown(f"<style>{css}.stApp .st-key-bgp-{cur} button{{box-shadow:0 0 0 2px var(--ns-bg,#fff),"
+                             f"0 0 0 4.5px var(--ns-accent,#2f6690) !important}}</style>", unsafe_allow_html=True)
+                with box:
+                    for k, col in zip(names, bar("bgs", len(names))):
+                        if col.button(names[k], key=f"bgp-{k}", help=names[k]):
+                            _save_choice(field, k)
+                            st.rerun()
+                        col.markdown(f"<div class='ns-thumb-n'>{names[k]}</div>", unsafe_allow_html=True)
+        _, right = row("dark", "moon", "Dark mode")
+        right.toggle("Dark mode", key="set-dark", on_change=_save_pref, args=("set-dark", "dark"),
+                     label_visibility="collapsed")
+        _, right = row("appfont", "type", "App font")
+        right.selectbox("App font", list(DS.APP_FONTS), format_func=lambda k: DS.APP_FONTS[k][0].split(" · ")[0], key="set-app-font",
+                        label_visibility="collapsed", on_change=_save_pref, args=("set-app-font", "app_font"))
+        _, right = row("notefont", "pen", "Notes font")
+        right.selectbox("Notes font", list(DS.NOTE_FONTS), format_func=lambda k: DS.NOTE_FONTS[k][0].split(" · ")[0],
+                        key="set-note-font", label_visibility="collapsed", on_change=_save_pref,
+                        args=("set-note-font", "note_font"))
+        _, right = row("reset", "reset", "Back to the default look")
+        right.button("Reset", key="set-reset", on_click=_reset_look)
+    if user.get("role") == "student":
+        _notes_group(user)
 
 
-def _save_pref(key, field):
-    """A font or colour was clicked: save just that choice."""
-    r = call("PUT", "/me/prefs", json={field: st.session_state.get(key)})
+def _save_choice(field, value):
+    r = call("PUT", "/me/prefs", json={field: value})
     if r:
         st.session_state.prefs = r
 
 
+def _save_pref(key, field):
+    """A font or the dark switch was changed: save just that choice."""
+    _save_choice(field, st.session_state.get(key))
+
+
 def _reset_look():
-    """Back to Cormorant Garamond + Atkinson Hyperlegible + Graphite (light/dark stays as it is), and move the
-    choices on screen to match."""
+    """Back to Cormorant Garamond + Atkinson Hyperlegible + Graphite + the first backgrounds (light/dark stays as
+    it is), and move the choices on screen to match."""
     r = call("DELETE", "/me/prefs")
     if r:
         st.session_state.prefs = r
         st.session_state["set-app-font"] = r["app_font"]
         st.session_state["set-note-font"] = r["note_font"]
-        st.session_state["set-accent"] = r["accent"]
         st.toast("Back to the default look")
-

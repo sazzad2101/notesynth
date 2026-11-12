@@ -67,7 +67,7 @@ def test_qol_weekly_schedule(w):
 
 def test_live_pulse_and_answered_marks(w, db):
     c, cid, lec, (s0, s1, s2) = w["c"], w["cls"]["id"], w["lec"], w["st"]
-    c.post(f"/classes/{cid}/live/start", headers=lec)
+    c.post(f"/classes/{cid}/live/start", json={"no_week": True}, headers=lec)
     assert c.post(f"/classes/{cid}/live/pulse/vote", json={"choice": "got"}, headers=s0).status_code == 400
     assert c.post(f"/classes/{cid}/live/pulse", json={}, headers=s0).status_code == 403
     p = c.post(f"/classes/{cid}/live/pulse", json={}, headers=lec).json()
@@ -99,7 +99,8 @@ def test_live_pulse_and_answered_marks(w, db):
     assert c.get(f"/classes/{cid}/live", headers=s2).json()["questions"][0]["my_mark"] == "issue"
     assert c.post(f"/live/questions/{q['id']}/understood", json={"choice": "x"}, headers=lec).status_code == 403
     c.post(f"/classes/{cid}/live/end", headers=lec)
-    assert db.query(LivePulse).count() == 0 and db.query(LivePulseVote).count() == 0
+    assert db.query(LivePulseVote).count() == 0                         # 11 Nov: the pulse keeps its 2 counts only
+    assert all(p.closed_at for p in db.query(LivePulse).all())
     assert db.query(LiveAnswerMark).count() == 0
 
 
@@ -113,7 +114,7 @@ def test_unhide_reported_and_live_questions(w):
     assert c.post(f"/questions/{q['id']}/unhide", headers=s0).status_code == 403
     assert c.post(f"/questions/{q['id']}/unhide", headers=lec).json()["status"] == "open"
     assert [x["id"] for x in c.get(f"/classes/{cid}/questions", headers=lec).json()["open"]] == [q["id"]]
-    c.post(f"/classes/{cid}/live/start", headers=lec)
+    c.post(f"/classes/{cid}/live/start", json={"no_week": True}, headers=lec)
     lq = c.post(f"/classes/{cid}/live/questions", json={"text": "Why three messages?"}, headers=s1).json()
     c.post(f"/live/questions/{lq['id']}/hide", headers=lec)
     v = c.get(f"/classes/{cid}/live", headers=lec).json()
@@ -181,7 +182,7 @@ def test_delete_own_and_lecturer_deletes_any_question(w):
 def test_delete_live_questions(w, db):
     from notesynth.db import LiveVote
     c, cid, lec, (s0, s1, s2) = w["c"], w["cls"]["id"], w["lec"], w["st"]
-    c.post(f"/classes/{cid}/live/start", headers=lec)
+    c.post(f"/classes/{cid}/live/start", json={"no_week": True}, headers=lec)
     a = c.post(f"/classes/{cid}/live/questions", json={"text": "Mine, by mistake"}, headers=s0).json()
     b = c.post(f"/classes/{cid}/live/questions", json={"text": "Why three messages?"}, headers=s1).json()
     d = c.post(f"/classes/{cid}/live/questions", json={"text": "Something rude"}, headers=s2).json()

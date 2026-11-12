@@ -1120,3 +1120,144 @@ Found while testing: writing the device cookie in its own little frame added an 
 which shifted the page and undid the greyed-out "Send answer" / "Post answer" buttons (s16, s22 failed). It is now
 written in the same frame as the sign-in cookie. Tests: 17 new (tests/test_sessions.py; 339 pass in all); browser test
 s26_devices (10 checks: two browsers, one signs the other out); full browser run 386/386.
+
+## 10 Nov 2026 (app43) - Delete my account (7-day wait), and handing a class to another lecturer
+Profile & security -> Delete my account (services/accountdeletion.py):
+- "Delete my account" emails a 6-digit code (15 minutes, once, 5 wrong tries cancel it, 3 codes an hour). Typing it
+  and confirming starts 7 days. The account keeps working; a red banner on every page shows the date with Cancel
+  deletion (also in Profile & security). Cancelling stops everything.
+- Emails (as Sazzad chose): a reminder the day before, with how to cancel; and on the deletion day a confirmation that
+  it's done. If the server was off when the reminder was due (it isn't on 24/7), the reminder goes out when it's back
+  and the account is deleted no sooner than 24 hours later - nobody loses an account without the warning.
+- The API checks every 30 minutes (and at start-up) for reminders and deletions due (NOTESYNTH_DELETIONS=off stops it).
+- Erased: the account; notebook pages (with every older class-notes version built from them - the weeks are rebuilt
+  without them); photos, files, drawings and their pictures; personal notes; NoteGenie chats and questions; anonymous
+  questions (with answers); live questions and votes; QoL answers; flags; memberships; sign-ins, passkeys, two-step;
+  profile picture, staff ID photo, manual verification photo; bug reports and screenshots; study-aid and topic caches
+  of their classes. A test checks that no row anywhere in the database still points at the account. The same email
+  can sign up again later as a new, empty account. (Mac/server backups are not touched.)
+- The only administrator can't delete their account.
+Lecturers: Manage classes -> a class -> "Hand over to another lecturer" offers it to an approved lecturer at the same
+university, who sees it at the top of their Class dashboard (Accept / Decline); the offer can be taken back. Sazzad
+chose this over ending or deleting classes. Classes not handed over when a lecturer's account is deleted end that day
+and stay read-only for the students for the usual year, owned by a "Former lecturer" stand-in that can't sign in;
+the lecturer's tasks, instructions and answers stay for the students.
+Tests: 10 new unit tests (tests/test_account_deletion.py; 349 pass in all); browser test s27_delete_account (16
+checks: code, banner on every page, cancel, reminder + deletion + emails, signed out, hand-over accepted); full
+browser run 402/402.
+
+## 10 Nov 2026 (app44) - Download my data (link by email only)
+Profile & security -> Download my data (services/dataexport.py): one ZIP with everything in the account -
+"Open me.html" (everything in one page with pictures, opens in any browser), My notes/ (one Markdown file per class
+and week; photos where they sit with the text read from them; "Don't share" parts marked [private]), Photos/,
+My files/ (PDFs and Word files as uploaded), Personal notes/, NoteGenie chats/, My questions/ (with answers),
+Class notes/ (each week's combined notes as the student sees them - no names - with drawings), Teaching/ (lecturers:
+tasks, weekly instructions, QoL topics and answers given; never students' notes), Account/ (profile, settings,
+devices, sign-in history).
+Safety (Sazzad's rule): the ZIP is never downloadable in the app. "Request my data" only starts it; the app shows the
+status (Preparing / Download link sent to <email>, until <date>, N of 3 downloads used). The link goes to the
+account's email, so a stolen sign-in alone can't take the data. The link works 7 days and 3 downloads; then the ZIP
+is deleted (checked every 30 minutes with the deletion checks). Opening the link shows a page with a Download button
+- only the button counts, because university email scanners (Microsoft Safe Links) open links to check them and would
+otherwise use up downloads. A new request replaces the old link; 3 requests a day. The email includes where the
+request came from (time UTC, IP, device, map). Deleting the account deletes its copies.
+Tests: 7 new (tests/test_data_export.py; 356 pass in all); browser test s28_data_export (8 checks); full browser run
+410/410.
+
+## 10 Nov 2026 (app45) - Liquid glass design, NoteSynth's own icons, fewer cards, loading glow, new home page
+Sazzad chose the look from samples (liquid-glass-*.html, fewer-cards-samples.html, icons-3d-samples.html,
+home-screen-glass-sample.html): frosted background with Apple-style liquid glass in light mode, dark liquid glass in
+dark mode, "Glass tile" icons, and simple rows and buttons where a whole card wasn't needed.
+- Design switch (design.toml, SWITCH-DESIGN.command): "glass" (new, default), "new" (the flat Graphite design used
+  until today, unchanged) and "original". Nothing was deleted, so going back is one double-click. A zip of the whole
+  interface as it was before today is also kept in Archive/design-before-liquid-glass-2026-11-10/.
+- Glass (ui/look.py): the page sits on a background each user picks in Settings -> Background (light - 7: Calm mist
+  (default), Your theme colour, Soft waves, Notebook grid, Paper and ink, Pastel aurora, Liquid glass; dark - 6: Night
+  glow (default), Pure black, Night aurora, Starfield, Midnight grid, Your theme colour). Sidebar, lists, cards,
+  pop-ups, menus and tabs are panes of glass; small "squish" on press and rise-in animations; all motion stops under
+  the device's "reduce motion". Every background is checked for readable text (tests/test_glass.py, WCAG contrast).
+- Icons (ui/icons.py): drawn for NoteSynth - no emoji and no downloaded icon pack. A frosted tile with a coloured
+  symbol at the start of each settings row, and the same drawing on buttons. Each is one drawing painted through a
+  CSS mask, so it follows the theme colour and dark mode and stays sharp.
+- Fewer cards (61 -> 34): Profile & security, Settings and Manage class are lists of rows (icon, name, one control on
+  the right). Longer forms open under their row only when its button is pressed (Change password, Set up two-step,
+  Write instructions, New task, Hand over). The profile picture is one button that opens the phone's or Mac's photo
+  picker. Delete account and End class are real red buttons that ask first in a pop-up (no "..." text links).
+  Devices keeps its own section with the two tabs (Signed in / Failed attempts), as Sazzad asked. Cards stay where
+  something really is one separate item (a question, a class, a figure, a note).
+- Loading glow (Sazzad's idea, like Claude's app): any text that says something is happening ("Combining this week's
+  notes...", "Preparing your data...", "Reading the photo...", "Making flashcards...", "NoteGenie is reading...") has
+  a light that sweeps across it from left to right, instead of a spinning circle.
+- Home page (ui/components/landing_glass): the same words and buttons as before, now light glass only (Sazzad: no
+  dark home page), the 3 steps, the features and the lecturer items as glass cards, and a "Class notes" picture that
+  shows the glow while it combines and then the checked notes. The flat and original designs keep the graphite page.
+  Later the same day: the header has no bar behind it (Sazzad's choice) - name, section links and the two buttons sit
+  on the background; and the home page icons were redrawn so Safari shows them (it had drawn them as big black
+  shapes, then as empty tiles).
+- Also fixed: a pop-up taller than the screen (a tall drawing in the figure viewer) couldn't be scrolled to its
+  bottom - pop-ups now scroll inside.
+Tests: tests/test_glass.py (10: the design switch, every background readable in light and dark with every theme
+colour, the icons, the rows, the home page's buttons, the loading glow; 366 unit tests pass in all). The browser
+tests were updated for the new controls (rows, drop-downs, pop-ups) - same checks, new buttons; full browser run
+411/411.
+
+## 10 Nov 2026 (app46) - names only on the pages (explanations live in "?"), and four look fixes
+Sazzad: "it should have only the names, not details of what it is - for what it is we have the ? button. Fix this
+system wide." Every row now shows only its name and its one control (Password, Two-step verification, Passkeys,
+Theme colour, Background, App font...); a row keeps a second line only for live facts (recovery codes left, the date
+a deletion is due, a download link's expiry, a device's IP and time). The "this does that" lines that were still on
+pages (Profile & security, Settings, Manage class, Classwork, Live questions, Study aids, NoteGenie, the class rep's
+Flagged list, the drawing viewer, the admin pages) were moved word for word into that page's "?" help
+(ui/pagehelp.py). Kept on the page: empty states ("No questions yet"), status, errors, the steps inside a form or
+pop-up (setting up two-step, the delete-account pop-up), and the world list's count, date and MIT licence credit.
+Fixes (Sazzad's reports from Safari):
+- Cormorant Garamond didn't load anywhere since app45: the new icon styles were placed above the font @import in the
+  same <style>, and browsers ignore an @import that isn't first - a fallback serif showed instead. The import is now
+  always moved to the top (look.first_imports; tests/test_glass.py checks it).
+- Settings -> Background showed blank white previews: the glass button style painted over them. They now show each
+  background (screen-sized gradients scaled down to the preview).
+- The ? and bug pop-ups flashed in the top-left corner before jumping into place: their opening animation no longer
+  uses transform and starts invisible, so a pop-up only appears once it is in place.
+- Home page: the header has no bar behind it, and its icons are drawn so Safari shows them.
+Tests: 368 unit tests pass; browser tests read the "?" help where the text moved; full browser run 415/415.
+
+## 11 Nov 2026 (app47) - Download Centre, saved live sessions with typed answers, Live Q&A tab, "Ask"
+After showing NoteSynth to the supervisor (he praised it and suggested a competition next year), he asked for two
+things to make it complete. Sazzad approved samples first (downloads-live-samples.html and sample PDF/Word/Markdown
+files), then decided the details.
+Download Centre (sidebar; services/downloads.py, services/docrender.py, ui/downloads.py):
+- Students and class reps: pick classes, then Include - My notes, Class notes, Live Q&A, Ask - then Weeks / Topics
+  (all or chosen), then a format from one drop-down: PDF, Word or Markdown. "Prepare and Download" makes ONE file,
+  class by class and week by week, and the browser saves it at once ("Download again" stays).
+  My notes include photos and the text read from them; the student's own "Don't share" lines are included but
+  marked [private]. Class notes are as the student sees them (no names, counts only, disagreements with both
+  versions, drawings). Ask = the student's own questions and the answers given to the whole class.
+- Lecturers: a class report - taking part per week and weeks worth checking, disagreements with the answers posted,
+  QoL results, topics needing attention, live sessions with their questions and typed answers, tasks and
+  instructions - plus "Numbers (.csv)" (one row per week, opens in Excel/Numbers). Class-wide figures only, never a
+  student's notes, name or per-student number (the dashboard's rule).
+- Who may download what follows the screens: own notes in any class you are/were in; class notes, Live Q&A and Ask
+  only as an active member; the report only for the class's own lecturer.
+- PDF via PyMuPDF (already installed); Word via python-docx (new - START-NOTESYNTH installs it once); Markdown as a
+  .md, or a ZIP with an images folder when there are pictures.
+Live questions (services/live.py):
+- Starting a session asks which week or topic the lecture is about, or "No week or topic (use the date)" (Sazzad).
+- The lecturer can TYPE an answer to any question, during the lecture or afterwards; students see it at once as an
+  important note. "Mark answered" is now "Answered in class".
+- When a session ends its questions are SAVED (new table live_saved_questions): the words, Me-too count, answered in
+  class or not, Got it / Still unsure counts, the typed answer - all questions, not only the typed ones (Sazzad).
+  Never who asked: votes and the asker link are still deleted. Hidden and may-be-inappropriate questions are not
+  kept. Pulse checks keep their two counts.
+- Students and the lecturer see them under Live questions -> Past sessions and in the class's new "Live Q&A" tab
+  (with an "Important answers only" filter). The class's "Questions" tab is renamed "Ask" (Sazzad).
+- The class dashboard's "Start live questions" now opens the live page, where the week is chosen.
+Tests: tests/test_live_saved.py (3), tests/test_downloads.py (4); older live tests updated for the week choice and the
+saved session; 375 unit tests pass. New browser test s29_downloads_live (15 checks: week picker, typed answer seen by
+students at once, saved session, answer added later, Live Q&A tab, student Word download saved straight away,
+lecturer PDF report and CSV); full browser run 430/430.
+
+Later on 11 Nov: "Mark as important" is now a checkbox when the lecturer types an answer (live, or added later in
+Past sessions) - not every typed answer is important (Sazzad). Only ticked answers get the amber box with a star, and
+the Live Q&A tab's "Important answers only" filter and the downloads follow the tick; other typed answers show as a
+plain "Lecturer's answer". New columns live_questions.important and live_saved_questions.important (added by
+themselves at start-up). Tests: 375 unit tests pass; s29 browser test 16/16.

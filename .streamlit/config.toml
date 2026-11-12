@@ -1,5 +1,5 @@
-# Streamlit settings for the NEW design (copied to .streamlit/config.toml by START-NOTESYNTH).
-# One light base theme. Colours, the user's theme colour and NoteSynth's own pure-black dark mode
+# Streamlit settings for the LIQUID GLASS design (copied to .streamlit/config.toml by START-NOTESYNTH).
+# One light base theme. Colours, the user's theme colour the backdrop, the glass and NoteSynth's own dark mode
 # (the Dark mode switch in the sidebar) are painted by notesynth/ui/look.py.
 [theme]
 base = "light"

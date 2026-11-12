@@ -11,6 +11,7 @@ still comes ONLY from the class's checked notes and is fact-checked (services/as
 import streamlit as st
 
 from notesynth.ui.common import call, confirm_delete, date, esc, here, icon_popover, new_design, uw
+from notesynth.ui.common import card
 
 RECENT = 6
 ICON = ":material/auto_awesome:"
@@ -165,12 +166,11 @@ def _delete(chat_id, stay=False):
 
 def all_chats():
     st.markdown("# Your chats")
-    st.caption("Only you can see these.")
     rows = call("GET", "/me/chats") or []
     if not rows:
         st.caption("No chats yet. Start one with New chat.")
     for c in rows:
-        with st.container(border=True, key=f"ng-row-{c['id']}"):
+        with card(key=f"ng-row-{c['id']}"):
             a, b, d = st.columns([5, 1.1, 1.1], vertical_alignment="center")
             a.markdown(f"**{esc(c['title'])}**<br><span class='ns-cap'>{esc(c['class_code'])} · "
                        f"{c['questions']} question{'s' if c['questions'] != 1 else ''} · {date(c['updated_at'])}</span>",

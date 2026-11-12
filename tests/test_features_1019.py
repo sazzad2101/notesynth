@@ -130,10 +130,10 @@ def test_restrict_anonymous_asker_for_weeks_without_revealing_them(w, db):
 # ------------------------------------------------------------------ Live questions
 def test_live_session_votes_and_deletion(w, db):
     c, cid, lec, (s0, s1, s2) = w["c"], w["cls"]["id"], w["lec"], w["st"]
-    assert c.post(f"/classes/{cid}/live/start", headers=s0).status_code == 403        # plain student
+    assert c.post(f"/classes/{cid}/live/start", json={"no_week": True}, headers=s0).status_code == 403        # plain student
     c.post(f"/classes/{cid}/reps/{uid(w, s2)}", headers=lec)
-    assert c.post(f"/classes/{cid}/live/start", headers=s2).status_code == 200        # a class rep can
-    assert c.post(f"/classes/{cid}/live/start", headers=lec).status_code == 200       # same session, not a second
+    assert c.post(f"/classes/{cid}/live/start", json={"no_week": True}, headers=s2).status_code == 200        # a class rep can
+    assert c.post(f"/classes/{cid}/live/start", json={"no_week": True}, headers=lec).status_code == 200       # same session, not a second
     assert db.query(LiveSession).count() == 1
     assert [r["live"] for r in c.get("/me/live", headers=s0).json()] == [True]
     q1 = c.post(f"/classes/{cid}/live/questions", json={"text": "What is a socket?"}, headers=s0).json()
@@ -170,7 +170,7 @@ def test_live_session_votes_and_deletion(w, db):
 
 def test_live_restrictions_session_and_weeks(w, db):
     c, cid, lec, (s0, s1, _) = w["c"], w["cls"]["id"], w["lec"], w["st"]
-    c.post(f"/classes/{cid}/live/start", headers=lec)
+    c.post(f"/classes/{cid}/live/start", json={"no_week": True}, headers=lec)
     q = c.post(f"/classes/{cid}/live/questions", json={"text": "spam spam"}, headers=s0).json()
     assert c.post(f"/live/questions/{q['id']}/restrict", json={"scope": "session"}, headers=s1).status_code == 403
     assert c.post(f"/live/questions/{q['id']}/restrict", json={"scope": "session"}, headers=lec).status_code == 200
@@ -184,7 +184,7 @@ def test_live_restrictions_session_and_weeks(w, db):
     assert c.post(f"/classes/{cid}/questions", json={"text": "normal q", "reword": False}, headers=s0).status_code == 200
     assert c.get(f"/classes/{cid}/live", headers=s0).json()["questions"] == []        # the spam is hidden
     c.post(f"/classes/{cid}/live/end", headers=lec)
-    c.post(f"/classes/{cid}/live/start", headers=lec)                                  # a new session: allowed again
+    c.post(f"/classes/{cid}/live/start", json={"no_week": True}, headers=lec)                                  # a new session: allowed again
     q2 = c.post(f"/classes/{cid}/live/questions", json={"text": "honest question"}, headers=s0).json()
     assert q2["id"]
     c.post(f"/live/questions/{q2['id']}/restrict", json={"scope": "3"}, headers=lec)
@@ -199,7 +199,7 @@ def test_live_auto_ends_and_optional_reword(w, db):
             return {"question": "Could you explain sockets again?"}
     old, Q.LLM = Q.LLM, Rw()
     try:
-        c.post(f"/classes/{cid}/live/start", headers=lec)
+        c.post(f"/classes/{cid}/live/start", json={"no_week": True}, headers=lec)
         r = c.post(f"/classes/{cid}/live/questions", json={"text": "uh sockets?? lol", "reword": True}, headers=s0).json()
         assert r["text"] == "Could you explain sockets again?"
     finally:

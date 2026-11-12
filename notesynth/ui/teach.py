@@ -13,12 +13,14 @@ import streamlit as st
 from notesynth.config import PUBLIC_API_URL
 from notesynth.ui.common import (approve_lecturer_button, approve_lecturer_confirm, call, remember_units, unit_setting, uw, staff_id_view, confirm_delete, date, delete_toolbar, esc, find_box, found, go, guarded_text,
                                  metric_row, mode, pl, sidebar, view_tabs, week_label)
+from notesynth.ui.common import bar, card, group, row
 from notesynth.ui.notebook import task_card
 
 ITEMS = [("Class dashboard", "dashboard", ":material/bar_chart:"),
          ("Student questions", "questions", ":material/forum:"),
          ("Live questions", "live", ":material/sensors:"),
-         ("Manage classes", "manage", ":material/group:")]
+         ("Manage classes", "manage", ":material/group:"),
+         ("Download Centre", "downloads", ":material/download:")]          # 11 Nov
 
 
 def _pick(cards, key):
@@ -37,7 +39,7 @@ def colleague_requests():
     if not v or not v["pending"]:
         return
     for r in v["pending"]:
-        with st.container(border=True):
+        with card():
             st.markdown("**A colleague is waiting for lecturer approval**")
             a, b, c = st.columns([4, 1, 1], vertical_alignment="center")
             extra = " · ".join(x for x in [r["department"], r["profile_url"]] if x)
@@ -51,7 +53,73 @@ def colleague_requests():
                     call("POST", f"/lecturer-requests/{r['id']}", json={"approve": False}, ok="Declined"); st.rerun()
             approve_lecturer_confirm(r, f"la-{r['id']}")
             staff_id_view(r)
-            st.caption(f"You can approve colleagues at {r['university']} because you're a verified lecturer there.")
+
+
+def handover_row(cls):
+    """10 Nov: give the class to a colleague - an approved lecturer at the same university, who accepts or declines.
+    (Before deleting an account, or when someone else takes over a module.) A row; the form opens under it."""
+    cid = cls["id"]
+    to = cls.get("transfer_to")
+    if to:
+        _, right = row(f"handover-{cid}", "handover", "Hand over to another lecturer",
+                       f"Offered to <b>{esc(to['name'])}</b> ({esc(to['email'])}) · waiting", "<span class='ns-tag warn'>Offered</span>")
+        if right.button("Take the offer back", key=f"ho-cancel-{cid}"):
+            if call("DELETE", f"/classes/{cid}/transfer", ok="Offer taken back"):
+                st.rerun()
+        return
+    opened = bool(st.session_state.get(f"_ho-open-{cid}"))
+    box, right = row(f"handover-{cid}", "handover", "Hand over to another lecturer")
+    if right.button("Close" if opened else "Hand over", key=f"mc-hand-{'x' if opened else 'o'}-{cid}"):
+        st.session_state[f"_ho-open-{cid}"] = not opened
+        st.rerun()
+    if opened:
+        with box:
+            with st.form(f"ho-form-{cid}", border=False):
+                a, b = st.columns([3, 1], vertical_alignment="bottom")
+                email = a.text_input("Their NoteSynth email", key=f"ho-email-{cid}", placeholder="name@university.edu")
+                if b.form_submit_button("Offer class", type="primary", use_container_width=True):
+                    if call("POST", f"/classes/{cid}/transfer", json={"email": email},
+                            ok="Offered - they'll see it on their Class dashboard"):
+                        st.session_state.pop(f"_ho-open-{cid}", None)
+                        st.rerun()
+
+
+def end_class_row(cls):
+    k = f"end-{cls['id']}"
+    box, right = row(k, "flag", "End of term")
+    if not st.session_state.get(k):
+        with right.container(key=f"nsdanger-{k}"):
+            if st.button("End class", key=f"mc-end-{cls['id']}"):
+                st.session_state[k] = True; st.rerun()
+        return
+    with box:
+        st.warning(f"End {cls['name']} for everyone? This can't be undone.")
+        y, n = bar(k + "-ask", 2)
+        with y.container(key=f"nshot-{k}"):
+            if st.button("End class", type="primary", key=k + "-yes"):
+                if call("POST", f"/classes/{cls['id']}/end", ok="Class ended"):
+                    st.session_state.pop(k, None); st.rerun()
+        if n.button("Cancel", key=k + "-no"):
+            st.session_state.pop(k, None); st.rerun()
+
+
+def transfer_offers():
+    """Classes a colleague is handing over to this lecturer (top of the Class dashboard)."""
+    offers = call("GET", "/me/transfer-offers") or []
+    for o in offers:
+        with card(key=f"offer-{o['class_id']}"):
+            st.markdown(f"**{esc(o['from'])} wants to hand a class over to you**")
+            a, b, c = st.columns([4, 1, 1], vertical_alignment="center")
+            a.markdown(f"{esc(o['name'])} · {esc(o['code'])}" + (f" · {esc(o['term'])}" if o.get("term") else "") +
+                       f"<br><span class='ns-cap'>{pl(o['students'], 'student')} · from {esc(o['from_email'])}</span>",
+                       unsafe_allow_html=True)
+            if b.button("Accept", key=f"of-yes-{o['class_id']}", type="primary", use_container_width=True):
+                if call("POST", f"/transfer-offers/{o['class_id']}", json={"accept": True},
+                        ok=f"{o['name']} is now your class"):
+                    st.rerun()
+            if c.button("Decline", key=f"of-no-{o['class_id']}", use_container_width=True):
+                if call("POST", f"/transfer-offers/{o['class_id']}", json={"accept": False}, ok="Declined"):
+                    st.rerun()
 
 
 # ------------------------------------------------------------------ Class dashboard
@@ -63,6 +131,7 @@ def dashboard_page(cards):
     st.markdown("# Class dashboard")
     st.caption("Choose a class")
     colleague_requests()
+    transfer_offers()
     active = [c for c in cards if not c["archived"]]
     old = [c for c in cards if c["archived"]]
     sel = view_tabs({"active": f"Active ({len(active)})", "old": f"Archived ({len(old)})"}, "dash")
@@ -71,7 +140,7 @@ def dashboard_page(cards):
             if not rows:
                 st.caption("No classes here." if rows is old else "No classes yet. Create one under Manage classes.")
             for c in rows:
-                with st.container(border=True):
+                with card():
                     a, b = st.columns([5, 1], vertical_alignment="top")
                     a.markdown(f"<div class='ns-code'>{esc(c['code'])}</div>"
                                f"<div style='font-size:1.25rem;font-weight:600'>{esc(c['name'])}</div>",
@@ -94,7 +163,7 @@ def live_start_row(cls):
     lv = call("GET", f"/classes/{cls['id']}/live")
     if lv is None or cls.get("archived"):
         return
-    with st.container(border=True, key=f"dash-live-{cls['id']}"):
+    with card(key=f"dash-live-{cls['id']}"):
         a, b = st.columns([3, 1.4], vertical_alignment="center")
         if lv["live"]:
             a.markdown(f"<span class='ns-tag live'>● Live now</span> &nbsp;<span class='ns-cap'>"
@@ -102,11 +171,9 @@ def live_start_row(cls):
             if b.button("Open live questions", key=f"dash-live-open-{cls['id']}", type="primary", use_container_width=True):
                 go("live", live_class=cls["id"])
         else:
-            a.markdown("**Live questions** <span class='ns-cap'>· students ask anonymously during the lecture; "
-                       "they get a notification when you start</span>", unsafe_allow_html=True)
+            a.markdown("**Live questions**", unsafe_allow_html=True)
             if b.button("Start live questions", key=f"dash-live-go-{cls['id']}", type="primary", use_container_width=True):
-                if call("POST", f"/classes/{cls['id']}/live/start", ok="Live questions are on - your students are being notified"):
-                    go("live", live_class=cls["id"])
+                go("live", live_class=cls["id"])      # 11 Nov: the live page asks which week or topic first
 
 
 def dashboard_detail(cls):
@@ -169,7 +236,7 @@ def dashboard_detail(cls):
         st.caption("No disagreements in the class notes.")
     with st.container(key=f"study-dash-{cls['id']}"):
         for r, g, info in dis:
-            with st.container(border=True):
+            with card():
                 st.markdown(f"**{esc(week_label(r['week'], r['title']))}**")
                 st.markdown("<br>".join(f"<b>{pl(x['students'], 'student')}</b> &nbsp; {esc(x['text'])}" for x in g),
                             unsafe_allow_html=True)
@@ -299,7 +366,7 @@ def qol_setup(cls):
     if cls.get("unit") == "topic":                     # 4 Nov: topics aren't tied to dates - opened by hand below
         st.caption("This class is organised by topic, so each topic's check-in is opened by hand below.")
     else:
-        with st.container(border=True):
+        with card():
             st.markdown("**When weeks open**")
             st.caption(f"Week 1 opens at the time you set; each next week opens 7 days later ({v['timezone']} time). "
                        "You can also open a week by hand below.")
@@ -433,7 +500,7 @@ def questions_page(cards):
     st.markdown("# Student questions")
     st.caption("Choose a class")
     for c in [c for c in cards if not c["archived"]]:
-        with st.container(border=True):
+        with card():
             a, b = st.columns([5, 1], vertical_alignment="top")
             a.markdown(f"<div class='ns-code'>{esc(c['code'])}</div>"
                        f"<div style='font-size:1.25rem;font-weight:600'>{esc(c['name'])}</div>", unsafe_allow_html=True)
@@ -485,7 +552,7 @@ def topics_briefing(cls):
     titles = {w["n"]: w["title"] for w in cls["weeks"]}
     with st.container(key=f"study-topics-{cid}"):
         for i, t in enumerate(v["topics"]):
-            with st.container(border=True):
+            with card():
                 hot = t["students"] >= 5 or t["trend"] in ("rising", "new this week")
                 tag = "Needs attention" if hot else "Worth a look"
                 where = " · ".join(week_label(w, titles.get(w, "")) for w in t["weeks"][:2])
@@ -539,7 +606,7 @@ def restrictions_list(class_id):
     rs = call("GET", f"/classes/{class_id}/restrictions") or []
     if not rs:
         return
-    with st.container(border=True, key=f"restricted-{class_id}"):
+    with card(key=f"restricted-{class_id}"):
         st.markdown(f"**:material/block: Restricted askers ({len(rs)})**")
         for r in rs:
             a, b = st.columns([4, 1.2], vertical_alignment="center")
@@ -582,7 +649,7 @@ def anonymous_inbox(v, class_id):
     if not v["open"]:
         st.caption("No questions waiting.")
     for q in v["open"]:
-        with st.container(border=True):
+        with card():
             a, b = st.columns([6, 1], vertical_alignment="center")
             a.markdown(f"<span class='ns-cap'>{date(q['at'])}</span>", unsafe_allow_html=True)
             b.checkbox("Select", key=f"{sp}{q['id']}")
@@ -603,7 +670,6 @@ def anonymous_inbox(v, class_id):
                     st.warning("Write an answer first.")
             with b, st.popover("Report or delete", icon=":material/more_horiz:", use_container_width=True):
                 st.markdown("**Report**")
-                st.caption("Hides an abusive question. Repeated reports pause that account's anonymous questions.")
                 if st.button("Report and hide", key=f"qrep-{q['id']}", use_container_width=True, icon=":material/flag:"):
                     call("POST", f"/questions/{q['id']}/report", ok="Question hidden"); st.rerun()
                 st.divider()
@@ -646,31 +712,31 @@ def manage_page(cards):
     if sel == "active":
         if not active:
             st.caption("No classes yet.")
-        for c in active:
-            with st.container(border=True):
-                a, b = st.columns([5, 1], vertical_alignment="center")
-                chip = (f" <span class='ns-tag warn'>{c['outsiders']} from another university</span>" if c.get("outsiders") else "")
-                a.markdown(f"**{esc(c['name'])}** · {esc(c['code'])} · {pl(c['students'], 'student')} · code "
-                           f"`{c['join_code']}`{chip}", unsafe_allow_html=True)
-                if b.button("Manage", key=f"m{c['id']}", use_container_width=True):
-                    st.session_state.manage_class = c["id"]; st.rerun()
+        if active:
+            with group("classes"):
+                for c in active:
+                    chip = (f"<span class='ns-tag warn'>{c['outsiders']} from another university</span>"
+                            if c.get("outsiders") else "")
+                    _, right = row(f"cls-{c['id']}", "book", esc(c["name"]),
+                                   f"{esc(c['code'])} · {pl(c['students'], 'student')} · code <code>{c['join_code']}</code>",
+                                   chip)
+                    if right.button("Manage", key=f"m{c['id']}"):
+                        st.session_state.manage_class = c["id"]; st.rerun()
     if sel == "old":
         if not old:
             st.caption("No ended classes.")
-        for c in old:
-            with st.container(border=True):
-                a, b = st.columns([5, 1], vertical_alignment="center")
-                a.markdown(f"**{esc(c['name'])}** · {esc(c['code'])} · ended")
-                if b.button("View", key=f"m{c['id']}", use_container_width=True):
-                    st.session_state.manage_class = c["id"]; st.rerun()
-        st.caption("Ended classes are read-only for everyone. They're removed one year after they end.")
+        if old:
+            with group("classes-old"):
+                for c in old:
+                    _, right = row(f"cls-{c['id']}", "book", esc(c["name"]), f"{esc(c['code'])} · ended")
+                    if right.button("View", key=f"m{c['id']}"):
+                        st.session_state.manage_class = c["id"]; st.rerun()
 
 
 def create_class_form():
     if st.button("← All classes", key="create-back"):
         st.session_state.pop("creating", None); st.rerun()
     st.markdown("# Create a class")
-    st.caption("Only lecturers can create classes, so each cohort has exactly one.")
     with st.form("create"):
         c1, c2 = st.columns([1, 2])
         code = c1.text_input("Class code", placeholder="CT032-3-3")
@@ -681,7 +747,6 @@ def create_class_form():
         unit = st.radio("Organised by", ["week", "topic"], horizontal=True,
                         format_func={"week": "Weeks (Week 1, Week 2 …)", "topic": "Topics (a topic can run over several weeks)"}.get,
                         help="Topics suit subjects that teach one topic over several weeks. You or a class rep can change this later.")
-        st.caption("They're all created now. Titles can be added later.")
         allow = st.checkbox("Allow students from other universities to request to join",
                             help="Off by default: only your university's emails can join. Turn on for exchange students "
                                  "or joint programmes. You can change this later.")
@@ -692,7 +757,6 @@ def create_class_form():
                 st.session_state.pop("creating", None)
                 st.session_state.manage_class = c["id"]
                 st.rerun()
-    st.caption("You'll get a join code to give your students. You can appoint a class rep once students have joined.")
 
 
 def manage_detail(cls):
@@ -706,89 +770,9 @@ def manage_detail(cls):
         return
     t = st.tabs(["Members and access", uw(cls, plural=True), "Classwork", "QoL"])
     with t[0]:
-        c1, c2 = st.columns(2)
-        with c1.container(border=True):
-            st.caption("Join code")
-            st.code(mem["join_code"], language=None)
-            st.caption(f"Expires {date(mem['join_code_expires'])}")
-            b1, b2 = st.columns(2)
-            b1.link_button("Show full screen", f"{PUBLIC_API_URL}/present/{mem['join_code']}", type="primary",
-                           use_container_width=True,
-                           help="Opens the code in a new tab - click ⛶ Full screen (or press F) for the projector.")
-            if b2.button("New code", use_container_width=True):
-                call("POST", f"/classes/{cls['id']}/join-code", ok="New code made"); st.rerun()
-        with c2.container(border=True):
-            active = mem["active"]
-            reps = [x for x in active if x["is_rep"]]
-            cap = mem.get("max_reps", 3)
-            st.caption(f"Class reps ({len(reps)} of {cap})")
-            cur = bool(reps)
-            for r in reps:
-                x, y = st.columns([3, 1.3], vertical_alignment="center")
-                x.markdown(esc(r["name"]))
-                if y.button("Not rep", key=f"rmrep-{r['user_id']}", use_container_width=True,
-                            help="Stop this student being a class rep (they stay in the class)."):
-                    call("DELETE", f"/classes/{cls['id']}/reps/{r['user_id']}", ok="No longer a class rep"); st.rerun()
-            others = [x for x in active if not x["is_rep"]]
-            if len(reps) < cap and others:
-                x, y = st.columns([3, 1.3], vertical_alignment="center")
-                pick = x.selectbox("Add a class rep", [None] + [o["user_id"] for o in others], key=f"addrep-{cls['id']}",
-                                   label_visibility="collapsed",
-                                   format_func=lambda i: "Add a class rep…" if i is None else
-                                   next(o["name"] for o in others if o["user_id"] == i))
-                if y.button("Add", key=f"addrep-go-{cls['id']}", use_container_width=True, disabled=pick is None):
-                    if call("POST", f"/classes/{cls['id']}/reps/{pick}", ok="Class rep added"):
-                        st.session_state.pop(f"addrep-{cls['id']}", None); st.rerun()
-            n = mem.get("flags_open", 0)
-            if n:
-                st.markdown(f"<span class='ns-tag warn'>{pl(n, 'flagged note')} waiting</span>", unsafe_allow_html=True)
-                st.caption("Your class reps review these." if cur else
-                           "Appoint a class rep to review them - you don't read students' notes.")
-        integrity_card(cls, mem)
-        st.markdown(f"#### Waiting to join ({len(mem['pending'])})")
-        if not mem["pending"]:
-            st.caption("Nobody is waiting.")
-        for p in mem["pending"]:
-            c1, c2, c3 = st.columns([5, 1, 1], vertical_alignment="center")
-            chip = f" <span class='ns-tag warn'>Other university · {esc(p['university'])}</span>" if p["outsider"] else ""
-            c1.markdown(f"{esc(p['name'])} · {esc(p['email'])}{chip}", unsafe_allow_html=True)
-            if c2.button("Approve", key=f"ap{p['user_id']}", use_container_width=True):
-                call("POST", f"/classes/{cls['id']}/members/{p['user_id']}/decide", json={"approve": True}); st.rerun()
-            if c3.button("Decline", key=f"de{p['user_id']}", use_container_width=True):
-                call("POST", f"/classes/{cls['id']}/members/{p['user_id']}/decide", json={"approve": False}); st.rerun()
-        with st.expander(f"Members ({len(mem['active'])})"):
-            for a in mem["active"]:
-                st.markdown(f"{esc(a['name'])} · {esc(a['email'])}"
-                            + (" · class rep" if a["is_rep"] else "")
-                            + (f" <span class='ns-tag'>{esc(a['university'])}</span>" if a["outsider"] else ""),
-                            unsafe_allow_html=True)
-        if mem["removed"]:
-            with st.expander(f"Removed ({len(mem['removed'])})"):
-                for r in mem["removed"]:
-                    st.markdown(f"{esc(r['name'])} · removed {date(r['removed_at'])}" + (" · blocked" if r["blocked"] else ""))
-                    if r["blocked"] and st.button("Unblock", key=f"ub{r['user_id']}"):
-                        call("POST", f"/classes/{cls['id']}/members/{r['user_id']}/unblock", ok="Unblocked"); st.rerun()
-        if not cls.get("archived"):
-            with st.container(border=True):
-                st.markdown("**End of term**")
-                st.caption("Ending the class makes it read-only and moves it to Archived. It's kept for one year, then "
-                           "removed. Students can delete their own notes at any time.")
-                k = f"end-{cls['id']}"
-                if not st.session_state.get(k):
-                    if st.button("End class", key=k + "-btn"):
-                        st.session_state[k] = True; st.rerun()
-                else:
-                    st.warning(f"End {cls['name']} for everyone? This can't be undone.")
-                    y, n, _ = st.columns([1, 1, 3])
-                    if y.button("End class", type="primary", key=k + "-yes"):
-                        if call("POST", f"/classes/{cls['id']}/end", ok="Class ended"):
-                            st.session_state.pop(k, None); st.rerun()
-                    if n.button("Cancel", key=k + "-no"):
-                        st.session_state.pop(k, None); st.rerun()
+        members_tab(cls, mem)
     with t[1]:
         unit_setting(cls)
-        st.caption(f"{uw(cls)} titles help students find their way. The class notes are organised by "
-                   f"{uw(cls, lower=True)}.")
         for w in cls["weeks"]:
             new = st.text_input(f"{uw(cls)} {w['n']}", w["title"], key=f"wt{w['id']}", placeholder="Title (optional)")
             if new != w["title"]:
@@ -801,51 +785,123 @@ def manage_detail(cls):
         qol_setup(cls)
 
 
-def integrity_card(cls, mem):
-    st.markdown("#### Class integrity")
-    with st.container(border=True):
-        allow = st.toggle("Students from other universities can ask to join", value=mem["allow_other_universities"],
-                          key=f"allow-{cls['id']}")
-        if allow != mem["allow_other_universities"]:
-            r = call("POST", f"/classes/{cls['id']}/settings/allow-other-universities",
-                     json={"allow_other_universities": allow}, ok="Setting saved")
-            if r:
-                if not allow and r["pending_declined"]:
-                    st.toast(f"{r['pending_declined']} waiting request(s) from other universities declined")
-                st.rerun()
-        st.caption("Each request still needs approval." if allow else
-                   f"Only {mem['home_university']} emails can join. People already in the class stay until you remove them.")
-        k = mem["counts"]
-        st.markdown(f"**{k['home']}** from {esc(mem['home_university'])} · "
-                    f"**{k['other_universities']}** from another university")
-        for o in mem["outsiders"]:
-            c1, c2 = st.columns([5, 1])
-            weeks = ", ".join(map(str, o.get("weeks_contributed", []))) or "none yet"
-            c1.markdown(f"**{esc(o['name'])}** · {esc(o['email'])} "
-                        f"<span class='ns-tag warn'>{esc(o['university'])}</span><br>"
-                        f"<span class='ns-cap'>Joined {date(o['decided_at'])} · approved by "
-                        f"{esc(o['decided_by'] or '?')} · contributed to weeks {weeks}</span>",
+def members_tab(cls, mem):
+    """10 Nov (fewer cards): the join code is one line with its two buttons; everything else is a row with one
+    control; people are rows."""
+    cid = cls["id"]
+    active = mem["active"]
+    with group(f"join-{cid}"):
+        _, right = row(f"join-{cid}", "qr", f"<span class='ns-joincode'>{esc(mem['join_code'])}</span>",
+                       f"Join code · expires {date(mem['join_code_expires'])}", ratio=(2, 2))
+        b1, b2 = right.container(key=f"nsbar-join-{cid}").columns(2)
+        with b1.container(key=f"mc-full-{cid}"):
+            st.link_button("Full screen", f"{PUBLIC_API_URL}/present/{mem['join_code']}", type="primary",
+                           help="Opens the code in a new tab - click Full screen there (or press F) for the projector.")
+        if b2.button("New code", key=f"mc-newcode-{cid}"):
+            call("POST", f"/classes/{cid}/join-code", ok="New code made"); st.rerun()
+        # class reps
+        reps = [x for x in active if x["is_rep"]]
+        cap = mem.get("max_reps", 3)
+        n = mem.get("flags_open", 0)
+        flag = ""
+        if n:
+            flag = (f"<br><span class='ns-tag warn'>{pl(n, 'flagged note')} waiting</span> "
+                    + ("Your class reps review these." if reps else
+                       "Appoint a class rep to review them - you don't read students' notes."))
+        box, _ = row(f"reps-{cid}", "users", f"Class reps ({len(reps)} of {cap})", flag[4:] if flag else "")
+        others = [x for x in active if not x["is_rep"]]
+        if len(reps) < cap and others:
+            with box:
+                x, y = st.columns([3, 1], vertical_alignment="center")
+                pick = x.selectbox("Add a class rep", [None] + [o["user_id"] for o in others], key=f"addrep-{cid}",
+                                   label_visibility="collapsed",
+                                   format_func=lambda i: "Add a class rep…" if i is None else
+                                   next(o["name"] for o in others if o["user_id"] == i))
+                if y.button("Add", key=f"addrep-go-{cid}", use_container_width=True, disabled=pick is None):
+                    if call("POST", f"/classes/{cid}/reps/{pick}", ok="Class rep added"):
+                        st.session_state.pop(f"addrep-{cid}", None); st.rerun()
+        for r in reps:
+            _, right = row(f"rep-{r['user_id']}", "", esc(r["name"]), "Class rep", sub=True)
+            if right.button("Not rep", key=f"rmrep-{r['user_id']}",
+                            help="Stop this student being a class rep (they stay in the class)."):
+                call("DELETE", f"/classes/{cid}/reps/{r['user_id']}", ok="No longer a class rep"); st.rerun()
+        integrity_rows(cls, mem)
+    st.markdown(f"#### Waiting to join ({len(mem['pending'])})")
+    if not mem["pending"]:
+        st.caption("Nobody is waiting.")
+    else:
+        with group(f"pending-{cid}"):
+            for p in mem["pending"]:
+                chip = f"<span class='ns-tag warn'>Other university · {esc(p['university'])}</span>" if p["outsider"] else ""
+                _, right = row(f"pend-{p['user_id']}", "user", esc(p["name"]), esc(p["email"]), chip, ratio=(2.4, 2))
+                c2, c3 = right.container(key=f"nsbar-pend-{p['user_id']}").columns(2)
+                if c2.button("Approve", key=f"ap{p['user_id']}", type="primary"):
+                    call("POST", f"/classes/{cid}/members/{p['user_id']}/decide", json={"approve": True}); st.rerun()
+                if c3.button("Decline", key=f"de{p['user_id']}"):
+                    call("POST", f"/classes/{cid}/members/{p['user_id']}/decide", json={"approve": False}); st.rerun()
+    with st.expander(f"Members ({len(mem['active'])})"):
+        for a in mem["active"]:
+            st.markdown(f"{esc(a['name'])} · {esc(a['email'])}"
+                        + (" · class rep" if a["is_rep"] else "")
+                        + (f" <span class='ns-tag'>{esc(a['university'])}</span>" if a["outsider"] else ""),
                         unsafe_allow_html=True)
-            key = f"rm-{cls['id']}-{o['user_id']}"
-            if c2.button("Remove", key=key):
+    if mem["removed"]:
+        with st.expander(f"Removed ({len(mem['removed'])})"):
+            for r in mem["removed"]:
+                st.markdown(f"{esc(r['name'])} · removed {date(r['removed_at'])}" + (" · blocked" if r["blocked"] else ""))
+                if r["blocked"] and st.button("Unblock", key=f"ub{r['user_id']}"):
+                    call("POST", f"/classes/{cid}/members/{r['user_id']}/unblock", ok="Unblocked"); st.rerun()
+    if not cls.get("archived"):
+        st.markdown("#### This class")
+        with group(f"admin-{cid}"):
+            handover_row(cls)
+            end_class_row(cls)
+
+
+def integrity_rows(cls, mem):
+    """Class integrity: who may ask to join, and the students from other universities (with Remove)."""
+    k = mem["counts"]
+    allow_now = mem["allow_other_universities"]
+    _, right = row(f"allow-{cls['id']}", "globe", "Students from other universities can ask to join",
+                   f"<b>{k['home']}</b> from {esc(mem['home_university'])} · <b>{k['other_universities']}</b> from "
+                     "another university")
+    allow = right.toggle("Students from other universities can ask to join", value=allow_now, key=f"allow-{cls['id']}",
+                         label_visibility="collapsed")
+    if allow != allow_now:
+        r = call("POST", f"/classes/{cls['id']}/settings/allow-other-universities",
+                 json={"allow_other_universities": allow}, ok="Setting saved")
+        if r:
+            if not allow and r["pending_declined"]:
+                st.toast(f"{r['pending_declined']} waiting request(s) from other universities declined")
+            st.rerun()
+    for o in mem["outsiders"]:
+        weeks = ", ".join(map(str, o.get("weeks_contributed", []))) or "none yet"
+        key = f"rm-{cls['id']}-{o['user_id']}"
+        box, right = row(f"out-{o['user_id']}", "", esc(o["name"]),
+                         f"{esc(o['email'])}<br>Joined {date(o['decided_at'])} · approved by {esc(o['decided_by'] or '?')} · "
+                         f"contributed to weeks {weeks}", f"<span class='ns-tag warn'>{esc(o['university'])}</span>",
+                         sub=True)
+        with right.container(key=f"nsdanger-{key}"):
+            if st.button("Remove", key=key):
                 st.session_state[key + "-open"] = True
-            if st.session_state.get(key + "-open"):
-                with st.container(border=True):
-                    st.markdown(f"**Remove {esc(o['name'])} from {esc(cls['name'])}?**\n"
-                                "- They lose access to the class straight away.\n"
-                                "- Their contributions are taken out of the class notes, and the weeks they wrote in "
-                                "are rebuilt without them.\n"
-                                "- Their own notes stay in their Personal notes. Nothing of theirs is deleted.")
-                    block = st.checkbox("Also stop them rejoining with a new code", key=key + "-block")
-                    b1, b2 = st.columns([1, 4])
-                    if b1.button("Remove from class", type="primary", key=key + "-yes"):
+        if st.session_state.get(key + "-open"):
+            with box:
+                st.markdown(f"**Remove {esc(o['name'])} from {esc(cls['name'])}?**\n"
+                            "- They lose access to the class straight away.\n"
+                            "- Their contributions are taken out of the class notes, and the weeks they wrote in "
+                            "are rebuilt without them.\n"
+                            "- Their own notes stay in their Personal notes. Nothing of theirs is deleted.")
+                block = st.checkbox("Also stop them rejoining with a new code", key=key + "-block")
+                b1, b2 = bar(key + "-ask", 2)
+                with b1.container(key=f"nshot-{key}"):
+                    if st.button("Remove from class", type="primary", key=key + "-yes"):
                         r = call("POST", f"/classes/{cls['id']}/members/{o['user_id']}/remove", json={"block": block})
                         if r:
                             st.session_state.pop(key + "-open", None)
                             st.toast(f"Removed. Rebuilding weeks {r['weeks_rebuilding'] or 'none'}.")
                             st.rerun()
-                    if b2.button("Cancel", key=key + "-no"):
-                        st.session_state.pop(key + "-open", None); st.rerun()
+                if b2.button("Cancel", key=key + "-no"):
+                    st.session_state.pop(key + "-open", None); st.rerun()
 
 
 def lecturer_classwork(cls):
@@ -857,31 +913,48 @@ def lecturer_classwork(cls):
                         format_func=lambda i: next(week_label(w['n'], w['title'], cls)
                                                    for w in weeks if w["id"] == i))
     cur = next(x for x in tv["weeks"] if x["week_id"] == pick)
-    with st.container(border=True):
-        st.markdown("#### Instructions for this week")
-        ins = st.text_area("Instructions", cur["instructions"], key=f"ins-{pick}", label_visibility="collapsed",
-                           placeholder="Optional. e.g. Read chapter 3 before Thursday's lab.")
-        if st.button("Save instructions", key=f"ins-save-{pick}"):
-            call("PUT", f"/weeks/{pick}/instructions", json={"text": ins}, ok="Instructions saved"); st.rerun()
-    with st.container(border=True):
-        st.markdown("#### Post a task")
-        n = st.session_state.get(f"task-n-{pick}", 0)
-        kinds = {"assignment": "Assignment", "class_task": "Class task", "question": "Question"}
-        kind = st.radio("Type", list(kinds), format_func=kinds.get, horizontal=True, key=f"tk-{pick}-{n}")
-        title = st.text_input("Title", key=f"tt-{pick}-{n}")
-        details = st.text_area("Details", key=f"td-{pick}-{n}", placeholder="Optional")
-        has_due = st.checkbox("Due date", key=f"tdd-{pick}-{n}")
-        due = st.date_input("Due on", key=f"tdu-{pick}-{n}", format="DD/MM/YYYY") if has_due else None
-        if st.button("Post task", type="primary", key=f"tp-{pick}-{n}") and title.strip():
-            if call("POST", f"/classes/{cls['id']}/tasks", ok="Task posted",
-                    json={"week_id": pick, "kind": kind, "title": title, "details": details,
-                          "due_on": due.isoformat() if due else None}):
-                st.session_state[f"task-n-{pick}"] = n + 1; st.rerun()
-        st.caption("Post only: students hand work in through the university's usual system.")
+    with group(f"classwork-{cls['id']}"):
+        io = bool(st.session_state.get(f"_ins-open-{pick}"))
+        has = bool((cur["instructions"] or "").strip())
+        box, right = row(f"ins-{pick}", "book", "Instructions for this week",
+                         esc(cur["instructions"]) if has else "None yet")
+        if right.button("Close" if io else ("Edit" if has else "Write"), key=f"mc-instr-{'x' if io else 'o'}-{pick}"):
+            st.session_state[f"_ins-open-{pick}"] = not io
+            st.rerun()
+        if io:
+            with box:
+                ins = st.text_area("Instructions", cur["instructions"], key=f"ins-{pick}", label_visibility="collapsed",
+                                   placeholder="Optional. e.g. Read chapter 3 before Thursday's lab.")
+                if st.button("Save instructions", key=f"ins-save-{pick}", type="primary"):
+                    call("PUT", f"/weeks/{pick}/instructions", json={"text": ins}, ok="Instructions saved")
+                    st.session_state.pop(f"_ins-open-{pick}", None)
+                    st.rerun()
+        to = bool(st.session_state.get(f"_task-open-{pick}"))
+        box, right = row(f"task-{pick}", "task", "Post a task")
+        if right.button("Close" if to else "New task", key=f"mc-task-{'x' if to else 'o'}-{pick}",
+                        type="secondary" if to else "primary"):
+            st.session_state[f"_task-open-{pick}"] = not to
+            st.rerun()
+        if to:
+            with box:
+                n = st.session_state.get(f"task-n-{pick}", 0)
+                kinds = {"assignment": "Assignment", "class_task": "Class task", "question": "Question"}
+                kind = st.radio("Type", list(kinds), format_func=kinds.get, horizontal=True, key=f"tk-{pick}-{n}")
+                title = st.text_input("Title", key=f"tt-{pick}-{n}")
+                details = st.text_area("Details", key=f"td-{pick}-{n}", placeholder="Optional")
+                has_due = st.checkbox("Due date", key=f"tdd-{pick}-{n}")
+                due = st.date_input("Due on", key=f"tdu-{pick}-{n}", format="DD/MM/YYYY") if has_due else None
+                if st.button("Post task", type="primary", key=f"tp-{pick}-{n}") and title.strip():
+                    if call("POST", f"/classes/{cls['id']}/tasks", ok="Task posted",
+                            json={"week_id": pick, "kind": kind, "title": title, "details": details,
+                                  "due_on": due.isoformat() if due else None}):
+                        st.session_state[f"task-n-{pick}"] = n + 1
+                        st.session_state.pop(f"_task-open-{pick}", None)
+                        st.rerun()
     if cur["tasks"]:
         st.markdown("#### Posted for this week")
         for t in cur["tasks"]:
-            with st.container(border=True):
+            with card():
                 a, b = st.columns([5, 1])
                 with a:
                     task_card(t)
@@ -915,5 +988,8 @@ def lecturer_home(user):
         live_page(user)
     elif page == "manage":
         manage_page(cards)
+    elif page == "downloads":
+        from notesynth.ui.downloads import download_centre
+        download_centre(user)
     else:
         dashboard_page(cards)

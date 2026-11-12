@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- NoteSynth home page, liquid glass design (10 Nov 2026; light only). Same buttons and protocol as ../landing
+     (the earlier graphite home page, still used by the "new" and "original" designs): [data-go] tells the app to
+     open Sign in / Create account / Request lecturer access, [data-to] scrolls to a section. -->
+<title>NoteSynth</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--app:"Cormorant Garamond",Georgia,serif;--note:"Atkinson Hyperlegible",system-ui,sans-serif;
+  --fg:#1f2328;--muted:#5d636b;--line:rgba(31,35,40,.10);--glass:rgba(255,255,255,.42);--glass2:rgba(255,255,255,.7);--edge:rgba(255,255,255,.75);
+  --shine:inset 0 1px 1px rgba(255,255,255,.95);--drop:0 10px 30px rgba(31,35,40,.10);--acc:#202124;--on:#fff;
+  --b1:#c9d8ea;--b2:#eadccb;--b3:#d9d2ec;--base1:#eef1f6;--base2:#e7eef2;--base3:#f1ede7;
+  --shimA:#5d636b;--shimB:#d3d8df;--dis:rgba(250,204,21,.38)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--note);color:var(--fg);background:linear-gradient(135deg,var(--base1),var(--base2) 45%,var(--base3));
+  position:relative;overflow-x:hidden}
+.bg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;filter:blur(80px);opacity:.65;animation:drift 18s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:640px;height:640px;left:-180px;top:-200px;background:var(--b1)}
+.bg i:nth-child(2){width:560px;height:560px;right:-180px;top:900px;background:var(--b2);animation-delay:-6s}
+.bg i:nth-child(3){width:520px;height:520px;left:25%;bottom:-120px;background:var(--b3);animation-delay:-11s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(4%,3%) scale(1.08)}100%{transform:translate(-3%,5%) scale(.96)}}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);
+  border:1px solid var(--edge);box-shadow:var(--shine),var(--drop)}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+
+/* ---- nav */
+header{position:relative;z-index:20;margin:14px auto 0;max-width:1120px;padding:0 22px}
+header .bar{display:flex;align-items:center;gap:18px;padding:4px 0}      /* no bar behind it (10 Nov) */
+.logo{font:700 1.7rem var(--app);letter-spacing:.2px;display:flex;align-items:center;gap:8px}
+.logo svg{width:22px;height:22px}
+header .links{display:flex;gap:4px;margin-left:8px;flex:1}
+header .links a{text-decoration:none;font:600 1.05rem var(--app);padding:7px 12px;border-radius:999px;color:var(--muted)}
+header .links a:hover{background:var(--glass2);color:var(--fg)}
+.btn{font:600 1.05rem var(--app);border-radius:999px;padding:10px 20px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;
+  border:1px solid transparent;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .2s;line-height:1}
+.btn:active{transform:scale(.95)}
+.btn svg{width:18px;height:18px}
+.btn.pri{background:var(--acc);color:var(--on);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 16px rgba(0,0,0,.18)}
+.btn.sec{background:var(--glass2);border-color:var(--edge);box-shadow:var(--shine),0 3px 10px rgba(0,0,0,.06);color:var(--fg)}
+.btn.big{padding:14px 26px;font-size:1.2rem}
+.burger{display:none}
+.mnav{display:none;position:absolute;right:22px;top:64px;z-index:30;min-width:230px;padding:10px;border-radius:20px;flex-direction:column;gap:2px;
+  background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--edge);box-shadow:var(--shine),var(--drop)}
+.mnav.open{display:flex}
+.mnav a,.mnav button{font:600 1.1rem var(--app);text-align:left;padding:10px 12px;border-radius:12px;border:0;background:none;color:var(--fg);text-decoration:none;cursor:pointer}
+.mnav a:hover,.mnav button:hover{background:var(--glass2)}
+.mnav .sep{height:1px;background:var(--line);margin:6px 4px}
+.mnav .cta{background:var(--acc);color:var(--on)}
+button.btn{font-family:var(--app)}
+.linkbtn{border:0;background:none;padding:0;font:inherit;font-weight:700;color:inherit;text-decoration:underline;cursor:pointer}
+:focus-visible{outline:2px solid #2f6690;outline-offset:2px}
+
+/* ---- hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:46px;align-items:center;padding:70px 0 40px}
+h1{font:700 clamp(2.6rem,5.4vw,4.4rem)/1.02 var(--app);margin:0 0 18px;letter-spacing:-.5px}
+h1 em{font-style:italic;font-weight:600}
+.lead{font-size:1.12rem;line-height:1.6;color:var(--muted);max-width:34rem;margin:0 0 26px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.small{font-size:.92rem;color:var(--muted);margin-top:16px}
+.small a{font-weight:700}
+
+/* ---- hero visual */
+.vis{position:relative;height:440px}
+.nb{position:absolute;width:186px;padding:14px 15px;border-radius:16px;font-size:13.5px;line-height:1.55}
+.nb b{display:flex;align-items:center;gap:6px;font:600 1.02rem var(--app);margin-bottom:6px}
+.nb .ln{border-bottom:1px solid var(--line);padding:1px 0}
+.nb.a{left:0;top:0;transform:rotate(-4deg);animation:float 7s ease-in-out infinite}
+.nb.b{left:24px;top:168px;transform:rotate(3deg);animation:float 8s ease-in-out infinite -2s}
+.nb.c{left:6px;top:316px;transform:rotate(-2deg);width:180px;animation:float 9s ease-in-out infinite -4s}
+@keyframes float{50%{translate:0 -8px}}
+.flow{position:absolute;left:192px;top:60px;width:70px;height:300px}
+.flow path{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:4 6;opacity:.6;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-20}}
+.cn{position:absolute;right:0;top:40px;width:286px;padding:18px 18px 16px;border-radius:22px;background:var(--glass2)}
+.cn .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.cn .hd b{font:700 1.25rem var(--app);white-space:nowrap}
+.cn .hd > span{white-space:nowrap}
+.tag{font-size:12px;border-radius:999px;padding:3px 10px;background:rgba(46,125,50,.14);color:#2e7d32;display:inline-flex;gap:4px;align-items:center}
+.tag svg{width:12px;height:12px}
+.cn h5{font:600 1.05rem var(--app);margin:4px 0 4px}
+.pt{font-size:13.5px;line-height:1.55;margin:3px 0;opacity:.18;filter:blur(2px);transform:translateY(4px);transition:opacity .45s,transform .45s,filter .45s}
+.cn.done .pt{opacity:1;transform:none;filter:none}
+.cn.done .pt:nth-child(3){transition-delay:.08s}.cn.done .pt:nth-child(4){transition-delay:.16s}.cn.done .pt:nth-child(5){transition-delay:.24s}
+.cn.done .pt:nth-child(6){transition-delay:.32s}.cn.done .pt:nth-child(7){transition-delay:.4s}
+.dis{background:var(--dis);border-radius:4px;padding:0 3px}
+.one{text-decoration:underline dotted;text-underline-offset:3px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:10px;flex-wrap:wrap}
+
+/* ---- the sweeping light on anything that is loading */
+.shim{background:linear-gradient(100deg,var(--shimA) 0%,var(--shimA) 40%,var(--shimB) 50%,var(--shimA) 60%,var(--shimA) 100%);
+  background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  animation:sweep 2.2s linear infinite;font-weight:700}
+@keyframes sweep{from{background-position:100% 0}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.shim,.bg i,.nb,.flow path{animation:none}.step,.feat,.pt{transition:none}}
+.busy{font-size:12.5px}
+
+/* ---- sections: no boxes, just tiles + text */
+section{padding:70px 0 10px}
+.kick{font:600 1rem var(--app);color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px}
+h2{font:700 clamp(2rem,3.6vw,2.9rem)/1.08 var(--app);margin:0 0 14px}
+.sub{color:var(--muted);line-height:1.6;max-width:40rem;margin:0 0 34px;font-size:1.05rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step,.feat{padding:24px 24px 26px;border-radius:22px;background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(170%);
+  backdrop-filter:blur(16px) saturate(170%);border:1px solid var(--edge);box-shadow:var(--shine),var(--drop);
+  transition:transform .3s cubic-bezier(.3,1.5,.5,1),box-shadow .3s}
+.step:hover,.feat:hover{transform:translateY(-4px)}
+.step .n{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:700 1.5rem/1 var(--app);
+  background:var(--acc);color:var(--on);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 14px rgba(0,0,0,.18)}
+.steps{position:relative}
+.steps::before{content:"";position:absolute;left:8%;right:8%;top:46px;border-top:2px dashed var(--line);z-index:-1}
+.step h3,.feat h3{font:600 1.35rem var(--app);margin:16px 0 6px}
+.step p,.feat p{margin:0;color:var(--muted);line-height:1.6;font-size:.98rem}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feat .t{display:flex;align-items:center;gap:12px}
+.feat .t h3{margin:0}
+.feat p{margin-top:12px}
+
+/* glass tile icons (same as inside the app) */
+.ico{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(160deg,rgba(255,255,255,.88),rgba(255,255,255,.38));border:1px solid rgba(255,255,255,.95);
+  box-shadow:inset 0 1.5px 1px #fff,inset 0 -2px 4px hsla(var(--h),40%,50%,.12),0 4px 12px hsla(var(--h),40%,30%,.18)}
+.ico{color:hsl(var(--h),72%,40%)}
+.ico svg{width:26px;height:26px;display:block;overflow:visible}
+.ico svg .dot{fill:currentColor;stroke:none}
+
+/* privacy split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.checks li{display:flex;gap:12px;align-items:center;font-size:1.02rem;line-height:1.45}
+.checks .ico{width:34px;height:34px;border-radius:11px}
+.checks .ico svg{width:19px;height:19px}
+.page{padding:20px 22px;border-radius:22px;font-size:14.5px;line-height:26px;
+  background-image:repeating-linear-gradient(transparent 0 25px,var(--line) 25px 26px);background-color:var(--glass2)}
+.page h4{font:700 1.2rem var(--app);margin:0 0 4px;line-height:30px}
+.priv{background:rgba(127,127,127,.14);border-radius:4px;padding:0 4px;display:inline-flex;gap:4px;align-items:center}
+.priv svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.2}
+.ctx{display:inline-flex;gap:2px;padding:4px;border-radius:12px;margin:8px 0 0;font-size:13px}
+.ctx span{padding:5px 10px;border-radius:8px}.ctx span.hi{background:var(--acc);color:var(--on)}
+
+/* lecturer row */
+.lec{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+
+/* final call */
+.final{text-align:center;padding:80px 0 60px}
+.final .sub{margin:0 auto 26px}
+.final .ctas{justify-content:center}
+footer{text-align:center;color:var(--muted);font-size:.9rem;padding:30px 0 40px;border-top:1px solid var(--line)}
+
+@media (max-width:900px){
+  .hero,.split{grid-template-columns:1fr}
+  .steps,.feats,.lec{grid-template-columns:1fr 1fr}
+  .vis{height:470px;max-width:520px}
+}
+@media (max-width:640px){
+  header .links,header .bar .btn.sec{display:none}
+  .burger{display:inline-grid;margin-left:auto;cursor:pointer;width:40px;height:40px;place-items:center;border-radius:50%;background:var(--glass2);border:1px solid var(--edge)}
+  .burger svg{width:20px;height:20px;stroke:var(--fg);fill:none;stroke-width:2.2;stroke-linecap:round}
+  header .bar .btn.pri{display:none}
+  .hero{padding-top:44px;gap:30px}
+  .steps,.feats,.lec{grid-template-columns:1fr}
+  .vis{height:auto;display:flex;flex-direction:column;gap:12px}
+  .nb,.cn{position:static;width:auto;transform:none !important;animation:none}
+  .nb.b,.nb.c,.flow{display:none}
+  section{padding-top:54px}
+}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+
+<!-- glyphs (the same drawings the app uses) -->
+
+<header><div class="bar">
+  <span class="logo">NoteSynth</span>
+  <nav class="links" aria-label="Sections"><a href="#how" data-to="how">How it works</a><a href="#features" data-to="features">Features</a><a href="#privacy" data-to="privacy">Privacy</a><a href="#lecturers" data-to="lecturers">For lecturers</a></nav>
+  <button class="btn sec" type="button" data-go="signin">Sign in</button>
+  <button class="btn pri" type="button" data-go="signup">Create account</button>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+<nav class="mnav" id="mnav" aria-label="Menu">
+  <a href="#how" data-to="how">How it works</a><a href="#features" data-to="features">Features</a><a href="#privacy" data-to="privacy">Privacy</a><a href="#lecturers" data-to="lecturers">For lecturers</a>
+  <div class="sep"></div>
+  <button type="button" data-go="signin">Sign in</button>
+  <button type="button" class="cta" data-go="signup">Create account</button>
+  <button type="button" data-go="lecturer">Request lecturer access</button>
+</nav></header>
+
+<main class="wrap">
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <h1>One complete set of class notes, <em>built from everyone's.</em></h1>
+      <p class="lead">Everyone writes their own notes. NoteSynth combines the whole class's notes into one page, checks every
+        sentence against what students actually wrote, and shows where classmates disagree, without guessing who is right.</p>
+      <div class="ctas">
+        <button class="btn pri big" type="button" data-go="signup">Create your account <svg fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13.4 6.4 19 12l-5.6 5.6"/></svg></button>
+        <button class="btn sec big" type="button" data-go="signin">Sign in</button>
+      </div>
+      <p class="small">Sign up with your university email. Teaching a class? <button type="button" class="linkbtn" data-go="lecturer">Request lecturer access</button></p>
+    </div>
+
+    <div class="vis">
+      <div class="nb a glass"><b>Week 3 · my notes</b>
+        <div class="ln">TCP opens with a three-way handshake.</div><div class="ln">Ports 0-1023 are well-known.</div><div class="ln">Flow control protects the receiver.</div></div>
+      <div class="nb b glass"><b>Classmate</b>
+        <div class="ln">SYN, SYN-ACK, ACK - then data flows.</div><div class="ln">UDP: no handshake.</div><div class="ln">Flow control eases congestion.</div></div>
+      <div class="nb c glass"><b>Classmate</b>
+        <div class="ln">A socket = IP + port.</div><div class="ln">UDP is connectionless.</div></div>
+      <svg class="flow" viewBox="0 0 70 300"><path d="M0 40 C40 40 30 120 70 120"/><path d="M0 170 C40 170 30 130 70 130"/><path d="M0 280 C40 280 30 140 70 140"/></svg>
+
+      <div class="cn glass" id="cn">
+        <div class="hd"><b>Class notes</b><span id="state"></span></div>
+        <h5>Transport layer</h5>
+        <p class="pt">TCP opens with a three-way handshake: SYN, SYN-ACK, ACK - then data flows.</p>
+        <p class="pt">UDP is connectionless: no handshake.</p>
+        <p class="pt">Flow control <span class="dis">protects a slow receiver</span> / <span class="dis">eases network congestion</span>.</p>
+        <p class="pt">Ports 0-1023 are well-known.</p>
+        <p class="pt"><span class="one">A socket = IP address + port.</span></p>
+        <div class="legend"><span><span class="dis">yellow</span> classmates disagree</span><span><span class="one">dotted</span> one student wrote it</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW -->
+  <section id="how">
+    <p class="kick">How it works</p>
+    <h2>Write like you always do. Study from everyone's notes.</h2>
+    <p class="sub">No group chat, no shared doc to fight over. Each student keeps their own notebook; the class page builds itself.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Write your own notes</h3><p>A notebook page for every week. Type, or add a photo of your handwriting, a PDF or a Word file. Select anything personal and keep it private.</p></div>
+      <div class="step"><div class="n">2</div><h3>The class notes combine and check</h3><p>Everyone's shared notes become one page. Every sentence is checked against what students wrote - nothing is added from outside, and nobody's name is shown.</p></div>
+      <div class="step"><div class="n">3</div><h3>Study from the whole class</h3><p>Search across weeks, revise with key points, flashcards and summaries, or ask NoteGenie and get an answer that says which week it came from.</p></div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <p class="kick">Features</p>
+    <h2>Everything a class needs, nothing it doesn't</h2>
+    <p class="sub">Built around how students actually take notes - and around keeping them honest and private.</p>
+    <div class="feats">
+      <div class="feat"><div class="t"><span class="ico" style="--h:42"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 19.8 5.2 16 16 5.2a2.1 2.1 0 0 1 3 3L8.2 19Z M14 7.2l3 3"/></svg></span><h3>A real notebook</h3></div>
+        <p>Click and write. Bold, headings and lists as you type, ruled or squared paper, and photos of handwritten pages read for you.</p></div>
+      <div class="feat"><div class="t"><span class="ico" style="--h:150"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5v4.2c0 2.6 2 4.3 4.6 4.3H12m7-8.5v4.2c0 2.6-2 4.3-4.6 4.3H12m0 0v7.2M8.8 17.2 12 20.4l3.2-3.2"/></svg></span><h3>Class notes you can trust</h3></div>
+        <p>Each sentence is checked against the notes. <span class="dis">Yellow</span> where classmates disagree - both versions stay. <span class="one">Dotted</span> where only one student wrote it.</p></div>
+      <div class="feat"><div class="t"><span class="ico" style="--h:38"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.4" width="14" height="10" rx="2.2"/><path d="M8.2 10.4V7.6a3.8 3.8 0 0 1 7.6 0v2.8"/></svg></span><h3>Private by design</h3></div>
+        <p>Select any text and keep it to yourself. Classmates never see who wrote what, and you can ask your lecturer questions anonymously.</p></div>
+      <div class="feat"><div class="t"><span class="ico" style="--h:272"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4c.6 4.4 2.2 6 6.6 6.6-4.4.6-6 2.2-6.6 6.6-.6-4.4-2.2-6-6.6-6.6 4.4-.6 6-2.2 6.6-6.6ZM18.6 15.6c.3 1.8.9 2.4 2.6 2.6-1.7.3-2.3.9-2.6 2.6-.3-1.7-.9-2.3-2.6-2.6 1.7-.2 2.3-.8 2.6-2.6Z"/></svg></span><h3>Study aids and NoteGenie</h3></div>
+        <p>Key points, flashcards and summaries for one week or the whole semester - made from the checked notes. NoteGenie answers only from what your class wrote.</p></div>
+      <div class="feat"><div class="t"><span class="ico" style="--h:205"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.6" cy="10.6" r="6.4"/><path d="m15.4 15.4 5 5"/></svg></span><h3>Search every week</h3></div>
+        <p>One search box across your classes' notes and your own, with the matching words highlighted.</p></div>
+      <div class="feat"><div class="t"><span class="ico" style="--h:212"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 9.4a8 8 0 0 1 14.8 0M7.2 18a14 14 0 0 1-1.1-5.4 5.9 5.9 0 0 1 11.8 0v.6M12 12.4v1.4c0 2.9.9 5.3 2.3 7.2M9 13c0 2.7.6 5.3 1.9 7.7M17.7 16.4c-.2 1.5-.6 2.9-1.2 4.1"/></svg></span><h3>Secure sign-in</h3></div>
+        <p>University email only. Add two-step verification with an authenticator app, or sign in with a passkey - Touch ID, your phone or a security key.</p></div>
+    </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section id="privacy">
+    <div class="split">
+      <div>
+        <p class="kick">Privacy</p>
+        <h2>Your notes stay yours</h2>
+        <p class="sub">Lecturers never read your notes - they see class-wide figures, and where the class disagrees, without names.</p>
+        <ul class="checks">
+          <li><span class="ico" style="--h:150"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.6 4.4 4.4L19 7.4"/></svg></span>Classmates never see who wrote what - only how many.</li>
+          <li><span class="ico" style="--h:150"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.6 4.4 4.4L19 7.4"/></svg></span>Lines you keep private never leave your page.</li>
+          <li><span class="ico" style="--h:150"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.6 4.4 4.4L19 7.4"/></svg></span>Anonymous questions stay anonymous - even to the class rep.</li>
+        </ul>
+      </div>
+      <div class="page glass">
+        <h4>Week 3 · Transport layer</h4>
+        <div>TCP numbers every byte so lost data is resent.</div>
+        <div><span class="priv"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.4" width="14" height="10" rx="2.2"/><path d="M8.2 10.4V7.6a3.8 3.8 0 0 1 7.6 0v2.8"/></svg>Tutorial moved to Thursday - tell Aiman</span></div>
+        <div>Flow control stops a fast sender flooding a slow receiver.</div>
+        <div class="ctx glass"><span class="hi">Don't share this</span><span>Bold</span><span>Italic</span></div>
+        <p class="small" style="line-height:1.5">Select text, then choose Don't share this (right-click, or tap Options on a phone). It stays on your page and never reaches the class notes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LECTURERS -->
+  <section id="lecturers">
+    <p class="kick">For lecturers</p>
+    <h2>See what landed - and what didn't - the same week</h2>
+    <p class="sub">Coverage is feedback on the teaching, not on the students. You see class-wide figures, and where the class disagrees, without names - never anyone's notes.</p>
+    <div class="lec">
+      <div class="feat"><div class="t"><span class="ico" style="--h:188"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.2h16.4M7 16.4v-4.6M11.4 16.4V7.2M15.8 16.4v-6.4M20 16.4V4.6"/></svg></span><h3>Class dashboard</h3></div>
+        <p>How many students took notes each week, weeks worth checking, and where the class disagrees - answer it for everyone at once.</p></div>
+      <div class="feat"><div class="t"><span class="ico" style="--h:232"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 6.2a2 2 0 0 1 2-2h11.6a2 2 0 0 1 2 2v8.6a2 2 0 0 1-2 2H11l-4.4 3.6v-3.6H6.2a2 2 0 0 1-2-2Z"/><path d="M8.4 9.4h7.2M8.4 12.4h4.6"/></svg></span><h3>Topics needing attention</h3></div>
+        <p>What students keep asking, grouped into topics - shown only when at least three students asked, with reworded examples.</p></div>
+      <div class="feat"><div class="t"><span class="ico" style="--h:215"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.6" y="3.6" width="6.4" height="6.4" rx="1.2"/><rect x="14" y="3.6" width="6.4" height="6.4" rx="1.2"/><rect x="3.6" y="14" width="6.4" height="6.4" rx="1.2"/><path d="M14 14h2.6v2.6M20.4 14v.2M14 20.4h2.6M19.4 18v2.4"/></svg></span><h3>Run the class</h3></div>
+        <p>Create a class, show the join code full screen with a QR, appoint a class rep, post weekly tasks, and answer anonymous questions.</p></div>
+    </div>
+  </section>
+
+  <div class="final">
+    <h2>Start with your class</h2>
+    <p class="sub">Create an account with your university email, then join your class with the code from your lecturer or class rep.</p>
+    <div class="ctas"><button class="btn pri big" type="button" data-go="signup">Create account</button><button class="btn sec big" type="button" data-go="signin">Sign in</button></div>
+    <p class="small">Teaching? <button type="button" class="linkbtn" data-go="lecturer">Request lecturer access</button></p>
+  </div>
+</main>
+<footer>NoteSynth · Final Year Project · Asia Pacific University · 2026</footer>
+
+
+<script>
+// the class notes card: "Combining notes…" with the sweeping light, then the checked page appears - on a loop
+const cn = document.getElementById("cn"), st = document.getElementById("state");
+function busy(){ cn.classList.remove("done"); st.innerHTML = '<span class="shim busy">Combining notes…</span>'; setTimeout(done, 3200); }
+function done(){ cn.classList.add("done");
+  st.innerHTML = '<span class="tag"><svg fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.6 4.4 4.4L19 7.4"/></svg>checked</span>';
+  setTimeout(busy, 6500); }
+busy();
+</script>
+<script>
+(function () {
+  function send(type, data) { window.parent.postMessage(Object.assign({isStreamlitMessage: true, type: type}, data || {}), "*"); }
+  function height() { send("streamlit:setFrameHeight", {height: Math.ceil(document.documentElement.getBoundingClientRect().height)}); }
+  send("streamlit:componentReady", {apiVersion: 1});
+  window.addEventListener("message", function (e) { if (e.data && e.data.type === "streamlit:render") height(); });
+  new ResizeObserver(height).observe(document.body);
+  window.addEventListener("load", height);
+  var n = 0;
+  document.querySelectorAll("[data-go]").forEach(function (b) {
+    b.addEventListener("click", function () { n += 1; send("streamlit:setComponentValue", {value: {go: b.getAttribute("data-go"), n: n + "-" + Date.now()}, dataType: "json"}); });
+  });
+  var burger = document.querySelector(".burger"), mnav = document.getElementById("mnav");
+  function menu(open) { mnav.classList.toggle("open", open); burger.setAttribute("aria-expanded", open ? "true" : "false"); }
+  burger.addEventListener("click", function (e) { e.stopPropagation(); menu(!mnav.classList.contains("open")); });
+  mnav.querySelectorAll("a,button").forEach(function (x) { x.addEventListener("click", function () { menu(false); }); });
+  document.addEventListener("click", function (e) { if (!mnav.contains(e.target)) menu(false); });
+  document.addEventListener("keydown", function (e) {               // Escape closes the phone menu
+    if (e.key === "Escape" && mnav.classList.contains("open")) { menu(false); burger.focus(); }
+  });
+  document.querySelectorAll("a[data-to]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();                                          // scroll the page that holds this frame too
+      var t = document.getElementById(a.getAttribute("data-to"));
+      if (t) { t.scrollIntoView({behavior: "smooth", block: "start"}); t.setAttribute("tabindex", "-1"); t.focus({preventScroll: true}); }
+    });
+  });
+  // sections settle into place as they scroll into view (their text is visible from the start)
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      en.target.classList.add("on");
+      io.unobserve(en.target);
+    });
+  }, {threshold: 0.18});
+  document.querySelectorAll(".reveal, .paper .wrap, .band .wrap").forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>

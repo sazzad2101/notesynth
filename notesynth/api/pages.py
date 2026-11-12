@@ -6,6 +6,8 @@ can't do well:
                       classroom projector, with a QR code that opens NoteSynth's join screen
   /passkey/register   add a passkey (WebAuthn needs to run as a top-level page)
   /passkey/login      sign in with a passkey, then hand the sign-in back to the interface
+  /export/{token}     10 Nov: the emailed "download my data" link - a page with a Download button (opening the link
+                      doesn't use a download; email security scanners open links to check them)
 """
 import html
 import io
@@ -220,3 +222,24 @@ const toggle = () => document.fullscreenElement ? document.exitFullscreen()
 document.getElementById('fs').onclick = toggle;
 document.addEventListener('keydown', e => { if (e.key === 'f' || e.key === 'F') toggle(); });
 </script></body></html>"""
+
+
+def export_page(info: dict | None, error: str, ui_url: str) -> str:
+    """The page behind the emailed data-download link."""
+    if not info or not info.get("ok"):
+        msg = error or ("This link has been used 3 times or is more than 7 days old." if info else "")
+        body = (f"<h1>This download link doesn't work any more</h1><p>{html.escape(msg)}</p>"
+                f"<p>You can ask for a new copy of your data in NoteSynth: Profile &amp; security &rarr; Download my "
+                f"data.</p><p><a href=\"{html.escape(ui_url, quote=True)}\">Open NoteSynth</a></p>")
+    else:
+        left = info["downloads_left"]
+        body = (f"<h1>Your NoteSynth data</h1><p>A ZIP file ({html.escape(info['size'])}) with your notes, photos, "
+                f"files, personal notes, chats, questions, your classes' notes and your account details. Open "
+                f"<b>Open me.html</b> inside it to read everything in your browser.</p>"
+                f"<p>{left} download{'s' if left != 1 else ''} left on this link.</p>"
+                f"<form method=\"post\"><button type=\"submit\">Download my data</button></form>"
+                f"<p class=\"msg\">Keep this link to yourself - anyone with it can download your data.</p>")
+    return (f"<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" "
+            f"content=\"width=device-width,initial-scale=1\"><meta name=\"robots\" content=\"noindex\">"
+            f"<meta name=\"referrer\" content=\"no-referrer\"><title>Your NoteSynth data</title>"
+            f"<style>{BASE_CSS}</style></head><body><div class=\"wrap\">{body}</div></body></html>")

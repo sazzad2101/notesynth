@@ -1,0 +1,23 @@
+# Streamlit settings for the LIQUID GLASS design (copied to .streamlit/config.toml by START-NOTESYNTH).
+# One light base theme. Colours, the user's theme colour the backdrop, the glass and NoteSynth's own dark mode
+# (the Dark mode switch in the sidebar) are painted by notesynth/ui/look.py.
+[theme]
+base = "light"
+primaryColor = "#202124"
+backgroundColor = "#f6f6f6"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#202124"
+borderColor = "#e0e0e0"
+
+[theme.sidebar]
+backgroundColor = "#eeeeee"
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+enableStaticServing = true    # serves notesynth/ui/static (the notifications service worker, 29 Oct)
+headless = true    # no first-run email prompt; START-NOTESYNTH opens the browser itself
+
+[browser]
+gatherUsageStats = false

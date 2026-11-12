@@ -12,13 +12,16 @@ from . import Invalid, NotFound
 
 def get_prefs(db, user: User) -> dict:
     p = db.get(UserPrefs, user.id)
-    chosen = {"app_font": p.app_font, "note_font": p.note_font, "accent": p.accent, "dark": p.dark} if p else {}
+    chosen = {"app_font": p.app_font, "note_font": p.note_font, "accent": p.accent, "dark": p.dark,
+              "bg_light": p.bg_light, "bg_dark": p.bg_dark} if p else {}
     return {**DS.valid_prefs(chosen), "preset": DS.preset()}
 
 
-def set_prefs(db, user: User, app_font=None, note_font=None, accent=None, dark=None) -> dict:
+def set_prefs(db, user: User, app_font=None, note_font=None, accent=None, dark=None, bg_light=None,
+              bg_dark=None) -> dict:
     for val, table, what in ((app_font, DS.APP_FONTS, "app font"), (note_font, DS.NOTE_FONTS, "notes font"),
-                             (accent, DS.ACCENTS, "theme colour")):
+                             (accent, DS.ACCENTS, "theme colour"), (bg_light, DS.BG_LIGHT, "background"),
+                             (bg_dark, DS.BG_DARK, "background")):
         if val is not None and val not in table:
             raise Invalid(f"Unknown {what}: {val}")
     cur = get_prefs(db, user)
@@ -26,6 +29,8 @@ def set_prefs(db, user: User, app_font=None, note_font=None, accent=None, dark=N
     p.app_font = app_font or p.app_font
     p.note_font = note_font or p.note_font
     p.accent = accent or p.accent
+    p.bg_light = bg_light or p.bg_light
+    p.bg_dark = bg_dark or p.bg_dark
     if dark is not None:
         p.dark = bool(dark)
     p.updated_at = now()

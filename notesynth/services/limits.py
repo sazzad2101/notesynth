@@ -38,6 +38,7 @@ RULES = {
     "mail-email": (3, 60 * 60),         # "send me a link" emails to one address
     "mail-from": (50, 60 * 60),         # "send me a link" emails from one place
     "newdevice-user": (5, 24 * 60 * 60),  # 10 Nov: "new sign-in" emails to one account per day
+    "delete-code": (5, 15 * 60),        # 10 Nov: wrong account-deletion codes (then the code is cancelled)
 }
 
 _lock = threading.Lock()

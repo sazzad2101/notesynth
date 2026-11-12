@@ -7,6 +7,7 @@ Service: services/imports.py.
 import streamlit as st
 
 from notesynth.ui.common import api, call, esc, pl, uw, week_label
+from notesynth.ui.common import card
 
 GRID = 6          # previews per row
 BATCH = 30        # previews shown at a time
@@ -78,7 +79,7 @@ def sorter_screen(cls, iid):
 
     # ---- the ranges
     ver = st.session_state.get(f"srt-ver-{iid}", 0)        # new widgets whenever the rows are replaced
-    with st.container(border=True, key=f"srt-ranges-{iid}"):
+    with card(key=f"srt-ranges-{iid}"):
         st.markdown("**Which pages go where**")
         for i, r in enumerate(rows):
             a, b, c, d, e = st.columns([0.9, 0.9, 0.35, 2.4, 0.5], vertical_alignment="bottom")
@@ -204,7 +205,7 @@ def import_banner(cls):
     """On a class page: a file waiting to be sorted, or being read."""
     rows = call("GET", f"/classes/{cls['id']}/imports") or []
     for f in rows:
-        with st.container(border=True):
+        with card():
             a, b = st.columns([4, 1.3], vertical_alignment="center")
             if f["status"] == "reading":
                 a.markdown(f"Reading **{esc(f['filename'])}** · {f['done']} of {f['total']} pages", unsafe_allow_html=True)

@@ -66,12 +66,72 @@
   var needObs = new P.MutationObserver(function () { needText(); });
   needObs.observe(P.document.body, {childList: true, subtree: true});
   needText();
+  // 10 Nov, liquid glass. Four small things the page can't do with styles alone:
+  //  1. the filter that makes glass BEND what is behind it (Chrome and Edge only; other browsers keep plain frosted glass)
+  //  2. a soft light that follows the pointer across a pane of glass
+  //  3. buttons squish like jelly when pressed
+  //  4. clicking your profile picture opens the same photo picker as the "Add photo" button
+  var D = P.document, ua = P.navigator.userAgent;
+  if (/Chrome\//.test(ua) && !D.getElementById("ns-lens")) {
+    var holder = D.createElement("div");
+    holder.innerHTML = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ns-lens" x="0" y="0" width="100%" height="100%">' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="2" seed="7" result="n"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="n" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>';
+    D.body.appendChild(holder.firstChild);
+    D.documentElement.classList.add("ns-lens");
+  }
+  function paneOf(el) {
+    while (el && el.closest) {
+      var p = el.closest('[data-testid="stSidebar"],[class*="st-key-nslist-"],[data-testid="stVerticalBlock"]');
+      if (!p) return null;
+      if (p.matches('[data-testid="stSidebar"],[class*="st-key-nslist-"]')) return p;
+      var f = p.firstElementChild;
+      if (f && f.querySelector && f.querySelector(".ns-cardmark")) return p;
+      el = p.parentElement;
+    }
+    return null;
+  }
+  var lit = null, waiting = false, last = null;
+  function onMove(e) {
+    last = e;
+    if (waiting) return;
+    waiting = true;
+    P.requestAnimationFrame(function () {
+      waiting = false;
+      var p = paneOf(last.target);
+      if (lit && lit !== p) lit.style.setProperty("--ns-lit", "0");
+      lit = p;
+      if (!p) return;
+      var r = p.getBoundingClientRect();
+      p.style.setProperty("--mx", (last.clientX - r.left) + "px");
+      p.style.setProperty("--my", (last.clientY - r.top) + "px");
+      p.style.setProperty("--ns-lit", "1");
+    });
+  }
+  function onPress(e) {
+    var b = e.target && e.target.closest && e.target.closest(".stApp button");
+    if (!b || b.disabled) return;
+    b.classList.remove("ns-press"); void b.offsetWidth; b.classList.add("ns-press");
+    P.setTimeout(function () { b.classList.remove("ns-press"); }, 480);
+  }
+  function onPhoto(e) {
+    var a = e.target && e.target.closest && e.target.closest(".ns-me-head .ns-av");
+    if (!a) return;
+    var inp = D.querySelector('[class*="st-key-nsphoto-"] input[type=file]');
+    if (inp) inp.click();
+  }
+  D.addEventListener("pointermove", onMove, {passive: true});
+  D.addEventListener("pointerup", onPress, true);
+  D.addEventListener("click", onPhoto);
   P.addEventListener("blur", onBlur);
   P.document.addEventListener("click", onClick, true);
   P.__nsMenuOff = function () {
     P.removeEventListener("blur", onBlur);
     P.document.removeEventListener("click", onClick, true);
     P.document.removeEventListener("input", onInput, true);
+    D.removeEventListener("pointermove", onMove);
+    D.removeEventListener("pointerup", onPress, true);
+    D.removeEventListener("click", onPhoto);
     needObs.disconnect();
   };
 })();

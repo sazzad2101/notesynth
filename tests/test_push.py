@@ -28,14 +28,14 @@ def test_subscribe_and_the_class_is_told_when_live_starts(w, db, tmp_path, monke
     monkeypatch.setattr(push, "SEND", fake)
     calls = []
     monkeypatch.setattr(live, "NOTIFY", lambda cid_, starter: calls.append(push.notify_live_started(db, cid_, starter)))
-    c.post(f"/classes/{cid}/live/start", headers=lec)
+    c.post(f"/classes/{cid}/live/start", json={"no_week": True}, headers=lec)
     assert sorted(e for e, _ in sent) == [sub(n)["endpoint"] for n in (0, 1, 2)]   # not the lecturer who started it
     assert calls[0] == {"sent": 2, "gone": 1, "devices": 3}
     p = dict(sent)[sub(1)["endpoint"]]
     assert p["title"] == "Live questions started" and "Networks" in p["body"]
     assert p["url"] == f"https://abc.trycloudflare.com/?p=live&c={cid}"           # back to the address they use
     assert c.get("/me/push", headers=s1).json() == {"devices": 1}                 # the dead device was removed
-    c.post(f"/classes/{cid}/live/start", headers=lec)                             # already running: no second round
+    c.post(f"/classes/{cid}/live/start", json={"no_week": True}, headers=lec)                             # already running: no second round
     assert len(calls) == 1
     assert c.post("/me/push/off", json={"endpoint": sub(0)["endpoint"]}, headers=s1).json() == {"devices": 1}  # not theirs
     assert c.post("/me/push/off", json={"endpoint": sub(0)["endpoint"]}, headers=s0).json() == {"devices": 0}

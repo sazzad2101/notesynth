@@ -68,7 +68,7 @@ def test_deepseek_catches_insults_without_swear_words(w):
 
 def test_live_question_hidden_and_projector_never_shows_it(w):
     c, cid, lec, s0, s1 = w["c"], w["cls"]["id"], w["lec"], w["st"][0], w["st"][1]
-    c.post(f"/classes/{cid}/live/start", headers=lec)
+    c.post(f"/classes/{cid}/live/start", json={"no_week": True}, headers=lec)
     bad = c.post(f"/classes/{cid}/live/questions", json={"text": "this lecture is f*cking boring"}, headers=s0).json()
     assert bad["flagged"] is True
     c.post(f"/classes/{cid}/live/questions", json={"text": "What is a port?"}, headers=s1)

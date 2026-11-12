@@ -34,6 +34,7 @@ PUBLIC = {
     ("GET", "/live-screen/{token}"),     # the projector page: an empty shell; its data needs the random screen token
     ("POST", "/auth/resend-verification"),
     ("POST", "/auth/verify-code"), ("POST", "/auth/resend-code"),   # 6 Nov: the emailed sign-up code
+    ("GET", "/export/{token}"), ("POST", "/export/{token}"),     # 10 Nov: the emailed data-download link (random token)
 }
 
 

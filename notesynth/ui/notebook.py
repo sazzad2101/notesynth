@@ -1,5 +1,6 @@
 """
-Inside a class (interface v5): ← My classes, then Personal | Synthesised | Tasks | Questions.
+Inside a class (interface v5): ← My classes, then Personal | Synthesised | Tasks | Ask | QoL | Live Q&A
+(11 Nov: "Questions" renamed "Ask"; Live Q&A = the class's saved live sessions).
 Personal and Synthesised read like a notebook - one week per page, a small row of week labels, the
 upload arrow (PDF / Word) and the page-style ⚙ beside the week title; photos sit inside the page (6 Nov). Synthesised keeps only two marks: yellow where
 classmates disagree, a dotted underline where only one student wrote something.
@@ -12,6 +13,7 @@ import streamlit as st
 from notesynth.ui import look
 from notesynth.ui.common import (api, call, confirm_delete, date, esc, icon_popover, find_box, found, go, guarded_text, my_prefs, page_gear, page_style,
                                  uw, week_label)
+from notesynth.ui.common import card
 from notesynth.ui.notepage import new_event, notepage
 
 def week_pills(cls, key):
@@ -49,12 +51,9 @@ def note_markdown(text, excluded):
 
 
 def upload_menu(w):
-    """The small upload icon next to the week title: PDF or Word files (6 Nov: photos go in with 📷 on the page)."""
+    """The small upload icon next to the week title: PDF or Word files (6 Nov: photos go in with Photo on the page)."""
     with icon_popover("⇪", f"up-{w['id']}", help="Add a PDF or Word file"):
         st.markdown("**Add a PDF or Word file**")
-        st.caption("Its text - typed, handwritten or both - goes into your page, where you can edit it. A file of 6 "
-                   f"pages or more: you first choose which pages go to which {uw(None, lower=True)}. "
-                   "For a photo, use 📷 Photo on the page itself.")
         n_up = st.session_state.get(f"upl-n-{w['id']}", 0)
         k = f"upl-{w['id']}-{n_up}"
         f = st.file_uploader("File", type=["pdf", "docx"], key=k,
@@ -243,7 +242,6 @@ def page_menu(w, note):
                         ok="Not shared - the class notes are being updated without it" if shared else
                            "Shared again - the class notes are being updated"):
                     st.rerun()
-            st.caption("To keep back only part of it, select the text and right-click (on a phone: tap Options): Don't share this.")
         if st.session_state.get(k + "-ask"):
             st.warning("Delete this page for good? Its photos and files go too, and the class notes are rebuilt "
                        "without it.")
@@ -287,7 +285,8 @@ def synthesised_body(w, cls):
     with icons:
         page_gear(cls, "s")
     if v["building"]:
-        st.info(f"Combining this {uw(cls, lower=True)}'s notes… this takes about a minute.")
+        st.markdown(f"<div class='ns-busy'><span class='ns-shimmer'>Combining this {uw(cls, lower=True)}'s notes…</span>"
+                    "<span class='ns-cap'>this takes about a minute</span></div>", unsafe_allow_html=True)
     elif v["last_failed"]:
         st.warning("The last attempt to combine the notes didn't work. Try again in a moment.")
     if not v["sections"]:
@@ -308,8 +307,7 @@ def synthesised_body(w, cls):
             if g:
                 st.session_state["_fig_open"] = g
                 st.rerun()
-        st.caption(f"From {v['contributors']} classmates' notes · version {v['version']} · updated {date(v['updated_at'])}"
-                   " · select text and right-click to flag something that isn't a real note")
+        st.caption(f"From {v['contributors']} classmates' notes · version {v['version']} · updated {date(v['updated_at'])}")
     if not v["building"] and st.button("↻ Update class notes", key=f"rb-{w['id']}",
                                        help=f"Notes update by themselves when you sign in or open a {uw(cls, lower=True)}. "
                                             "Press this to check for classmates' latest changes right now."):
@@ -392,8 +390,6 @@ def figure_dialog(g):
     else:
         st.caption("This drawing's picture couldn't be loaded.")
     st.markdown(f"**{esc(v['caption'])}**")
-    st.caption("Shown with a little of the page around it, so labels at the edge aren't cut off. The rest of the "
-               "page is never shown to anyone - it's the writer's own. Names are never shown.")
     if v["mine"]:
         if v["hidden"]:
             st.info("This is your drawing. You switched it off, so classmates don't see it.")
@@ -406,7 +402,6 @@ def figure_dialog(g):
                          help="Takes it out of the class notes straight away. It stays on your own page."):
                 if call("PATCH", f"/figures/{v['id']}", json={"hidden": True}, ok="Taken out of the class notes"):
                     _close_figure(); st.rerun()
-            st.caption("To stop using all your drawings: Settings → Drawings in class notes.")
     else:
         a, b = st.columns([3, 1], vertical_alignment="bottom")
         why = a.selectbox("Something wrong with this drawing?", list(FIGURE_REASONS), index=None,
@@ -442,11 +437,11 @@ def tasks_tab(cls, tv):
         title = week_label(w['n'], w['title'], cls)
         st.markdown(f"<div class='ns-week-title ns-note'>{esc(title)}</div>", unsafe_allow_html=True)
         if cur and cur["instructions"]:
-            with st.container(border=True):
+            with card():
                 st.markdown(note_markdown(cur["instructions"], []), unsafe_allow_html=True)
         if cur and cur["tasks"]:
             for t in cur["tasks"]:
-                with st.container(border=True):
+                with card():
                     task_card(t)
         elif not (cur and cur["instructions"]):
             st.caption(f"Nothing posted for this {uw(cls, lower=True)}.")
@@ -463,7 +458,7 @@ def tasks_tab(cls, tv):
 
 
 def anon_box(cls, k, prefill="", paused=False, restricted=""):
-    """Write a question -> (reworded preview, still editable) -> Send. Used in the Questions tab and
+    """Write a question -> (reworded preview, still editable) -> Send. Used in the Ask tab and
     under an Ask answer the class notes couldn't settle."""
     if restricted:
         st.warning(restricted + " You can still talk to your lecturer directly.")
@@ -485,7 +480,7 @@ def anon_box(cls, k, prefill="", paused=False, restricted=""):
         if b.button("Back", key=k + "-back"):
             st.session_state.pop(k + "-preview", None); st.rerun()
     elif st.session_state.get(k + "-sent") and prefill:
-        st.success("Sent to your lecturer anonymously. The answer will appear in the Questions tab.")
+        st.success("Sent to your lecturer anonymously. The answer will appear in the Ask tab.")
     else:
         text = st.text_area("Your question", prefill, key=f"{k}-text-{st.session_state.get(k + '-n', 0)}",
                             placeholder="e.g. Why does TCP need three steps to open a connection?")
@@ -507,9 +502,8 @@ def questions_tab(cls):
     v = call("GET", f"/classes/{cls['id']}/questions")
     if v is None:
         return
-    with st.container(border=True):
-        st.markdown("#### Ask your lecturer anonymously")
-        anon_box(cls, f"q-{cls['id']}", paused=v["paused"], restricted=v.get("restricted", ""))
+    st.markdown("#### Ask your lecturer anonymously")
+    anon_box(cls, f"q-{cls['id']}", paused=v["paused"], restricted=v.get("restricted", ""))
     if v["mine"] or v["class_answers"]:
         terms = find_box(f"qfind-{cls['id']}")
         if terms:
@@ -524,7 +518,7 @@ def questions_tab(cls):
         if v["mine"]:
             st.markdown("#### Your questions")
             for q in v["mine"]:
-                with st.container(border=True, key=f"myq-{q['id']}"):
+                with card(key=f"myq-{q['id']}"):
                     label = {"waiting": "Waiting for an answer", "answered": "Answered", "removed": "Removed by the lecturer"}[q["status"]]
                     st.markdown(f"<span class='ns-cap'>{label} · {date(q['at'])}</span>", unsafe_allow_html=True)
                     guarded_text(q["shown_text"], q.get("flagged"), f"mq{q['id']}", own=True)
@@ -541,7 +535,7 @@ def questions_tab(cls):
         if v["class_answers"]:
             st.markdown("#### Answered for the whole class")
             for x in v["class_answers"]:
-                with st.container(border=True):
+                with card():
                     guarded_text(x["question"], x.get("flagged"), f"cq{x.get('id')}",
                                  render=lambda t: st.markdown(f"**Q:** {esc(t)}"))
                     for r in x["answers"]:
@@ -550,7 +544,8 @@ def questions_tab(cls):
             st.caption("No questions yet.")
 
 
-VIEWS = {"personal": "Personal", "synth": "Synthesised", "tasks": "Tasks", "questions": "Questions", "qol": "QoL"}
+VIEWS = {"personal": "Personal", "synth": "Synthesised", "tasks": "Tasks", "questions": "Ask", "qol": "QoL",
+         "liveqa": "Live Q&A"}
 
 
 def class_page(cls):
@@ -592,8 +587,20 @@ def class_page(cls):
         tasks_tab(cls, tv)
     elif view == "qol":
         qol_tab(cls)
+    elif view == "liveqa":
+        live_qa_tab(cls)
     else:
         questions_tab(cls)
+
+
+def live_qa_tab(cls):
+    """11 Nov: the class's saved live sessions - every question (anonymous), answered in class or with the lecturer's
+    typed answer (an important note). Newest first; a filter shows the important answers only."""
+    from notesynth.ui.live import past_sessions
+    f = st.pills("Show", ["All questions", "Important answers only"], default="All questions",
+                 key=f"lqa-filter-{cls['id']}", label_visibility="collapsed")
+    past_sessions(cls["id"], False, key=f"lqa{cls['id']}", important_only=f == "Important answers only",
+                  expanded_first=True)
 
 
 # ------------------------------------------------------------------ QoL (quality of learning)
@@ -621,7 +628,7 @@ def qol_tab(cls):
         st.markdown(f"<div class='ns-sec'>{esc(week_label(wk['week'], wk['title'], cls))}</div>",
                     unsafe_allow_html=True)
         for t in wk["topics"]:
-            with st.container(border=True, key=f"qol-row-{t['id']}"):
+            with card(key=f"qol-row-{t['id']}"):
                 a, b = st.columns([3, 2.6], vertical_alignment="center")
                 a.markdown(esc(t["text"]))
                 key = f"qol-{t['id']}"

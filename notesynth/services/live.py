@@ -5,9 +5,15 @@ Live questions (19 Oct): students send questions while the lecturer teaches the 
   - Anonymous: nobody sees who asked. The asker link exists only while the session runs (so a lecturer can
     restrict "whoever asked this", services/restrictions.py) and is deleted with the questions.
   - "Me too": a student can +1 a question once (not their own). Questions are listed by votes, then time.
-  - The lecturer's screen has no answer box - it only shows the questions (and can hide or restrict).
-  - When a session ends, every question and vote is deleted. Only counts stay (how many questions, from how
-    many students, how many "me too"s) for the lecturer's list of past sessions.
+  - 11 Nov: the lecturer can TYPE an answer to a question, during the lecture or afterwards; students see it at
+    once. Ticking "Mark as important" highlights it as an important note (not every typed answer is one).
+    ("Answered in class" still marks one answered out loud.)
+  - 11 Nov: when a session ends its questions are SAVED (LiveSavedQuestion) - the words, the Me-too count, answered
+    in class or not, Got it / Still unsure counts and the typed answer - and stay with the class (Past sessions,
+    the class's Live Q&A tab, downloads). Never who asked: votes and the asker link are deleted as before.
+    Hidden questions and ones that may be inappropriate are not saved. Pulse checks keep their two counts.
+  - 11 Nov: starting a session asks for the week or topic the lecture is about - or "no week or topic", and then
+    only the date says when it was.
   - One question per student every RATE_SECONDS. Rewording (to hide writing style) is optional here.
 """
 import secrets
@@ -15,8 +21,8 @@ from datetime import timedelta
 
 from sqlalchemy import func, select
 
-from ..db import (Class, LiveAnswerMark, LivePulse, LivePulseVote, LiveQuestion, LiveSession, LiveVote, Membership,
-                  User, now)
+from ..db import (Class, LiveAnswerMark, LivePulse, LivePulseVote, LiveQuestion, LiveSavedQuestion, LiveSession, LiveVote,
+                  Membership, User, Week, now)
 from . import Invalid, NotAllowed, NotFound
 from .classes import is_owner, is_rep, membership
 
@@ -46,17 +52,29 @@ def _role(db, user, cls):
 
 
 def _finish(db, s: LiveSession) -> None:
-    """End a session: keep the counts, delete the questions, votes and who asked."""
+    """End a session: SAVE its questions (anonymous) and the counts; delete the votes and who asked."""
     qs = list(db.scalars(select(LiveQuestion).where(LiveQuestion.session_id == s.id)))
     ids = [q.id for q in qs] or [0]
     s.n_questions = len(qs)
     s.n_askers = len({q.asker_id for q in qs})
     s.n_votes = db.scalar(select(func.count()).select_from(LiveVote).where(LiveVote.question_id.in_(ids))) or 0
+    votes, marks = _votes(db, ids), _marks(db, ids)
+    for q in qs:
+        if q.hidden or q.flagged:                    # hidden / may be inappropriate: not kept
+            continue
+        db.add(LiveSavedQuestion(session_id=s.id, text=q.text, me_too=votes.get(q.id, 0),
+                                 answered_in_class=q.answered_at is not None,
+                                 got=marks.get(q.id, {}).get("got", 0), issue=marks.get(q.id, {}).get("issue", 0),
+                                 answer_text=q.answer_text or "", important=bool(q.important and q.answer_text),
+                                 answered_at=q.answered_at, asked_at=q.created_at))
+    for p in db.scalars(select(LivePulse).where(LivePulse.session_id == s.id)):
+        c = _pulse_counts(db, p)
+        p.n_got, p.n_lost = c["got"], c["lost"]
+        p.closed_at = p.closed_at or now()
     db.query(LiveVote).filter(LiveVote.question_id.in_(ids)).delete(synchronize_session=False)
     db.query(LiveAnswerMark).filter(LiveAnswerMark.question_id.in_(ids)).delete(synchronize_session=False)
     pids = list(db.scalars(select(LivePulse.id).where(LivePulse.session_id == s.id))) or [0]
     db.query(LivePulseVote).filter(LivePulseVote.pulse_id.in_(pids)).delete(synchronize_session=False)
-    db.query(LivePulse).filter(LivePulse.session_id == s.id).delete(synchronize_session=False)
     db.query(LiveQuestion).filter(LiveQuestion.session_id == s.id).delete(synchronize_session=False)
     s.ended_at = now()
     db.commit()
@@ -78,7 +96,8 @@ def NOTIFY(class_id, starter_id):
     push.notify_live_started_later(class_id, starter_id)
 
 
-def start(db, actor: User, class_id: int) -> dict:
+def start(db, actor: User, class_id: int, week_id: int | None = None, no_week: bool = False) -> dict:
+    """week_id: the week or topic this lecture is about. no_week=True: none - only the date says when it was."""
     cls = _class(db, class_id)
     if _role(db, actor, cls) not in ("lecturer", "rep"):
         raise NotAllowed("Only the lecturer or a class rep can start live questions.")
@@ -86,8 +105,14 @@ def start(db, actor: User, class_id: int) -> dict:
         raise NotAllowed("This class has ended.")
     s = current(db, cls)
     if not s:
+        if week_id is not None:
+            w = db.get(Week, int(week_id))
+            if not w or w.class_id != cls.id:
+                raise Invalid("Pick one of this class's weeks or topics.")
+        elif not no_week:
+            raise Invalid("Pick the week or topic this lecture is about, or tick \"No week or topic\".")
         s = LiveSession(class_id=cls.id, started_by=actor.id, ends_at=now() + timedelta(hours=AUTO_END_HOURS),
-                        screen_token=secrets.token_urlsafe(24))
+                        screen_token=secrets.token_urlsafe(24), week_id=int(week_id) if week_id is not None else None)
         db.add(s)
         db.commit()
         NOTIFY(cls.id, actor.id)                 # 29 Oct: tell the class (notifications on their devices)
@@ -197,11 +222,12 @@ def _rows(db, s, user=None):
                                                                    LiveVote.question_id.in_([q.id for q in qs] or [0])))) \
         if user else set()
     rows = [{"id": q.id, "text": q.text, "votes": votes.get(q.id, 0), "at": q.created_at.isoformat(),
-             "flagged": bool(q.flagged), "answered": q.answered_at is not None,
+             "flagged": bool(q.flagged), "answered": q.answered_at is not None, "answer": q.answer_text or "",
+             "important": bool(q.important and q.answer_text),
              **({"mine": q.asker_id == user.id, "voted": q.id in mine_votes, "my_mark": my_marks.get(q.id)}
                 if user else {"got": marks.get(q.id, {}).get("got", 0), "issue": marks.get(q.id, {}).get("issue", 0)})}
             for q in qs]
-    rows.sort(key=lambda r: (r["answered"], -r["votes"], r["at"]))          # answered ones move to the bottom
+    rows.sort(key=lambda r: (r["answered"] or bool(r["answer"]), -r["votes"], r["at"]))   # answered ones move down
     return rows
 
 
@@ -222,8 +248,8 @@ def answer_mark(db, user: User, question_id: int, choice: str | None) -> dict:
     q, s, cls = _question(db, question_id)
     if _role(db, user, cls) == "lecturer":
         raise NotAllowed("Only students can say whether they got the answer.")
-    if q.answered_at is None:
-        raise Invalid("The lecturer hasn't marked this one answered yet.")
+    if q.answered_at is None and not q.answer_text:
+        raise Invalid("The lecturer hasn't answered this one yet.")
     row = db.get(LiveAnswerMark, (q.id, user.id))
     if choice in (None, "", "clear"):
         if row:
@@ -237,6 +263,90 @@ def answer_mark(db, user: User, question_id: int, choice: str | None) -> dict:
         raise Invalid("Choose Got it or Still unsure.")
     db.commit()
     return {"my_mark": None if choice in (None, "", "clear") else choice}
+
+
+# ------------------------------------------------------------------ typed answers (11 Nov)
+MAX_ANSWER = 4000
+
+
+def type_answer(db, actor: User, question_id: int, text: str, important: bool = False) -> dict:
+    """The lecturer types an answer to a question of the running session (empty text takes it away).
+    important: "Mark as important" - shown highlighted as an important note."""
+    q, s, cls = _question(db, question_id)
+    if not is_owner(actor, cls):
+        raise NotAllowed("Only the lecturer can answer live questions.")
+    q.answer_text = (text or "").strip()[:MAX_ANSWER]
+    q.important = bool(important and q.answer_text)
+    db.commit()
+    return {"answer": q.answer_text, "important": q.important}
+
+
+def _saved(db, saved_id):
+    sq = db.get(LiveSavedQuestion, saved_id)
+    if not sq:
+        raise NotFound("That question is gone.")
+    s = db.get(LiveSession, sq.session_id)
+    return sq, s, _class(db, s.class_id)
+
+
+def type_saved_answer(db, actor: User, saved_id: int, text: str, important: bool = False) -> dict:
+    """Add, change or take away the typed answer of a question from an earlier session."""
+    sq, s, cls = _saved(db, saved_id)
+    if not is_owner(actor, cls):
+        raise NotAllowed("Only the lecturer can answer live questions.")
+    sq.answer_text = (text or "").strip()[:MAX_ANSWER]
+    sq.important = bool(important and sq.answer_text)
+    sq.answered_at = sq.answered_at or (now() if sq.answer_text else None)
+    db.commit()
+    return {"answer": sq.answer_text, "important": sq.important}
+
+
+def delete_saved(db, actor: User, saved_id: int) -> dict:
+    sq, s, cls = _saved(db, saved_id)
+    if not is_owner(actor, cls):
+        raise NotAllowed("Only the lecturer can delete saved live questions.")
+    db.delete(sq)
+    db.commit()
+    return {"deleted": saved_id}
+
+
+def _week_label(db, cls, week_id):
+    if not week_id:
+        return None
+    w = db.get(Week, week_id)
+    if not w:
+        return None
+    word = "Topic" if (cls.unit_kind or "week") == "topic" else "Week"
+    return {"week_id": w.id, "n": w.n, "label": f"{word} {w.n}" + (f" - {w.title}" if w.title else "")}
+
+
+def past_sessions(db, user: User, class_id: int, week_ids: list[int] | None = None, all_weeks: bool = True) -> list[dict]:
+    """Every ended session of the class, newest first, with its saved questions (anonymous) and pulse checks.
+    For the lecturer, class reps and students of the class - also after the class has ended (read-only).
+    week_ids (downloads): only the sessions about those weeks/topics; sessions with no week or topic are kept
+    only when all_weeks is True."""
+    cls = _class(db, class_id)
+    if not is_owner(user, cls):
+        m = membership(db, user, cls)
+        if not m or m.status != "active":
+            raise NotAllowed("Only this class's lecturer and students can see its live questions.")
+    out = []
+    for s in db.scalars(select(LiveSession).where(LiveSession.class_id == cls.id, LiveSession.ended_at.is_not(None))
+                        .order_by(LiveSession.started_at.desc())):
+        if week_ids is not None and not ((s.week_id in week_ids) or (s.week_id is None and all_weeks)):
+            continue
+        qs = list(db.scalars(select(LiveSavedQuestion).where(LiveSavedQuestion.session_id == s.id)))
+        qs.sort(key=lambda q: (-q.me_too, q.asked_at))
+        pulses = [{"prompt": p.prompt, "got": p.n_got, "lost": p.n_lost} for p in db.scalars(
+            select(LivePulse).where(LivePulse.session_id == s.id).order_by(LivePulse.opened_at))]
+        out.append({"id": s.id, "started_at": s.started_at.isoformat(), "week": _week_label(db, cls, s.week_id),
+                    "questions": [{"id": q.id, "text": q.text, "me_too": q.me_too, "answered_in_class": q.answered_in_class,
+                                   "got": q.got, "issue": q.issue, "answer": q.answer_text or "",
+                                   "important": bool(q.important and q.answer_text)} for q in qs],
+                    "pulses": pulses, "n_questions": len(qs), "n_typed": sum(1 for q in qs if q.answer_text),
+                    "n_important": sum(1 for q in qs if q.important and q.answer_text),
+                    "n_in_class": sum(1 for q in qs if q.answered_in_class)})
+    return out
 
 
 # ------------------------------------------------------------------ pulse check ("Got it? / Lost?")
@@ -326,6 +436,7 @@ def view(db, user: User, class_id: int) -> dict:
     if s:
         cur, past_p = _pulses(db, s, None if role == "lecturer" else user)
         out.update({"session_id": s.id, "started_at": s.started_at.isoformat(), "ends_at": s.ends_at.isoformat(),
+                    "week": _week_label(db, cls, s.week_id),
                     "questions": _rows(db, s, None if role == "lecturer" else user), "pulse": cur})
         if role == "lecturer":
             out["past_pulses"] = past_p
@@ -337,6 +448,11 @@ def view(db, user: User, class_id: int) -> dict:
         else:
             r = restrictions.active(db, user, cls.id, live_session_id=s.id)
             out["restricted"] = restrictions.message(r) if r else ""
+    if out["can_manage"] and not s:            # 11 Nov: the start box asks which week or topic
+        word = "Topic" if (cls.unit_kind or "week") == "topic" else "Week"
+        out["unit"] = word
+        out["weeks"] = [{"id": w.id, "label": f"{word} {w.n}" + (f" - {w.title}" if w.title else "")}
+                        for w in db.scalars(select(Week).where(Week.class_id == cls.id).order_by(Week.n))]
     if role == "lecturer":
         past = db.scalars(select(LiveSession).where(LiveSession.class_id == cls.id, LiveSession.ended_at.is_not(None))
                           .order_by(LiveSession.started_at.desc()).limit(10))

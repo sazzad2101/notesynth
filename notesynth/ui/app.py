@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 st.set_page_config(page_title="NoteSynth", page_icon="✒", layout="centered")
 
-from notesynth.ui.account import flash, handle_verify_link, sign_in_page, unverified_banner  # noqa: E402
+from notesynth.ui.account import deletion_banner, flash, handle_verify_link, sign_in_page, unverified_banner  # noqa: E402
 from notesynth.ui.admin import admin_home  # noqa: E402
 from notesynth.ui.common import (CSS, api, apply_look, bug_button, call, cookie_writer, nav_from_url,  # noqa: E402
                                  nav_to_url, profile_menu, remember, restore_session)
@@ -84,6 +84,7 @@ else:
     flash()
     if st.session_state.get("page") not in ("profile",):
         unverified_banner(user)
+    deletion_banner(user)                 # 10 Nov: "Your account will be deleted on ..." + Cancel, on every page
     if user["role"] == "admin":
         admin_home(user)
     elif user["role"] == "lecturer":

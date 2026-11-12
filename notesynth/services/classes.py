@@ -271,6 +271,56 @@ def end_class(db, actor: User, cls: Class) -> Class:
     return cls
 
 
+# ------------------------------------------------------------------ handing a class to another lecturer (10 Nov)
+def offer_transfer(db, actor: User, cls: Class, email: str) -> dict:
+    """The lecturer offers the class to a colleague: an approved lecturer at the class's university. Nothing moves
+    until the colleague accepts; the lecturer can take the offer back until then."""
+    require_owner(actor, cls)
+    if cls.status != "active":
+        raise Invalid("An ended class can't be handed over.")
+    to = db.scalar(select(User).where(User.email == (email or "").strip().lower()))
+    if not to or to.role != "lecturer" or to.lecturer_status != "approved" or to.institution_id != cls.institution_id:
+        raise Invalid("That isn't an approved lecturer at this class's university on NoteSynth. Check the email "
+                      "address - they need a lecturer account here first.")
+    if to.id == actor.id:
+        raise Invalid("That's you.")
+    cls.transfer_to, cls.transfer_at = to.id, now()
+    db.commit()
+    return {"offered_to": to.email, "name": to.display_name}
+
+
+def cancel_transfer(db, actor: User, cls: Class) -> None:
+    require_owner(actor, cls)
+    cls.transfer_to, cls.transfer_at = None, None
+    db.commit()
+
+
+def transfer_offers(db, user: User) -> list[dict]:
+    """Classes other lecturers are offering to this lecturer."""
+    out = []
+    for c in db.scalars(select(Class).where(Class.transfer_to == user.id, Class.status == "active")):
+        frm = db.get(User, c.owner_id)
+        students = db.query(Membership).filter(Membership.class_id == c.id, Membership.status == "active").count()
+        out.append({"class_id": c.id, "code": c.code, "name": c.name, "term": c.term, "students": students,
+                    "from": frm.display_name if frm else "", "from_email": frm.email if frm else "",
+                    "since": c.transfer_at.isoformat() if c.transfer_at else None})
+    return out
+
+
+def answer_transfer(db, user: User, class_id: int, accept: bool) -> dict:
+    """Accept: the class (with everything in it) is now this lecturer's; the old lecturer no longer has it."""
+    c = db.get(Class, class_id)
+    if not c or c.transfer_to != user.id or c.status != "active":
+        raise NotFound("That offer isn't open any more.")
+    if accept:
+        if user.role != "lecturer" or user.lecturer_status != "approved":
+            raise NotAllowed("Only approved lecturers can take a class.")
+        c.owner_id = user.id
+    c.transfer_to, c.transfer_at = None, None
+    db.commit()
+    return {"accepted": bool(accept), "class_id": c.id}
+
+
 # ------------------------------------------------------------------ views
 def _inst_name(db, iid):
     i = db.get(Institution, iid)
@@ -329,6 +379,9 @@ def class_summary(db, user: User, cls: Class) -> dict:
     d = {"id": cls.id, "code": cls.code, "name": cls.name, "term": cls.term, "status": cls.status,
          "university": _inst_name(db, cls.institution_id), "your_role": role, "unit": cls.unit_kind or "week",
          "weeks": [{"id": w.id, "n": w.n, "title": w.title} for w in weeks_of(db, cls)]}
+    if role == "lecturer" and cls.transfer_to:          # 10 Nov: offered to a colleague, not accepted yet
+        to = db.get(User, cls.transfer_to)
+        d["transfer_to"] = {"email": to.email, "name": to.display_name} if to else None
     if role in ("lecturer", "rep"):
         d.update({"join_code": cls.join_code, "allow_other_universities": cls.allow_other_universities,
                   "outsiders": db.query(Membership).filter(Membership.class_id == cls.id, Membership.status == "active",

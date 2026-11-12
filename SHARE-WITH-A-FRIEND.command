@@ -32,12 +32,17 @@ if ! .venv/bin/python -c "import pywebpush" 2>/dev/null; then
   echo "Installing the notifications library (one time, needs internet)..."
   .venv/bin/pip install -q "pywebpush==2.5.0" || fail "Install failed."
 fi
+# one-time: the library that writes Word files for the Download Centre (11 Nov)
+if ! .venv/bin/python -c "import docx" 2>/dev/null; then
+  echo "Installing the Word-file library (one time, needs internet)..."
+  .venv/bin/pip install -q "python-docx==1.2.0" || fail "Install failed."
+fi
 if ! grep -q "^JWT_SECRET=..*" .env 2>/dev/null || grep -q "^JWT_SECRET=change-me" .env; then
   sed -i '' '/^JWT_SECRET=/d' .env 2>/dev/null
   echo "JWT_SECRET=$(.venv/bin/python -c 'import secrets;print(secrets.token_urlsafe(48))')" >> .env
 fi
-PRESET=$(grep -E '^preset *= *"(new|original)"' design.toml 2>/dev/null | sed -E 's/.*"(.*)".*/\1/')
-cp "notesynth/ui/themes/streamlit-${PRESET:-new}.toml" .streamlit/config.toml
+PRESET=$(grep -E '^preset *= *"(glass|new|original)"' design.toml 2>/dev/null | sed -E 's/.*"(.*)".*/\1/')
+cp "notesynth/ui/themes/streamlit-${PRESET:-glass}.toml" .streamlit/config.toml
 export DATABASE_URL="${NOTESYNTH_DATABASE_URL:-sqlite:///$PWD/data/notesynth.db}"
 if [ ! -f data/notesynth.db ]; then
   echo "First run: creating the demo class..."
